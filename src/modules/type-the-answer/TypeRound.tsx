@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import { checkGermanAnswer, type AnswerCheck } from "../../core/answers.ts";
 import type { Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { getGrammarNotes, type Mistake } from "../../core/grammar.ts";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
+import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 
 export type TypeAnswer = { word: Word; typed: string; check: AnswerCheck };
@@ -17,7 +19,6 @@ type TypeRoundProps = {
 };
 
 const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
-const AUTO_NEXT_MS = 1200;
 
 /** Feedback text and color per verdict. */
 function feedback(check: AnswerCheck): { text: string; className: string } {
@@ -70,13 +71,6 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key });
   }
 
-  // Exactly right → move on by itself after a moment.
-  useEffect(() => {
-    if (check?.verdict !== "correct") return;
-    const timer = setTimeout(next, AUTO_NEXT_MS);
-    return () => clearTimeout(timer);
-  });
-
   /** Inserts ä/ö/ü/ß at the cursor position. */
   function insertLetter(letter: string) {
     const field = input.current;
@@ -92,6 +86,14 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
   }
 
   const shownFeedback = check ? feedback(check) : null;
+  // Which kind of mistake to explain (none if exactly right).
+  const MISTAKES: Record<AnswerCheck["verdict"], Mistake | undefined> = {
+    correct: undefined,
+    typo: "spelling",
+    "wrong-article": "article",
+    wrong: "other",
+  };
+  const notes = check ? getGrammarNotes(word, { mistake: MISTAKES[check.verdict] }) : [];
 
   return (
     <div className="space-y-5">
@@ -120,6 +122,8 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
           )}
         </div>
       </div>
+
+      <GrammarNote notes={notes} />
 
       <form onSubmit={submit} className="space-y-3">
         <input

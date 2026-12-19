@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { Word } from "../../core/content/index.ts";
 import { rateCard, type Rating } from "../../core/srs/index.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { getGrammarNotes } from "../../core/grammar.ts";
+import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { Flashcard } from "./Flashcard.tsx";
 
 /** How many answers of each kind were given in a session. */
@@ -97,6 +99,9 @@ export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
       </div>
 
       <Flashcard key={step} word={current} flipped={flipped} onFlip={() => setFlipped(!flipped)} />
+
+      {/* Short grammar note for the word, below the card once it's turned over. */}
+      {flipped && <GrammarNote notes={getGrammarNotes(current)} />}
 
       {flipped ? (
         <div className="grid grid-cols-3 gap-2">

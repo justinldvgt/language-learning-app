@@ -9,6 +9,7 @@
  */
 import { toDayKey, type DayKey } from "./dates.ts";
 import { readJSON, writeJSON } from "./storage.ts";
+import { recordWordAnswer } from "./wordProgress.ts";
 
 /** A gap longer than this starts a new session. */
 export const SESSION_GAP_MS = 10 * 60 * 1000;
@@ -105,6 +106,8 @@ export function recordAnswer(answer: Answer, now: number = Date.now()): void {
   writeJSON(KEYS.activity, result.log);
   writeJSON(KEYS.mistakes, result.mistakes);
   writeJSON(KEYS.last, result.last);
+  // Per-word progress for "words learned" (all modes count).
+  if (answer.wordKey) recordWordAnswer(answer.wordKey, answer.correct, toDayKey(new Date(now)));
 }
 
 /** Today's totals (zeros if nothing happened yet). */

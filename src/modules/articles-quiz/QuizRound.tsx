@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import type { Article, Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
+import { getGrammarNotes } from "../../core/grammar.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
-import { getArticleHint } from "./hints.ts";
 import { ARTICLES, STATS_KEY } from "./questions.ts";
 
 /** One answered question. */
@@ -28,12 +29,9 @@ export const ARTICLE_TEXT: Record<Article, string> = {
   das: "text-emerald-600 dark:text-emerald-400",
 };
 
-/** After a correct answer, move on automatically after this many milliseconds. */
-const AUTO_NEXT_MS = 900;
-
 /**
  * Asks der/die/das for each noun.
- * Correct → short "Richtig!" and on to the next. Wrong → show the answer and wait for "Next".
+ * After each answer: feedback, a short grammar note, then the learner presses "Next".
  * Keyboard: 1 / 2 / 3 = der / die / das, Enter = next.
  */
 export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
@@ -67,13 +65,6 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
     }
   }, [answers, chosen, index, onFinish, questions.length]);
 
-  // Correct answers move on by themselves.
-  useEffect(() => {
-    if (!isCorrect) return;
-    const timer = setTimeout(next, AUTO_NEXT_MS);
-    return () => clearTimeout(timer);
-  }, [isCorrect, next]);
-
   // Keyboard shortcuts.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -86,7 +77,12 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [answer, next]);
 
-  const hint = chosen !== null ? getArticleHint(word) : null;
+  // Grammar notes after answering; after a mistake they also explain der/die/das.
+  // (The plural is already shown on the card, so its note is left out here.)
+  const notes =
+    chosen !== null
+      ? getGrammarNotes(word, { mistake: isCorrect ? undefined : "article" }).filter((n) => !n.startsWith("Plural"))
+      : [];
 
   return (
     <div className="space-y-5">
@@ -134,11 +130,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
         </div>
       </div>
 
-      {hint && (
-        <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          💡 {hint}
-        </p>
-      )}
+      <GrammarNote notes={notes} />
 
       {/* Answer buttons */}
       <div className="grid grid-cols-3 gap-3">
@@ -157,7 +149,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
         ))}
       </div>
 
-      {chosen !== null && !isCorrect && (
+      {chosen !== null && (
         <Button variant="secondary" className="w-full" onClick={next} autoFocus>
           {index + 1 >= questions.length ? "See results" : "Next"}
         </Button>

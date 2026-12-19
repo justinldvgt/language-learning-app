@@ -1,6 +1,6 @@
-# German Learning App
+# Canamany – learn German
 
-A free, simple web app for learning German, made for English speakers at levels A1–A2.
+**Canamany** (Canada + Germany) is a free, simple web app for learning German, made for English speakers at levels A1–A2.
 
 - **No backend, no login, no accounts, no paid services.** All progress stays in your browser (localStorage).
 - **Modular:** each learning mode (flashcards, article quiz, multiple choice, …) is a self-contained module that can be added without touching the others.
@@ -81,3 +81,8 @@ New instructions and rules given during the project are added here.
   How they were handled: the dashboard and progress-over-time ideas became part of Phase 7. The other two are in the "Ideas backlog" in PLAN.md.
 - The progress dashboard shows the total of words learned, split into A1 and A2 words (added in Phase 9).
 - Multiple choice may use words from any level as wrong options; only the questions follow the level setting (confirmed by the user).
+- No automatic jump to the next question after a correct answer: always a manual "Next" button (Enter also works).
+- Wherever it makes sense, show very brief grammar explanations, especially after a mistake.
+- "Words learned" must count answers from all modes, not only flashcards.
+- Navigation tabs in one row: on desktop the page may be wider; on mobile use a compact solution (menu).
+- The app is named **Canamany** (a fusion of Canada and Germany). The user will design a logo later; until then an emoji placeholder is used.

@@ -22,9 +22,9 @@ export function createBackup(now: Date = new Date()): Backup {
   return { app: APP, version: VERSION, exportedAt: now.toISOString(), data };
 }
 
-/** A file name like "learn-german-backup-2026-12-19.json". */
+/** A file name like "canamany-backup-2026-12-19.json". */
 export function backupFileName(now: Date = new Date()): string {
-  return `learn-german-backup-${now.toISOString().slice(0, 10)}.json`;
+  return `canamany-backup-${now.toISOString().slice(0, 10)}.json`;
 }
 
 /**

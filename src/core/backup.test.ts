@@ -19,5 +19,5 @@ test("rejects broken or foreign files with a clear message", () => {
 });
 
 test("file name contains the date", () => {
-  assert.equal(backupFileName(new Date("2026-12-19T10:00:00Z")), "learn-german-backup-2026-12-19.json");
+  assert.equal(backupFileName(new Date("2026-12-19T10:00:00Z")), "canamany-backup-2026-12-19.json");
 });

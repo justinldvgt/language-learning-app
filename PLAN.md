@@ -105,6 +105,13 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] Extra (user request): Progress dashboard shows words learned in total and split into A1 / A2
 - Notes: if tests or the content check fail, nothing is deployed and the live site keeps the last good version. `base: "./"` in vite.config.ts and the HashRouter make the app work under the /language-learning-app/ sub-path. The template module is hidden in the live build (enabled only in dev).
 
+### Changes after Phase 9 (user feedback)
+- [x] No automatic jump after a correct answer: a "Next" button in all quiz modes (Enter works too)
+- [x] Brief grammar notes (💡) after answering, with extra explanation after mistakes: der/die/das rules and gender, plural, verb forms (regular, vowel change, separable), numbers, formal/informal phrases, adjectives, word order with time adverbs, umlauts. Also under flipped flashcards. Code: `src/core/grammar.ts`
+- [x] "Words learned" counts all modes (bug: only flashcards counted). Learned = correct on 2 different days without a mistake in between; "in progress" shown as a lighter bar. Code: `src/core/wordProgress.ts` (`lla:words`; filled once from the quiz stats so earlier practice isn't lost)
+- [x] Navigation in one row from 1280 px wide; narrower screens/phones get a "Menu" button showing the current page, which opens a list of all modes
+- [x] App renamed to **Canamany** (Canada + Germany); name and placeholder icon 🇨🇦🇩🇪 in `src/app/brand.ts`, title in index.html. Logo by the user later (favicon still 🇩🇪)
+
 ### Phase 10 – Docs
 - [ ] README: what the app does, how to run it, how to add content and modules
 - [ ] Keep the "Project instructions" section
