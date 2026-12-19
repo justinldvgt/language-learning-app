@@ -3,7 +3,9 @@ import { getAllWords, getTopics, withArticle } from "../../core/content/index.ts
 import { pickRandom } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
+import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { templateModule } from "./index.ts";
 
 /**
@@ -31,15 +33,15 @@ export default function TemplatePage() {
         <p className="text-sm text-stone-500">
           Random word · {word.level} · {word.type}
         </p>
-        <p className="text-3xl font-bold">{withArticle(word)}</p>
+        <p className="flex items-center gap-3 text-3xl font-bold">
+          {withArticle(word)}
+          <SpeakButton text={withArticle(word)} />
+        </p>
         {word.plural && (
           <p className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</p>
         )}
         <p className="text-lg">{word.english}</p>
-        <blockquote className="border-l-4 border-amber-400 pl-3">
-          <p className="italic">{word.example.german}</p>
-          <p className="text-sm text-stone-600 dark:text-stone-400">{word.example.english}</p>
-        </blockquote>
+        <ExampleSentence example={word.example} className="justify-start" />
         <Button onClick={() => setWord(pickRandom(allWords))}>Next word</Button>
       </Card>
 

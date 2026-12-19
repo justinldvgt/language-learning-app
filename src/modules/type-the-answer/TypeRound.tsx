@@ -4,6 +4,8 @@ import { checkGermanAnswer, type AnswerCheck } from "../../core/answers.ts";
 import type { Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
+import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 
 export type TypeAnswer = { word: Word; typed: string; check: AnswerCheck };
 
@@ -109,9 +111,11 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
         <div aria-live="polite" className="mt-3 min-h-6">
           {shownFeedback && check && (
             <>
-              <p className={`font-semibold ${shownFeedback.className}`}>{shownFeedback.text}</p>
-              <p className="mt-2 text-sm italic">{word.example.german}</p>
-              <p className="text-sm text-stone-500">{word.example.english}</p>
+              <p className={`flex items-center justify-center gap-2 font-semibold ${shownFeedback.className}`}>
+                <span>{shownFeedback.text}</span>
+                <SpeakButton text={check.expected} size="sm" />
+              </p>
+              <ExampleSentence example={word.example} className="mt-2" />
             </>
           )}
         </div>

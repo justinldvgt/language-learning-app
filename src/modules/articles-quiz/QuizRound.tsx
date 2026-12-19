@@ -3,6 +3,7 @@ import { recordAnswer } from "../../core/activity.ts";
 import type { Article, Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { getArticleHint } from "./hints.ts";
 import { ARTICLES, STATS_KEY } from "./questions.ts";
 
@@ -103,13 +104,17 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
               : "border-rose-500"
         }`}
       >
-        <p className="text-4xl font-bold">
+        <p className="flex items-center justify-center gap-3 text-4xl font-bold">
+          <span>
           {chosen === null ? (
             <span className="text-stone-400">___ </span>
           ) : (
             <span className={ARTICLE_TEXT[word.article!]}>{word.article} </span>
           )}
           {word.german}
+          </span>
+          {/* Only after answering: hearing "der …" first would give the answer away. */}
+          {chosen !== null && <SpeakButton text={`${word.article} ${word.german}`} />}
         </p>
         <p className="mt-2 text-stone-600 dark:text-stone-400">{word.english}</p>
 

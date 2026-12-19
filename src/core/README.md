@@ -4,7 +4,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 
 | Folder / file | What it is | Added in |
 |---|---|---|
-| `ui/` | Shared UI components (`Card`, `Button`, `PageHeader`, `Stat`, `TopicPicker`, `QuizStart`, `RoundSummary`) | Phase 1, 4, 5 |
+| `ui/` | Shared UI components (`Card`, `Button`, `PageHeader`, `Stat`, `TopicPicker`, `QuizStart`, `RoundSummary`, `SpeakButton`, `ExampleSentence`) | Phase 1, 4, 5, 6 |
 | `content/` | Content schema (`types.ts`), loader (`getTopics`, `getWords`, …) and validator for `src/content/*.json` | Phase 2 |
 | `srs/` | Spaced repetition (Leitner, 5 boxes): `review()` engine + `rateCard()` / `getAllCardStates()` storage | Phase 3 |
 | `storage.ts` | `readJSON` / `writeJSON` for localStorage; all keys start with `lla:` | Phase 3 |
@@ -14,10 +14,11 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `activity.ts` | Answers per day (`recordAnswer`); for daily goal and streak | Phase 3 |
 | `answers.ts` | `checkGermanAnswer()`: accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |
-| text-to-speech helper | German pronunciation via the Web Speech API | Phase 6 |
+| `speech.ts` | German pronunciation via the Web Speech API: `speak(text)`, best German voice, tap twice = slower | Phase 6 |
 
 ## Rules
 
 - Every answer a learner gives should be counted with `recordAnswer()` (`rateCard()` already does this).
 - Save data only through `storage.ts`, so export/import (Phase 8) picks it up automatically.
+- Only offer 🔊 for German the learner may already see; never for an answer they still have to give.
 - Pure logic gets a `*.test.ts` file next to it; run all tests with `npm test`.

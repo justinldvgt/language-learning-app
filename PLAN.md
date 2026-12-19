@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 5 – Multiple choice and type-the-answer (done)
-- **Next step:** Phase 6 – Text-to-speech, after the user says "continue".
+- **Phase:** 6 – Text-to-speech (done)
+- **Next step:** Phase 7 – Progress module, after the user says "continue".
 
 ## Environment notes
 
@@ -74,8 +74,10 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: distractors (`multiple-choice/distractors.ts`) never share a meaning with the answer or each other; prefer same type + topic. Stats keys: `lla:multiple-choice:stats`, `lla:type-the-answer:stats`. Nav scrolls the active link into view on phones and wraps on wider screens.
 
 ### Phase 6 – Text-to-speech
-- [ ] TTS helper in `src/core/` using the Web Speech API (German voice)
-- [ ] Available to all modules
+- [x] TTS helper in `src/core/speech.ts` using the Web Speech API (German voice)
+- [x] Available to all modules (`SpeakButton`, `ExampleSentence` in `src/core/ui/`)
+- [x] Used in flashcards (word + example), articles quiz (after answering), multiple choice, type the answer, template
+- Notes: picks the best German voice (de-DE, premium/enhanced first, robotic Apple novelty voices last); rate 0.9, tapping the same text again within 5 s plays it at 0.6. 🔊 is never shown before answering when it would reveal the answer. If a device has no German voice, `lang="de-DE"` is still set and the browser does its best. Possible idea for Phase 8: an "auto-play pronunciation" setting.
 
 ### Phase 7 – Module "progress"
 - [ ] Daily goal
