@@ -3,6 +3,7 @@
  * typed topics and words. Adding a topic = adding a JSON file; nothing else to change.
  */
 import type { Level, Topic, TopicFile, Word } from "./types.ts";
+import { getLevelFilter } from "../settings.ts";
 import { validateTopic } from "./validate.ts";
 
 // Vite reads all topic files at build time. Keys look like "../../content/food.json".
@@ -64,17 +65,23 @@ export function getWord(key: string): Word | undefined {
 /** Options for filtering words. Leave a field out to not filter by it. */
 export type WordFilter = {
   topicIds?: string[];
+  /** Leave out to use the learner's level setting. */
   levels?: Level[];
   /** Only nouns (they have an article and plural), e.g. for the der/die/das quiz. */
   nounsOnly?: boolean;
 };
 
-/** Words matching all given filters. */
+/**
+ * Words matching all given filters.
+ * If `levels` is left out, the learner's level setting (Settings screen) is used,
+ * so every module respects it automatically.
+ */
 export function getWords(filter: WordFilter = {}): Word[] {
+  const levels = filter.levels ?? getLevelFilter();
   return allWords.filter(
     (word) =>
       (!filter.topicIds || filter.topicIds.includes(word.topicId)) &&
-      (!filter.levels || filter.levels.includes(word.level)) &&
+      levels.includes(word.level) &&
       (!filter.nounsOnly || word.type === "noun"),
   );
 }

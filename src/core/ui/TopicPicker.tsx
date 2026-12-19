@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router";
 import type { Topic } from "../content/index.ts";
+import { ALL_LEVELS, getLevelFilter } from "../settings.ts";
 import { Card } from "./Card.tsx";
 
 type TopicPickerProps = {
@@ -26,11 +28,19 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-/** A card with one button per topic, plus "All topics". */
+/** A card with one button per topic, plus "All topics". Mentions the level setting if it limits words. */
 export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
+  const levels = getLevelFilter();
   return (
     <Card>
-      <h2 className="mb-3 font-semibold">Topic</h2>
+      <div className="mb-3 flex items-baseline justify-between gap-2">
+        <h2 className="font-semibold">Topic</h2>
+        {levels.length < ALL_LEVELS.length && (
+          <Link to="/settings" className="text-sm text-stone-500 underline hover:text-stone-700 dark:hover:text-stone-300">
+            Level: {levels.join(", ")} only
+          </Link>
+        )}
+      </div>
       <div className="flex flex-wrap gap-2">
         <Pill active={value === null} onClick={() => onChange(null)}>
           All topics
