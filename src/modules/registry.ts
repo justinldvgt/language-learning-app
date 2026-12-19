@@ -2,6 +2,8 @@ import type { LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
 import { flashcardsModule } from "./flashcards/index.ts";
 import { articlesQuizModule } from "./articles-quiz/index.ts";
+import { multipleChoiceModule } from "./multiple-choice/index.ts";
+import { typeTheAnswerModule } from "./type-the-answer/index.ts";
 
 /**
  * THE list of all learning modules.
@@ -12,6 +14,8 @@ import { articlesQuizModule } from "./articles-quiz/index.ts";
 export const modules: LearningModule[] = [
   flashcardsModule,
   articlesQuizModule,
+  multipleChoiceModule,
+  typeTheAnswerModule,
   templateModule,
 ];
 

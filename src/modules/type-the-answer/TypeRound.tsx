@@ -1,0 +1,172 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { recordAnswer } from "../../core/activity.ts";
+import { checkGermanAnswer, type AnswerCheck } from "../../core/answers.ts";
+import type { Word } from "../../core/content/index.ts";
+import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
+import { Button } from "../../core/ui/Button.tsx";
+
+export type TypeAnswer = { word: Word; typed: string; check: AnswerCheck };
+
+type TypeRoundProps = {
+  questions: Word[];
+  statsKey: string;
+  onFinish: (answers: TypeAnswer[]) => void;
+  onQuit: () => void;
+};
+
+const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
+const AUTO_NEXT_MS = 1200;
+
+/** Feedback text and color per verdict. */
+function feedback(check: AnswerCheck): { text: string; className: string } {
+  switch (check.verdict) {
+    case "correct":
+      return { text: "Richtig! ✓", className: "text-emerald-600 dark:text-emerald-400" };
+    case "typo":
+      return { text: `Almost! Check the spelling: ${check.expected}`, className: "text-amber-600 dark:text-amber-400" };
+    case "wrong-article":
+      return { text: `Right word, wrong article: ${check.expected}`, className: "text-rose-600 dark:text-rose-400" };
+    case "wrong":
+      return { text: `The answer is: ${check.expected}`, className: "text-rose-600 dark:text-rose-400" };
+  }
+}
+
+/**
+ * One type-the-answer round: English shown, learner types German.
+ * Enter checks the answer; Enter again goes to the next question.
+ */
+export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundProps) {
+  const [index, setIndex] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [check, setCheck] = useState<AnswerCheck | null>(null);
+  const [answers, setAnswers] = useState<TypeAnswer[]>([]);
+  const stats = useRef(loadQuizStats(statsKey));
+  const input = useRef<HTMLInputElement>(null);
+
+  const word = questions[index];
+  const isLast = index + 1 >= questions.length;
+
+  function next() {
+    if (isLast) {
+      onFinish(answers);
+      return;
+    }
+    setIndex(index + 1);
+    setTyped("");
+    setCheck(null);
+    input.current?.focus();
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (check) return next(); // second Enter = next question
+    if (typed.trim() === "") return;
+    const result = checkGermanAnswer(typed, word);
+    setCheck(result);
+    setAnswers([...answers, { word, typed, check: result }]);
+    stats.current = recordQuizResult(statsKey, stats.current, word.key, result.isCorrect);
+    recordAnswer();
+  }
+
+  // Exactly right → move on by itself after a moment.
+  useEffect(() => {
+    if (check?.verdict !== "correct") return;
+    const timer = setTimeout(next, AUTO_NEXT_MS);
+    return () => clearTimeout(timer);
+  });
+
+  /** Inserts ä/ö/ü/ß at the cursor position. */
+  function insertLetter(letter: string) {
+    const field = input.current;
+    if (!field || check) return;
+    const start = field.selectionStart ?? typed.length;
+    const end = field.selectionEnd ?? typed.length;
+    setTyped(typed.slice(0, start) + letter + typed.slice(end));
+    // Put the cursor after the inserted letter once React has updated the field.
+    requestAnimationFrame(() => {
+      field.focus();
+      field.setSelectionRange(start + 1, start + 1);
+    });
+  }
+
+  const shownFeedback = check ? feedback(check) : null;
+
+  return (
+    <div className="space-y-5">
+      <p className="text-sm text-stone-500 tabular-nums">
+        Question {index + 1} of {questions.length}
+      </p>
+
+      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+          Type in German · {word.type}
+        </p>
+        <p className="mt-2 text-3xl font-bold">{word.english}</p>
+        {word.type === "noun" && (
+          <p className="mt-1 text-sm text-stone-500">Add the article if you know it (der/die/das).</p>
+        )}
+
+        <div aria-live="polite" className="mt-3 min-h-6">
+          {shownFeedback && check && (
+            <>
+              <p className={`font-semibold ${shownFeedback.className}`}>{shownFeedback.text}</p>
+              <p className="mt-2 text-sm italic">{word.example.german}</p>
+              <p className="text-sm text-stone-500">{word.example.english}</p>
+            </>
+          )}
+        </div>
+      </div>
+
+      <form onSubmit={submit} className="space-y-3">
+        <input
+          ref={input}
+          value={typed}
+          onChange={(event) => setTyped(event.target.value)}
+          readOnly={check !== null}
+          autoFocus
+          lang="de"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          aria-label="Your answer in German"
+          placeholder="Type the German word…"
+          className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-lg outline-none dark:bg-stone-900 ${
+            check === null
+              ? "border-stone-300 focus:border-amber-500 dark:border-stone-700"
+              : check.isCorrect
+                ? "border-emerald-500"
+                : "border-rose-500"
+          }`}
+        />
+
+        {/* Buttons for letters that English keyboards don't have */}
+        <div className="flex gap-2">
+          {SPECIAL_LETTERS.map((letter) => (
+            <button
+              key={letter}
+              type="button"
+              onClick={() => insertLetter(letter)}
+              disabled={check !== null}
+              aria-label={`Insert ${letter}`}
+              className="min-h-11 flex-1 rounded-lg border border-stone-300 bg-white text-lg font-semibold hover:bg-stone-100 disabled:opacity-40 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+            >
+              {letter}
+            </button>
+          ))}
+        </div>
+
+        <Button type="submit" className="w-full" disabled={check === null && typed.trim() === ""}>
+          {check === null ? "Check" : isLast ? "See results" : "Next"}
+        </Button>
+      </form>
+
+      <div className="flex items-center justify-between text-sm text-stone-500">
+        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
+          End round
+        </button>
+        <span>ae / oe / ue / ss work too</span>
+      </div>
+    </div>
+  );
+}

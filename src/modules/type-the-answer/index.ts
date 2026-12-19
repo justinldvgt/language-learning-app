@@ -1,0 +1,13 @@
+import type { LearningModule } from "../types.ts";
+import TypeAnswerPage from "./TypeAnswerPage.tsx";
+
+/** See the English, type the German. Uses the shared answer checking in src/core/answers.ts. */
+export const typeTheAnswerModule: LearningModule = {
+  id: "type-the-answer",
+  title: "Type the answer",
+  description: "See the English and type the German word. Small typos are forgiven.",
+  icon: "⌨️",
+  route: "/type-the-answer",
+  component: TypeAnswerPage,
+  enabled: true,
+};

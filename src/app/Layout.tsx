@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet } from "react-router";
+import { useEffect, useRef } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { enabledModules } from "../modules/registry.ts";
 
 /** Style for a navigation pill; highlighted when its page is open. */
@@ -14,6 +15,16 @@ function navClass({ isActive }: { isActive: boolean }) {
  * Mobile-first: a single narrow column that simply gets wider margins on big screens.
  */
 export default function Layout() {
+  const nav = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
+
+  // On small screens the nav scrolls sideways: keep the current page's link visible.
+  useEffect(() => {
+    nav.current
+      ?.querySelector('[aria-current="page"]')
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [pathname]);
+
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
@@ -23,7 +34,11 @@ export default function Layout() {
           </Link>
 
           {/* Navigation generated from the module registry. Scrolls sideways on small screens. */}
-          <nav aria-label="Modules" className="-mx-4 flex gap-1 overflow-x-auto px-4 py-2">
+          <nav
+            ref={nav}
+            aria-label="Modules"
+            className="-mx-4 flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:flex-wrap"
+          >
             <NavLink to="/" end className={navClass}>
               Home
             </NavLink>

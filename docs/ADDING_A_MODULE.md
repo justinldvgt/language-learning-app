@@ -78,6 +78,9 @@ Replace the example content in your page component with your learning mode. Use 
 | Screen title | `PageHeader` from `src/core/ui/PageHeader.tsx` |
 | Topic buttons ("All topics", "Food", …) | `TopicPicker` from `src/core/ui/TopicPicker.tsx` |
 | Big number with a label | `Stat` from `src/core/ui/Stat.tsx` |
+| Quiz start screen / end-of-round screen | `QuizStart`, `RoundSummary` from `src/core/ui/` |
+| Check a typed German answer | `checkGermanAnswer(input, word)` from `src/core/answers.ts` |
+| Quiz rounds that repeat mistakes | `pickQuizWords()`, `recordQuizResult()` from `src/core/quizStats.ts` |
 | Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts` |
 | Spaced repetition | `rateCard(word.key, "good")`, `getAllCardStates()` from `src/core/srs/index.ts` |
 | Remember a choice between visits | `useStoredState("my-module:topic", null)` from `src/core/useStoredState.ts` |
@@ -85,7 +88,7 @@ Replace the example content in your page component with your learning mode. Use 
 | Shuffle a list | `shuffle()` / `pickRandom()` from `src/core/random.ts` |
 | Count an answer for the daily goal | `recordAnswer()` from `src/core/activity.ts` |
 
-See [src/core/README.md](../src/core/README.md) for everything that exists. The flashcards (`src/modules/flashcards/`) and articles-quiz (`src/modules/articles-quiz/`) modules are complete real examples.
+See [src/core/README.md](../src/core/README.md) for everything that exists. For complete real examples, see `flashcards` (spaced repetition) and `type-the-answer` (a quiz built from the shared quiz pieces) in `src/modules/`.
 
 ### 6. Check it
 
