@@ -5,6 +5,7 @@ import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
 import { ALL_LEVELS } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
+import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
@@ -26,24 +27,21 @@ export default function ProgressPage() {
   const improvement = getImprovement(log, today);
   const avgMs = totals.sessions > 0 ? totals.ms / totals.sessions : 0;
 
-  // Words learned per topic, from the flashcards' spaced repetition data.
+  // Words learned, from answers in all modes (and older flashcard progress).
   const cards = getAllCardStates();
-  const topics = getTopics().map((topic) => {
-    const states = topic.words.map((w) => cards[w.key]).filter((s) => s !== undefined);
-    return {
-      ...topic,
-      learned: states.filter(isLearned).length,
-      started: states.length,
-    };
+  const progress = getWordProgress(today);
+  const learned = (key: string) => isWordLearned(progress[key]) || isLearned(cards[key]);
+  const practised = (key: string) => progress[key] !== undefined || cards[key] !== undefined;
+  const count = (words: { key: string }[]) => ({
+    total: words.length,
+    learned: words.filter((w) => learned(w.key)).length,
+    inProgress: words.filter((w) => practised(w.key) && !learned(w.key)).length,
   });
-  const learnedTotal = topics.reduce((sum, t) => sum + t.learned, 0);
-  const wordTotal = topics.reduce((sum, t) => sum + t.words.length, 0);
-  // The same, split by level (A1, A2).
+  const topics = getTopics().map((topic) => ({ ...topic, ...count(topic.words) }));
   const allWords = getAllWords();
-  const byLevel = ALL_LEVELS.map((level) => {
-    const words = allWords.filter((w) => w.level === level);
-    return { level, total: words.length, learned: words.filter((w) => isLearned(cards[w.key])).length };
-  });
+  const overall = count(allWords);
+  // The same, split by level (A1, A2).
+  const byLevel = ALL_LEVELS.map((level) => ({ level, ...count(allWords.filter((w) => w.level === level)) }));
 
   // Most common mistakes (words that no longer exist in the content are skipped).
   const mistakes = Object.entries(getMistakes())
@@ -148,13 +146,20 @@ export default function ProgressPage() {
       <Card>
         <h2 className="font-semibold">Words learned</h2>
         <div className="mt-3 grid grid-cols-3 gap-2">
-          <Stat value={`${learnedTotal} / ${wordTotal}`} label="total" />
+          <Stat value={`${overall.learned} / ${overall.total}`} label="total" />
           {byLevel.map(({ level, learned, total }) => (
             <Stat key={level} value={`${learned} / ${total}`} label={level} />
           ))}
         </div>
         <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
-          A word counts as learned once you knew it in flashcards on a few separate days.
+          A word is <strong className="text-emerald-700 dark:text-emerald-400">learned</strong> when you answer it
+          correctly on {LEARNED_AFTER_DAYS} different days, in any mode, without a mistake in between.{" "}
+          {overall.inProgress > 0 && (
+            <>
+              <strong className="text-emerald-700 dark:text-emerald-400">{overall.inProgress}</strong> more{" "}
+              {overall.inProgress === 1 ? "word is" : "words are"} in progress.
+            </>
+          )}
         </p>
         <h3 className="mt-4 text-sm font-medium text-stone-500">By topic</h3>
         <ul className="mt-2 space-y-3">
@@ -165,7 +170,8 @@ export default function ProgressPage() {
                   {topic.icon} {topic.title}
                 </span>
                 <span className="text-stone-500 tabular-nums">
-                  {topic.learned} / {topic.words.length}
+                  {topic.learned} / {topic.total}
+                  {topic.inProgress > 0 && <span className="text-xs"> (+{topic.inProgress} in progress)</span>}
                 </span>
               </div>
               <div
@@ -173,13 +179,18 @@ export default function ProgressPage() {
                 role="progressbar"
                 aria-label={`${topic.title}: words learned`}
                 aria-valuemin={0}
-                aria-valuemax={topic.words.length}
+                aria-valuemax={topic.total}
                 aria-valuenow={topic.learned}
+                aria-valuetext={`${topic.learned} learned, ${topic.inProgress} in progress, of ${topic.total}`}
               >
-                <div
-                  className="h-full rounded-full bg-emerald-500"
-                  style={{ width: `${(topic.learned / topic.words.length) * 100}%` }}
-                />
+                {/* Learned (solid green), then in progress (light green), with a small gap. */}
+                <div className="flex h-full gap-0.5">
+                  <div className="h-full rounded-full bg-emerald-500" style={{ width: `${(topic.learned / topic.total) * 100}%` }} />
+                  <div
+                    className="h-full rounded-full bg-emerald-200 dark:bg-emerald-800"
+                    style={{ width: `${(topic.inProgress / topic.total) * 100}%` }}
+                  />
+                </div>
               </div>
             </li>
           ))}

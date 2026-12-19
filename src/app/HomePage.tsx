@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <div>
       <PageHeader
-        title="Willkommen! 👋"
+        title="Willkommen bei Canamany! 👋"
         description="Pick a learning mode to practise your German (A1–A2)."
       />
 

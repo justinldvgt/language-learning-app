@@ -4,7 +4,9 @@ import { withArticle, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { getGrammarNotes } from "../../core/grammar.ts";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
+import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { pickDistractors } from "./distractors.ts";
 
@@ -22,8 +24,6 @@ type McRoundProps = {
   onFinish: (answers: McAnswer[]) => void;
   onQuit: () => void;
 };
-
-const AUTO_NEXT_MS = 900;
 
 /**
  * One multiple-choice round: 4 options per question.
@@ -64,13 +64,6 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
       setChosen(null);
     }
   }, [answers, chosen, index, onFinish, questions.length]);
-
-  // Correct answers move on by themselves.
-  useEffect(() => {
-    if (!isCorrect) return;
-    const timer = setTimeout(next, AUTO_NEXT_MS);
-    return () => clearTimeout(timer);
-  }, [isCorrect, next]);
 
   // Keyboard shortcuts.
   useEffect(() => {
@@ -135,7 +128,9 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
         ))}
       </div>
 
-      {chosen !== null && !isCorrect && (
+      {chosen !== null && <GrammarNote notes={getGrammarNotes(word, { mistake: isCorrect ? undefined : "other" })} />}
+
+      {chosen !== null && (
         <Button className="w-full" onClick={next} autoFocus>
           {index + 1 >= questions.length ? "See results" : "Next"}
         </Button>
