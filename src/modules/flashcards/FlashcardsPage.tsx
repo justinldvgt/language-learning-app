@@ -5,6 +5,7 @@ import { getAllCardStates } from "../../core/srs/index.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { flashcardsModule } from "./index.ts";
+import { getLevelFit } from "../../core/levelFit.ts";
 import { buildSession, getDeckStats } from "./session.ts";
 import { SessionSummary } from "./SessionSummary.tsx";
 import { StartScreen } from "./StartScreen.tsx";
@@ -27,7 +28,7 @@ export default function FlashcardsPage() {
     const words = getWords(topicId ? { topicIds: [topicId] } : {});
     const srs = getAllCardStates();
     const today = toDayKey();
-    return { stats: getDeckStats(words, srs, today), session: buildSession(words, srs, today) };
+    return { stats: getDeckStats(words, srs, today), session: buildSession(words, srs, today, getLevelFit()) };
     // `screen` is a dependency so the numbers refresh after a session.
   }, [topicId, screen]);
 

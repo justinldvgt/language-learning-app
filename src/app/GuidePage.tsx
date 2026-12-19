@@ -39,6 +39,10 @@ export default function GuidePage() {
           </Link>
           : it recommends A1, A1 + A2, or A2 (skipping the basics).
         </p>
+        <p>
+          Every mode picks words that fit your level: words you've already learned come back only now and then for a
+          quick review, and with A1 + A2 you start mostly with A1 and get more A2 as you learn.
+        </p>
       </Section>
 
       <Section icon="🧭" title="The modes">

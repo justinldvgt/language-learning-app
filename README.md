@@ -22,7 +22,7 @@
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
 | 🎧 **Listen & speak** | Dictation (hear German, type it), pronunciation with an instant score (or relaxed, without scores), and a hands-free 5-minute audio lesson. |
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. |
-| 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. |
+| 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
 | 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. |
 | ⚙️ **Settings** | Your name, daily goal, practice days (e.g. 3 a week, with a weekly streak) and a calendar reminder, levels (A1/A2), light/dark mode, backup and restore, start over. |
@@ -175,4 +175,5 @@ New instructions and rules given during the project are added here.
 - Christmas special: Christmas words, and a mix of all current modules in random order.
 - Users can create their own exercises.
 - A "Get started" guide that explains the features. Its banner sits on the home page below "Pick a learning mode…" and above the module cards.
+- The level test is as prominent as the Get started guide (same banner size) and never disappears; after the test it shows the learner's level. Flashcards and all other modes must respect the learner's German level: words neither too easy nor too hard.
 - The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { getAllWords, getWords } from "../../core/content/index.ts";
+import { getWords } from "../../core/content/index.ts";
 import { MixedSession } from "../../core/exercises/MixedSession.tsx";
 import { getWordProgress, isWordLearned } from "../../core/wordProgress.ts";
 import { toDayKey } from "../../core/dates.ts";
@@ -15,7 +15,8 @@ const ROUND_SIZE = 10;
 export default function ChristmasPage() {
   const [playing, setPlaying] = useState(false);
   const words = useMemo(() => getWords({ topicIds: [TOPIC_ID] }), []);
-  const pool = useMemo(() => getAllWords(), []);
+  // Wrong options only from the learner's levels.
+  const pool = useMemo(() => getWords(), []);
 
   if (playing) {
     return (

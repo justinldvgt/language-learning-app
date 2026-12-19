@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
+import { getLevelFit } from "../../core/levelFit.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
@@ -30,7 +31,7 @@ export default function ArticlesQuizPage() {
   const score = quizAccuracy(nouns, stats);
 
   function startRound() {
-    const questions = pickQuizWords(nouns, loadQuizStats(STATS_KEY));
+    const questions = pickQuizWords(nouns, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit());
     setScreen({ name: "quiz", questions, round: Date.now() });
   }
 

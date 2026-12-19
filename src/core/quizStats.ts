@@ -4,6 +4,7 @@
  * so mistakes come back quickly and well-known words less often.
  */
 import type { Word } from "./content/index.ts";
+import { fitWords, type LevelFit } from "./difficulty.ts";
 import { shuffle } from "./random.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 
@@ -47,12 +48,12 @@ export function recordQuizResult(
  * Picks words for a round: lowest streak first; among equal streaks,
  * words with more mistakes first; the rest is random.
  */
-export function pickQuizWords(words: Word[], stats: QuizStats, count = ROUND_SIZE): Word[] {
+export function pickQuizWords(words: Word[], stats: QuizStats, count = ROUND_SIZE, fit?: LevelFit): Word[] {
   const streak = (word: Word) => stats[word.key]?.streak ?? 0;
   const wrong = (word: Word) => stats[word.key]?.wrong ?? 0;
-  return shuffle(words)
-    .sort((a, b) => streak(a) - streak(b) || wrong(b) - wrong(a))
-    .slice(0, count);
+  const ordered = shuffle(words).sort((a, b) => streak(a) - streak(b) || wrong(b) - wrong(a));
+  // With a level fit: not too easy (learned words mostly out), not too hard (A2 mixed in gradually).
+  return fit ? fitWords(ordered, count, fit) : ordered.slice(0, count);
 }
 
 /** Accuracy over the given words, or null if none were answered yet. */

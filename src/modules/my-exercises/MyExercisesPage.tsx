@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { getAllWords, withArticle, type Article } from "../../core/content/index.ts";
+import { getWords, withArticle, type Article } from "../../core/content/index.ts";
 import { MixedSession } from "../../core/exercises/MixedSession.tsx";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -39,7 +39,7 @@ export default function MyExercisesPage() {
         <PageHeader icon="✏️" title={current.name} />
         <MixedSession
           words={words}
-          pool={[...words, ...getAllWords()]}
+          pool={[...words, ...getWords()]}
           moduleId="my-exercises"
           onBack={() => setView({ screen: "list" })}
         />

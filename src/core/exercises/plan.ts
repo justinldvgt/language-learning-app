@@ -4,6 +4,7 @@
  * Pure logic (no React, no storage), so it can be tested.
  */
 import type { Word } from "../content/index.ts";
+import { fitWords, type LevelFit } from "../difficulty.ts";
 import { shuffle } from "../random.ts";
 
 export type ExerciseKind = "flip" | "article" | "choice" | "type";
@@ -33,11 +34,10 @@ export function allowedKinds(word: Word): ExerciseKind[] {
  * Up to `count` random words, each with an exercise type.
  * Types are spread evenly: each word gets the allowed type used least so far.
  */
-export function planMixedRound(words: Word[], count = 10, random: () => number = Math.random): Exercise[] {
+export function planMixedRound(words: Word[], count = 10, random: () => number = Math.random, fit?: LevelFit): Exercise[] {
   const used: Record<ExerciseKind, number> = { flip: 0, article: 0, choice: 0, type: 0 };
-  return shuffle(words)
-    .slice(0, count)
-    .map((word) => {
+  const chosen = fit ? fitWords(shuffle(words), count, fit) : shuffle(words).slice(0, count);
+  return chosen.map((word) => {
       const kinds = allowedKinds(word);
       const fewest = Math.min(...kinds.map((k) => used[k]));
       const candidates = kinds.filter((k) => used[k] === fewest);

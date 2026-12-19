@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { getAllWords, getTopics, getWords, withArticle, type Word } from "../../core/content/index.ts";
+import { getTopics, getWords, withArticle, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { Card } from "../../core/ui/Card.tsx";
+import { getLevelFit } from "../../core/levelFit.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
@@ -28,7 +29,7 @@ export default function MultipleChoicePage() {
   const score = quizAccuracy(words, stats);
 
   function startRound() {
-    setScreen({ name: "quiz", questions: pickQuizWords(words, loadQuizStats(STATS_KEY)), round: Date.now() });
+    setScreen({ name: "quiz", questions: pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit()), round: Date.now() });
   }
 
   const shown = (word: Word) => (direction === "de-en" ? word.english : withArticle(word));
@@ -89,7 +90,7 @@ export default function MultipleChoicePage() {
           key={screen.round}
           questions={screen.questions}
           // Distractors come from all topics, so even small topics get 4 options.
-          pool={getAllWords()}
+          pool={getWords()}
           direction={direction}
           statsKey={STATS_KEY}
           onFinish={(answers) => setScreen({ name: "result", answers })}

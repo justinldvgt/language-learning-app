@@ -1,7 +1,9 @@
 /**
  * Builds the list of cards for one flashcard session.
- * Due words come first (shuffled), then a few new words in content order.
+ * Due words come first (shuffled), then a few new words that fit the learner's level
+ * (A1 before A2 for beginners; words already learned in other modes are skipped).
  */
+import { fitWords, type LevelFit } from "../../core/difficulty.ts";
 import type { Word } from "../../core/content/index.ts";
 import type { DayKey } from "../../core/dates.ts";
 import { shuffle } from "../../core/random.ts";
@@ -29,11 +31,12 @@ export function getDeckStats(words: Word[], srs: SrsData, today: DayKey): DeckSt
   };
 }
 
-export function buildSession(words: Word[], srs: SrsData, today: DayKey): Word[] {
+export function buildSession(words: Word[], srs: SrsData, today: DayKey, fit?: LevelFit): Word[] {
   const due = shuffle(words.filter((word) => isDue(srs[word.key], today))).slice(
     0,
     MAX_DUE_PER_SESSION,
   );
-  const fresh = words.filter((word) => !srs[word.key]).slice(0, NEW_PER_SESSION);
+  const unseen = words.filter((word) => !srs[word.key]);
+  const fresh = fit ? fitWords(unseen, NEW_PER_SESSION, fit, { review: false }) : unseen.slice(0, NEW_PER_SESSION);
   return [...due, ...fresh];
 }
