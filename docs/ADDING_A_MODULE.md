@@ -76,8 +76,12 @@ Replace the example content in your page component with your learning mode. Use 
 | Box around content | `Card` from `src/core/ui/Card.tsx` |
 | Button | `Button` from `src/core/ui/Button.tsx` |
 | Screen title | `PageHeader` from `src/core/ui/PageHeader.tsx` |
+| Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts` |
+| Spaced repetition | `rateCard(word.key, "good")`, `getAllCardStates()` from `src/core/srs/index.ts` |
+| Save module settings | `readJSON("my-module:setting", fallback)` / `writeJSON(...)` from `src/core/storage.ts` |
+| Count an answer for the daily goal | `recordAnswer()` from `src/core/activity.ts` |
 
-More shared building blocks (word lists, progress storage, spaced repetition, answer checking, pronunciation) are added to `src/core/` in later phases. Check [src/core/README.md](../src/core/README.md) for what exists.
+See [src/core/README.md](../src/core/README.md) for everything that exists. The flashcards module (`src/modules/flashcards/`) is a complete real example.
 
 ### 6. Check it
 
@@ -85,16 +89,18 @@ More shared building blocks (word lists, progress storage, spaced repetition, an
 npm run dev
 ```
 
-Open the link it prints. Your module should appear on the home screen and in the navigation. Then run the type check:
+Open the link it prints. Your module should appear on the home screen and in the navigation. Then run the type check and tests:
 
 ```bash
 npm run build
+npm test
 ```
 
 ## Rules for modules
 
 - **Self-contained:** keep everything the module needs inside its own folder.
 - **Don't import from other modules.** If two modules need the same thing, move it to `src/core/`.
+- **Storage keys start with your module id**, e.g. `"word-match:topic"`.
 - **Unique `id` and `route`.** In development the console warns about duplicates.
 - **Sub-pages are allowed.** A module's route matches `/your-module/*`, so it can use `<Routes>` inside its page for screens like `/your-module/results`.
 - **To hide a module,** set `enabled: false` instead of deleting it.

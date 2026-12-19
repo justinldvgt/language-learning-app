@@ -10,7 +10,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "check-content": "node scripts/check-content.ts"
+    "check-content": "node scripts/check-content.ts",
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "react": "^19.3.1",

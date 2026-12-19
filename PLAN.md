@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 2 – Content (done)
-- **Next step:** Phase 3 – Flashcards, after the user says "continue".
+- **Phase:** 3 – Flashcards (done)
+- **Next step:** Phase 4 – Articles quiz, after the user says "continue".
 
 ## Environment notes
 
@@ -18,6 +18,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Run locally: `npm run dev` → http://localhost:5173 (also defined as "dev" in `.claude/launch.json`)
 - Type-check + build: `npm run build`
 - Check content files: `npm run check-content`
+- Run tests: `npm test` (Node's built-in test runner, `src/**/*.test.ts`; excluded from `tsc`)
 - Package versions at Phase 1: Vite 8, React 19, React Router 8, TypeScript 7, Tailwind CSS 4
 
 ## Phases
@@ -52,10 +53,11 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: schema in `src/core/content/types.ts`; loader in `src/core/content/loader.ts` (auto-finds `src/content/*.json`); word key for progress = `"<topicId>:<wordId>"`. Non-nouns have `article`/`plural` = null; only nouns go into the der/die/das quiz (`getWords({ nounsOnly: true })`). The template module shows a random word and the topic list.
 
 ### Phase 3 – Module "flashcards"
-- [ ] Spaced-repetition engine in `src/core/` (Leitner or SM-2)
-- [ ] Flip card UI
-- [ ] Rating: knew it / hard / didn't know
-- [ ] Progress saved in localStorage
+- [x] Spaced-repetition engine in `src/core/` (Leitner, 5 boxes)
+- [x] Flip card UI
+- [x] Rating: knew it / hard / didn't know
+- [x] Progress saved in localStorage
+- Notes: engine `src/core/srs/leitner.ts` (box intervals 0/1/3/7/14 days; new word starts in box 1; "learned" = box ≥ 3), storage `src/core/srs/store.ts` (localStorage key `lla:srs`, by word key). `src/core/activity.ts` counts answers per day (`lla:activity`) for Phase 7. Sessions: up to 30 due + 10 new; "Didn't know" cards return 3 cards later. Keyboard: Space flips, 1/2/3 rate.
 
 ### Phase 4 – Module "articles-quiz"
 - [ ] der/die/das practice

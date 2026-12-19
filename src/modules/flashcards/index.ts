@@ -1,0 +1,13 @@
+import type { LearningModule } from "../types.ts";
+import FlashcardsPage from "./FlashcardsPage.tsx";
+
+/** Flashcards with spaced repetition (Leitner system, see src/core/srs). */
+export const flashcardsModule: LearningModule = {
+  id: "flashcards",
+  title: "Flashcards",
+  description: "Flip cards and rate yourself. Words come back right before you'd forget them.",
+  icon: "🃏",
+  route: "/flashcards",
+  component: FlashcardsPage,
+  enabled: true,
+};

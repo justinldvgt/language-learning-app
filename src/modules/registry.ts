@@ -1,5 +1,6 @@
 import type { LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
+import { flashcardsModule } from "./flashcards/index.ts";
 
 /**
  * THE list of all learning modules.
@@ -8,6 +9,7 @@ import { templateModule } from "./_template/index.ts";
  * The order here is the order on the home screen.
  */
 export const modules: LearningModule[] = [
+  flashcardsModule,
   templateModule,
 ];
 
