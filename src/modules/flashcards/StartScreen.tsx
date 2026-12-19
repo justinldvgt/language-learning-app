@@ -1,6 +1,8 @@
 import type { Topic } from "../../core/content/index.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
+import { Stat } from "../../core/ui/Stat.tsx";
+import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
 import type { DeckStats } from "./session.ts";
 
 type StartScreenProps = {
@@ -13,49 +15,11 @@ type StartScreenProps = {
   onStart: () => void;
 };
 
-function TopicPill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-        active
-          ? "border-amber-500 bg-amber-500 text-stone-950"
-          : "border-stone-300 bg-white hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Stat({ value, label }: { value: number; label: string }) {
-  return (
-    <div className="text-center">
-      <div className="text-2xl font-bold tabular-nums">{value}</div>
-      <div className="text-xs text-stone-500">{label}</div>
-    </div>
-  );
-}
-
 /** Pick a topic, see what is due, start a session. */
 export function StartScreen({ topics, topicId, onTopicChange, stats, sessionSize, onStart }: StartScreenProps) {
   return (
     <div className="space-y-4">
-      <Card>
-        <h2 className="mb-3 font-semibold">Topic</h2>
-        <div className="flex flex-wrap gap-2">
-          <TopicPill active={topicId === null} onClick={() => onTopicChange(null)}>
-            All topics
-          </TopicPill>
-          {topics.map((topic) => (
-            <TopicPill key={topic.id} active={topicId === topic.id} onClick={() => onTopicChange(topic.id)}>
-              <span aria-hidden="true">{topic.icon}</span> {topic.title}
-            </TopicPill>
-          ))}
-        </div>
-      </Card>
+      <TopicPicker topics={topics} value={topicId} onChange={onTopicChange} />
 
       <Card>
         <div className="grid grid-cols-4 gap-2">

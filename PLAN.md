@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 3 – Flashcards (done)
-- **Next step:** Phase 4 – Articles quiz, after the user says "continue".
+- **Phase:** 4 – Articles quiz (done)
+- **Next step:** Phase 5 – Multiple choice and type-the-answer, after the user says "continue".
 
 ## Environment notes
 
@@ -60,7 +60,11 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: engine `src/core/srs/leitner.ts` (box intervals 0/1/3/7/14 days; new word starts in box 1; "learned" = box ≥ 3), storage `src/core/srs/store.ts` (localStorage key `lla:srs`, by word key). `src/core/activity.ts` counts answers per day (`lla:activity`) for Phase 7. Sessions: up to 30 due + 10 new; "Didn't know" cards return 3 cards later. Keyboard: Space flips, 1/2/3 rate.
 
 ### Phase 4 – Module "articles-quiz"
-- [ ] der/die/das practice
+- [x] der/die/das practice
+- [x] Rounds of 10 nouns; words with the lowest correct-in-a-row streak first (mistakes come back)
+- [x] Gender colors (der blue, die red, das green) and grammar hints (-ung → die, -chen → das, …)
+- [x] Shared `TopicPicker`, `Stat`, `useStoredState`, `shuffle` moved to `src/core/`
+- Notes: stats per word in localStorage `lla:articles-quiz:stats` (separate from flashcards SRS). Correct answers auto-advance after 0.9 s; wrong answers wait for "Next". Keyboard: 1/2/3 = der/die/das, Enter = next. Hints only show when the rule matches the real article (55 of 200 nouns).
 
 ### Phase 5 – Modules "multiple-choice" and "type-the-answer"
 - [ ] Multiple-choice module
