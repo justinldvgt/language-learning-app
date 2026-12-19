@@ -3,6 +3,7 @@ import { getActivity, getMistakes } from "../../core/activity.ts";
 import { getAllWords, getTopics, getWord, withArticle } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
+import { getPracticePlan, getWeekStats } from "../../core/pacing.ts";
 import { ALL_LEVELS } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
 import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
@@ -23,6 +24,10 @@ export default function ProgressPage() {
   const goal = getDailyGoal();
   const todayAnswers = log[today]?.answers ?? 0;
   const streak = getStreaks(log, today);
+  // Flexible pacing: fewer than 7 practice days → a weekly streak instead of a daily one.
+  const plan = getPracticePlan();
+  const practisedDays = Object.keys(log).filter((day) => log[day].answers > 0);
+  const weekly = plan.days.length < 7 ? getWeekStats(practisedDays, today, plan.days.length) : null;
   const totals = getTotals(log);
   const improvement = getImprovement(log, today);
   const avgMs = totals.sessions > 0 ? totals.ms / totals.sessions : 0;
@@ -90,9 +95,25 @@ export default function ProgressPage() {
           {todayAnswers} / {goal} answers
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <Stat value={`🔥 ${streak.current}`} label={streak.current === 1 ? "day streak" : "days streak"} />
-          <Stat value={streak.best} label="best streak" />
+          {weekly ? (
+            <>
+              <Stat value={`🔥 ${weekly.current}`} label={weekly.current === 1 ? "week streak" : "weeks streak"} />
+              <Stat value={`${weekly.thisWeek} / ${plan.days.length}`} label="days this week" />
+            </>
+          ) : (
+            <>
+              <Stat value={`🔥 ${streak.current}`} label={streak.current === 1 ? "day streak" : "days streak"} />
+              <Stat value={streak.best} label="best streak" />
+            </>
+          )}
         </div>
+        {weekly && (
+          <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+            Your plan: {plan.days.length} practice {plan.days.length === 1 ? "day" : "days"} a week
+            {weekly.thisWeek >= plan.days.length ? " · ✓ reached this week!" : ""}. Best: {weekly.best}{" "}
+            {weekly.best === 1 ? "week" : "weeks"} in a row.
+          </p>
+        )}
       </Card>
 
       {/* Practice time */}

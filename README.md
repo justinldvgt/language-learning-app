@@ -20,9 +20,12 @@
 | 🎯 **der, die, das** | Pick the right article for each noun. Mistakes come back until they stick. |
 | ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
+| 🎧 **Listen & speak** | Dictation (hear German, type it), pronunciation with an instant score (or relaxed, without scores), and a hands-free 5-minute audio lesson. |
+| 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. |
+| 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
 | 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. |
-| ⚙️ **Settings** | Daily goal, levels (A1/A2), light/dark mode, backup and restore, start over. |
+| ⚙️ **Settings** | Your name, daily goal, practice days (e.g. 3 a week, with a weekly streak) and a calendar reminder, levels (A1/A2), light/dark mode, backup and restore, start over. |
 
 Everywhere:
 - 🔊 **Pronunciation** with your device's German voice (tap twice to hear it slower).
@@ -91,7 +94,7 @@ Every push to the `main` branch publishes the app automatically: GitHub Actions 
 
 ## Project status
 
-All 10 planned phases are done, plus a Christmas special, My exercises and a Get started guide. Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
+All 10 planned phases are done, plus a Christmas special, My exercises, a Get started guide and the quick part of the feature list v2 (speech, guidebook, level test, flexible pacing). The bigger items (login, AI features) are in PLAN.md under "Later". Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
 
 ## License
 
@@ -172,3 +175,4 @@ New instructions and rules given during the project are added here.
 - Christmas special: Christmas words, and a mix of all current modules in random order.
 - Users can create their own exercises.
 - A "Get started" guide that explains the features. Its banner sits on the home page below "Pick a learning mode…" and above the module cards.
+- The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.

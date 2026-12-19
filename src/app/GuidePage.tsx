@@ -32,6 +32,13 @@ export default function GuidePage() {
           Most modes let you choose a <strong>topic</strong> first (greetings, food, travel …) or practise all topics at
           once.
         </p>
+        <p>
+          Not sure where to start?{" "}
+          <Link to="/level-test" className="font-medium text-amber-700 underline dark:text-amber-400">
+            Take the 2-minute level test
+          </Link>
+          : it recommends A1, A1 + A2, or A2 (skipping the basics).
+        </p>
       </Section>
 
       <Section icon="🧭" title="The modes">
@@ -93,7 +100,8 @@ export default function GuidePage() {
       <Section icon="⚙️" title="Settings and your data">
         <p>
           In <Link to="/settings" className="font-medium text-amber-700 underline dark:text-amber-400">Settings</Link>{" "}
-          you can change your daily goal, choose levels (A1, A2) and switch to dark mode.
+          you can add your name, change your daily goal, pick your practice days (e.g. 3 days a week instead of
+          every day) with a calendar reminder, choose levels (A1, A2) and switch to dark mode.
         </p>
         <p>
           Your progress stays on this device only. Use <strong>Save backup</strong> to keep a copy or to move your

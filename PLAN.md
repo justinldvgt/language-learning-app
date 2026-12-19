@@ -129,6 +129,42 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] Navigation: with more modules, the tab row is shown only when it measurably fits (else the Menu button). Modules can set a short `navTitle` ("Christmas", "Typing").
 - [x] Tested in the browser (phone size): Christmas round with all 4 types, own list create → add → practise 5/5, errors, number keys, backup contains own lists. 52 tests pass.
 
+## Feature list v2 (user's "last feature list", December 2026)
+
+Rule from the user: build what is **quick and easy now**; the rest waits until the user says so.
+Sorted by that rule. "Later" items keep the user's wording so nothing gets lost.
+
+### Now (no backend, no paid services)
+
+- [x] **Speech exercises** (new module "Listen & speak"):
+  - Text to speech: listening/dictation (hear German, type what you hear).
+  - Speech to text: pronunciation trainer (say the word, the browser's speech recognition gives an instant score), plus an ungraded practice mode for nervous speakers. Works in Chrome, Edge and Safari; other browsers see a friendly message.
+  - Audio-first: a hands-free ~5-minute audio lesson (German, pause, English, example sentence), for commutes. This is the simple, non-AI version of "5 min podcast creation".
+- [x] **Grammar & pronunciation guidebook** (new module): bite-sized notes on sentence structure, conjugation, articles and sound rules, with 🔊 examples.
+- [x] **Placement test:** a quick check (A1 and A2 questions) that recommends and sets your levels, e.g. skips A1 basics if you know them.
+- [x] **Flexible pacing:** choose practice days per week (e.g. 3) instead of a daily streak; Progress shows a weekly goal and a weekly streak.
+- [x] **Reminders:** download a repeating calendar reminder (.ics) for your practice days and time. Works on phones without a backend.
+- [x] **Your name:** an optional name on this device, for "Hallo, [Name]!" on the home page. Moves into the account once login exists.
+
+How it was built (all done, 67 tests pass):
+- `src/core/listening.ts`: `listenOnce()` (SpeechRecognition / webkitSpeechRecognition, de-DE, 5 guesses), `pronunciationScore()` 0–100 (edit distance; article optional), `scoreLabel()`. `speech.ts` got options `{ language: "en", rate }`.
+- Module `listen-speak`: 🎧 dictation (word spoken automatically, 🔊/🐢 replay, typo-tolerant check), 🎙️ speak (score; first try counts for progress from 70; "Show scores" off = relaxed, nothing counted), 🚶 audio lesson (`lesson.ts`: 25 words ≈ 5 min; German → your turn → English → German slowly → example; pause, previous/next; a safety timer so it never stalls when a browser doesn't report the end of speech).
+- Module `guidebook`: `chapters.ts` with 10 grammar and 6 pronunciation chapters (rules, tables, 🔊 examples, tips).
+- Level test at `#/level-test` (`src/app/PlacementPage.tsx`, `src/core/placement.ts`): 6 A1 + 6 A2 multiple-choice questions → A2 only / A1 + A2 / A1 only; one tap applies it. Doesn't count for progress. Linked from home (until taken), guide and Settings.
+- `src/core/pacing.ts`: practice days (Mon–Sun) and time in `lla:settings:plan`; `getWeekStats()` weekly streak (weeks start Monday); `buildReminderIcs()` repeating calendar reminder, starting on the first planned day.
+- `src/core/profile.ts`: name in `lla:profile:name`; home says "Hallo, [Name]! 👋".
+- Tested in the browser at phone size: level test (all right → A2), settings (name, 3 days, 07:30 reminder file), Progress weekly view, greeting, dictation 9/10 with one wrong on purpose, audio lesson sequence, pause/skip, speak screen, guidebook. Speech recognition itself needs a real microphone: check it on your phone.
+
+### Later (when the user says so)
+
+- **Simple backend with login**, so several people can use the app with their own progress; then personalised content ("Hi [Username], …"). ⚠️ Conflicts with the original rule "no backend, no login, no accounts, no paid services". A free tier (e.g. Supabase or Firebase) could work; needs a decision.
+- **Smart flashcard decks:** auto-categorised decks by CEFR level and topic (travel, business); image-backed prompts (needs images with a free licence); custom cards (partly done: My exercises). Real push reminders need a backend (the calendar reminder above is the free version).
+- **AI roleplay & voice challenges:** scenario chats, accent/dialect toggles, blind translation prompts. ⚠️ Needs an AI API (costs money, needs a key, so a backend).
+- **Post-session feedback reports:** summaries of recurring grammar slips, word choice and phrases worth saving. A simple non-AI version (from the mistake log) is possible without a backend.
+- **Parallel reading & audio:** short stories/news with tap-to-lookup translations and synced audio (browser voice). Mostly content writing; news and podcasts need sources with a licence.
+- **Phrase-to-story generator:** a personal phrasebook (save phrases while practising) → review cards (no backend) or short AI stories (needs an AI API).
+- **AI podcast creation:** a real 5-minute podcast written by AI from your words. ⚠️ Needs an AI API; the "Now" audio lesson is the free version.
+
 ## Ideas backlog
 
 Ideas for after Phase 10. Not scheduled yet; discuss before building.

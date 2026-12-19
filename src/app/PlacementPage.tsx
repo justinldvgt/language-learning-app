@@ -1,0 +1,120 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router";
+import { getAllWords } from "../core/content/index.ts";
+import { toDayKey } from "../core/dates.ts";
+import { ChoiceExercise } from "../core/exercises/ExerciseViews.tsx";
+import { pickPlacementWords, recommend, savePlacementResult, type PlacementAnswer } from "../core/placement.ts";
+import { getLevelFilter, setLevelFilter } from "../core/settings.ts";
+import { Button } from "../core/ui/Button.tsx";
+import { Card } from "../core/ui/Card.tsx";
+import { PageHeader } from "../core/ui/PageHeader.tsx";
+
+/** Placement test: 12 quick questions → a level recommendation the learner can apply. */
+export default function PlacementPage() {
+  const pool = useMemo(() => getAllWords(), []);
+  const [questions, setQuestions] = useState(() => pickPlacementWords(pool));
+  const [started, setStarted] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [answers, setAnswers] = useState<PlacementAnswer[]>([]);
+  const [applied, setApplied] = useState(false);
+
+  const header = <PageHeader icon="🧭" title="Level test" description="12 quick questions to find the right level for you." />;
+
+  if (!started) {
+    return (
+      <div className="space-y-4">
+        {header}
+        <Card className="space-y-2 text-stone-700 dark:text-stone-300">
+          <p>You'll see German words and pick the English meaning. The questions get harder halfway (A1, then A2).</p>
+          <p>Don't guess wildly: if you don't know a word, any answer is fine. The test takes about 2 minutes and doesn't count for your progress.</p>
+        </Card>
+        <Button className="w-full" onClick={() => setStarted(true)}>
+          Start the test
+        </Button>
+      </div>
+    );
+  }
+
+  if (index >= questions.length) {
+    const result = recommend(answers);
+    const correct = (level: "A1" | "A2") => answers.filter((a) => a.level === level && a.correct).length;
+    const perLevel = (level: "A1" | "A2") => answers.filter((a) => a.level === level).length;
+    const current = getLevelFilter().join(" + ");
+
+    function apply() {
+      setLevelFilter(result.levels);
+      setApplied(true);
+    }
+
+    return (
+      <div className="space-y-4">
+        {header}
+        <Card className="text-center">
+          <p className="text-sm text-stone-500">Recommended</p>
+          <h2 className="mt-1 text-2xl font-bold">{result.title}</h2>
+          <p className="mt-2 text-stone-700 dark:text-stone-300">{result.text}</p>
+          <p className="mt-3 text-sm text-stone-500">
+            A1: {correct("A1")} / {perLevel("A1")} · A2: {correct("A2")} / {perLevel("A2")}
+          </p>
+        </Card>
+        {applied ? (
+          <Card className="text-center">
+            <p className="font-medium text-emerald-700 dark:text-emerald-400">✓ Saved. All modes now use {result.levels.join(" + ")}.</p>
+            <Link to="/" className="mt-2 inline-block text-amber-700 underline dark:text-amber-400">
+              Start learning →
+            </Link>
+          </Card>
+        ) : (
+          <>
+            <Button className="w-full" onClick={apply}>
+              Use {result.levels.join(" + ")} (now: {current})
+            </Button>
+            <p className="text-center text-sm text-stone-500">You can change it any time in Settings.</p>
+          </>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setQuestions(pickPlacementWords(pool));
+            setAnswers([]);
+            setIndex(0);
+            setApplied(false);
+          }}
+          className="w-full text-sm text-stone-500 underline-offset-2 hover:underline"
+        >
+          Take the test again
+        </button>
+      </div>
+    );
+  }
+
+  const word = questions[index];
+  return (
+    <div className="space-y-4">
+      {header}
+      <div className="flex justify-between text-sm text-stone-500">
+        <span className="tabular-nums">
+          {index + 1} / {questions.length}
+        </span>
+        <span>Level {word.level}</span>
+      </div>
+      <ChoiceExercise
+        key={index}
+        word={word}
+        pool={pool}
+        direction="de-en"
+        isLast={index + 1 === questions.length}
+        onAnswer={(correct) => {
+          const next = [...answers, { level: word.level, correct }];
+          setAnswers(next);
+          if (index + 1 === questions.length) {
+            const r = recommend(next);
+            const count = (l: "A1" | "A2") => next.filter((a) => a.level === l && a.correct).length;
+            savePlacementResult({ day: toDayKey(), levels: r.levels, a1: count("A1"), a2: count("A2") });
+          }
+        }}
+        onNext={() => setIndex(index + 1)}
+      />
+    </div>
+  );
+}

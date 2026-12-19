@@ -1,7 +1,11 @@
 import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import { Link } from "react-router";
 import { backupFileName, createBackup, deleteAllData, parseBackup, restoreBackup } from "../../core/backup.ts";
 import type { Level } from "../../core/content/index.ts";
+import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal, setDailyGoal } from "../../core/goal.ts";
+import { buildReminderIcs, getPracticePlan, setPracticePlan, WEEKDAYS, type PracticePlan, type Weekday } from "../../core/pacing.ts";
+import { getName, setName } from "../../core/profile.ts";
 import { ALL_LEVELS, applyTheme, getLevelFilter, getTheme, setLevelFilter, setTheme, type Theme } from "../../core/settings.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -41,6 +45,8 @@ export default function SettingsPage() {
   const [levels, setLevelsState] = useState(getLevelFilter);
   const [theme, setThemeState] = useState(getTheme);
   const [message, setMessage] = useState<Message>(null);
+  const [name, setNameState] = useState(getName);
+  const [plan, setPlanState] = useState<PracticePlan>(getPracticePlan);
   const fileInput = useRef<HTMLInputElement>(null);
 
   function changeGoal(value: number) {
@@ -58,6 +64,29 @@ export default function SettingsPage() {
     setLevelsState(sorted);
   }
 
+  function changePlan(next: PracticePlan) {
+    if (next.days.length === 0) return; // At least one day stays on.
+    setPracticePlan(next);
+    setPlanState(next);
+  }
+
+  function toggleDay(day: Weekday) {
+    const days = plan.days.includes(day) ? plan.days.filter((d) => d !== day) : [...plan.days, day].sort();
+    changePlan({ ...plan, days });
+  }
+
+  /** Downloads a calendar file; opening it adds a repeating reminder to the phone's or computer's calendar. */
+  function downloadReminder() {
+    const appUrl = window.location.href.split("#")[0];
+    const ics = buildReminderIcs(plan, appUrl, toDayKey());
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "canamany-reminder.ics";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
   function changeTheme(next: Theme) {
     setTheme(next);
     setThemeState(next);
@@ -68,6 +97,8 @@ export default function SettingsPage() {
     setGoalState(getDailyGoal());
     setLevelsState(getLevelFilter());
     setThemeState(getTheme());
+    setNameState(getName());
+    setPlanState(getPracticePlan());
     applyTheme(); // show the (possibly restored) theme without saving anything
   }
 
@@ -110,6 +141,24 @@ export default function SettingsPage() {
       <PageHeader icon="⚙️" title="Settings" description="Changes are saved right away, in this browser only." />
 
       <Card>
+        <label className="block">
+          <span className="font-semibold">Your name</span>
+          <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">Optional, for a personal greeting. Stays on this device.</span>
+          <input
+            value={name}
+            onChange={(event) => {
+              setNameState(event.target.value);
+              setName(event.target.value);
+            }}
+            maxLength={40}
+            autoComplete="given-name"
+            placeholder="e.g. Anna"
+            className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 outline-none focus:border-amber-500 dark:border-stone-700 dark:bg-stone-900"
+          />
+        </label>
+      </Card>
+
+      <Card>
         <h2 className="font-semibold">Daily goal</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">How many answers you want to give each day.</p>
         <div className="mt-3 flex gap-2">
@@ -134,6 +183,52 @@ export default function SettingsPage() {
       </Card>
 
       <Card>
+        <h2 className="font-semibold">Practice days</h2>
+        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          Pick days that fit your week. With fewer than 7 days, your streak counts weeks instead of days, so a day off
+          doesn't break it.
+        </p>
+        <div className="mt-3 grid grid-cols-7 gap-1" role="group" aria-label="Practice days">
+          {WEEKDAYS.map((w) => (
+            <button
+              key={w.day}
+              type="button"
+              aria-pressed={plan.days.includes(w.day)}
+              onClick={() => toggleDay(w.day)}
+              className={`min-h-11 rounded-xl border text-sm font-medium ${
+                plan.days.includes(w.day)
+                  ? "border-amber-500 bg-amber-500 text-stone-950"
+                  : "border-stone-300 bg-white hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+              }`}
+            >
+              {w.short}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
+          {plan.days.length === 7 ? "Every day: daily streak." : `${plan.days.length} ${plan.days.length === 1 ? "day" : "days"} a week: weekly streak.`}
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-2 text-sm">
+            Reminder at
+            <input
+              type="time"
+              value={plan.time}
+              onChange={(event) => event.target.value && changePlan({ ...plan, time: event.target.value })}
+              className="rounded-lg border border-stone-300 bg-white px-2 py-1 tabular-nums dark:border-stone-700 dark:bg-stone-900"
+            />
+          </label>
+          <Button variant="secondary" onClick={downloadReminder} className="flex-1">
+            📅 Add reminder to calendar
+          </Button>
+        </div>
+        <p className="mt-2 text-xs text-stone-500">
+          Downloads a calendar file. Open it to add a repeating reminder on these days to your phone's or computer's
+          calendar. Changed your days? Delete the old reminder and add the new one.
+        </p>
+      </Card>
+
+      <Card>
         <h2 className="font-semibold">Levels</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
           Which words to practise in all modes. At least one level stays on.
@@ -145,6 +240,9 @@ export default function SettingsPage() {
             </Choice>
           ))}
         </div>
+        <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">
+          Not sure? Take the 2-minute level test
+        </Link>
       </Card>
 
       <Card>

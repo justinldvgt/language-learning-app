@@ -55,7 +55,14 @@ let last = { text: "", time: 0 };
  * Speaks German text. Stops anything that is still playing first.
  * Returns the utterance (to listen for "end"), or null if speech isn't supported.
  */
-export function speak(text: string): SpeechSynthesisUtterance | null {
+export type SpeakOptions = {
+  /** "en" speaks English (for the audio lesson); default German. */
+  language?: "de" | "en";
+  /** A fixed speed; turns off "repeat = slower". */
+  rate?: number;
+};
+
+export function speak(text: string, options: SpeakOptions = {}): SpeechSynthesisUtterance | null {
   if (!isSpeechSupported() || text.trim() === "") return null;
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -66,10 +73,16 @@ export function speak(text: string): SpeechSynthesisUtterance | null {
 
   // "…" in phrases like "Ich heiße …" would be read out oddly.
   const utterance = new SpeechSynthesisUtterance(text.replace(/…/g, ""));
-  utterance.lang = "de-DE"; // used even when no German voice was found
-  const voice = getGermanVoice();
-  if (voice) utterance.voice = voice;
-  utterance.rate = isRepeat ? SLOW_RATE : NORMAL_RATE;
+  if (options.language === "en") {
+    utterance.lang = "en-US";
+    const english = window.speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").startsWith("en") && !ROBOTIC_VOICES.test(v.name));
+    if (english) utterance.voice = english;
+  } else {
+    utterance.lang = "de-DE"; // used even when no German voice was found
+    const voice = getGermanVoice();
+    if (voice) utterance.voice = voice;
+  }
+  utterance.rate = options.rate ?? (isRepeat ? SLOW_RATE : NORMAL_RATE);
 
   synth.speak(utterance);
   return utterance;

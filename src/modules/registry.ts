@@ -5,6 +5,8 @@ import { flashcardsModule } from "./flashcards/index.ts";
 import { articlesQuizModule } from "./articles-quiz/index.ts";
 import { multipleChoiceModule } from "./multiple-choice/index.ts";
 import { typeTheAnswerModule } from "./type-the-answer/index.ts";
+import { guidebookModule } from "./guidebook/index.ts";
+import { listenSpeakModule } from "./listen-speak/index.ts";
 import { myExercisesModule } from "./my-exercises/index.ts";
 import { progressModule } from "./progress/index.ts";
 import { settingsModule } from "./settings/index.ts";
@@ -21,7 +23,9 @@ export const modules: LearningModule[] = [
   articlesQuizModule,
   multipleChoiceModule,
   typeTheAnswerModule,
+  listenSpeakModule,
   myExercisesModule,
+  guidebookModule,
   progressModule,
   settingsModule,
   templateModule,
