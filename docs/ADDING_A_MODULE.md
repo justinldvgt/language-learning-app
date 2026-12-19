@@ -82,7 +82,7 @@ Replace the example content in your page component with your learning mode. Use 
 | Pronunciation | `<SpeakButton text="der Apfel" />`, `<ExampleSentence example={word.example} />` from `src/core/ui/`, or `speak(text)` from `src/core/speech.ts` |
 | Check a typed German answer | `checkGermanAnswer(input, word)` from `src/core/answers.ts` |
 | Quiz rounds that repeat mistakes | `pickQuizWords()`, `recordQuizResult()` from `src/core/quizStats.ts` |
-| Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts` |
+| Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts`. Use `getWords` (not `getAllWords`) for practice words, so the learner's level setting applies. Anything saved via `storage.ts` is included in backups automatically. |
 | Spaced repetition | `rateCard(word.key, "good")`, `getAllCardStates()` from `src/core/srs/index.ts` |
 | Remember a choice between visits | `useStoredState("my-module:topic", null)` from `src/core/useStoredState.ts` |
 | Save other module data | `readJSON("my-module:data", fallback)` / `writeJSON(...)` from `src/core/storage.ts` |

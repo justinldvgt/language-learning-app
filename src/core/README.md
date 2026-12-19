@@ -5,7 +5,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | Folder / file | What it is | Added in |
 |---|---|---|
 | `ui/` | Shared UI components (`Card`, `Button`, `PageHeader`, `Stat`, `TopicPicker`, `QuizStart`, `RoundSummary`, `SpeakButton`, `ExampleSentence`) | Phase 1, 4, 5, 6 |
-| `content/` | Content schema (`types.ts`), loader (`getTopics`, `getWords`, …) and validator for `src/content/*.json` | Phase 2 |
+| `content/` | Content schema (`types.ts`), loader (`getTopics`, `getWords`, …) and validator for `src/content/*.json`. `getWords()` respects the learner's level setting unless you pass `levels` | Phase 2, 8 |
 | `srs/` | Spaced repetition (Leitner, 5 boxes): `review()` engine + `rateCard()` / `getAllCardStates()` storage | Phase 3 |
 | `storage.ts` | `readJSON` / `writeJSON` for localStorage; all keys start with `lla:` | Phase 3 |
 | `dates.ts` | Calendar-day helpers (`toDayKey`, `addDays`, `daysBetween`) | Phase 3 |
@@ -13,6 +13,8 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `useStoredState.ts` | `useState` that is remembered between visits (e.g. chosen topic) | Phase 4 |
 | `activity.ts` | Answers, correct answers, practice time and sessions per day, plus a mistake log per word (`recordAnswer`) | Phase 3, 7 |
 | `goal.ts` | The daily goal (`getDailyGoal`, `setDailyGoal`; default 20 answers) | Phase 7 |
+| `settings.ts` | Level filter (`getLevelFilter`; used by `getWords` automatically) and colour theme (`initTheme`, `setTheme`) | Phase 8 |
+| `backup.ts` | Save/restore all `lla:` data as a JSON file, delete all data | Phase 8 |
 | `answers.ts` | `checkGermanAnswer()`: accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |
 | `speech.ts` | German pronunciation via the Web Speech API: `speak(text)`, best German voice, tap twice = slower | Phase 6 |

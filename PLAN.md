@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 7 – Progress dashboard (done)
-- **Next step:** Phase 8 – Settings, after the user says "continue".
+- **Phase:** 8 – Settings (done)
+- **Next step:** Phase 9 – Deploy to GitHub Pages, after the user says "continue".
 
 ## Environment notes
 
@@ -90,10 +90,12 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: `recordAnswer({ moduleId, correct, wordKey })` now stores answers, correct answers, practice time and sessions per day (`lla:activity`) and wrong answers per word (`lla:mistakes`). Practice time = gaps between answers, max 1 min each; a gap over 10 min or a module switch starts a new session (first answer counts 10 s). A day counts for the streak with ≥ 1 answer; today without practice doesn't break it yet. Improvement score needs ≥ 10 answers in both weeks. Flashcards: "Knew it"/"Hard" count as correct, "Didn't know" as a mistake. Old pre-Phase-7 activity entries (only on the dev machine) are ignored.
 
 ### Phase 8 – Settings
-- [ ] Daily goal (use `setDailyGoal` from `src/core/goal.ts`)
-- [ ] Level filter
-- [ ] Dark mode
-- [ ] Export/import progress as a JSON file
+- [x] Daily goal (presets 10/20/30/50 or custom 1–500; `src/core/goal.ts`)
+- [x] Level filter (A1, A2 or both; `getWords()` applies it in every module; topic pickers show "Level: A1 only")
+- [x] Dark mode (Device / Light / Dark; applied by a tiny script in index.html before load, so no white flash)
+- [x] Export/import progress as a JSON file (`src/core/backup.ts`; checks the file and asks before replacing data)
+- [x] Extra: "Delete all progress" (asks first, removes only `lla:` keys)
+- Notes: settings keys are `lla:settings:daily-goal`, `lla:settings:levels`, `lla:settings:theme`. Backup format: `{ app: "language-learning-app", version: 1, exportedAt, data: { key: value } }`. The progress dashboard still shows all levels (words learned per topic counts every word). Multiple choice wrong options come from all words, whatever the level.
 
 ### Phase 9 – Deploy
 - [ ] GitHub Actions workflow deploying to GitHub Pages on every push

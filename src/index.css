@@ -1,7 +1,7 @@
 /* Global styles. Tailwind provides almost everything through utility classes. */
 @import "tailwindcss";
 
-/* Dark mode is switched on by a `dark` class on <html> (set up in Phase 8). */
+/* Dark mode is switched on by a `dark` class on <html> (see src/core/settings.ts). */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
