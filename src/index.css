@@ -9,6 +9,12 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Only vertical scrolling: nothing may push the page sideways on phones. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
   }

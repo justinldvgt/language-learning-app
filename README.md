@@ -176,4 +176,7 @@ New instructions and rules given during the project are added here.
 - Users can create their own exercises.
 - A "Get started" guide that explains the features. Its banner sits on the home page below "Pick a learning mode…" and above the module cards.
 - The level test is as prominent as the Get started guide (same banner size) and never disappears; after the test it shows the learner's level. Flashcards and all other modes must respect the learner's German level: words neither too easy nor too hard.
+- The "Find your level" banner has its own colour (blue), so it's easy to tell apart from "Get started".
+- Phones: only vertical scrolling, never sideways.
+- AI tutor for absolute beginners, with strong guardrails (planned in PLAN.md, "AI tutor for beginners"): a micro-scenario selector (3–5 very specific beginner cards), scaffolded reply chips with blanks, tap-to-translate with a word breakdown, a "Rescue me" button (translate the last AI message and suggest a reply), and inline gentle corrections (reply naturally first, then a collapsible one-line tip).
 - The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.

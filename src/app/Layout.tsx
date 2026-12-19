@@ -84,13 +84,16 @@ export default function Layout() {
             <img src={LOGO_URL} alt="" className="size-8" /> {APP_NAME}
           </Link>
 
-          {/* Invisible copy of the tab row, only used to measure its width. */}
-          <div ref={measure} aria-hidden="true" className="pointer-events-none invisible absolute flex gap-1">
-            {NAV_ITEMS.map((item) => (
-              <span key={item.to} className={pillClass({ isActive: false })}>
-                {item.icon} {item.label}
-              </span>
-            ))}
+          {/* Invisible copy of the tab row, only used to measure its width.
+              The zero-size box keeps it from making the page wider (no sideways scrolling on phones). */}
+          <div aria-hidden="true" className="pointer-events-none invisible absolute size-0 overflow-hidden">
+            <div ref={measure} className="flex w-max gap-1">
+              {NAV_ITEMS.map((item) => (
+                <span key={item.to} className={pillClass({ isActive: false })}>
+                  {item.icon} {item.label}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Enough room: one row of tabs. */}
