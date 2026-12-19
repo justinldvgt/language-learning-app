@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import type { Article, Word } from "../../core/content/index.ts";
+import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { getArticleHint } from "./hints.ts";
-import { ARTICLES, loadStats, recordResult } from "./questions.ts";
+import { ARTICLES, STATS_KEY } from "./questions.ts";
 
 /** One answered question. */
 export type QuizAnswer = { word: Word; chosen: Article; correct: boolean };
@@ -38,7 +39,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<Article | null>(null);
   const [answers, setAnswers] = useState<QuizAnswer[]>([]);
-  const stats = useRef(loadStats());
+  const stats = useRef(loadQuizStats(STATS_KEY));
 
   const word = questions[index];
   const isCorrect = chosen !== null && chosen === word.article;
@@ -49,7 +50,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
       const correct = article === word.article;
       setChosen(article);
       setAnswers((list) => [...list, { word, chosen: article, correct }]);
-      stats.current = recordResult(stats.current, word.key, correct);
+      stats.current = recordQuizResult(STATS_KEY, stats.current, word.key, correct);
       recordAnswer();
     },
     [chosen, word],

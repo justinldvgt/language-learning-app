@@ -1,15 +1,13 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
-import { Button } from "../../core/ui/Button.tsx";
-import { Card } from "../../core/ui/Card.tsx";
+import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
-import { Stat } from "../../core/ui/Stat.tsx";
-import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
+import { QuizStart } from "../../core/ui/QuizStart.tsx";
+import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { articlesQuizModule } from "./index.ts";
-import { accuracy, loadStats, pickQuestions, ROUND_SIZE } from "./questions.ts";
-import { QuizRound, type QuizAnswer } from "./QuizRound.tsx";
-import { RoundResult } from "./RoundResult.tsx";
+import { STATS_KEY } from "./questions.ts";
+import { ARTICLE_TEXT, QuizRound, type QuizAnswer } from "./QuizRound.tsx";
 
 type Screen =
   | { name: "start" }
@@ -28,11 +26,12 @@ export default function ArticlesQuizPage() {
     [topicId],
   );
   // Re-read stats whenever the screen changes, so numbers are fresh after a round.
-  const stats = useMemo(() => loadStats(), [screen]);
-  const score = accuracy(nouns, stats);
+  const stats = useMemo(() => loadQuizStats(STATS_KEY), [screen]);
+  const score = quizAccuracy(nouns, stats);
 
   function startRound() {
-    setScreen({ name: "quiz", questions: pickQuestions(nouns, loadStats()), round: Date.now() });
+    const questions = pickQuizWords(nouns, loadQuizStats(STATS_KEY));
+    setScreen({ name: "quiz", questions, round: Date.now() });
   }
 
   return (
@@ -44,22 +43,20 @@ export default function ArticlesQuizPage() {
       />
 
       {screen.name === "start" && (
-        <div className="space-y-4">
-          <TopicPicker topics={topics} value={topicId} onChange={setTopicId} />
-          <Card>
-            <div className="grid grid-cols-3 gap-2">
-              <Stat value={nouns.length} label="Nouns" />
-              <Stat value={score ? `${score.percent}%` : "–"} label="Accuracy" />
-              <Stat value={score?.answers ?? 0} label="Answers" />
-            </div>
-          </Card>
-          <Button className="w-full" onClick={startRound} disabled={nouns.length === 0}>
-            Start · {Math.min(ROUND_SIZE, nouns.length)} questions
-          </Button>
-          <p className="text-center text-xs text-stone-500">
-            Nouns you get wrong come back more often.
-          </p>
-        </div>
+        <QuizStart
+          topics={topics}
+          topicId={topicId}
+          onTopicChange={setTopicId}
+          stats={[
+            { label: "Nouns", value: nouns.length },
+            { label: "Accuracy", value: score ? `${score.percent}%` : "–" },
+            { label: "Answers", value: score?.answers ?? 0 },
+          ]}
+          startLabel={`Start · ${Math.min(ROUND_SIZE, nouns.length)} questions`}
+          onStart={startRound}
+          startDisabled={nouns.length === 0}
+          note="Nouns you get wrong come back more often."
+        />
       )}
 
       {screen.name === "quiz" && (
@@ -72,8 +69,20 @@ export default function ArticlesQuizPage() {
       )}
 
       {screen.name === "result" && (
-        <RoundResult
-          answers={screen.answers}
+        <RoundSummary
+          score={screen.answers.filter((a) => a.correct).length}
+          total={screen.answers.length}
+          mistakes={screen.answers
+            .filter((a) => !a.correct)
+            .map(({ word, chosen }) => ({
+              key: word.key,
+              answer: (
+                <>
+                  <span className={ARTICLE_TEXT[word.article!]}>{word.article}</span> {word.german}
+                </>
+              ),
+              given: chosen,
+            }))}
           onPlayAgain={startRound}
           onBack={() => setScreen({ name: "start" })}
         />

@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 4 – Articles quiz (done)
-- **Next step:** Phase 5 – Multiple choice and type-the-answer, after the user says "continue".
+- **Phase:** 5 – Multiple choice and type-the-answer (done)
+- **Next step:** Phase 6 – Text-to-speech, after the user says "continue".
 
 ## Environment notes
 
@@ -67,9 +67,11 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: stats per word in localStorage `lla:articles-quiz:stats` (separate from flashcards SRS). Correct answers auto-advance after 0.9 s; wrong answers wait for "Next". Keyboard: 1/2/3 = der/die/das, Enter = next. Hints only show when the rule matches the real article (55 of 200 nouns).
 
 ### Phase 5 – Modules "multiple-choice" and "type-the-answer"
-- [ ] Multiple-choice module
-- [ ] Type-the-answer module
-- [ ] Answer checking in `src/core/` (accept ae/oe/ue/ss for ä/ö/ü/ß)
+- [x] Multiple-choice module (4 options, German → English or English → German)
+- [x] Type-the-answer module (English shown, type German; ä/ö/ü/ß buttons)
+- [x] Answer checking in `src/core/answers.ts` (accept ae/oe/ue/ss for ä/ö/ü/ß; article optional but wrong article caught; 1 typo forgiven, 2 for 10+ letters; swapped letters = 1 typo)
+- [x] Shared quiz pieces in core: `quizStats.ts`, `ui/QuizStart.tsx`, `ui/RoundSummary.tsx` (articles quiz now uses them too)
+- Notes: distractors (`multiple-choice/distractors.ts`) never share a meaning with the answer or each other; prefer same type + topic. Stats keys: `lla:multiple-choice:stats`, `lla:type-the-answer:stats`. Nav scrolls the active link into view on phones and wraps on wider screens.
 
 ### Phase 6 – Text-to-speech
 - [ ] TTS helper in `src/core/` using the Web Speech API (German voice)

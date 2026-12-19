@@ -1,0 +1,56 @@
+import type { ReactNode } from "react";
+import { Button } from "./Button.tsx";
+import { Card } from "./Card.tsx";
+
+type RoundSummaryProps = {
+  score: number;
+  total: number;
+  /** Missed items to show under "Remember these". */
+  mistakes: { key: string; answer: ReactNode; given: ReactNode }[];
+  onPlayAgain: () => void;
+  onBack: () => void;
+};
+
+/** Shared end-of-round screen for quiz modules: score + missed words. */
+export function RoundSummary({ score, total, mistakes, onPlayAgain, onBack }: RoundSummaryProps) {
+  const perfect = mistakes.length === 0;
+
+  return (
+    <div className="space-y-4">
+      <Card className="text-center">
+        <p className="text-4xl" aria-hidden="true">
+          {perfect ? "🏆" : score >= total / 2 ? "👍" : "💪"}
+        </p>
+        <h2 className="mt-2 text-xl font-bold">
+          {score} / {total} correct
+        </h2>
+        <p className="text-stone-600 dark:text-stone-400">
+          {perfect ? "Perfekt! Everything right." : "Words you missed come back sooner."}
+        </p>
+      </Card>
+
+      {!perfect && (
+        <Card>
+          <h3 className="mb-2 font-semibold">Remember these</h3>
+          <ul className="divide-y divide-stone-200 dark:divide-stone-800">
+            {mistakes.map((mistake) => (
+              <li key={mistake.key} className="flex items-baseline justify-between gap-3 py-2">
+                <span className="text-lg font-semibold">{mistake.answer}</span>
+                <span className="text-right text-sm text-stone-500">
+                  you said <s>{mistake.given}</s>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      <div className="grid grid-cols-2 gap-3">
+        <Button variant="secondary" onClick={onBack}>
+          Change topic
+        </Button>
+        <Button onClick={onPlayAgain}>Play again</Button>
+      </div>
+    </div>
+  );
+}
