@@ -35,7 +35,8 @@ export function DayChart({ days, goal }: DayChartProps) {
   const shown = active !== null ? days[active] : null;
   const describe = (d: ChartDay) => {
     const v = value(d);
-    return v === null || (metric !== "accuracy" && v === 0) ? "no practice" : unit === "%" ? `${v}%` : `${v} ${unit}`;
+    if (d.answers === 0 || v === null) return "no practice";
+    return unit === "%" ? `${v}%` : `${v} ${unit}`;
   };
 
   return (

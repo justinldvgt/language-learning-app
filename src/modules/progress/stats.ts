@@ -84,7 +84,8 @@ export function getLastDays(log: ActivityLog, today: DayKey, count: number): Cha
       day,
       answers: entry?.answers ?? 0,
       accuracy: entry ? accuracy(entry) : null,
-      minutes: Math.round((entry?.ms ?? 0) / 60_000),
+      // One decimal, so short practice (e.g. 0.4 min) still shows up.
+      minutes: Math.round((entry?.ms ?? 0) / 6_000) / 10,
     };
   });
 }
