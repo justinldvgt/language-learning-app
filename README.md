@@ -69,3 +69,4 @@ Small, understandable steps. If an error appears, explain it simply and fix it. 
 New instructions and rules given during the project are added here.
 
 - The project lives in `~/Developer/language-learning-app`. The original folder name contained a colon (`:`), which breaks npm scripts.
+- The GitHub repo is named `language-learning-app` (not `german-learning-app` as in Phase 0, step 6).

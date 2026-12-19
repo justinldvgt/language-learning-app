@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 0 – Setup and GitHub repo
-- **Next step:** finish Phase 0 (GitHub repo), then start Phase 1 after "continue".
+- **Phase:** 0 – Setup and GitHub repo (done)
+- **Next step:** Phase 1 – Skeleton, after the user says "continue".
 
 ## Environment notes
 
@@ -20,14 +20,14 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ### Phase 0 – Setup and GitHub repo
 - [x] Check git, Node.js (LTS) and GitHub CLI; install missing tools with Homebrew
-- [ ] Log in to GitHub with `gh auth login`
+- [x] Log in to GitHub with `gh auth login`
 - [x] `git init` with default branch `main`
 - [x] Node `.gitignore` and MIT license
 - [x] README.md with project summary and "Project instructions"
 - [x] PLAN.md with all phases
-- [ ] First commit
-- [ ] Create public GitHub repo `german-learning-app` and push
-- [ ] Share the repo URL
+- [x] First commit
+- [x] Create public GitHub repo `language-learning-app` and push
+- [x] Share the repo URL: https://github.com/justinldvgt/language-learning-app
 
 ### Phase 1 – Skeleton
 - [ ] Vite + React + TypeScript project
