@@ -1,0 +1,26 @@
+import type { LearningModule } from "./types.ts";
+import { templateModule } from "./_template/index.ts";
+
+/**
+ * THE list of all learning modules.
+ * The home screen, the navigation and the routes are all generated from it.
+ * To add a module: create its folder, import it here and add it to the array.
+ * The order here is the order on the home screen.
+ */
+export const modules: LearningModule[] = [
+  templateModule,
+];
+
+/** Modules that are switched on (enabled: true). */
+export const enabledModules = modules.filter((module) => module.enabled);
+
+// Development safety check: warn if two modules share an id or a route.
+if (import.meta.env.DEV) {
+  for (const key of ["id", "route"] as const) {
+    const values = modules.map((module) => module[key]);
+    const duplicates = values.filter((value, index) => values.indexOf(value) !== index);
+    if (duplicates.length > 0) {
+      console.warn(`[registry] Duplicate module ${key}(s): ${duplicates.join(", ")}`);
+    }
+  }
+}

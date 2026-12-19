@@ -37,3 +37,6 @@ coverage/
 .DS_Store
 *.suo
 *.sw?
+
+# Claude Code local settings
+.claude/settings.local.json

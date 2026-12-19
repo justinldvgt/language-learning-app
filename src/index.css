@@ -1,0 +1,15 @@
+/* Global styles. Tailwind provides almost everything through utility classes. */
+@import "tailwindcss";
+
+/* Dark mode is switched on by a `dark` class on <html> (set up in Phase 8). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  }
+}
