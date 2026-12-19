@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { fitWords } from "../../core/difficulty.ts";
+import { getLevelFit } from "../../core/levelFit.ts";
 import { isListeningSupported } from "../../core/listening.ts";
 import { shuffle } from "../../core/random.ts";
 import { isSpeechSupported } from "../../core/speech.ts";
@@ -38,7 +40,7 @@ export default function ListenSpeakPage() {
 
   function start() {
     const count = mode === "lesson" ? wordsForMinutes(5) : ROUND_SIZE;
-    setPlaying({ words: shuffle(words).slice(0, count), id: Date.now() });
+    setPlaying({ words: fitWords(shuffle(words), count, getLevelFit()), id: Date.now() });
   }
 
   const back = () => setPlaying(null);

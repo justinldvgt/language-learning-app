@@ -155,6 +155,13 @@ How it was built (all done, 67 tests pass):
 - `src/core/profile.ts`: name in `lla:profile:name`; home says "Hallo, [Name]! 👋".
 - Tested in the browser at phone size: level test (all right → A2), settings (name, 3 days, 07:30 reminder file), Progress weekly view, greeting, dictation 9/10 with one wrong on purpose, audio lesson sequence, pause/skip, speak screen, guidebook. Speech recognition itself needs a real microphone: check it on your phone.
 
+### Level fit (user request, December 2026)
+
+- [x] Home: the level test is a banner of the same size as "Get started" (side by side on wide screens, stacked on phones). It never disappears: after the test it shows "Your level: …", the test date and a retake link.
+- [x] `src/core/difficulty.ts` (pure, tested): `fitWords(ordered, count, fit)` keeps each mode's own priority but (1) leaves learned words out except about 20 % review places, (2) with A1 + A2 mixes A2 in by `a2Share`: 10 % for beginners (40 % if the level test showed ≥ 4/6 A1), growing with the share of A1 words learned, up to 75 %. `src/core/levelFit.ts` builds the context from word progress, flashcard progress and the level test.
+- [x] Used everywhere: der/die/das, multiple choice and typing (`pickQuizWords(…, fit)`), Christmas and My exercises (`planMixedRound(…, fit)`), Listen & speak, and new flashcards (A1 first for beginners; words learned elsewhere skipped). Multiple-choice wrong options now come only from the learner's levels too.
+- [x] Checked over 200 simulated rounds: beginner ≈ 1 A2 word per 10 (before ≈ 2), good A1 in the test ≈ 4, after learning 150 A1 words ≈ 5 plus 2 review words; "A1 only" never shows A2; "A2 only" only A2. 72 tests pass.
+
 ### Later (when the user says so)
 
 - **Simple backend with login**, so several people can use the app with their own progress; then personalised content ("Hi [Username], …"). ⚠️ Conflicts with the original rule "no backend, no login, no accounts, no paid services". A free tier (e.g. Supabase or Firebase) could work; needs a decision.

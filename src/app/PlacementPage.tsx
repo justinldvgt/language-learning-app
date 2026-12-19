@@ -60,6 +60,9 @@ export default function PlacementPage() {
         {applied ? (
           <Card className="text-center">
             <p className="font-medium text-emerald-700 dark:text-emerald-400">✓ Saved. All modes now use {result.levels.join(" + ")}.</p>
+            <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+              Words you already know come back only now and then for review{result.levels.length > 1 ? ", and A2 words are added step by step as you learn the A1 words" : ""}.
+            </p>
             <Link to="/" className="mt-2 inline-block text-amber-700 underline dark:text-amber-400">
               Start learning →
             </Link>

@@ -84,6 +84,7 @@ Replace the example content in your page component with your learning mode. Use 
 | A whole round mixing all exercise types | `<MixedSession words={words} pool={[...words, ...getAllWords()]} moduleId="my-module" onBack={…} />` from `src/core/exercises/MixedSession.tsx`. It counts answers, shows notes and the results. |
 | Shorter name in the navigation | `navTitle: "Short"` in the module's `index.ts` |
 | Listen to the learner (speech to text) | `listenOnce()` and `pronunciationScore(heard, "der Apfel")` from `src/core/listening.ts`; check `isListeningSupported()` first |
+| Pick words at the learner's level (not too easy, not too hard) | `fitWords(candidates, count, getLevelFit())` from `src/core/difficulty.ts` / `src/core/levelFit.ts`. Every mode should use it (or `pickQuizWords(…, getLevelFit())`). |
 | Check a typed German answer | `checkGermanAnswer(input, word)` from `src/core/answers.ts` |
 | Quiz rounds that repeat mistakes | `pickQuizWords()`, `recordQuizResult()` from `src/core/quizStats.ts` |
 | Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts`. Use `getWords` (not `getAllWords`) for practice words, so the learner's level setting applies. Anything saved via `storage.ts` is included in backups automatically. |

@@ -1,15 +1,44 @@
 import { Link } from "react-router";
 import { getPlacementResult } from "../core/placement.ts";
 import { getName } from "../core/profile.ts";
+import { getLevelFilter } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { enabledModules } from "../modules/registry.ts";
 import { LOGO_URL } from "./brand.ts";
 
+/** "2026-12-19" → "19 Dec 2026". */
+function formatDay(day: string): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/** A highlighted link card above the modules. */
+function Banner({ to, icon, title, text }: { to: string; icon: string; title: string; text: string }) {
+  return (
+    <Link
+      to={to}
+      className="flex h-full items-center gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 transition hover:border-amber-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950"
+    >
+      <span className="text-3xl" aria-hidden="true">
+        {icon}
+      </span>
+      <span className="flex-1">
+        <span className="block font-semibold">{title}</span>
+        <span className="block text-sm text-stone-700 dark:text-stone-300">{text}</span>
+      </span>
+      <span aria-hidden="true" className="text-xl text-amber-600">
+        →
+      </span>
+    </Link>
+  );
+}
+
 /** Home screen: one card per enabled module, generated from the registry. */
 export default function HomePage() {
   const name = getName();
-  const tookLevelTest = getPlacementResult() !== null;
+  const placement = getPlacementResult();
+  const levels = getLevelFilter().join(" + ");
   return (
     <div>
       <img src={LOGO_URL} alt="Canamany logo" className="mb-4 size-20" />
@@ -18,33 +47,30 @@ export default function HomePage() {
         description="Pick a learning mode to practise your German (A1–A2)."
       />
 
-      {!tookLevelTest && (
-        <Link
-          to="/level-test"
-          className="-mt-3 mb-3 block text-sm text-amber-700 underline-offset-2 hover:underline dark:text-amber-400"
-        >
-          🧭 Already know some German? Take the 2-minute level test
-        </Link>
-      )}
-
-      {/* Get started banner: between the intro line and the module cards. */}
-      <Link
-        to="/guide"
-        className="mb-4 flex items-center gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 transition hover:border-amber-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950"
-      >
-        <span className="text-3xl" aria-hidden="true">
-          🚀
-        </span>
-        <span className="flex-1">
-          <span className="block font-semibold">New here? Get started</span>
-          <span className="block text-sm text-stone-700 dark:text-stone-300">
-            A 2-minute guide to all features: modes, grammar notes, progress, backup and more.
-          </span>
-        </span>
-        <span aria-hidden="true" className="text-xl text-amber-600">
-          →
-        </span>
-      </Link>
+      {/* Two banners of the same size between the intro line and the module cards. */}
+      <div className="mb-4 grid gap-3 sm:grid-cols-2">
+        <Banner
+          to="/guide"
+          icon="🚀"
+          title="New here? Get started"
+          text="A 2-minute guide to all features: modes, grammar notes, progress, backup and more."
+        />
+        {placement ? (
+          <Banner
+            to="/level-test"
+            icon="🧭"
+            title={`Your level: ${levels}`}
+            text={`Every mode picks words at this level. Tested on ${formatDay(placement.day)}. Retake the level test any time.`}
+          />
+        ) : (
+          <Banner
+            to="/level-test"
+            icon="🧭"
+            title="Find your level"
+            text="A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard."
+          />
+        )}
+      </div>
 
       {enabledModules.length === 0 ? (
         <Card>

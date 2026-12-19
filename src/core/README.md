@@ -23,6 +23,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `distractors.ts` | `pickDistractors(word, pool)`: wrong options for multiple choice | Phase 5 (moved to core later) |
 | `listening.ts` | Speech to text: `listenOnce()`, `pronunciationScore(heard, target)`, `isListeningSupported()` | Feature list v2 |
 | `placement.ts` | Level test: `pickPlacementWords()`, `recommend(answers)`, saved result | Feature list v2 |
+| `difficulty.ts`, `levelFit.ts` | Words that fit the learner: `fitWords(ordered, count, getLevelFit())` (few learned words, A2 step by step) | Level fit |
 | `pacing.ts` | Practice days and time (`getPracticePlan`), weekly streak (`getWeekStats`), calendar reminder (`buildReminderIcs`) | Feature list v2 |
 | `profile.ts` | The learner's optional name (`getName`, `setName`) | Feature list v2 |
 | `speech.ts` | German pronunciation via the Web Speech API: `speak(text, { language, rate })`, best German voice, tap twice = slower | Phase 6 |

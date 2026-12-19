@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { recordAnswer } from "../activity.ts";
 import { withArticle, type Word } from "../content/index.ts";
+import { getLevelFit } from "../levelFit.ts";
 import { RoundSummary } from "../ui/RoundSummary.tsx";
 import { ArticleExercise, ChoiceExercise, FlipExercise, TypeExercise, type ExerciseProps } from "./ExerciseViews.tsx";
 import { EXERCISE_LABELS, planMixedRound, type Exercise, type ExerciseKind } from "./plan.ts";
@@ -33,7 +34,7 @@ type MixedSessionProps = {
  *   <MixedSession words={myWords} pool={[...myWords, ...getAllWords()]} moduleId="my-module" onBack={…} />
  */
 export function MixedSession({ words, pool, moduleId, count = 10, onBack }: MixedSessionProps) {
-  const [round, setRound] = useState<Exercise[]>(() => planMixedRound(words, count));
+  const [round, setRound] = useState<Exercise[]>(() => planMixedRound(words, count, Math.random, getLevelFit()));
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Result[]>([]);
   const [finished, setFinished] = useState(false);
@@ -48,7 +49,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         total={results.length}
         mistakes={mistakes.map((r) => ({ key: r.word.key, answer: withArticle(r.word), given: r.given }))}
         onPlayAgain={() => {
-          setRound(planMixedRound(words, count));
+          setRound(planMixedRound(words, count, Math.random, getLevelFit()));
           setIndex(0);
           setResults([]);
           setFinished(false);
