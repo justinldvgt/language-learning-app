@@ -87,7 +87,7 @@ Replace the example content in your page component with your learning mode. Use 
 | Remember a choice between visits | `useStoredState("my-module:topic", null)` from `src/core/useStoredState.ts` |
 | Save other module data | `readJSON("my-module:data", fallback)` / `writeJSON(...)` from `src/core/storage.ts` |
 | Shuffle a list | `shuffle()` / `pickRandom()` from `src/core/random.ts` |
-| Count an answer for the daily goal | `recordAnswer()` from `src/core/activity.ts` |
+| Count an answer (daily goal, streak, practice time, mistakes) | `recordAnswer({ moduleId: "my-module", correct, wordKey: word.key })` from `src/core/activity.ts` |
 
 See [src/core/README.md](../src/core/README.md) for everything that exists. For complete real examples, see `flashcards` (spaced repetition) and `type-the-answer` (a quiz built from the shared quiz pieces) in `src/modules/`.
 

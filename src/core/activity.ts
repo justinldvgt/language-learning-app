@@ -1,23 +1,113 @@
 /**
- * Activity log: how many answers the learner gave on each day.
+ * Activity log: what the learner did on each day, plus which words they got wrong.
  * Every module calls `recordAnswer()` once per answered question or card.
- * The progress module (Phase 7) uses this for the daily goal and the streak.
+ * The progress module uses this for the daily goal, streak, practice time and charts.
+ *
+ * Practice time is counted from the gaps between answers, capped at 1 minute each,
+ * so leaving the app open doesn't count as practice. A gap of more than 10 minutes,
+ * or switching to another module, starts a new practice session.
  */
 import { toDayKey, type DayKey } from "./dates.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 
-const STORAGE_KEY = "activity";
+/** A gap longer than this starts a new session. */
+export const SESSION_GAP_MS = 10 * 60 * 1000;
+/** No single answer counts for more than this much practice time. */
+export const MAX_ANSWER_MS = 60 * 1000;
+/** Time credited for the first answer of a session (we don't know when it started). */
+export const FIRST_ANSWER_MS = 10 * 1000;
 
-/** Answers per day, e.g. { "2026-12-19": 25 }. */
-export type ActivityLog = Record<DayKey, number>;
+/** Totals for one day. */
+export type DayActivity = {
+  answers: number;
+  correct: number;
+  /** Practice time in milliseconds. */
+  ms: number;
+  sessions: number;
+};
 
+/** Activity per day, e.g. { "2026-12-19": { answers: 25, correct: 20, ms: 540000, sessions: 2 } }. */
+export type ActivityLog = Record<DayKey, DayActivity>;
+
+/** How often each word was answered wrong, by word key. */
+export type MistakeLog = Record<string, { count: number; lastDay: DayKey }>;
+
+/** The previous answer, used to measure gaps and detect new sessions. */
+export type LastAnswer = { at: number; moduleId: string };
+
+export type Answer = {
+  /** Which module the answer came from, e.g. "flashcards". */
+  moduleId: string;
+  correct: boolean;
+  /** The word's key ("food:apfel"), so mistakes can be counted per word. */
+  wordKey?: string;
+};
+
+const KEYS = { activity: "activity", mistakes: "mistakes", last: "activity:last" };
+
+const emptyDay = (): DayActivity => ({ answers: 0, correct: 0, ms: 0, sessions: 0 });
+
+/**
+ * Reads the log. Builds before Phase 7 (never published) stored only a number per day,
+ * without right/wrong info; those entries are skipped so they can't show a wrong accuracy.
+ */
 export function getActivity(): ActivityLog {
-  return readJSON<ActivityLog>(STORAGE_KEY, {});
+  const raw = readJSON<Record<DayKey, DayActivity | number>>(KEYS.activity, {});
+  const log: ActivityLog = {};
+  for (const [day, value] of Object.entries(raw)) {
+    if (typeof value === "object" && value !== null) log[day] = { ...emptyDay(), ...value };
+  }
+  return log;
 }
 
-/** Counts one answer for today. */
-export function recordAnswer(today: DayKey = toDayKey()): void {
-  const log = getActivity();
-  log[today] = (log[today] ?? 0) + 1;
-  writeJSON(STORAGE_KEY, log);
+export function getMistakes(): MistakeLog {
+  return readJSON<MistakeLog>(KEYS.mistakes, {});
+}
+
+/**
+ * Pure version of recordAnswer: returns the updated data without saving.
+ * Kept separate so it can be tested without a browser.
+ */
+export function applyAnswer(
+  log: ActivityLog,
+  mistakes: MistakeLog,
+  last: LastAnswer | null,
+  answer: Answer,
+  now: number,
+): { log: ActivityLog; mistakes: MistakeLog; last: LastAnswer } {
+  const day = toDayKey(new Date(now));
+  const gap = last ? now - last.at : Infinity;
+  const isNewSession = gap > SESSION_GAP_MS || last?.moduleId !== answer.moduleId;
+
+  const today = { ...emptyDay(), ...log[day] };
+  today.answers += 1;
+  today.correct += answer.correct ? 1 : 0;
+  today.ms += isNewSession ? FIRST_ANSWER_MS : Math.min(gap, MAX_ANSWER_MS);
+  today.sessions += isNewSession ? 1 : 0;
+
+  const nextMistakes = { ...mistakes };
+  if (!answer.correct && answer.wordKey) {
+    nextMistakes[answer.wordKey] = { count: (mistakes[answer.wordKey]?.count ?? 0) + 1, lastDay: day };
+  }
+
+  return { log: { ...log, [day]: today }, mistakes: nextMistakes, last: { at: now, moduleId: answer.moduleId } };
+}
+
+/** Records one answer: counts it for today, adds practice time and logs mistakes. */
+export function recordAnswer(answer: Answer, now: number = Date.now()): void {
+  const result = applyAnswer(
+    getActivity(),
+    getMistakes(),
+    readJSON<LastAnswer | null>(KEYS.last, null),
+    answer,
+    now,
+  );
+  writeJSON(KEYS.activity, result.log);
+  writeJSON(KEYS.mistakes, result.mistakes);
+  writeJSON(KEYS.last, result.last);
+}
+
+/** Today's totals (zeros if nothing happened yet). */
+export function getToday(log: ActivityLog = getActivity()): DayActivity {
+  return log[toDayKey()] ?? emptyDay();
 }

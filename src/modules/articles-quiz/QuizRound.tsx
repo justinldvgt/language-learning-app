@@ -52,7 +52,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
       setChosen(article);
       setAnswers((list) => [...list, { word, chosen: article, correct }]);
       stats.current = recordQuizResult(STATS_KEY, stats.current, word.key, correct);
-      recordAnswer();
+      recordAnswer({ moduleId: "articles-quiz", correct: correct, wordKey: word.key });
     },
     [chosen, word],
   );
