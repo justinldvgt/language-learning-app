@@ -19,6 +19,8 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `backup.ts` | Save/restore all `lla:` data as a JSON file, delete all data | Phase 8 |
 | `answers.ts` | `checkGermanAnswer()`: accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |
+| `exercises/` | Mixed rounds of all exercise types: `planMixedRound(words)` and `<MixedSession words pool moduleId onBack />` (used by Christmas and My exercises) | Christmas update |
+| `distractors.ts` | `pickDistractors(word, pool)`: wrong options for multiple choice | Phase 5 (moved to core later) |
 | `speech.ts` | German pronunciation via the Web Speech API: `speak(text)`, best German voice, tap twice = slower | Phase 6 |
 
 ## Rules

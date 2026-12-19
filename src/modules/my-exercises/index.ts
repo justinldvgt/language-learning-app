@@ -1,0 +1,13 @@
+import type { LearningModule } from "../types.ts";
+import MyExercisesPage from "./MyExercisesPage.tsx";
+
+/** My exercises: the learner makes their own word lists and practises them (mixed exercise types). */
+export const myExercisesModule: LearningModule = {
+  id: "my-exercises",
+  title: "My exercises",
+  description: "Make your own word lists, e.g. from your German class, and practise them with every exercise type.",
+  icon: "✏️",
+  route: "/my-exercises",
+  component: MyExercisesPage,
+  enabled: true,
+};

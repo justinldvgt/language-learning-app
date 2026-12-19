@@ -1,7 +1,7 @@
 // Tests for multiple-choice distractors. Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Word } from "../../core/content/index.ts";
+import type { Word } from "./content/index.ts";
 import { pickDistractors } from "./distractors.ts";
 
 function word(german: string, english: string, type: Word["type"] = "noun", topicId = "a"): Word {

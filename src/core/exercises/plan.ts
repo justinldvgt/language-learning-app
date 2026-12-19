@@ -1,0 +1,48 @@
+/**
+ * Plans a mixed round: picks words and gives each one an exercise type,
+ * so a round mixes all modes (flashcard, der/die/das, multiple choice, typing) in random order.
+ * Pure logic (no React, no storage), so it can be tested.
+ */
+import type { Word } from "../content/index.ts";
+import { shuffle } from "../random.ts";
+
+export type ExerciseKind = "flip" | "article" | "choice" | "type";
+
+export type Exercise = {
+  kind: ExerciseKind;
+  word: Word;
+  /** For "choice": show German and pick English ("de-en"), or the other way round. */
+  direction: "de-en" | "en-de";
+};
+
+export const EXERCISE_LABELS: Record<ExerciseKind, string> = {
+  flip: "🃏 Flashcard",
+  article: "🎯 der, die, das",
+  choice: "✅ Multiple choice",
+  type: "⌨️ Type the answer",
+};
+
+/** Which exercise types work for a word (der/die/das only for nouns). */
+export function allowedKinds(word: Word): ExerciseKind[] {
+  const kinds: ExerciseKind[] = ["flip", "choice", "type"];
+  if (word.type === "noun" && word.article) kinds.push("article");
+  return kinds;
+}
+
+/**
+ * Up to `count` random words, each with an exercise type.
+ * Types are spread evenly: each word gets the allowed type used least so far.
+ */
+export function planMixedRound(words: Word[], count = 10, random: () => number = Math.random): Exercise[] {
+  const used: Record<ExerciseKind, number> = { flip: 0, article: 0, choice: 0, type: 0 };
+  return shuffle(words)
+    .slice(0, count)
+    .map((word) => {
+      const kinds = allowedKinds(word);
+      const fewest = Math.min(...kinds.map((k) => used[k]));
+      const candidates = kinds.filter((k) => used[k] === fewest);
+      const kind = candidates[Math.floor(random() * candidates.length)];
+      used[kind] += 1;
+      return { kind, word, direction: random() < 0.5 ? "de-en" : "en-de" };
+    });
+}

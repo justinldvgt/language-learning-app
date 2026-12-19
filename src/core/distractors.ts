@@ -3,8 +3,8 @@
  * Good distractors are similar (same word type, ideally same topic) so the
  * question isn't too easy, but never mean the same thing as the right answer.
  */
-import type { Word } from "../../core/content/index.ts";
-import { shuffle } from "../../core/random.ts";
+import type { Word } from "./content/index.ts";
+import { shuffle } from "./random.ts";
 
 /** The single meanings in an English field: "friend (male) / boyfriend" → ["friend", "boyfriend"]. */
 function meanings(english: string): string[] {

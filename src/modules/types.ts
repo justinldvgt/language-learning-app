@@ -12,6 +12,8 @@ export type LearningModule = {
   title: string;
   /** One sentence explaining what the learner does in this module. */
   description: string;
+  /** Optional shorter name for the navigation tabs, e.g. "Typing" for "Type the answer". */
+  navTitle?: string;
   /** An emoji used as the module's icon. */
   icon: string;
   /** URL path, starting with "/", e.g. "/flashcards". Must be unique. */

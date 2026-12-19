@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { APP_NAME, LOGO_URL } from "./brand.ts";
 import { enabledModules } from "../modules/registry.ts";
@@ -6,7 +6,7 @@ import { enabledModules } from "../modules/registry.ts";
 /** Home plus every enabled module, in registry order. */
 const NAV_ITEMS = [
   { to: "/", label: "Home", icon: "🏠", end: true },
-  ...enabledModules.map((m) => ({ to: m.route, label: m.title, icon: m.icon, end: false })),
+  ...enabledModules.map((m) => ({ to: m.route, label: m.navTitle ?? m.title, icon: m.icon, end: false })),
 ];
 
 /** Style for a navigation pill in the desktop row; highlighted when its page is open. */
@@ -27,13 +27,33 @@ function rowClass({ isActive }: { isActive: boolean }) {
 
 /**
  * The frame around every screen: header, navigation and page content.
- * - Wide screens (xl, 1280px and up): logo and all tabs in one row.
- * - Phones and narrow windows: logo + a "Menu" button that opens a list of all modes.
+ * - If all tabs fit next to the logo: one row of tabs.
+ * - Otherwise (phones, narrow windows): a "Menu" button that opens a list of all modes.
+ * Whether they fit is measured, so this keeps working when modules are added.
  */
 export default function Layout() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
+  const logo = useRef<HTMLAnchorElement>(null);
+  const measure = useRef<HTMLDivElement>(null);
+  const [fits, setFits] = useState(false);
+
+  // Measure an invisible copy of the tab row and compare it with the free space.
+  useLayoutEffect(() => {
+    function check() {
+      const row = menu.current;
+      if (!row || !logo.current || !measure.current) return;
+      const style = getComputedStyle(row);
+      const free = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const GAP = 16; // gap-4 between logo and tabs
+      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth <= free);
+    }
+    check();
+    const observer = new ResizeObserver(check);
+    if (menu.current) observer.observe(menu.current);
+    return () => observer.disconnect();
+  }, []);
 
   // The page shown on the menu button, e.g. "📈 Progress".
   const current =
@@ -59,27 +79,39 @@ export default function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
-        <div ref={menu} className="relative mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
-          <Link to="/" className="flex shrink-0 items-center gap-2 text-lg font-bold">
+        <div ref={menu} className="relative flex items-center gap-4 px-4 py-2.5">
+          <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-bold">
             <img src={LOGO_URL} alt="" className="size-8" /> {APP_NAME}
           </Link>
 
-          {/* Wide screens: one row of tabs. */}
-          <nav aria-label="Modules" className="hidden flex-1 items-center gap-1 xl:flex">
+          {/* Invisible copy of the tab row, only used to measure its width. */}
+          <div ref={measure} aria-hidden="true" className="pointer-events-none invisible absolute flex gap-1">
             {NAV_ITEMS.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.end} className={pillClass}>
-                <span aria-hidden="true">{item.icon}</span> {item.label}
-              </NavLink>
+              <span key={item.to} className={pillClass({ isActive: false })}>
+                {item.icon} {item.label}
+              </span>
             ))}
-          </nav>
+          </div>
 
-          {/* Narrow screens: menu button showing the current page. */}
+          {/* Enough room: one row of tabs. */}
+          {fits && (
+            <nav aria-label="Modules" className="flex flex-1 items-center gap-1">
+              {NAV_ITEMS.map((item) => (
+                <NavLink key={item.to} to={item.to} end={item.end} className={pillClass}>
+                  <span aria-hidden="true">{item.icon}</span> {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          )}
+
+          {/* Not enough room: menu button showing the current page. */}
+          {!fits && (
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="ml-auto flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium xl:hidden dark:border-stone-700"
+            className="ml-auto flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-stone-700"
           >
             <span aria-hidden="true">{current.icon}</span>
             <span className="max-w-36 truncate">{current.label}</span>
@@ -88,12 +120,13 @@ export default function Layout() {
             </span>
             <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
           </button>
+          )}
 
-          {menuOpen && (
+          {!fits && menuOpen && (
             <nav
               id="mobile-menu"
               aria-label="Modules"
-              className="absolute inset-x-2 top-full mt-1 grid gap-1 rounded-2xl border border-stone-200 bg-white p-2 shadow-lg xl:hidden dark:border-stone-800 dark:bg-stone-900"
+              className="absolute inset-x-2 top-full mt-1 grid gap-1 rounded-2xl border border-stone-200 bg-white p-2 shadow-lg dark:border-stone-800 dark:bg-stone-900"
             >
               {NAV_ITEMS.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={rowClass}>

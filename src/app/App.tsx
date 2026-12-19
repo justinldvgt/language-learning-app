@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router";
 import { enabledModules } from "../modules/registry.ts";
+import GuidePage from "./GuidePage.tsx";
 import HomePage from "./HomePage.tsx";
 import Layout from "./Layout.tsx";
 import NotFoundPage from "./NotFoundPage.tsx";
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
+          <Route path="guide" element={<GuidePage />} />
 
           {/* One route per enabled module, generated from the registry.
               The "/*" lets a module define its own sub-pages. */}

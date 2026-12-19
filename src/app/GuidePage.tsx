@@ -1,0 +1,121 @@
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import { Card } from "../core/ui/Card.tsx";
+import { PageHeader } from "../core/ui/PageHeader.tsx";
+import { LEARNED_AFTER_DAYS } from "../core/wordProgress.ts";
+import { enabledModules } from "../modules/registry.ts";
+import { APP_NAME } from "./brand.ts";
+
+function Section({ icon, title, children }: { icon: string; title: string; children: ReactNode }) {
+  return (
+    <Card>
+      <h2 className="flex items-center gap-2 text-lg font-semibold">
+        <span aria-hidden="true">{icon}</span> {title}
+      </h2>
+      <div className="mt-2 space-y-2 text-stone-700 dark:text-stone-300">{children}</div>
+    </Card>
+  );
+}
+
+/** "Get started": explains how the app works. Linked from the banner on the home page. */
+export default function GuidePage() {
+  return (
+    <div className="space-y-4">
+      <PageHeader icon="🚀" title="Get started" description={`Everything you need to know about ${APP_NAME}, in two minutes.`} />
+
+      <Section icon="👋" title="How it works">
+        <p>
+          Pick a learning mode, practise for a few minutes a day, and watch your progress grow. There's no account:
+          your progress is saved in this browser automatically.
+        </p>
+        <p>
+          Most modes let you choose a <strong>topic</strong> first (greetings, food, travel …) or practise all topics at
+          once.
+        </p>
+      </Section>
+
+      <Section icon="🧭" title="The modes">
+        <ul className="space-y-2">
+          {enabledModules.map((module) => (
+            <li key={module.id} className="flex gap-3">
+              <span aria-hidden="true" className="text-xl">
+                {module.icon}
+              </span>
+              <span>
+                <Link to={module.route} className="font-medium text-amber-700 underline dark:text-amber-400">
+                  {module.title}
+                </Link>
+                : {module.description}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section icon="✨" title="While you practise">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <strong>🔊 Listen:</strong> tap the speaker to hear the German word. Tap it again to hear it slower.
+          </li>
+          <li>
+            <strong>💡 Grammar notes:</strong> after you answer, a short note explains the grammar, especially when
+            you made a mistake.
+          </li>
+          <li>
+            <strong>Typing:</strong> small typos are forgiven. No ä, ö, ü or ß on your keyboard? Use the buttons, or type
+            ae, oe, ue, ss.
+          </li>
+          <li>
+            <strong>Next:</strong> after each answer, take your time and press Next (or Enter) when you're ready.
+          </li>
+          <li>
+            <strong>Keyboard:</strong> on a computer, press 1, 2, 3 … to choose an answer.
+          </li>
+        </ul>
+      </Section>
+
+      <Section icon="📈" title="Your progress">
+        <p>
+          Set a <strong>daily goal</strong> (answers per day) and keep your <strong>🔥 streak</strong> going by
+          practising every day. The Progress page shows your practice time, how you improve week by week, and your most
+          common mistakes.
+        </p>
+        <p>
+          A word counts as <strong>learned</strong> when you answer it correctly on {LEARNED_AFTER_DAYS} different days,
+          in any mode, without a mistake in between. Words you've practised but not learned yet are "in progress".
+        </p>
+        <p>
+          Practising your own words (✏️ My exercises) counts for your daily goal, streak and practice time. The “words
+          learned” number counts the app's built-in words only.
+        </p>
+      </Section>
+
+      <Section icon="⚙️" title="Settings and your data">
+        <p>
+          In <Link to="/settings" className="font-medium text-amber-700 underline dark:text-amber-400">Settings</Link>{" "}
+          you can change your daily goal, choose levels (A1, A2) and switch to dark mode.
+        </p>
+        <p>
+          Your progress stays on this device only. Use <strong>Save backup</strong> to keep a copy or to move your
+          progress to another phone or computer, and <strong>Restore backup</strong> to load it there.
+        </p>
+      </Section>
+
+      <Section icon="📱" title="Use it like an app">
+        <p>
+          <strong>iPhone:</strong> open {APP_NAME} in Safari, tap the Share button, then “Add to Home Screen”.
+        </p>
+        <p>
+          <strong>Android:</strong> open it in Chrome, tap the ⋮ menu, then “Add to Home screen”.
+        </p>
+      </Section>
+
+      <Link
+        to="/"
+        className="block rounded-xl bg-amber-500 py-3 text-center font-semibold text-stone-950 hover:bg-amber-400"
+      >
+        Let's start learning →
+      </Link>
+    </div>
+  );
+}

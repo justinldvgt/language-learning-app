@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 10 – Docs (done). All planned phases are complete.
+- **Phase:** 10 – Docs (done). All planned phases are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -117,6 +117,17 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] Keep the "Project instructions" section
 - [x] Extra (user request): original Canamany logo, inspired by the user's idea (ring in German flag colours around a maple leaf, deliberately not a copy of the example). `public/logo.svg`, used in the header, on the home page, as the browser tab icon and in the README
 - [x] Extra (user request): home-screen app icon. `public/icon.svg` (logo on a full square, because phones round the corners themselves), PNGs made from it with macOS Quick Look + `sips`: `apple-touch-icon.png` (180 px, iPhone), `icon-192.png`, `icon-512.png` (Android). `public/manifest.webmanifest` makes the app open full-screen ("standalone") from the home screen. If the logo changes, re-create the PNGs from `icon.svg`.
+
+### Christmas update (December 2026, user request)
+
+- [x] Content: `christmas.json`, 36 words (26 nouns, verbs, adjectives, phrases like "Guten Rutsch"), A1/A2, with examples. Total now 346 words in 9 topics. It also shows up as a topic in every other mode.
+- [x] Shared engine `src/core/exercises/`: `planMixedRound()` picks words and spreads the 4 exercise types evenly (der/die/das only for nouns). `MixedSession` plays the round: flashcard, der/die/das, multiple choice, type the answer, each with 🔊, example, 💡 note, a Next button and number keys. Then `RoundSummary`.
+- [x] `pickDistractors` moved from multiple-choice to `src/core/distractors.ts`, so the shared engine can use it.
+- [x] Module `christmas`: start screen (words, practised, learned) and a 10-exercise mixed round. **Seasonal:** `enabled` only from 25 Nov to 6 Jan (`season.ts`, tested), always in dev. It comes back by itself next year.
+- [x] Module `my-exercises`: create, rename and delete lists; add words (type, der/die/das for nouns, "der Apfel" is understood, optional example) and remove them; practise with `MixedSession`. Saved in `lla:my-exercises:sets`, so it's in backups. Answers count for the daily goal, streak and time; "words learned" counts built-in words only.
+- [x] Get started guide at `#/guide` (`src/app/GuidePage.tsx`) with modes (from the registry), practice tips, progress, data/backup and "add to home screen". Banner on the home page between "Pick a learning mode…" and the module cards.
+- [x] Navigation: with more modules, the tab row is shown only when it measurably fits (else the Menu button). Modules can set a short `navTitle` ("Christmas", "Typing").
+- [x] Tested in the browser (phone size): Christmas round with all 4 types, own list create → add → practise 5/5, errors, number keys, backup contains own lists. 52 tests pass.
 
 ## Ideas backlog
 
