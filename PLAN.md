@@ -7,9 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 9 – Deploy (done)
+- **Phase:** 10 – Docs (done). All planned phases are complete.
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
-- **Next step:** Phase 10 – Docs, after the user says "continue".
+- **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
 ## Environment notes
 
@@ -113,8 +113,10 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] App renamed to **Canamany** (Canada + Germany); name and placeholder icon 🇨🇦🇩🇪 in `src/app/brand.ts`, title in index.html. Logo by the user later (favicon still 🇩🇪)
 
 ### Phase 10 – Docs
-- [ ] README: what the app does, how to run it, how to add content and modules
-- [ ] Keep the "Project instructions" section
+- [x] README: what the app does, how to run it, how to add content and modules (plus data/backup, project structure, publishing)
+- [x] Keep the "Project instructions" section
+- [x] Extra (user request): original Canamany logo, inspired by the user's idea (ring in German flag colours around a maple leaf, deliberately not a copy of the example). `public/logo.svg`, used in the header, on the home page, as the browser tab icon and in the README
+- Notes: there is no PNG app icon yet, so "Add to Home Screen" on iPhone shows a screenshot-style icon; a PNG version could be added later.
 
 ## Ideas backlog
 

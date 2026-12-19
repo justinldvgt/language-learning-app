@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { APP_ICON, APP_NAME } from "./brand.ts";
+import { APP_NAME, LOGO_URL } from "./brand.ts";
 import { enabledModules } from "../modules/registry.ts";
 
 /** Home plus every enabled module, in registry order. */
@@ -61,7 +61,7 @@ export default function Layout() {
       <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
         <div ref={menu} className="relative mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5">
           <Link to="/" className="flex shrink-0 items-center gap-2 text-lg font-bold">
-            <span aria-hidden="true">{APP_ICON}</span> {APP_NAME}
+            <img src={LOGO_URL} alt="" className="size-8" /> {APP_NAME}
           </Link>
 
           {/* Wide screens: one row of tabs. */}

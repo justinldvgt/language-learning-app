@@ -1,19 +1,98 @@
+<p align="center"><img src="public/logo.svg" alt="Canamany logo" width="110" /></p>
+
 # Canamany – learn German
 
-**Canamany** (Canada + Germany) is a free, simple web app for learning German, made for English speakers at levels A1–A2.
+**Canamany** (Canada + Germany) is a free, simple web app for learning German, made for English speakers at levels **A1–A2**.
 
-- **No backend, no login, no accounts, no paid services.** All progress stays in your browser (localStorage).
-- **Modular:** each learning mode (flashcards, article quiz, multiple choice, …) is a self-contained module that can be added without touching the others.
-- **Built with** Vite, React, TypeScript, Tailwind CSS and React Router.
-- **Hosted for free** on GitHub Pages.
+**👉 Open the app: https://justinldvgt.github.io/language-learning-app/** (works on phones and computers)
 
-**Live app:** https://justinldvgt.github.io/language-learning-app/
+- **Free and private:** no login, no accounts, no ads, no paid services. Your progress is stored only in your own browser.
+- **Works on your phone:** open the link and use "Add to Home Screen" to start it like an app.
+- **Built to grow:** every learning mode is a self-contained module, so new modes can be added without touching the others.
 
-> Status: in development (Phase 9 of 10 done). See [PLAN.md](PLAN.md) for progress.
+## What you can do
+
+| Mode | What it does |
+|---|---|
+| 🃏 **Flashcards** | Turn cards over and rate yourself. Spaced repetition brings words back right before you'd forget them. |
+| 🎯 **der, die, das** | Pick the right article for each noun. Mistakes come back until they stick. |
+| ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
+| ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
+| 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. |
+| ⚙️ **Settings** | Daily goal, levels (A1/A2), light/dark mode, backup and restore, start over. |
+
+Everywhere:
+- 🔊 **Pronunciation** with your device's German voice (tap twice to hear it slower).
+- 💡 **Short grammar notes** after you answer, with an explanation when you make a mistake.
+- **310 words** in 8 topics: greetings, family, food & drink, numbers, time, home, travel, work.
+
+A word counts as **learned** when you answer it correctly on 2 different days, in any mode, without a mistake in between.
+
+## Your data
+
+Everything is saved in your browser's storage (`localStorage`) on the device you use. Nothing is sent anywhere.
+This also means: your phone and your computer have separate progress, and clearing your browser data deletes it.
+Use **Settings → Save backup** to download a file with all your progress, and **Restore backup** to load it on another device or browser.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) (the current LTS version; this project uses Node 26) and [Git](https://git-scm.com).
+
+```bash
+git clone https://github.com/justinldvgt/language-learning-app.git
+cd language-learning-app
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173 in your browser. Changes to the code show up immediately.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the app locally with live reload |
+| `npm test` | Runs the automated tests (Node's built-in test runner) |
+| `npm run check-content` | Checks all word lists for mistakes |
+| `npm run build` | Type-checks and builds the final website into `dist/` |
+| `npm run preview` | Serves the built website locally, to try the final version |
+
+## Add words or a topic
+
+Words live in `src/content/`, one JSON file per topic. To add a word, add an entry to the right file; to add a topic, add a new JSON file. The app finds it automatically.
+Run `npm run check-content` afterwards. Details and the file format: [src/content/README.md](src/content/README.md).
+
+## Add a learning mode
+
+Copy the example module in `src/modules/_template/`, give it a name and route, and add it to `src/modules/registry.ts`. The home screen and navigation update automatically.
+Step-by-step guide: [docs/ADDING_A_MODULE.md](docs/ADDING_A_MODULE.md). Shared building blocks (speech, grammar notes, answer checking, storage, UI parts) are described in [src/core/README.md](src/core/README.md).
+
+## How the project is organised
+
+```text
+src/
+  app/        App frame: routes, header and menu, home page, name and logo (brand.ts)
+  core/       Shared building blocks used by all modules (content loader, storage, speech,
+              grammar notes, spaced repetition, progress tracking, settings, backup, UI parts)
+  content/    Word lists, one JSON file per topic
+  modules/    One folder per learning mode + registry.ts (the list of all modes)
+public/       Files served as-is (logo.svg)
+scripts/      Helper scripts (content check)
+docs/         Guides for developers
+.github/      Automatic deployment to GitHub Pages
+```
+
+**Built with** Vite, React, TypeScript, Tailwind CSS and React Router. No other runtime dependencies.
+
+## Publishing
+
+Every push to the `main` branch publishes the app automatically: GitHub Actions checks the content, runs the tests, builds the site and deploys it to GitHub Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). If a check fails, the live site keeps the previous version. You can follow each run in the repository's **Actions** tab.
+
+## Project status
+
+All 10 planned phases are done. Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The Canamany logo is original artwork made for this project.
 
 ---
 

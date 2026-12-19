@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Canamany logo">
+  <!-- Canamany logo: a ring in German flag colours around a Canadian maple leaf. -->
+  <circle cx="50" cy="50" r="49" fill="#fffdf7"/>
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <!-- Three arcs of the ring (radius 37), with gaps between them. -->
+    <path d="M 22.9 25.2 A 37 37 0 0 1 77.1 25.2" stroke="#1c1917"/>
+    <path d="M 85.3 38.9 A 37 37 0 0 1 58.0 86.1" stroke="#dd0000"/>
+    <path d="M 42.0 86.1 A 37 37 0 0 1 14.7 38.9" stroke="#ffce00"/>
+  </g>
+  <!-- Maple leaf -->
+  <path fill="#d52b1e" d="M50 24 L54.5 33 L59 30.5 L57.5 44 L66 36.5 L68 41 L76 39.5 L73 49 L78 51.5 L64 61 L66 66 L52 64 L52.6 76 L47.4 76 L48 64 L34 66 L36 61 L22 51.5 L27 49 L24 39.5 L32 41 L34 36.5 L42.5 44 L41 30.5 L45.5 33 Z"/>
+</svg>
