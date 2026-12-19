@@ -43,7 +43,7 @@ export function getArticleHint(word: Word): string | null {
 // ---------- Notes per word type ----------
 
 /** Verbs that follow the regular pattern: ich -e, du -st, er/sie -t. */
-const REGULAR_VERBS = ["lieben", "trinken", "kochen", "zählen", "fliegen", "buchen", "schreiben", "suchen", "wohnen"];
+const REGULAR_VERBS = ["lieben", "trinken", "kochen", "zählen", "fliegen", "buchen", "schreiben", "suchen", "wohnen", "schenken", "schmücken", "singen"];
 
 /** Verbs with a special pattern worth knowing. */
 const VERB_NOTES: Record<string, string> = {
@@ -61,6 +61,8 @@ const VERB_NOTES: Record<string, string> = {
   arbeiten: "The stem ends in -t, so add an e: du arbeitest, er arbeitet.",
   putzen: "ich putze, du putzt. After z the du-form only adds -t.",
   reisen: "ich reise, du reist. After s the du-form only adds -t.",
+  feiern: "Verbs ending in -ern add only -n for wir: ich feiere, du feierst, wir feiern.",
+  backen: "ich backe, du backst, er backt (older forms: du bäckst, er bäckt).",
   "sich vorstellen": "Separable and reflexive: ich stelle mich vor (vor goes to the end).",
   umziehen: "Separable: ich ziehe um. The prefix um goes to the end of the sentence.",
   ankommen: "Separable: Der Zug kommt um 8 Uhr an. The prefix an goes to the end.",

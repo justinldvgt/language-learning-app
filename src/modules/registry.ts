@@ -1,9 +1,11 @@
 import type { LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
+import { christmasModule } from "./christmas/index.ts";
 import { flashcardsModule } from "./flashcards/index.ts";
 import { articlesQuizModule } from "./articles-quiz/index.ts";
 import { multipleChoiceModule } from "./multiple-choice/index.ts";
 import { typeTheAnswerModule } from "./type-the-answer/index.ts";
+import { myExercisesModule } from "./my-exercises/index.ts";
 import { progressModule } from "./progress/index.ts";
 import { settingsModule } from "./settings/index.ts";
 
@@ -14,10 +16,12 @@ import { settingsModule } from "./settings/index.ts";
  * The order here is the order on the home screen.
  */
 export const modules: LearningModule[] = [
+  christmasModule, // seasonal: only shown around Christmas
   flashcardsModule,
   articlesQuizModule,
   multipleChoiceModule,
   typeTheAnswerModule,
+  myExercisesModule,
   progressModule,
   settingsModule,
   templateModule,

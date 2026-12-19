@@ -14,6 +14,25 @@ export default function HomePage() {
         description="Pick a learning mode to practise your German (A1–A2)."
       />
 
+      {/* Get started banner: between the intro line and the module cards. */}
+      <Link
+        to="/guide"
+        className="mb-4 flex items-center gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 transition hover:border-amber-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950"
+      >
+        <span className="text-3xl" aria-hidden="true">
+          🚀
+        </span>
+        <span className="flex-1">
+          <span className="block font-semibold">New here? Get started</span>
+          <span className="block text-sm text-stone-700 dark:text-stone-300">
+            A 2-minute guide to all features: modes, grammar notes, progress, backup and more.
+          </span>
+        </span>
+        <span aria-hidden="true" className="text-xl text-amber-600">
+          →
+        </span>
+      </Link>
+
       {enabledModules.length === 0 ? (
         <Card>
           <p className="text-stone-600 dark:text-stone-400">

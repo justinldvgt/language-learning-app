@@ -8,7 +8,7 @@ import { getGrammarNotes } from "../../core/grammar.ts";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
-import { pickDistractors } from "./distractors.ts";
+import { pickDistractors } from "../../core/distractors.ts";
 
 /** "de-en": see German, pick English. "en-de": see English, pick German. */
 export type Direction = "de-en" | "en-de";

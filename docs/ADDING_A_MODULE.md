@@ -81,6 +81,8 @@ Replace the example content in your page component with your learning mode. Use 
 | Quiz start screen / end-of-round screen | `QuizStart`, `RoundSummary` from `src/core/ui/` |
 | Pronunciation | `<SpeakButton text="der Apfel" />`, `<ExampleSentence example={word.example} />` from `src/core/ui/`, or `speak(text)` from `src/core/speech.ts` |
 | Short grammar explanation | `<GrammarNote notes={getGrammarNotes(word, { mistake })} />` (`src/core/grammar.ts`, `src/core/ui/GrammarNote.tsx`). Show it after answering, especially after a mistake. Don't jump to the next question automatically: always a "Next" button. |
+| A whole round mixing all exercise types | `<MixedSession words={words} pool={[...words, ...getAllWords()]} moduleId="my-module" onBack={…} />` from `src/core/exercises/MixedSession.tsx`. It counts answers, shows notes and the results. |
+| Shorter name in the navigation | `navTitle: "Short"` in the module's `index.ts` |
 | Check a typed German answer | `checkGermanAnswer(input, word)` from `src/core/answers.ts` |
 | Quiz rounds that repeat mistakes | `pickQuizWords()`, `recordQuizResult()` from `src/core/quizStats.ts` |
 | Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts`. Use `getWords` (not `getAllWords`) for practice words, so the learner's level setting applies. Anything saved via `storage.ts` is included in backups automatically. |

@@ -1,0 +1,476 @@
+{
+  "id": "christmas",
+  "title": "Christmas",
+  "icon": "🎄",
+  "description": "Weihnachten: the tree, presents, the Christmas market and New Year.",
+  "words": [
+    {
+      "id": "weihnachten",
+      "german": "Weihnachten",
+      "article": "das",
+      "plural": null,
+      "english": "Christmas",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Frohe Weihnachten!",
+        "english": "Merry Christmas!"
+      }
+    },
+    {
+      "id": "weihnachtsbaum",
+      "german": "Weihnachtsbaum",
+      "article": "der",
+      "plural": "Weihnachtsbäume",
+      "english": "Christmas tree",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Weihnachtsbaum steht im Wohnzimmer.",
+        "english": "The Christmas tree is in the living room."
+      }
+    },
+    {
+      "id": "tannenbaum",
+      "german": "Tannenbaum",
+      "article": "der",
+      "plural": "Tannenbäume",
+      "english": "fir tree",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "O Tannenbaum ist ein bekanntes Lied.",
+        "english": "O Tannenbaum is a well-known song."
+      }
+    },
+    {
+      "id": "geschenk",
+      "german": "Geschenk",
+      "article": "das",
+      "plural": "Geschenke",
+      "english": "present / gift",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Geschenk ist für dich.",
+        "english": "The present is for you."
+      }
+    },
+    {
+      "id": "kerze",
+      "german": "Kerze",
+      "article": "die",
+      "plural": "Kerzen",
+      "english": "candle",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kerze brennt.",
+        "english": "The candle is burning."
+      }
+    },
+    {
+      "id": "stern",
+      "german": "Stern",
+      "article": "der",
+      "plural": "Sterne",
+      "english": "star",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Oben auf dem Baum ist ein Stern.",
+        "english": "There is a star on top of the tree."
+      }
+    },
+    {
+      "id": "schnee",
+      "german": "Schnee",
+      "article": "der",
+      "plural": null,
+      "english": "snow",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Draußen liegt viel Schnee.",
+        "english": "There is a lot of snow outside."
+      }
+    },
+    {
+      "id": "schneemann",
+      "german": "Schneemann",
+      "article": "der",
+      "plural": "Schneemänner",
+      "english": "snowman",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder bauen einen Schneemann.",
+        "english": "The children are building a snowman."
+      }
+    },
+    {
+      "id": "weihnachtsmann",
+      "german": "Weihnachtsmann",
+      "article": "der",
+      "plural": "Weihnachtsmänner",
+      "english": "Santa Claus",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Weihnachtsmann bringt Geschenke.",
+        "english": "Santa Claus brings presents."
+      }
+    },
+    {
+      "id": "christkind",
+      "german": "Christkind",
+      "article": "das",
+      "plural": null,
+      "english": "Christ Child (brings presents in southern Germany)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "In Bayern bringt das Christkind die Geschenke.",
+        "english": "In Bavaria the Christ Child brings the presents."
+      }
+    },
+    {
+      "id": "engel",
+      "german": "Engel",
+      "article": "der",
+      "plural": "Engel",
+      "english": "angel",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Engel ist aus Holz.",
+        "english": "The angel is made of wood."
+      }
+    },
+    {
+      "id": "glocke",
+      "german": "Glocke",
+      "article": "die",
+      "plural": "Glocken",
+      "english": "bell",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Glocken läuten um Mitternacht.",
+        "english": "The bells ring at midnight."
+      }
+    },
+    {
+      "id": "weihnachtsmarkt",
+      "german": "Weihnachtsmarkt",
+      "article": "der",
+      "plural": "Weihnachtsmärkte",
+      "english": "Christmas market",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir gehen auf den Weihnachtsmarkt.",
+        "english": "We are going to the Christmas market."
+      }
+    },
+    {
+      "id": "gluehwein",
+      "german": "Glühwein",
+      "article": "der",
+      "plural": "Glühweine",
+      "english": "mulled wine",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Auf dem Weihnachtsmarkt trinken wir Glühwein.",
+        "english": "At the Christmas market we drink mulled wine."
+      }
+    },
+    {
+      "id": "plaetzchen",
+      "german": "Plätzchen",
+      "article": "das",
+      "plural": "Plätzchen",
+      "english": "Christmas cookie",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir backen Plätzchen.",
+        "english": "We are baking Christmas cookies."
+      }
+    },
+    {
+      "id": "lebkuchen",
+      "german": "Lebkuchen",
+      "article": "der",
+      "plural": "Lebkuchen",
+      "english": "gingerbread",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Lebkuchen kommt aus Nürnberg.",
+        "english": "Gingerbread comes from Nuremberg."
+      }
+    },
+    {
+      "id": "adventskalender",
+      "german": "Adventskalender",
+      "article": "der",
+      "plural": "Adventskalender",
+      "english": "Advent calendar",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Jeden Tag öffne ich ein Türchen im Adventskalender.",
+        "english": "Every day I open a door in the Advent calendar."
+      }
+    },
+    {
+      "id": "adventskranz",
+      "german": "Adventskranz",
+      "article": "der",
+      "plural": "Adventskränze",
+      "english": "Advent wreath",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Adventskranz hat vier Kerzen.",
+        "english": "The Advent wreath has four candles."
+      }
+    },
+    {
+      "id": "heiligabend",
+      "german": "Heiligabend",
+      "article": "der",
+      "plural": "Heiligabende",
+      "english": "Christmas Eve",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "An Heiligabend gibt es die Geschenke.",
+        "english": "On Christmas Eve there are the presents."
+      }
+    },
+    {
+      "id": "silvester",
+      "german": "Silvester",
+      "article": "das",
+      "plural": null,
+      "english": "New Year's Eve",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "An Silvester gibt es ein Feuerwerk.",
+        "english": "On New Year's Eve there are fireworks."
+      }
+    },
+    {
+      "id": "feuerwerk",
+      "german": "Feuerwerk",
+      "article": "das",
+      "plural": "Feuerwerke",
+      "english": "fireworks",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Feuerwerk ist sehr laut.",
+        "english": "The fireworks are very loud."
+      }
+    },
+    {
+      "id": "rentier",
+      "german": "Rentier",
+      "article": "das",
+      "plural": "Rentiere",
+      "english": "reindeer",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Rentier zieht den Schlitten.",
+        "english": "The reindeer pulls the sleigh."
+      }
+    },
+    {
+      "id": "schlitten",
+      "german": "Schlitten",
+      "article": "der",
+      "plural": "Schlitten",
+      "english": "sleigh / sled",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Kinder fahren Schlitten.",
+        "english": "The children go sledding."
+      }
+    },
+    {
+      "id": "krippe",
+      "german": "Krippe",
+      "article": "die",
+      "plural": "Krippen",
+      "english": "nativity scene / manger",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "In der Kirche steht eine Krippe.",
+        "english": "There is a nativity scene in the church."
+      }
+    },
+    {
+      "id": "weihnachtslied",
+      "german": "Weihnachtslied",
+      "article": "das",
+      "plural": "Weihnachtslieder",
+      "english": "Christmas carol",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir singen ein Weihnachtslied.",
+        "english": "We sing a Christmas carol."
+      }
+    },
+    {
+      "id": "familienfest",
+      "german": "Familienfest",
+      "article": "das",
+      "plural": "Familienfeste",
+      "english": "family celebration",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Weihnachten ist ein Familienfest.",
+        "english": "Christmas is a family celebration."
+      }
+    },
+    {
+      "id": "frohe-weihnachten",
+      "german": "Frohe Weihnachten",
+      "article": null,
+      "plural": null,
+      "english": "Merry Christmas",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Frohe Weihnachten und alles Gute!",
+        "english": "Merry Christmas and all the best!"
+      }
+    },
+    {
+      "id": "guten-rutsch",
+      "german": "Guten Rutsch",
+      "article": null,
+      "plural": null,
+      "english": "Happy New Year (said before New Year)",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Guten Rutsch ins neue Jahr!",
+        "english": "Happy New Year! (lit. a good slide into the new year)"
+      }
+    },
+    {
+      "id": "frohes-neues-jahr",
+      "german": "Frohes neues Jahr",
+      "article": null,
+      "plural": null,
+      "english": "Happy New Year (said after New Year)",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Frohes neues Jahr! Wie war Silvester?",
+        "english": "Happy New Year! How was New Year's Eve?"
+      }
+    },
+    {
+      "id": "schenken",
+      "german": "schenken",
+      "article": null,
+      "plural": null,
+      "english": "to give (as a present)",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich schenke dir ein Buch.",
+        "english": "I'm giving you a book."
+      }
+    },
+    {
+      "id": "feiern",
+      "german": "feiern",
+      "article": null,
+      "plural": null,
+      "english": "to celebrate",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir feiern Weihnachten zu Hause.",
+        "english": "We celebrate Christmas at home."
+      }
+    },
+    {
+      "id": "backen",
+      "german": "backen",
+      "article": null,
+      "plural": null,
+      "english": "to bake",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Oma backt einen Kuchen.",
+        "english": "Grandma is baking a cake."
+      }
+    },
+    {
+      "id": "schmuecken",
+      "german": "schmücken",
+      "article": null,
+      "plural": null,
+      "english": "to decorate",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir schmücken den Baum.",
+        "english": "We decorate the tree."
+      }
+    },
+    {
+      "id": "singen",
+      "german": "singen",
+      "article": null,
+      "plural": null,
+      "english": "to sing",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder singen zusammen.",
+        "english": "The children sing together."
+      }
+    },
+    {
+      "id": "verschneit",
+      "german": "verschneit",
+      "article": null,
+      "plural": null,
+      "english": "snowy / snow-covered",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Straßen sind verschneit.",
+        "english": "The streets are snow-covered."
+      }
+    },
+    {
+      "id": "festlich",
+      "german": "festlich",
+      "article": null,
+      "plural": null,
+      "english": "festive",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Tisch ist festlich gedeckt.",
+        "english": "The table is festively laid."
+      }
+    }
+  ]
+}

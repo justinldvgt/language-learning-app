@@ -14,17 +14,20 @@
 
 | Mode | What it does |
 |---|---|
+| 🚀 **Get started** | A short guide to every feature. The banner on the home page opens it. |
+| 🎄 **Christmas special** | Christmas words in a random mix of all exercise types. Shown from 25 November to 6 January. |
 | 🃏 **Flashcards** | Turn cards over and rate yourself. Spaced repetition brings words back right before you'd forget them. |
 | 🎯 **der, die, das** | Pick the right article for each noun. Mistakes come back until they stick. |
 | ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
+| ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
 | 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. |
 | ⚙️ **Settings** | Daily goal, levels (A1/A2), light/dark mode, backup and restore, start over. |
 
 Everywhere:
 - 🔊 **Pronunciation** with your device's German voice (tap twice to hear it slower).
 - 💡 **Short grammar notes** after you answer, with an explanation when you make a mistake.
-- **310 words** in 8 topics: greetings, family, food & drink, numbers, time, home, travel, work.
+- **346 words** in 9 topics: greetings, family, food & drink, numbers, time, home, travel, work, and Christmas.
 
 A word counts as **learned** when you answer it correctly on 2 different days, in any mode, without a mistake in between.
 
@@ -88,7 +91,7 @@ Every push to the `main` branch publishes the app automatically: GitHub Actions 
 
 ## Project status
 
-All 10 planned phases are done. Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
+All 10 planned phases are done, plus a Christmas special, My exercises and a Get started guide. Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
 
 ## License
 
@@ -165,3 +168,7 @@ New instructions and rules given during the project are added here.
 - "Words learned" must count answers from all modes, not only flashcards.
 - Navigation tabs in one row: on desktop the page may be wider; on mobile use a compact solution (menu).
 - The app is named **Canamany** (a fusion of Canada and Germany). The user will design a logo later; until then an emoji placeholder is used.
+- Logo inspiration from the user: a ring in German flag colours with a maple leaf in the middle, but not a copy of the example (copyright).
+- Christmas special: Christmas words, and a mix of all current modules in random order.
+- Users can create their own exercises.
+- A "Get started" guide that explains the features. Its banner sits on the home page below "Pick a learning mode…" and above the module cards.

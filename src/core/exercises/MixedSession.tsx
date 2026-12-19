@@ -1,0 +1,104 @@
+import { useState } from "react";
+import { recordAnswer } from "../activity.ts";
+import { withArticle, type Word } from "../content/index.ts";
+import { RoundSummary } from "../ui/RoundSummary.tsx";
+import { ArticleExercise, ChoiceExercise, FlipExercise, TypeExercise, type ExerciseProps } from "./ExerciseViews.tsx";
+import { EXERCISE_LABELS, planMixedRound, type Exercise, type ExerciseKind } from "./plan.ts";
+
+const VIEWS: Record<ExerciseKind, (props: ExerciseProps) => React.JSX.Element> = {
+  flip: FlipExercise,
+  article: ArticleExercise,
+  choice: ChoiceExercise,
+  type: TypeExercise,
+};
+
+type Result = { word: Word; correct: boolean; given: string };
+
+type MixedSessionProps = {
+  /** Words to practise; a round picks up to `count` of them. */
+  words: Word[];
+  /** Words for wrong multiple-choice options (usually `words` plus all content words). */
+  pool: Word[];
+  /** Used to log answers, e.g. "christmas". */
+  moduleId: string;
+  count?: number;
+  /** Back to the module's start screen. */
+  onBack: () => void;
+};
+
+/**
+ * A round that mixes all exercise types in random order, then shows the results.
+ * Every answer counts for progress (daily goal, streak, words learned, mistakes).
+ *
+ *   <MixedSession words={myWords} pool={[...myWords, ...getAllWords()]} moduleId="my-module" onBack={…} />
+ */
+export function MixedSession({ words, pool, moduleId, count = 10, onBack }: MixedSessionProps) {
+  const [round, setRound] = useState<Exercise[]>(() => planMixedRound(words, count));
+  const [index, setIndex] = useState(0);
+  const [results, setResults] = useState<Result[]>([]);
+  const [finished, setFinished] = useState(false);
+
+  if (round.length === 0) return null;
+
+  if (finished) {
+    const mistakes = results.filter((r) => !r.correct);
+    return (
+      <RoundSummary
+        score={results.length - mistakes.length}
+        total={results.length}
+        mistakes={mistakes.map((r) => ({ key: r.word.key, answer: withArticle(r.word), given: r.given }))}
+        onPlayAgain={() => {
+          setRound(planMixedRound(words, count));
+          setIndex(0);
+          setResults([]);
+          setFinished(false);
+        }}
+        onBack={onBack}
+        backLabel="Back"
+      />
+    );
+  }
+
+  const exercise = round[index];
+  const View = VIEWS[exercise.kind];
+  const isLast = index + 1 >= round.length;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between text-sm text-stone-500">
+        <span className="tabular-nums">
+          {index + 1} / {round.length}
+        </span>
+        <span>{EXERCISE_LABELS[exercise.kind]}</span>
+      </div>
+      <div
+        className="h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800"
+        role="progressbar"
+        aria-label="Exercises done"
+        aria-valuemin={0}
+        aria-valuemax={round.length}
+        aria-valuenow={index}
+      >
+        <div className="h-full bg-amber-500 transition-all" style={{ width: `${(index / round.length) * 100}%` }} />
+      </div>
+
+      {/* key: a fresh exercise screen for every question */}
+      <View
+        key={index}
+        word={exercise.word}
+        pool={pool}
+        direction={exercise.direction}
+        isLast={isLast}
+        onAnswer={(correct, given) => {
+          setResults((list) => [...list, { word: exercise.word, correct, given }]);
+          recordAnswer({ moduleId, correct, wordKey: exercise.word.key });
+        }}
+        onNext={() => (isLast ? setFinished(true) : setIndex(index + 1))}
+      />
+
+      <button type="button" onClick={onBack} className="text-sm text-stone-500 underline-offset-2 hover:underline">
+        End round
+      </button>
+    </div>
+  );
+}

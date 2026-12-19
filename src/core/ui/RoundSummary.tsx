@@ -9,10 +9,12 @@ type RoundSummaryProps = {
   mistakes: { key: string; answer: ReactNode; given: ReactNode }[];
   onPlayAgain: () => void;
   onBack: () => void;
+  /** Text of the back button; default "Change topic". */
+  backLabel?: string;
 };
 
 /** Shared end-of-round screen for quiz modules: score + missed words. */
-export function RoundSummary({ score, total, mistakes, onPlayAgain, onBack }: RoundSummaryProps) {
+export function RoundSummary({ score, total, mistakes, onPlayAgain, onBack, backLabel = "Change topic" }: RoundSummaryProps) {
   const perfect = mistakes.length === 0;
 
   return (
@@ -47,7 +49,7 @@ export function RoundSummary({ score, total, mistakes, onPlayAgain, onBack }: Ro
 
       <div className="grid grid-cols-2 gap-3">
         <Button variant="secondary" onClick={onBack}>
-          Change topic
+          {backLabel}
         </Button>
         <Button onClick={onPlayAgain}>Play again</Button>
       </div>
