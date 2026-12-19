@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 import { getActivity, getMistakes } from "../../core/activity.ts";
-import { getTopics, getWord, withArticle } from "../../core/content/index.ts";
+import { getAllWords, getTopics, getWord, withArticle } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
+import { ALL_LEVELS } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
@@ -37,6 +38,12 @@ export default function ProgressPage() {
   });
   const learnedTotal = topics.reduce((sum, t) => sum + t.learned, 0);
   const wordTotal = topics.reduce((sum, t) => sum + t.words.length, 0);
+  // The same, split by level (A1, A2).
+  const allWords = getAllWords();
+  const byLevel = ALL_LEVELS.map((level) => {
+    const words = allWords.filter((w) => w.level === level);
+    return { level, total: words.length, learned: words.filter((w) => isLearned(cards[w.key])).length };
+  });
 
   // Most common mistakes (words that no longer exist in the content are skipped).
   const mistakes = Object.entries(getMistakes())
@@ -139,16 +146,18 @@ export default function ProgressPage() {
 
       {/* Words learned per topic */}
       <Card>
-        <div className="flex items-baseline justify-between">
-          <h2 className="font-semibold">Words learned</h2>
-          <span className="text-sm text-stone-500 tabular-nums">
-            {learnedTotal} / {wordTotal}
-          </span>
+        <h2 className="font-semibold">Words learned</h2>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <Stat value={`${learnedTotal} / ${wordTotal}`} label="total" />
+          {byLevel.map(({ level, learned, total }) => (
+            <Stat key={level} value={`${learned} / ${total}`} label={level} />
+          ))}
         </div>
-        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+        <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
           A word counts as learned once you knew it in flashcards on a few separate days.
         </p>
-        <ul className="mt-4 space-y-3">
+        <h3 className="mt-4 text-sm font-medium text-stone-500">By topic</h3>
+        <ul className="mt-2 space-y-3">
           {topics.map((topic) => (
             <li key={topic.id}>
               <div className="flex justify-between text-sm">

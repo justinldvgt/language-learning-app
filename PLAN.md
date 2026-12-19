@@ -7,8 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 8 – Settings (done)
-- **Next step:** Phase 9 – Deploy to GitHub Pages, after the user says "continue".
+- **Phase:** 9 – Deploy (done)
+- **Live app:** https://justinldvgt.github.io/language-learning-app/
+- **Next step:** Phase 10 – Docs, after the user says "continue".
 
 ## Environment notes
 
@@ -98,9 +99,11 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: settings keys are `lla:settings:daily-goal`, `lla:settings:levels`, `lla:settings:theme`. Backup format: `{ app: "language-learning-app", version: 1, exportedAt, data: { key: value } }`. The progress dashboard still shows all levels (words learned per topic counts every word). Multiple choice wrong options come from all words, whatever the level.
 
 ### Phase 9 – Deploy
-- [ ] GitHub Actions workflow deploying to GitHub Pages on every push
-- [ ] Enable Pages with source "GitHub Actions"
-- [ ] Share the public URL
+- [x] GitHub Actions workflow deploying to GitHub Pages on every push (`.github/workflows/deploy.yml`: npm ci → check-content → test → build → deploy; can also be started by hand in the Actions tab)
+- [x] Enable Pages with source "GitHub Actions" (done with `gh api -X POST repos/justinldvgt/language-learning-app/pages -f build_type=workflow`)
+- [x] Share the public URL: https://justinldvgt.github.io/language-learning-app/
+- [x] Extra (user request): Progress dashboard shows words learned in total and split into A1 / A2
+- Notes: if tests or the content check fail, nothing is deployed and the live site keeps the last good version. `base: "./"` in vite.config.ts and the HashRouter make the app work under the /language-learning-app/ sub-path. The template module is hidden in the live build (enabled only in dev).
 
 ### Phase 10 – Docs
 - [ ] README: what the app does, how to run it, how to add content and modules

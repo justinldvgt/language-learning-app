@@ -1,0 +1,49 @@
+# Publishes the app to GitHub Pages on every push to main.
+# Steps: install → check content → run tests → build → upload → deploy.
+# If any step fails, the live site keeps the previous version.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Allows starting a deploy by hand from the "Actions" tab.
+  workflow_dispatch:
+
+# Permissions needed to publish to Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push cancels an older, still running one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run check-content
+      - run: npm test
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
