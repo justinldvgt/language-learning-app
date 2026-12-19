@@ -7,7 +7,9 @@ A free, simple web app for learning German, made for English speakers at levels 
 - **Built with** Vite, React, TypeScript, Tailwind CSS and React Router.
 - **Hosted for free** on GitHub Pages.
 
-> Status: in development (Phase 8 of 10 done). See [PLAN.md](PLAN.md) for progress.
+**Live app:** https://justinldvgt.github.io/language-learning-app/
+
+> Status: in development (Phase 9 of 10 done). See [PLAN.md](PLAN.md) for progress.
 
 ## License
 
@@ -77,3 +79,5 @@ New instructions and rules given during the project are added here.
   - Generate flashcards from corrections that users can review in a separate section.
 
   How they were handled: the dashboard and progress-over-time ideas became part of Phase 7. The other two are in the "Ideas backlog" in PLAN.md.
+- The progress dashboard shows the total of words learned, split into A1 and A2 words (added in Phase 9).
+- Multiple choice may use words from any level as wrong options; only the questions follow the level setting (confirmed by the user).
