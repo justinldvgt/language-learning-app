@@ -1,0 +1,541 @@
+{
+  "id": "food",
+  "title": "Food & drink",
+  "icon": "🍎",
+  "description": "Food, drinks, meals and eating out.",
+  "words": [
+    {
+      "id": "essen",
+      "german": "Essen",
+      "article": "das",
+      "plural": "Essen",
+      "english": "food / meal",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Essen ist fertig.",
+        "english": "The food is ready."
+      }
+    },
+    {
+      "id": "brot",
+      "german": "Brot",
+      "article": "das",
+      "plural": "Brote",
+      "english": "bread / loaf",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich kaufe ein Brot.",
+        "english": "I'm buying a loaf of bread."
+      }
+    },
+    {
+      "id": "broetchen",
+      "german": "Brötchen",
+      "article": "das",
+      "plural": "Brötchen",
+      "english": "bread roll",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Zum Frühstück esse ich ein Brötchen.",
+        "english": "For breakfast I eat a bread roll."
+      }
+    },
+    {
+      "id": "apfel",
+      "german": "Apfel",
+      "article": "der",
+      "plural": "Äpfel",
+      "english": "apple",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Apfel ist rot.",
+        "english": "The apple is red."
+      }
+    },
+    {
+      "id": "banane",
+      "german": "Banane",
+      "article": "die",
+      "plural": "Bananen",
+      "english": "banana",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich esse jeden Tag eine Banane.",
+        "english": "I eat a banana every day."
+      }
+    },
+    {
+      "id": "kartoffel",
+      "german": "Kartoffel",
+      "article": "die",
+      "plural": "Kartoffeln",
+      "english": "potato",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kartoffeln sind heiß.",
+        "english": "The potatoes are hot."
+      }
+    },
+    {
+      "id": "tomate",
+      "german": "Tomate",
+      "article": "die",
+      "plural": "Tomaten",
+      "english": "tomato",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche drei Tomaten.",
+        "english": "I need three tomatoes."
+      }
+    },
+    {
+      "id": "gemuese",
+      "german": "Gemüse",
+      "article": "das",
+      "plural": null,
+      "english": "vegetables",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Gemüse ist gesund.",
+        "english": "Vegetables are healthy."
+      }
+    },
+    {
+      "id": "obst",
+      "german": "Obst",
+      "article": "das",
+      "plural": null,
+      "english": "fruit",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir kaufen Obst auf dem Markt.",
+        "english": "We buy fruit at the market."
+      }
+    },
+    {
+      "id": "fleisch",
+      "german": "Fleisch",
+      "article": "das",
+      "plural": null,
+      "english": "meat",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich esse kein Fleisch.",
+        "english": "I don't eat meat."
+      }
+    },
+    {
+      "id": "fisch",
+      "german": "Fisch",
+      "article": "der",
+      "plural": "Fische",
+      "english": "fish",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Heute gibt es Fisch.",
+        "english": "Today there is fish."
+      }
+    },
+    {
+      "id": "haehnchen",
+      "german": "Hähnchen",
+      "article": "das",
+      "plural": "Hähnchen",
+      "english": "chicken (food)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Hähnchen schmeckt gut.",
+        "english": "The chicken tastes good."
+      }
+    },
+    {
+      "id": "kaese",
+      "german": "Käse",
+      "article": "der",
+      "plural": "Käse",
+      "english": "cheese",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich mag Käse.",
+        "english": "I like cheese."
+      }
+    },
+    {
+      "id": "wurst",
+      "german": "Wurst",
+      "article": "die",
+      "plural": "Würste",
+      "english": "sausage",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Wurst ist sehr scharf.",
+        "english": "The sausage is very spicy."
+      }
+    },
+    {
+      "id": "ei",
+      "german": "Ei",
+      "article": "das",
+      "plural": "Eier",
+      "english": "egg",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich esse zwei Eier zum Frühstück.",
+        "english": "I eat two eggs for breakfast."
+      }
+    },
+    {
+      "id": "milch",
+      "german": "Milch",
+      "article": "die",
+      "plural": null,
+      "english": "milk",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Milch ist im Kühlschrank.",
+        "english": "The milk is in the fridge."
+      }
+    },
+    {
+      "id": "butter",
+      "german": "Butter",
+      "article": "die",
+      "plural": null,
+      "english": "butter",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ohne Butter, bitte.",
+        "english": "Without butter, please."
+      }
+    },
+    {
+      "id": "reis",
+      "german": "Reis",
+      "article": "der",
+      "plural": null,
+      "english": "rice",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir essen Reis mit Gemüse.",
+        "english": "We're eating rice with vegetables."
+      }
+    },
+    {
+      "id": "nudel",
+      "german": "Nudel",
+      "article": "die",
+      "plural": "Nudeln",
+      "english": "noodle / pasta",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder essen gern Nudeln.",
+        "english": "The children like eating pasta."
+      }
+    },
+    {
+      "id": "suppe",
+      "german": "Suppe",
+      "article": "die",
+      "plural": "Suppen",
+      "english": "soup",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Suppe ist zu heiß.",
+        "english": "The soup is too hot."
+      }
+    },
+    {
+      "id": "salat",
+      "german": "Salat",
+      "article": "der",
+      "plural": "Salate",
+      "english": "salad / lettuce",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich nehme einen Salat.",
+        "english": "I'll have a salad."
+      }
+    },
+    {
+      "id": "kuchen",
+      "german": "Kuchen",
+      "article": "der",
+      "plural": "Kuchen",
+      "english": "cake",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Möchtest du ein Stück Kuchen?",
+        "english": "Would you like a piece of cake?"
+      }
+    },
+    {
+      "id": "zucker",
+      "german": "Zucker",
+      "article": "der",
+      "plural": null,
+      "english": "sugar",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Kaffee mit Zucker, bitte.",
+        "english": "Coffee with sugar, please."
+      }
+    },
+    {
+      "id": "salz",
+      "german": "Salz",
+      "article": "das",
+      "plural": null,
+      "english": "salt",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Suppe braucht mehr Salz.",
+        "english": "The soup needs more salt."
+      }
+    },
+    {
+      "id": "wasser",
+      "german": "Wasser",
+      "article": "das",
+      "plural": null,
+      "english": "water",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ein Glas Wasser, bitte.",
+        "english": "A glass of water, please."
+      }
+    },
+    {
+      "id": "kaffee",
+      "german": "Kaffee",
+      "article": "der",
+      "plural": "Kaffees",
+      "english": "coffee",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke morgens Kaffee.",
+        "english": "I drink coffee in the morning."
+      }
+    },
+    {
+      "id": "tee",
+      "german": "Tee",
+      "article": "der",
+      "plural": "Tees",
+      "english": "tea",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Möchten Sie Tee oder Kaffee?",
+        "english": "Would you like tea or coffee?"
+      }
+    },
+    {
+      "id": "saft",
+      "german": "Saft",
+      "article": "der",
+      "plural": "Säfte",
+      "english": "juice",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke einen Saft.",
+        "english": "I'm drinking a juice."
+      }
+    },
+    {
+      "id": "bier",
+      "german": "Bier",
+      "article": "das",
+      "plural": "Biere",
+      "english": "beer",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Zwei Bier, bitte!",
+        "english": "Two beers, please!"
+      }
+    },
+    {
+      "id": "wein",
+      "german": "Wein",
+      "article": "der",
+      "plural": "Weine",
+      "english": "wine",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Wein kommt aus Italien.",
+        "english": "The wine comes from Italy."
+      }
+    },
+    {
+      "id": "fruehstueck",
+      "german": "Frühstück",
+      "article": "das",
+      "plural": "Frühstücke",
+      "english": "breakfast",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Frühstück ist um acht Uhr.",
+        "english": "Breakfast is at eight o'clock."
+      }
+    },
+    {
+      "id": "mittagessen",
+      "german": "Mittagessen",
+      "article": "das",
+      "plural": "Mittagessen",
+      "english": "lunch",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Was gibt es zum Mittagessen?",
+        "english": "What's for lunch?"
+      }
+    },
+    {
+      "id": "abendessen",
+      "german": "Abendessen",
+      "article": "das",
+      "plural": "Abendessen",
+      "english": "dinner / supper",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir kochen das Abendessen zusammen.",
+        "english": "We cook dinner together."
+      }
+    },
+    {
+      "id": "restaurant",
+      "german": "Restaurant",
+      "article": "das",
+      "plural": "Restaurants",
+      "english": "restaurant",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Restaurant ist heute geschlossen.",
+        "english": "The restaurant is closed today."
+      }
+    },
+    {
+      "id": "rechnung",
+      "german": "Rechnung",
+      "article": "die",
+      "plural": "Rechnungen",
+      "english": "bill / invoice",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Rechnung, bitte!",
+        "english": "The bill, please!"
+      }
+    },
+    {
+      "id": "essen-verb",
+      "german": "essen",
+      "article": null,
+      "plural": null,
+      "english": "to eat",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir essen um sieben Uhr.",
+        "english": "We eat at seven o'clock."
+      }
+    },
+    {
+      "id": "trinken",
+      "german": "trinken",
+      "article": null,
+      "plural": null,
+      "english": "to drink",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Was möchtest du trinken?",
+        "english": "What would you like to drink?"
+      }
+    },
+    {
+      "id": "kochen",
+      "german": "kochen",
+      "article": null,
+      "plural": null,
+      "english": "to cook",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Mein Bruder kocht sehr gut.",
+        "english": "My brother cooks very well."
+      }
+    },
+    {
+      "id": "lecker",
+      "german": "lecker",
+      "article": null,
+      "plural": null,
+      "english": "delicious / tasty",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Pizza ist lecker!",
+        "english": "The pizza is delicious!"
+      }
+    },
+    {
+      "id": "hunger-haben",
+      "german": "Hunger haben",
+      "article": null,
+      "plural": null,
+      "english": "to be hungry",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe Hunger.",
+        "english": "I'm hungry."
+      }
+    },
+    {
+      "id": "durst-haben",
+      "german": "Durst haben",
+      "article": null,
+      "plural": null,
+      "english": "to be thirsty",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Hast du Durst?",
+        "english": "Are you thirsty?"
+      }
+    }
+  ]
+}

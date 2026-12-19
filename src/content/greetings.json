@@ -1,0 +1,489 @@
+{
+  "id": "greetings",
+  "title": "Greetings",
+  "icon": "👋",
+  "description": "Saying hello, goodbye and introducing yourself.",
+  "words": [
+    {
+      "id": "hallo",
+      "german": "Hallo",
+      "article": null,
+      "plural": null,
+      "english": "hello",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Hallo, wie geht's?",
+        "english": "Hello, how are you?"
+      }
+    },
+    {
+      "id": "guten-morgen",
+      "german": "Guten Morgen",
+      "article": null,
+      "plural": null,
+      "english": "good morning",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Guten Morgen, Frau Weber!",
+        "english": "Good morning, Mrs Weber!"
+      }
+    },
+    {
+      "id": "guten-tag",
+      "german": "Guten Tag",
+      "article": null,
+      "plural": null,
+      "english": "hello / good day (formal)",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Guten Tag, ich heiße Paul.",
+        "english": "Hello, my name is Paul."
+      }
+    },
+    {
+      "id": "guten-abend",
+      "german": "Guten Abend",
+      "article": null,
+      "plural": null,
+      "english": "good evening",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Guten Abend und willkommen!",
+        "english": "Good evening and welcome!"
+      }
+    },
+    {
+      "id": "gute-nacht",
+      "german": "Gute Nacht",
+      "article": null,
+      "plural": null,
+      "english": "good night",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Gute Nacht, schlaf gut!",
+        "english": "Good night, sleep well!"
+      }
+    },
+    {
+      "id": "tschuess",
+      "german": "Tschüss",
+      "article": null,
+      "plural": null,
+      "english": "bye",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Tschüss, bis morgen!",
+        "english": "Bye, see you tomorrow!"
+      }
+    },
+    {
+      "id": "auf-wiedersehen",
+      "german": "Auf Wiedersehen",
+      "article": null,
+      "plural": null,
+      "english": "goodbye (formal)",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Auf Wiedersehen, Herr Müller!",
+        "english": "Goodbye, Mr Müller!"
+      }
+    },
+    {
+      "id": "bis-bald",
+      "german": "Bis bald",
+      "article": null,
+      "plural": null,
+      "english": "see you soon",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Bis bald, Anna!",
+        "english": "See you soon, Anna!"
+      }
+    },
+    {
+      "id": "bis-spaeter",
+      "german": "Bis später",
+      "article": null,
+      "plural": null,
+      "english": "see you later",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich muss los. Bis später!",
+        "english": "I have to go. See you later!"
+      }
+    },
+    {
+      "id": "danke",
+      "german": "Danke",
+      "article": null,
+      "plural": null,
+      "english": "thank you / thanks",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Danke für das Essen!",
+        "english": "Thank you for the food!"
+      }
+    },
+    {
+      "id": "danke-schoen",
+      "german": "Danke schön",
+      "article": null,
+      "plural": null,
+      "english": "thank you very much",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Danke schön, das ist sehr nett.",
+        "english": "Thank you very much, that is very kind."
+      }
+    },
+    {
+      "id": "bitte",
+      "german": "Bitte",
+      "article": null,
+      "plural": null,
+      "english": "please / you're welcome",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Einen Kaffee, bitte.",
+        "english": "A coffee, please."
+      }
+    },
+    {
+      "id": "entschuldigung",
+      "german": "Entschuldigung",
+      "article": null,
+      "plural": null,
+      "english": "excuse me / sorry",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Entschuldigung, wo ist der Bahnhof?",
+        "english": "Excuse me, where is the train station?"
+      }
+    },
+    {
+      "id": "es-tut-mir-leid",
+      "german": "Es tut mir leid",
+      "article": null,
+      "plural": null,
+      "english": "I'm sorry",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Es tut mir leid, ich bin zu spät.",
+        "english": "I'm sorry, I'm late."
+      }
+    },
+    {
+      "id": "wie-geht-s",
+      "german": "Wie geht's?",
+      "article": null,
+      "plural": null,
+      "english": "how are you? (informal)",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Hallo Tom, wie geht's?",
+        "english": "Hi Tom, how are you?"
+      }
+    },
+    {
+      "id": "wie-geht-es-ihnen",
+      "german": "Wie geht es Ihnen?",
+      "article": null,
+      "plural": null,
+      "english": "how are you? (formal)",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Guten Tag, Frau Klein. Wie geht es Ihnen?",
+        "english": "Good afternoon, Mrs Klein. How are you?"
+      }
+    },
+    {
+      "id": "gut",
+      "german": "gut",
+      "article": null,
+      "plural": null,
+      "english": "good / well",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Mir geht es gut, danke.",
+        "english": "I'm fine, thanks."
+      }
+    },
+    {
+      "id": "ja",
+      "german": "ja",
+      "article": null,
+      "plural": null,
+      "english": "yes",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ja, ich komme mit.",
+        "english": "Yes, I'm coming along."
+      }
+    },
+    {
+      "id": "nein",
+      "german": "nein",
+      "article": null,
+      "plural": null,
+      "english": "no",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Nein, danke.",
+        "english": "No, thank you."
+      }
+    },
+    {
+      "id": "willkommen",
+      "german": "Willkommen",
+      "article": null,
+      "plural": null,
+      "english": "welcome",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Willkommen in Berlin!",
+        "english": "Welcome to Berlin!"
+      }
+    },
+    {
+      "id": "ich-heisse",
+      "german": "Ich heiße …",
+      "article": null,
+      "plural": null,
+      "english": "my name is …",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich heiße Lisa. Und du?",
+        "english": "My name is Lisa. And you?"
+      }
+    },
+    {
+      "id": "freut-mich",
+      "german": "Freut mich",
+      "article": null,
+      "plural": null,
+      "english": "nice to meet you",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin Jan. – Freut mich!",
+        "english": "I'm Jan. – Nice to meet you!"
+      }
+    },
+    {
+      "id": "name",
+      "german": "Name",
+      "article": "der",
+      "plural": "Namen",
+      "english": "name",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wie ist Ihr Name?",
+        "english": "What is your name?"
+      }
+    },
+    {
+      "id": "herr",
+      "german": "Herr",
+      "article": "der",
+      "plural": "Herren",
+      "english": "Mr / gentleman",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das ist Herr Schmidt.",
+        "english": "This is Mr Schmidt."
+      }
+    },
+    {
+      "id": "gruss",
+      "german": "Gruß",
+      "article": "der",
+      "plural": "Grüße",
+      "english": "greeting",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Viele Grüße an deine Mutter!",
+        "english": "Best wishes to your mother!"
+      }
+    },
+    {
+      "id": "freund",
+      "german": "Freund",
+      "article": "der",
+      "plural": "Freunde",
+      "english": "friend (male) / boyfriend",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das ist mein Freund Max.",
+        "english": "This is my friend Max."
+      }
+    },
+    {
+      "id": "freundin",
+      "german": "Freundin",
+      "article": "die",
+      "plural": "Freundinnen",
+      "english": "friend (female) / girlfriend",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Freundin wohnt in Hamburg.",
+        "english": "My friend lives in Hamburg."
+      }
+    },
+    {
+      "id": "nachbar",
+      "german": "Nachbar",
+      "article": "der",
+      "plural": "Nachbarn",
+      "english": "neighbour",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Unser Nachbar ist sehr freundlich.",
+        "english": "Our neighbour is very friendly."
+      }
+    },
+    {
+      "id": "sprache",
+      "german": "Sprache",
+      "article": "die",
+      "plural": "Sprachen",
+      "english": "language",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Deutsch ist eine schöne Sprache.",
+        "english": "German is a beautiful language."
+      }
+    },
+    {
+      "id": "land",
+      "german": "Land",
+      "article": "das",
+      "plural": "Länder",
+      "english": "country",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Aus welchem Land kommst du?",
+        "english": "Which country are you from?"
+      }
+    },
+    {
+      "id": "kommen-aus",
+      "german": "kommen aus",
+      "article": null,
+      "plural": null,
+      "english": "to come from",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich komme aus England.",
+        "english": "I come from England."
+      }
+    },
+    {
+      "id": "wohnen",
+      "german": "wohnen",
+      "article": null,
+      "plural": null,
+      "english": "to live (reside)",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich wohne in München.",
+        "english": "I live in Munich."
+      }
+    },
+    {
+      "id": "sprechen",
+      "german": "sprechen",
+      "article": null,
+      "plural": null,
+      "english": "to speak",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Sprechen Sie Englisch?",
+        "english": "Do you speak English?"
+      }
+    },
+    {
+      "id": "verstehen",
+      "german": "verstehen",
+      "article": null,
+      "plural": null,
+      "english": "to understand",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich verstehe das nicht.",
+        "english": "I don't understand that."
+      }
+    },
+    {
+      "id": "noch-einmal-bitte",
+      "german": "Noch einmal, bitte",
+      "article": null,
+      "plural": null,
+      "english": "once more, please",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Noch einmal, bitte. Langsam!",
+        "english": "Once more, please. Slowly!"
+      }
+    },
+    {
+      "id": "herzlichen-glueckwunsch",
+      "german": "Herzlichen Glückwunsch",
+      "article": null,
+      "plural": null,
+      "english": "congratulations",
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Herzlichen Glückwunsch zum Geburtstag!",
+        "english": "Happy birthday!"
+      }
+    },
+    {
+      "id": "sich-vorstellen",
+      "german": "sich vorstellen",
+      "article": null,
+      "plural": null,
+      "english": "to introduce oneself",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Darf ich mich vorstellen? Ich bin Eva.",
+        "english": "May I introduce myself? I'm Eva."
+      }
+    }
+  ]
+}

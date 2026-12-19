@@ -1,0 +1,502 @@
+{
+  "id": "travel",
+  "title": "Travel",
+  "icon": "✈️",
+  "description": "Transport, directions and holidays.",
+  "words": [
+    {
+      "id": "bahnhof",
+      "german": "Bahnhof",
+      "article": "der",
+      "plural": "Bahnhöfe",
+      "english": "train station",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Bahnhof ist nicht weit.",
+        "english": "The station isn't far."
+      }
+    },
+    {
+      "id": "zug",
+      "german": "Zug",
+      "article": "der",
+      "plural": "Züge",
+      "english": "train",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Zug hat Verspätung.",
+        "english": "The train is delayed."
+      }
+    },
+    {
+      "id": "bus",
+      "german": "Bus",
+      "article": "der",
+      "plural": "Busse",
+      "english": "bus",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich fahre mit dem Bus.",
+        "english": "I'm going by bus."
+      }
+    },
+    {
+      "id": "auto",
+      "german": "Auto",
+      "article": "das",
+      "plural": "Autos",
+      "english": "car",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir fahren mit dem Auto nach Italien.",
+        "english": "We're driving to Italy."
+      }
+    },
+    {
+      "id": "fahrrad",
+      "german": "Fahrrad",
+      "article": "das",
+      "plural": "Fahrräder",
+      "english": "bicycle / bike",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich fahre mit dem Fahrrad zur Arbeit.",
+        "english": "I cycle to work."
+      }
+    },
+    {
+      "id": "flugzeug",
+      "german": "Flugzeug",
+      "article": "das",
+      "plural": "Flugzeuge",
+      "english": "plane / aeroplane",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Flugzeug landet um zehn Uhr.",
+        "english": "The plane lands at ten o'clock."
+      }
+    },
+    {
+      "id": "flughafen",
+      "german": "Flughafen",
+      "article": "der",
+      "plural": "Flughäfen",
+      "english": "airport",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wie komme ich zum Flughafen?",
+        "english": "How do I get to the airport?"
+      }
+    },
+    {
+      "id": "fahrkarte",
+      "german": "Fahrkarte",
+      "article": "die",
+      "plural": "Fahrkarten",
+      "english": "ticket (train, bus)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche eine Fahrkarte nach Hamburg.",
+        "english": "I need a ticket to Hamburg."
+      }
+    },
+    {
+      "id": "fahrplan",
+      "german": "Fahrplan",
+      "article": "der",
+      "plural": "Fahrpläne",
+      "english": "timetable",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Fahrplan hängt am Bahnhof.",
+        "english": "The timetable is posted at the station."
+      }
+    },
+    {
+      "id": "gleis",
+      "german": "Gleis",
+      "article": "das",
+      "plural": "Gleise",
+      "english": "platform / track",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Zug fährt von Gleis drei.",
+        "english": "The train leaves from platform three."
+      }
+    },
+    {
+      "id": "koffer",
+      "german": "Koffer",
+      "article": "der",
+      "plural": "Koffer",
+      "english": "suitcase",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Koffer ist sehr schwer.",
+        "english": "My suitcase is very heavy."
+      }
+    },
+    {
+      "id": "tasche",
+      "german": "Tasche",
+      "article": "die",
+      "plural": "Taschen",
+      "english": "bag / pocket",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ist das deine Tasche?",
+        "english": "Is that your bag?"
+      }
+    },
+    {
+      "id": "pass",
+      "german": "Pass",
+      "article": "der",
+      "plural": "Pässe",
+      "english": "passport",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Hier ist mein Pass.",
+        "english": "Here is my passport."
+      }
+    },
+    {
+      "id": "hotel",
+      "german": "Hotel",
+      "article": "das",
+      "plural": "Hotels",
+      "english": "hotel",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Hotel liegt im Zentrum.",
+        "english": "The hotel is in the centre."
+      }
+    },
+    {
+      "id": "reise",
+      "german": "Reise",
+      "article": "die",
+      "plural": "Reisen",
+      "english": "trip / journey",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Gute Reise!",
+        "english": "Have a good trip!"
+      }
+    },
+    {
+      "id": "urlaub",
+      "german": "Urlaub",
+      "article": "der",
+      "plural": "Urlaube",
+      "english": "holiday / vacation",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir machen Urlaub in Spanien.",
+        "english": "We're on holiday in Spain."
+      }
+    },
+    {
+      "id": "stadt",
+      "german": "Stadt",
+      "article": "die",
+      "plural": "Städte",
+      "english": "city / town",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Berlin ist eine große Stadt.",
+        "english": "Berlin is a big city."
+      }
+    },
+    {
+      "id": "strasse",
+      "german": "Straße",
+      "article": "die",
+      "plural": "Straßen",
+      "english": "street / road",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich wohne in der Goethestraße.",
+        "english": "I live on Goethe Street."
+      }
+    },
+    {
+      "id": "platz",
+      "german": "Platz",
+      "article": "der",
+      "plural": "Plätze",
+      "english": "square / seat / space",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ist dieser Platz frei?",
+        "english": "Is this seat free?"
+      }
+    },
+    {
+      "id": "karte",
+      "german": "Karte",
+      "article": "die",
+      "plural": "Karten",
+      "english": "map / card / ticket",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Hast du eine Karte von der Stadt?",
+        "english": "Do you have a map of the city?"
+      }
+    },
+    {
+      "id": "meer",
+      "german": "Meer",
+      "article": "das",
+      "plural": "Meere",
+      "english": "sea",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Hotel ist direkt am Meer.",
+        "english": "The hotel is right by the sea."
+      }
+    },
+    {
+      "id": "berg",
+      "german": "Berg",
+      "article": "der",
+      "plural": "Berge",
+      "english": "mountain",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir wandern in den Bergen.",
+        "english": "We go hiking in the mountains."
+      }
+    },
+    {
+      "id": "strand",
+      "german": "Strand",
+      "article": "der",
+      "plural": "Strände",
+      "english": "beach",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir liegen den ganzen Tag am Strand.",
+        "english": "We lie on the beach all day."
+      }
+    },
+    {
+      "id": "museum",
+      "german": "Museum",
+      "article": "das",
+      "plural": "Museen",
+      "english": "museum",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Museum ist montags geschlossen.",
+        "english": "The museum is closed on Mondays."
+      }
+    },
+    {
+      "id": "haltestelle",
+      "german": "Haltestelle",
+      "article": "die",
+      "plural": "Haltestellen",
+      "english": "stop (bus, tram)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Haltestelle ist gleich um die Ecke.",
+        "english": "The stop is just around the corner."
+      }
+    },
+    {
+      "id": "ausgang",
+      "german": "Ausgang",
+      "article": "der",
+      "plural": "Ausgänge",
+      "english": "exit",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wo ist der Ausgang?",
+        "english": "Where is the exit?"
+      }
+    },
+    {
+      "id": "eingang",
+      "german": "Eingang",
+      "article": "der",
+      "plural": "Eingänge",
+      "english": "entrance",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Eingang ist auf der rechten Seite.",
+        "english": "The entrance is on the right-hand side."
+      }
+    },
+    {
+      "id": "links",
+      "german": "links",
+      "article": null,
+      "plural": null,
+      "english": "left / on the left",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Gehen Sie hier links.",
+        "english": "Turn left here."
+      }
+    },
+    {
+      "id": "rechts",
+      "german": "rechts",
+      "article": null,
+      "plural": null,
+      "english": "right / on the right",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Die Bank ist rechts.",
+        "english": "The bank is on the right."
+      }
+    },
+    {
+      "id": "geradeaus",
+      "german": "geradeaus",
+      "article": null,
+      "plural": null,
+      "english": "straight ahead / straight on",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Gehen Sie immer geradeaus.",
+        "english": "Keep going straight ahead."
+      }
+    },
+    {
+      "id": "weit",
+      "german": "weit",
+      "article": null,
+      "plural": null,
+      "english": "far",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Ist es weit bis zum Hotel?",
+        "english": "Is it far to the hotel?"
+      }
+    },
+    {
+      "id": "fahren",
+      "german": "fahren",
+      "article": null,
+      "plural": null,
+      "english": "to drive / to go (by vehicle)",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir fahren morgen nach Wien.",
+        "english": "We're going to Vienna tomorrow."
+      }
+    },
+    {
+      "id": "fliegen",
+      "german": "fliegen",
+      "article": null,
+      "plural": null,
+      "english": "to fly",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich fliege nach London.",
+        "english": "I'm flying to London."
+      }
+    },
+    {
+      "id": "reisen",
+      "german": "reisen",
+      "article": null,
+      "plural": null,
+      "english": "to travel",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich reise gern.",
+        "english": "I like travelling."
+      }
+    },
+    {
+      "id": "ankommen",
+      "german": "ankommen",
+      "article": null,
+      "plural": null,
+      "english": "to arrive",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wann kommt der Zug an?",
+        "english": "When does the train arrive?"
+      }
+    },
+    {
+      "id": "abfahren",
+      "german": "abfahren",
+      "article": null,
+      "plural": null,
+      "english": "to depart / to leave",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Der Bus fährt um neun Uhr ab.",
+        "english": "The bus leaves at nine o'clock."
+      }
+    },
+    {
+      "id": "umsteigen",
+      "german": "umsteigen",
+      "article": null,
+      "plural": null,
+      "english": "to change (trains, buses)",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "In Frankfurt müssen wir umsteigen.",
+        "english": "We have to change in Frankfurt."
+      }
+    },
+    {
+      "id": "buchen",
+      "german": "buchen",
+      "article": null,
+      "plural": null,
+      "english": "to book",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich möchte ein Zimmer buchen.",
+        "english": "I'd like to book a room."
+      }
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "id": "numbers",
+  "title": "Numbers",
+  "icon": "🔢",
+  "description": "Counting, prices and quantities.",
+  "words": [
+    {
+      "id": "null",
+      "german": "null",
+      "article": null,
+      "plural": null,
+      "english": "zero",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Die Nummer beginnt mit null.",
+        "english": "The number starts with zero."
+      }
+    },
+    {
+      "id": "eins",
+      "german": "eins",
+      "article": null,
+      "plural": null,
+      "english": "one",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Eins plus eins ist zwei.",
+        "english": "One plus one is two."
+      }
+    },
+    {
+      "id": "zwei",
+      "german": "zwei",
+      "article": null,
+      "plural": null,
+      "english": "two",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe zwei Kinder.",
+        "english": "I have two children."
+      }
+    },
+    {
+      "id": "drei",
+      "german": "drei",
+      "article": null,
+      "plural": null,
+      "english": "three",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Wir bleiben drei Tage.",
+        "english": "We are staying for three days."
+      }
+    },
+    {
+      "id": "vier",
+      "german": "vier",
+      "article": null,
+      "plural": null,
+      "english": "four",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Der Tisch hat vier Beine.",
+        "english": "The table has four legs."
+      }
+    },
+    {
+      "id": "fuenf",
+      "german": "fünf",
+      "article": null,
+      "plural": null,
+      "english": "five",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Ich arbeite fünf Tage pro Woche.",
+        "english": "I work five days a week."
+      }
+    },
+    {
+      "id": "sechs",
+      "german": "sechs",
+      "article": null,
+      "plural": null,
+      "english": "six",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Der Zug kommt um sechs Uhr.",
+        "english": "The train arrives at six o'clock."
+      }
+    },
+    {
+      "id": "sieben",
+      "german": "sieben",
+      "article": null,
+      "plural": null,
+      "english": "seven",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Eine Woche hat sieben Tage.",
+        "english": "A week has seven days."
+      }
+    },
+    {
+      "id": "acht",
+      "german": "acht",
+      "article": null,
+      "plural": null,
+      "english": "eight",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Ich stehe um acht Uhr auf.",
+        "english": "I get up at eight o'clock."
+      }
+    },
+    {
+      "id": "neun",
+      "german": "neun",
+      "article": null,
+      "plural": null,
+      "english": "nine",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Mein Sohn ist neun Jahre alt.",
+        "english": "My son is nine years old."
+      }
+    },
+    {
+      "id": "zehn",
+      "german": "zehn",
+      "article": null,
+      "plural": null,
+      "english": "ten",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Das Ticket kostet zehn Euro.",
+        "english": "The ticket costs ten euros."
+      }
+    },
+    {
+      "id": "elf",
+      "german": "elf",
+      "article": null,
+      "plural": null,
+      "english": "eleven",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Eine Fußballmannschaft hat elf Spieler.",
+        "english": "A football team has eleven players."
+      }
+    },
+    {
+      "id": "zwoelf",
+      "german": "zwölf",
+      "article": null,
+      "plural": null,
+      "english": "twelve",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Ein Jahr hat zwölf Monate.",
+        "english": "A year has twelve months."
+      }
+    },
+    {
+      "id": "dreizehn",
+      "german": "dreizehn",
+      "article": null,
+      "plural": null,
+      "english": "thirteen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Sie ist dreizehn Jahre alt.",
+        "english": "She is thirteen years old."
+      }
+    },
+    {
+      "id": "sechzehn",
+      "german": "sechzehn",
+      "article": null,
+      "plural": null,
+      "english": "sixteen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Der Bus kommt um sechzehn Uhr.",
+        "english": "The bus comes at 4 p.m."
+      }
+    },
+    {
+      "id": "siebzehn",
+      "german": "siebzehn",
+      "article": null,
+      "plural": null,
+      "english": "seventeen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Mein Bruder ist siebzehn.",
+        "english": "My brother is seventeen."
+      }
+    },
+    {
+      "id": "zwanzig",
+      "german": "zwanzig",
+      "article": null,
+      "plural": null,
+      "english": "twenty",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe zwanzig Euro.",
+        "english": "I have twenty euros."
+      }
+    },
+    {
+      "id": "einundzwanzig",
+      "german": "einundzwanzig",
+      "article": null,
+      "plural": null,
+      "english": "twenty-one",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Er wohnt in Zimmer einundzwanzig.",
+        "english": "He is staying in room twenty-one."
+      }
+    },
+    {
+      "id": "dreissig",
+      "german": "dreißig",
+      "article": null,
+      "plural": null,
+      "english": "thirty",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Der Monat hat dreißig Tage.",
+        "english": "The month has thirty days."
+      }
+    },
+    {
+      "id": "vierzig",
+      "german": "vierzig",
+      "article": null,
+      "plural": null,
+      "english": "forty",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Meine Mutter ist vierzig Jahre alt.",
+        "english": "My mother is forty years old."
+      }
+    },
+    {
+      "id": "fuenfzig",
+      "german": "fünfzig",
+      "article": null,
+      "plural": null,
+      "english": "fifty",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Das kostet fünfzig Cent.",
+        "english": "That costs fifty cents."
+      }
+    },
+    {
+      "id": "hundert",
+      "german": "hundert",
+      "article": null,
+      "plural": null,
+      "english": "hundred",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Das Fahrrad kostet hundert Euro.",
+        "english": "The bike costs a hundred euros."
+      }
+    },
+    {
+      "id": "tausend",
+      "german": "tausend",
+      "article": null,
+      "plural": null,
+      "english": "thousand",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Das Auto kostet tausend Euro.",
+        "english": "The car costs a thousand euros."
+      }
+    },
+    {
+      "id": "zahl",
+      "german": "Zahl",
+      "article": "die",
+      "plural": "Zahlen",
+      "english": "number / figure",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Schreib die Zahl bitte auf.",
+        "english": "Please write down the number."
+      }
+    },
+    {
+      "id": "nummer",
+      "german": "Nummer",
+      "article": "die",
+      "plural": "Nummern",
+      "english": "number (phone, room)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Welche Nummer hat das Zimmer?",
+        "english": "What number is the room?"
+      }
+    },
+    {
+      "id": "haelfte",
+      "german": "Hälfte",
+      "article": "die",
+      "plural": "Hälften",
+      "english": "half",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich esse nur die Hälfte.",
+        "english": "I'm only eating half."
+      }
+    },
+    {
+      "id": "viertel",
+      "german": "Viertel",
+      "article": "das",
+      "plural": "Viertel",
+      "english": "quarter",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Es ist Viertel nach drei.",
+        "english": "It's a quarter past three."
+      }
+    },
+    {
+      "id": "euro",
+      "german": "Euro",
+      "article": "der",
+      "plural": "Euros",
+      "english": "euro",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Brot kostet drei Euro.",
+        "english": "The bread costs three euros."
+      }
+    },
+    {
+      "id": "cent",
+      "german": "Cent",
+      "article": "der",
+      "plural": "Cents",
+      "english": "cent",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ein Euro hat hundert Cent.",
+        "english": "A euro has a hundred cents."
+      }
+    },
+    {
+      "id": "prozent",
+      "german": "Prozent",
+      "article": "das",
+      "plural": "Prozente",
+      "english": "percent",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Heute gibt es zwanzig Prozent Rabatt.",
+        "english": "Today there is twenty percent off."
+      }
+    },
+    {
+      "id": "erste",
+      "german": "erste",
+      "article": null,
+      "plural": null,
+      "english": "first",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das ist mein erster Tag.",
+        "english": "This is my first day."
+      }
+    },
+    {
+      "id": "zweite",
+      "german": "zweite",
+      "article": null,
+      "plural": null,
+      "english": "second",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Wir wohnen im zweiten Stock.",
+        "english": "We live on the second floor."
+      }
+    },
+    {
+      "id": "dritte",
+      "german": "dritte",
+      "article": null,
+      "plural": null,
+      "english": "third",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das ist das dritte Mal.",
+        "english": "This is the third time."
+      }
+    },
+    {
+      "id": "zaehlen",
+      "german": "zählen",
+      "article": null,
+      "plural": null,
+      "english": "to count",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Kannst du bis zehn zählen?",
+        "english": "Can you count to ten?"
+      }
+    },
+    {
+      "id": "viel",
+      "german": "viel",
+      "article": null,
+      "plural": null,
+      "english": "much / a lot",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Das kostet viel Geld.",
+        "english": "That costs a lot of money."
+      }
+    },
+    {
+      "id": "wenig",
+      "german": "wenig",
+      "article": null,
+      "plural": null,
+      "english": "little / not much",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe wenig Zeit.",
+        "english": "I have little time."
+      }
+    },
+    {
+      "id": "wie-viel",
+      "german": "wie viel",
+      "article": null,
+      "plural": null,
+      "english": "how much",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wie viel kostet das?",
+        "english": "How much does that cost?"
+      }
+    },
+    {
+      "id": "wie-viele",
+      "german": "wie viele",
+      "article": null,
+      "plural": null,
+      "english": "how many",
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wie viele Geschwister hast du?",
+        "english": "How many brothers and sisters do you have?"
+      }
+    }
+  ]
+}

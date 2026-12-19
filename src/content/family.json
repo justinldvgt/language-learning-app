@@ -1,0 +1,515 @@
+{
+  "id": "family",
+  "title": "Family",
+  "icon": "👪",
+  "description": "Family members, relationships and pets.",
+  "words": [
+    {
+      "id": "familie",
+      "german": "Familie",
+      "article": "die",
+      "plural": "Familien",
+      "english": "family",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Familie ist groß.",
+        "english": "My family is big."
+      }
+    },
+    {
+      "id": "mutter",
+      "german": "Mutter",
+      "article": "die",
+      "plural": "Mütter",
+      "english": "mother",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Mutter heißt Maria.",
+        "english": "My mother's name is Maria."
+      }
+    },
+    {
+      "id": "vater",
+      "german": "Vater",
+      "article": "der",
+      "plural": "Väter",
+      "english": "father",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Vater arbeitet in einer Bank.",
+        "english": "My father works in a bank."
+      }
+    },
+    {
+      "id": "mama",
+      "german": "Mama",
+      "article": "die",
+      "plural": "Mamas",
+      "english": "mum",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mama, wo ist meine Jacke?",
+        "english": "Mum, where is my jacket?"
+      }
+    },
+    {
+      "id": "papa",
+      "german": "Papa",
+      "article": "der",
+      "plural": "Papas",
+      "english": "dad",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Papa kocht heute.",
+        "english": "Dad is cooking today."
+      }
+    },
+    {
+      "id": "sohn",
+      "german": "Sohn",
+      "article": "der",
+      "plural": "Söhne",
+      "english": "son",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ihr Sohn ist fünf Jahre alt.",
+        "english": "Her son is five years old."
+      }
+    },
+    {
+      "id": "tochter",
+      "german": "Tochter",
+      "article": "die",
+      "plural": "Töchter",
+      "english": "daughter",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Unsere Tochter geht in die Schule.",
+        "english": "Our daughter goes to school."
+      }
+    },
+    {
+      "id": "bruder",
+      "german": "Bruder",
+      "article": "der",
+      "plural": "Brüder",
+      "english": "brother",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe einen Bruder.",
+        "english": "I have a brother."
+      }
+    },
+    {
+      "id": "schwester",
+      "german": "Schwester",
+      "article": "die",
+      "plural": "Schwestern",
+      "english": "sister",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Schwester wohnt in Wien.",
+        "english": "My sister lives in Vienna."
+      }
+    },
+    {
+      "id": "kind",
+      "german": "Kind",
+      "article": "das",
+      "plural": "Kinder",
+      "english": "child",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Kind ist sehr müde.",
+        "english": "The child is very tired."
+      }
+    },
+    {
+      "id": "baby",
+      "german": "Baby",
+      "article": "das",
+      "plural": "Babys",
+      "english": "baby",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Baby schläft.",
+        "english": "The baby is sleeping."
+      }
+    },
+    {
+      "id": "oma",
+      "german": "Oma",
+      "article": "die",
+      "plural": "Omas",
+      "english": "grandma",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Oma backt gern Kuchen.",
+        "english": "My grandma likes baking cakes."
+      }
+    },
+    {
+      "id": "opa",
+      "german": "Opa",
+      "article": "der",
+      "plural": "Opas",
+      "english": "grandpa",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Opa ist 80 Jahre alt.",
+        "english": "My grandpa is 80 years old."
+      }
+    },
+    {
+      "id": "grossmutter",
+      "german": "Großmutter",
+      "article": "die",
+      "plural": "Großmütter",
+      "english": "grandmother",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Großmutter wohnt auf dem Land.",
+        "english": "My grandmother lives in the countryside."
+      }
+    },
+    {
+      "id": "grossvater",
+      "german": "Großvater",
+      "article": "der",
+      "plural": "Großväter",
+      "english": "grandfather",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Großvater liest jeden Tag die Zeitung.",
+        "english": "My grandfather reads the newspaper every day."
+      }
+    },
+    {
+      "id": "onkel",
+      "german": "Onkel",
+      "article": "der",
+      "plural": "Onkel",
+      "english": "uncle",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Onkel hat einen Hund.",
+        "english": "My uncle has a dog."
+      }
+    },
+    {
+      "id": "tante",
+      "german": "Tante",
+      "article": "die",
+      "plural": "Tanten",
+      "english": "aunt",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Tante kommt am Sonntag.",
+        "english": "My aunt is coming on Sunday."
+      }
+    },
+    {
+      "id": "cousin",
+      "german": "Cousin",
+      "article": "der",
+      "plural": "Cousins",
+      "english": "cousin (male)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Cousin studiert in Köln.",
+        "english": "My cousin studies in Cologne."
+      }
+    },
+    {
+      "id": "cousine",
+      "german": "Cousine",
+      "article": "die",
+      "plural": "Cousinen",
+      "english": "cousin (female)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Meine Cousine ist Ärztin.",
+        "english": "My cousin is a doctor."
+      }
+    },
+    {
+      "id": "mann",
+      "german": "Mann",
+      "article": "der",
+      "plural": "Männer",
+      "english": "man / husband",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ihr Mann kommt aus Spanien.",
+        "english": "Her husband is from Spain."
+      }
+    },
+    {
+      "id": "frau",
+      "german": "Frau",
+      "article": "die",
+      "plural": "Frauen",
+      "english": "woman / wife / Mrs",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Seine Frau ist Lehrerin.",
+        "english": "His wife is a teacher."
+      }
+    },
+    {
+      "id": "junge",
+      "german": "Junge",
+      "article": "der",
+      "plural": "Jungen",
+      "english": "boy",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Junge spielt Fußball.",
+        "english": "The boy is playing football."
+      }
+    },
+    {
+      "id": "maedchen",
+      "german": "Mädchen",
+      "article": "das",
+      "plural": "Mädchen",
+      "english": "girl",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Mädchen liest ein Buch.",
+        "english": "The girl is reading a book."
+      }
+    },
+    {
+      "id": "enkel",
+      "german": "Enkel",
+      "article": "der",
+      "plural": "Enkel",
+      "english": "grandson / grandchild",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ihr Enkel besucht sie oft.",
+        "english": "Her grandson visits her often."
+      }
+    },
+    {
+      "id": "enkelin",
+      "german": "Enkelin",
+      "article": "die",
+      "plural": "Enkelinnen",
+      "english": "granddaughter",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Seine Enkelin ist drei Jahre alt.",
+        "english": "His granddaughter is three years old."
+      }
+    },
+    {
+      "id": "ehemann",
+      "german": "Ehemann",
+      "article": "der",
+      "plural": "Ehemänner",
+      "english": "husband",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ihr Ehemann arbeitet als Koch.",
+        "english": "Her husband works as a cook."
+      }
+    },
+    {
+      "id": "ehefrau",
+      "german": "Ehefrau",
+      "article": "die",
+      "plural": "Ehefrauen",
+      "english": "wife",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Seine Ehefrau spricht drei Sprachen.",
+        "english": "His wife speaks three languages."
+      }
+    },
+    {
+      "id": "partner",
+      "german": "Partner",
+      "article": "der",
+      "plural": "Partner",
+      "english": "partner (male)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Partner und ich wohnen zusammen.",
+        "english": "My partner and I live together."
+      }
+    },
+    {
+      "id": "hochzeit",
+      "german": "Hochzeit",
+      "article": "die",
+      "plural": "Hochzeiten",
+      "english": "wedding",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Hochzeit ist im Juni.",
+        "english": "The wedding is in June."
+      }
+    },
+    {
+      "id": "geburtstag",
+      "german": "Geburtstag",
+      "article": "der",
+      "plural": "Geburtstage",
+      "english": "birthday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wann hast du Geburtstag?",
+        "english": "When is your birthday?"
+      }
+    },
+    {
+      "id": "haustier",
+      "german": "Haustier",
+      "article": "das",
+      "plural": "Haustiere",
+      "english": "pet",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Habt ihr ein Haustier?",
+        "english": "Do you have a pet?"
+      }
+    },
+    {
+      "id": "hund",
+      "german": "Hund",
+      "article": "der",
+      "plural": "Hunde",
+      "english": "dog",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Hund heißt Bello.",
+        "english": "The dog is called Bello."
+      }
+    },
+    {
+      "id": "katze",
+      "german": "Katze",
+      "article": "die",
+      "plural": "Katzen",
+      "english": "cat",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Katze schläft auf dem Sofa.",
+        "english": "The cat is sleeping on the sofa."
+      }
+    },
+    {
+      "id": "verheiratet",
+      "german": "verheiratet",
+      "article": null,
+      "plural": null,
+      "english": "married",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Bist du verheiratet?",
+        "english": "Are you married?"
+      }
+    },
+    {
+      "id": "ledig",
+      "german": "ledig",
+      "article": null,
+      "plural": null,
+      "english": "single (not married)",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Er ist ledig und hat keine Kinder.",
+        "english": "He is single and has no children."
+      }
+    },
+    {
+      "id": "alt",
+      "german": "alt",
+      "article": null,
+      "plural": null,
+      "english": "old",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Wie alt bist du?",
+        "english": "How old are you?"
+      }
+    },
+    {
+      "id": "jung",
+      "german": "jung",
+      "article": null,
+      "plural": null,
+      "english": "young",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Meine Schwester ist noch jung.",
+        "english": "My sister is still young."
+      }
+    },
+    {
+      "id": "heissen",
+      "german": "heißen",
+      "article": null,
+      "plural": null,
+      "english": "to be called",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wie heißt deine Schwester?",
+        "english": "What is your sister's name?"
+      }
+    },
+    {
+      "id": "lieben",
+      "german": "lieben",
+      "article": null,
+      "plural": null,
+      "english": "to love",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich liebe meine Familie.",
+        "english": "I love my family."
+      }
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "id": "home",
+  "title": "Home",
+  "icon": "🏠",
+  "description": "Rooms, furniture and everyday life at home.",
+  "words": [
+    {
+      "id": "haus",
+      "german": "Haus",
+      "article": "das",
+      "plural": "Häuser",
+      "english": "house",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Haus hat einen Garten.",
+        "english": "The house has a garden."
+      }
+    },
+    {
+      "id": "wohnung",
+      "german": "Wohnung",
+      "article": "die",
+      "plural": "Wohnungen",
+      "english": "flat / apartment",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Wohnung ist klein, aber schön.",
+        "english": "My flat is small but nice."
+      }
+    },
+    {
+      "id": "zimmer",
+      "german": "Zimmer",
+      "article": "das",
+      "plural": "Zimmer",
+      "english": "room",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Wohnung hat drei Zimmer.",
+        "english": "The flat has three rooms."
+      }
+    },
+    {
+      "id": "kueche",
+      "german": "Küche",
+      "article": "die",
+      "plural": "Küchen",
+      "english": "kitchen",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir essen in der Küche.",
+        "english": "We eat in the kitchen."
+      }
+    },
+    {
+      "id": "bad",
+      "german": "Bad",
+      "article": "das",
+      "plural": "Bäder",
+      "english": "bathroom",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Bad ist neben dem Schlafzimmer.",
+        "english": "The bathroom is next to the bedroom."
+      }
+    },
+    {
+      "id": "schlafzimmer",
+      "german": "Schlafzimmer",
+      "article": "das",
+      "plural": "Schlafzimmer",
+      "english": "bedroom",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Schlafzimmer ist sehr hell.",
+        "english": "The bedroom is very bright."
+      }
+    },
+    {
+      "id": "wohnzimmer",
+      "german": "Wohnzimmer",
+      "article": "das",
+      "plural": "Wohnzimmer",
+      "english": "living room",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Fernseher steht im Wohnzimmer.",
+        "english": "The TV is in the living room."
+      }
+    },
+    {
+      "id": "garten",
+      "german": "Garten",
+      "article": "der",
+      "plural": "Gärten",
+      "english": "garden",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder spielen im Garten.",
+        "english": "The children are playing in the garden."
+      }
+    },
+    {
+      "id": "balkon",
+      "german": "Balkon",
+      "article": "der",
+      "plural": "Balkone",
+      "english": "balcony",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir frühstücken auf dem Balkon.",
+        "english": "We have breakfast on the balcony."
+      }
+    },
+    {
+      "id": "tuer",
+      "german": "Tür",
+      "article": "die",
+      "plural": "Türen",
+      "english": "door",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mach bitte die Tür zu.",
+        "english": "Please close the door."
+      }
+    },
+    {
+      "id": "fenster",
+      "german": "Fenster",
+      "article": "das",
+      "plural": "Fenster",
+      "english": "window",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Fenster ist offen.",
+        "english": "The window is open."
+      }
+    },
+    {
+      "id": "treppe",
+      "german": "Treppe",
+      "article": "die",
+      "plural": "Treppen",
+      "english": "stairs / staircase",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Treppe ist sehr steil.",
+        "english": "The stairs are very steep."
+      }
+    },
+    {
+      "id": "tisch",
+      "german": "Tisch",
+      "article": "der",
+      "plural": "Tische",
+      "english": "table",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Buch liegt auf dem Tisch.",
+        "english": "The book is on the table."
+      }
+    },
+    {
+      "id": "stuhl",
+      "german": "Stuhl",
+      "article": "der",
+      "plural": "Stühle",
+      "english": "chair",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Stuhl ist bequem.",
+        "english": "The chair is comfortable."
+      }
+    },
+    {
+      "id": "sofa",
+      "german": "Sofa",
+      "article": "das",
+      "plural": "Sofas",
+      "english": "sofa / couch",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir brauchen ein neues Sofa.",
+        "english": "We need a new sofa."
+      }
+    },
+    {
+      "id": "bett",
+      "german": "Bett",
+      "article": "das",
+      "plural": "Betten",
+      "english": "bed",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Bett ist zu klein.",
+        "english": "The bed is too small."
+      }
+    },
+    {
+      "id": "schrank",
+      "german": "Schrank",
+      "article": "der",
+      "plural": "Schränke",
+      "english": "cupboard / wardrobe",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kleider sind im Schrank.",
+        "english": "The clothes are in the wardrobe."
+      }
+    },
+    {
+      "id": "regal",
+      "german": "Regal",
+      "article": "das",
+      "plural": "Regale",
+      "english": "shelf",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Bücher stehen im Regal.",
+        "english": "The books are on the shelf."
+      }
+    },
+    {
+      "id": "lampe",
+      "german": "Lampe",
+      "article": "die",
+      "plural": "Lampen",
+      "english": "lamp",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Lampe ist kaputt.",
+        "english": "The lamp is broken."
+      }
+    },
+    {
+      "id": "kuehlschrank",
+      "german": "Kühlschrank",
+      "article": "der",
+      "plural": "Kühlschränke",
+      "english": "fridge",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Kühlschrank ist leer.",
+        "english": "The fridge is empty."
+      }
+    },
+    {
+      "id": "herd",
+      "german": "Herd",
+      "article": "der",
+      "plural": "Herde",
+      "english": "stove / cooker",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Suppe steht auf dem Herd.",
+        "english": "The soup is on the stove."
+      }
+    },
+    {
+      "id": "dusche",
+      "german": "Dusche",
+      "article": "die",
+      "plural": "Duschen",
+      "english": "shower",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich gehe unter die Dusche.",
+        "english": "I'm taking a shower."
+      }
+    },
+    {
+      "id": "toilette",
+      "german": "Toilette",
+      "article": "die",
+      "plural": "Toiletten",
+      "english": "toilet",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wo ist die Toilette?",
+        "english": "Where is the toilet?"
+      }
+    },
+    {
+      "id": "schluessel",
+      "german": "Schlüssel",
+      "article": "der",
+      "plural": "Schlüssel",
+      "english": "key",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich finde meinen Schlüssel nicht.",
+        "english": "I can't find my key."
+      }
+    },
+    {
+      "id": "miete",
+      "german": "Miete",
+      "article": "die",
+      "plural": "Mieten",
+      "english": "rent",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Miete ist sehr hoch.",
+        "english": "The rent is very high."
+      }
+    },
+    {
+      "id": "fernseher",
+      "german": "Fernseher",
+      "article": "der",
+      "plural": "Fernseher",
+      "english": "television / TV",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Fernseher ist neu.",
+        "english": "The TV is new."
+      }
+    },
+    {
+      "id": "wand",
+      "german": "Wand",
+      "article": "die",
+      "plural": "Wände",
+      "english": "wall",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "An der Wand hängt ein Bild.",
+        "english": "There is a picture on the wall."
+      }
+    },
+    {
+      "id": "bild",
+      "german": "Bild",
+      "article": "das",
+      "plural": "Bilder",
+      "english": "picture",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Bild ist sehr schön.",
+        "english": "The picture is very beautiful."
+      }
+    },
+    {
+      "id": "boden",
+      "german": "Boden",
+      "article": "der",
+      "plural": "Böden",
+      "english": "floor / ground",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Tasche liegt auf dem Boden.",
+        "english": "The bag is on the floor."
+      }
+    },
+    {
+      "id": "heizung",
+      "german": "Heizung",
+      "article": "die",
+      "plural": "Heizungen",
+      "english": "heating / radiator",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Heizung funktioniert nicht.",
+        "english": "The heating isn't working."
+      }
+    },
+    {
+      "id": "aufzug",
+      "german": "Aufzug",
+      "article": "der",
+      "plural": "Aufzüge",
+      "english": "lift / elevator",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Haus hat keinen Aufzug.",
+        "english": "The building has no lift."
+      }
+    },
+    {
+      "id": "gross",
+      "german": "groß",
+      "article": null,
+      "plural": null,
+      "english": "big / tall",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das Wohnzimmer ist groß.",
+        "english": "The living room is big."
+      }
+    },
+    {
+      "id": "klein",
+      "german": "klein",
+      "article": null,
+      "plural": null,
+      "english": "small / little",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Küche ist sehr klein.",
+        "english": "The kitchen is very small."
+      }
+    },
+    {
+      "id": "hell",
+      "german": "hell",
+      "article": null,
+      "plural": null,
+      "english": "bright / light",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Wohnung ist hell und ruhig.",
+        "english": "The flat is bright and quiet."
+      }
+    },
+    {
+      "id": "ruhig",
+      "german": "ruhig",
+      "article": null,
+      "plural": null,
+      "english": "quiet / calm",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Straße ist sehr ruhig.",
+        "english": "The street is very quiet."
+      }
+    },
+    {
+      "id": "putzen",
+      "german": "putzen",
+      "article": null,
+      "plural": null,
+      "english": "to clean",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Am Samstag putze ich die Wohnung.",
+        "english": "On Saturday I clean the flat."
+      }
+    },
+    {
+      "id": "schlafen",
+      "german": "schlafen",
+      "article": null,
+      "plural": null,
+      "english": "to sleep",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich schlafe acht Stunden.",
+        "english": "I sleep eight hours."
+      }
+    },
+    {
+      "id": "umziehen",
+      "german": "umziehen",
+      "article": null,
+      "plural": null,
+      "english": "to move (house)",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir ziehen nächsten Monat um.",
+        "english": "We're moving next month."
+      }
+    },
+    {
+      "id": "mieten",
+      "german": "mieten",
+      "article": null,
+      "plural": null,
+      "english": "to rent",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich möchte eine Wohnung mieten.",
+        "english": "I'd like to rent a flat."
+      }
+    }
+  ]
+}

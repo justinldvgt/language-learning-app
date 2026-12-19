@@ -1,0 +1,59 @@
+/**
+ * The typed schema for learning content.
+ * Every JSON file in src/content/ must match the `TopicFile` type below.
+ */
+
+/** CEFR level of a word. The app currently covers A1 and A2. */
+export type Level = "A1" | "A2";
+
+/** German grammatical gender, shown as the article. */
+export type Article = "der" | "die" | "das";
+
+/** What kind of word an entry is. Only nouns have an article and a plural. */
+export type WordType = "noun" | "verb" | "adjective" | "adverb" | "number" | "phrase";
+
+/** A German sentence that uses the word, with its English translation. */
+export type Example = {
+  german: string;
+  english: string;
+};
+
+/** One vocabulary entry, exactly as written in a topic JSON file. */
+export type WordEntry = {
+  /** Unique within its topic, kebab-case ASCII, e.g. "apfel". Never change it: progress is saved by id. */
+  id: string;
+  /** The German word or phrase, without the article, e.g. "Apfel". */
+  german: string;
+  /** "der", "die" or "das" for nouns; null for everything else. */
+  article: Article | null;
+  /** Plural form without the article, e.g. "Äpfel"; null if there is none (or not a noun). */
+  plural: string | null;
+  /** English meaning. Several meanings are separated by " / ", e.g. "please / you're welcome". */
+  english: string;
+  type: WordType;
+  level: Level;
+  example: Example;
+};
+
+/** The shape of one topic JSON file. */
+export type TopicFile = {
+  /** Unique kebab-case id; must match the file name (food.json → "food"). */
+  id: string;
+  title: string;
+  /** An emoji. */
+  icon: string;
+  description: string;
+  words: WordEntry[];
+};
+
+/** A word as the app uses it: the entry plus where it comes from. */
+export type Word = WordEntry & {
+  /** Globally unique key, "<topicId>:<wordId>", e.g. "food:apfel". Use this to save progress. */
+  key: string;
+  topicId: string;
+};
+
+/** A topic as the app uses it. */
+export type Topic = Omit<TopicFile, "words"> & {
+  words: Word[];
+};
