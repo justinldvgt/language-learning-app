@@ -14,11 +14,23 @@ function formatDay(day: string): string {
 }
 
 /** A highlighted link card above the modules. */
-function Banner({ to, icon, title, text }: { to: string; icon: string; title: string; text: string }) {
+const BANNER_COLORS = {
+  amber: {
+    box: "border-amber-300 bg-amber-50 hover:border-amber-500 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950",
+    arrow: "text-amber-600",
+  },
+  sky: {
+    box: "border-sky-300 bg-sky-50 hover:border-sky-500 focus-visible:outline-sky-500 dark:border-sky-800 dark:bg-sky-950",
+    arrow: "text-sky-600 dark:text-sky-400",
+  },
+};
+
+function Banner(props: { to: string; icon: string; title: string; text: string; color: keyof typeof BANNER_COLORS }) {
+  const { to, icon, title, text, color } = props;
   return (
     <Link
       to={to}
-      className="flex h-full items-center gap-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 transition hover:border-amber-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950"
+      className={`flex h-full items-center gap-4 rounded-2xl border p-4 transition hover:shadow-md focus-visible:outline-2 ${BANNER_COLORS[color].box}`}
     >
       <span className="text-3xl" aria-hidden="true">
         {icon}
@@ -27,7 +39,7 @@ function Banner({ to, icon, title, text }: { to: string; icon: string; title: st
         <span className="block font-semibold">{title}</span>
         <span className="block text-sm text-stone-700 dark:text-stone-300">{text}</span>
       </span>
-      <span aria-hidden="true" className="text-xl text-amber-600">
+      <span aria-hidden="true" className={`text-xl ${BANNER_COLORS[color].arrow}`}>
         →
       </span>
     </Link>
@@ -51,6 +63,7 @@ export default function HomePage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-2">
         <Banner
           to="/guide"
+          color="amber"
           icon="🚀"
           title="New here? Get started"
           text="A 2-minute guide to all features: modes, grammar notes, progress, backup and more."
@@ -58,6 +71,7 @@ export default function HomePage() {
         {placement ? (
           <Banner
             to="/level-test"
+            color="sky"
             icon="🧭"
             title={`Your level: ${levels}`}
             text={`Every mode picks words at this level. Tested on ${formatDay(placement.day)}. Retake the level test any time.`}
@@ -65,6 +79,7 @@ export default function HomePage() {
         ) : (
           <Banner
             to="/level-test"
+            color="sky"
             icon="🧭"
             title="Find your level"
             text="A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard."

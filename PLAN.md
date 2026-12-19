@@ -166,11 +166,27 @@ How it was built (all done, 67 tests pass):
 
 - **Simple backend with login**, so several people can use the app with their own progress; then personalised content ("Hi [Username], …"). ⚠️ Conflicts with the original rule "no backend, no login, no accounts, no paid services". A free tier (e.g. Supabase or Firebase) could work; needs a decision.
 - **Smart flashcard decks:** auto-categorised decks by CEFR level and topic (travel, business); image-backed prompts (needs images with a free licence); custom cards (partly done: My exercises). Real push reminders need a backend (the calendar reminder above is the free version).
-- **AI roleplay & voice challenges:** scenario chats, accent/dialect toggles, blind translation prompts. ⚠️ Needs an AI API (costs money, needs a key, so a backend).
+- **AI roleplay & voice challenges:** scenario chats, accent/dialect toggles, blind translation prompts. ⚠️ Needs an AI API (costs money, needs a key, so a backend). Planned in detail below as the **AI tutor for beginners**.
 - **Post-session feedback reports:** summaries of recurring grammar slips, word choice and phrases worth saving. A simple non-AI version (from the mistake log) is possible without a backend.
 - **Parallel reading & audio:** short stories/news with tap-to-lookup translations and synced audio (browser voice). Mostly content writing; news and podcasts need sources with a licence.
 - **Phrase-to-story generator:** a personal phrasebook (save phrases while practising) → review cards (no backend) or short AI stories (needs an AI API).
 - **AI podcast creation:** a real 5-minute podcast written by AI from your words. ⚠️ Needs an AI API; the "Now" audio lesson is the free version.
+
+### AI tutor for beginners (planned, December 2026, not started)
+
+Why guardrails: absolute beginners don't know enough words for an open chat. The tutor must lead them.
+
+- **Micro-scenario selector:** no open prompt. 3–5 very specific beginner cards, e.g. "Order an espresso", "Ask for the bathroom", "Say your name and where you're from". Each card fixes the AI's role, the goal, the words allowed (A1, matched to the learner's level) and when the scene is finished.
+- **Scaffolded reply chips:** below the chat input, 3 tappable reply templates with blanks (e.g. "Ich möchte ___, bitte."). Tap to fill the blank or type your own answer.
+- **Tap-to-translate & word breakdown:** every word in an AI message can be tapped to see its meaning (and article/verb form), so beginners never leave the screen. Known words can come from our word lists; others from the AI's answer.
+- **"Rescue me" button:** one tap translates the AI's last message into English and suggests a valid reply.
+- **Inline gentle corrections:** the AI first replies naturally, then adds a collapsible one-line tip under the learner's message if there was a mistake (e.g. Tip: use "der Apfel" instead of "das Apfel").
+- **Also:** 🔊 read every AI message aloud (existing `speak()`), and optionally answer by voice (existing `listenOnce()`). Mistakes go into the mistake log, so they show up in Progress.
+
+How it could be built (decision needed):
+- ⚠️ A real AI conversation needs an AI API. That costs money per message and needs a secret key, which must not be in the website's code. So it needs a small backend (e.g. a free serverless function) that holds the key, plus usage limits. This breaks the original "no backend, no paid services" rule, so the user has to decide first.
+- The AI would answer in a fixed structure (reply text, word-by-word translations, optional tip, rescue translation, 3 reply chips), which the app shows as chat bubbles, chips and tips.
+- **A free first step without AI is possible:** scripted micro-scenarios. Each card is a short, hand-written dialogue tree with reply chips, tap-to-translate (from our word lists), "Rescue me" and checks using `checkGermanAnswer()` with gentle tips. It would teach the same situations and could be swapped for the AI later.
 
 ## Ideas backlog
 
