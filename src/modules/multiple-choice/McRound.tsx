@@ -4,6 +4,8 @@ import { withArticle, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
+import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { pickDistractors } from "./distractors.ts";
 
 /** "de-en": see German, pick English. "en-de": see English, pick German. */
@@ -99,7 +101,12 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
           {direction === "de-en" ? "What does this mean?" : "How do you say this in German?"}
         </p>
-        <p className="mt-2 text-3xl font-bold">{promptText}</p>
+        <p className="mt-2 flex items-center justify-center gap-3 text-3xl font-bold">
+          <span>{promptText}</span>
+          {/* German → English: the German is the question, so it can always be heard.
+              English → German: hearing it would give the answer away, so only after answering. */}
+          {(direction === "de-en" || chosen !== null) && <SpeakButton text={withArticle(word)} />}
+        </p>
 
         <div aria-live="polite" className="mt-3 min-h-6">
           {chosen !== null && (
@@ -107,8 +114,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
               <p className={`font-semibold ${isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
                 {isCorrect ? "Richtig! ✓" : `Not quite: ${withArticle(word)} = ${word.english}`}
               </p>
-              <p className="mt-2 text-sm italic">{word.example.german}</p>
-              <p className="text-sm text-stone-500">{word.example.english}</p>
+              <ExampleSentence example={word.example} className="mt-2" />
             </>
           )}
         </div>

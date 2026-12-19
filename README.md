@@ -7,7 +7,7 @@ A free, simple web app for learning German, made for English speakers at levels 
 - **Built with** Vite, React, TypeScript, Tailwind CSS and React Router.
 - **Hosted for free** on GitHub Pages.
 
-> Status: in development (Phase 5 of 10 done). See [PLAN.md](PLAN.md) for progress.
+> Status: in development (Phase 6 of 10 done). See [PLAN.md](PLAN.md) for progress.
 
 ## License
 

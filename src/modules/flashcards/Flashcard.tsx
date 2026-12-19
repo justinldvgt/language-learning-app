@@ -1,4 +1,5 @@
 import { withArticle, type Word } from "../../core/content/index.ts";
+import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 
 type FlashcardProps = {
   word: Word;
@@ -14,44 +15,54 @@ const face =
  * A card that flips over when tapped: German on the front, English + details on the back.
  * The parent gives each card a new React `key`, so a new card always starts face up
  * (otherwise the next card's answer could flash during the flip back).
+ * The 🔊 buttons are placed on top of the card but outside the flip button,
+ * because a button inside another button is not allowed in HTML.
  */
 export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
   return (
-    <button
-      type="button"
-      onClick={onFlip}
-      // Screen readers read the visible side; the hidden side is aria-hidden.
-      className="block h-80 w-full perspective-distant focus-visible:outline-none"
-    >
-      <div
-        className={`relative h-full w-full transition-transform duration-500 transform-3d motion-reduce:transition-none ${
-          flipped ? "rotate-y-180" : ""
-        }`}
+    <div className="relative">
+      <button
+        type="button"
+        onClick={onFlip}
+        // Screen readers read the visible side; the hidden side is aria-hidden.
+        className="block h-80 w-full perspective-distant focus-visible:outline-none"
       >
-        {/* Front: German */}
-        <div className={face} aria-hidden={flipped}>
-          <span className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-            {word.type} · {word.level}
-          </span>
-          <span className="text-4xl font-bold">{withArticle(word)}</span>
-          <span className="mt-4 text-sm text-stone-500">Tap to see the answer</span>
-        </div>
-
-        {/* Back: English and details */}
-        <div className={`${face} rotate-y-180`} aria-hidden={!flipped}>
-          <span className="text-lg font-semibold text-stone-500">{withArticle(word)}</span>
-          <span className="text-3xl font-bold">{word.english}</span>
-          {word.plural && (
-            <span className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</span>
-          )}
-          <span className="mt-2 border-t border-stone-200 pt-3 dark:border-stone-800">
-            <span className="block italic">{word.example.german}</span>
-            <span className="block text-sm text-stone-600 dark:text-stone-400">
-              {word.example.english}
+        <div
+          className={`relative h-full w-full transition-transform duration-500 transform-3d motion-reduce:transition-none ${
+            flipped ? "rotate-y-180" : ""
+          }`}
+        >
+          {/* Front: German */}
+          <div className={face} aria-hidden={flipped}>
+            <span className="text-xs font-medium tracking-wide text-stone-500 uppercase">
+              {word.type} · {word.level}
             </span>
-          </span>
+            <span className="text-4xl font-bold">{withArticle(word)}</span>
+            <span className="mt-4 text-sm text-stone-500">Tap to see the answer</span>
+          </div>
+
+          {/* Back: English and details */}
+          <div className={`${face} rotate-y-180`} aria-hidden={!flipped}>
+            <span className="text-lg font-semibold text-stone-500">{withArticle(word)}</span>
+            <span className="text-3xl font-bold">{word.english}</span>
+            {word.plural && (
+              <span className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</span>
+            )}
+            <span className="mt-2 border-t border-stone-200 pt-3 dark:border-stone-800">
+              <span className="block italic">{word.example.german}</span>
+              <span className="block text-sm text-stone-600 dark:text-stone-400">
+                {word.example.english}
+              </span>
+            </span>
+          </div>
         </div>
-      </div>
-    </button>
+      </button>
+
+      {/* Pronounce the word (both sides) and, on the back, the example sentence. */}
+      <SpeakButton text={withArticle(word)} className="absolute top-3 right-3" />
+      {flipped && (
+        <SpeakButton text={word.example.german} size="sm" className="absolute right-3 bottom-3" />
+      )}
+    </div>
   );
 }
