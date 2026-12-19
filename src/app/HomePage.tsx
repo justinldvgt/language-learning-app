@@ -2,11 +2,13 @@ import { Link } from "react-router";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { enabledModules } from "../modules/registry.ts";
+import { LOGO_URL } from "./brand.ts";
 
 /** Home screen: one card per enabled module, generated from the registry. */
 export default function HomePage() {
   return (
     <div>
+      <img src={LOGO_URL} alt="Canamany logo" className="mb-4 size-20" />
       <PageHeader
         title="Willkommen bei Canamany! 👋"
         description="Pick a learning mode to practise your German (A1–A2)."
