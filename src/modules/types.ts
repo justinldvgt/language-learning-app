@@ -1,0 +1,23 @@
+import type { ComponentType } from "react";
+
+/**
+ * The contract every learning module fulfils.
+ * Each module folder's index.ts exports one object of this shape,
+ * and the registry turns it into a home-screen card, a nav link and a route.
+ */
+export type LearningModule = {
+  /** Unique, kebab-case id, e.g. "flashcards". Usually the folder name. */
+  id: string;
+  /** Short name shown on the home screen and in the navigation. */
+  title: string;
+  /** One sentence explaining what the learner does in this module. */
+  description: string;
+  /** An emoji used as the module's icon. */
+  icon: string;
+  /** URL path, starting with "/", e.g. "/flashcards". Must be unique. */
+  route: string;
+  /** The module's main screen. It may define its own sub-routes. */
+  component: ComponentType;
+  /** Set to false to hide the module without deleting it. */
+  enabled: boolean;
+};

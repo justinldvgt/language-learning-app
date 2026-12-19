@@ -7,14 +7,17 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 0 – Setup and GitHub repo (done)
-- **Next step:** Phase 1 – Skeleton, after the user says "continue".
+- **Phase:** 1 – Skeleton (done)
+- **Next step:** Phase 2 – Content, after the user says "continue".
 
 ## Environment notes
 
 - Project folder: `~/Developer/language-learning-app`
 - Tools: Homebrew, Node.js 26 LTS, npm 11, GitHub CLI (`gh`), git
 - Homebrew is loaded in new terminals through `~/.zprofile`
+- Run locally: `npm run dev` → http://localhost:5173 (also defined as "dev" in `.claude/launch.json`)
+- Type-check + build: `npm run build`
+- Package versions at Phase 1: Vite 8, React 19, React Router 8, TypeScript 7, Tailwind CSS 4
 
 ## Phases
 
@@ -30,14 +33,15 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] Share the repo URL: https://github.com/justinldvgt/language-learning-app
 
 ### Phase 1 – Skeleton
-- [ ] Vite + React + TypeScript project
-- [ ] Tailwind CSS and React Router (HashRouter)
-- [ ] Folder structure: `src/core/`, `src/content/`, `src/modules/`
-- [ ] Module registry (`src/modules/registry.ts`)
-- [ ] Home screen and navigation generated from the registry
-- [ ] Template module (`src/modules/_template/`)
-- [ ] `docs/ADDING_A_MODULE.md`
-- [ ] Mobile-first layout
+- [x] Vite + React + TypeScript project
+- [x] Tailwind CSS and React Router (HashRouter)
+- [x] Folder structure: `src/core/`, `src/content/`, `src/modules/`
+- [x] Module registry (`src/modules/registry.ts`)
+- [x] Home screen and navigation generated from the registry
+- [x] Template module (`src/modules/_template/`)
+- [x] `docs/ADDING_A_MODULE.md`
+- [x] Mobile-first layout
+- Notes: app shell lives in `src/app/` (App, Layout, HomePage, NotFoundPage). The module type is in `src/modules/types.ts`. The template module is only enabled in development.
 
 ### Phase 2 – Content
 - [ ] Typed content schema

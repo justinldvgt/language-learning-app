@@ -1,0 +1,101 @@
+# Adding a new learning module
+
+A **module** is one learning mode (for example flashcards or a quiz). Each module lives in its own folder under `src/modules/` and is switched on by one line in the registry. You never need to change existing modules, the home screen or the navigation: they are generated from the registry.
+
+## How it fits together
+
+```text
+src/modules/
+├── registry.ts         ← the single list of modules
+├── types.ts            ← the LearningModule type every module follows
+├── _template/          ← copy this to start a new module
+│   ├── index.ts        ← module info: id, title, icon, route, …
+│   └── TemplatePage.tsx← the module's screen
+└── your-module/        ← your new module
+```
+
+The registry produces three things for every module with `enabled: true`:
+
+1. a card on the home screen
+2. a link in the top navigation
+3. a route (URL), for example `/#/your-module`
+
+## Step by step
+
+### 1. Copy the template
+
+Copy `src/modules/_template/` and give the copy your module's name in kebab-case (lowercase words joined with dashes), for example `src/modules/word-match/`.
+
+```bash
+cp -R src/modules/_template src/modules/word-match
+```
+
+### 2. Rename the screen component
+
+In the new folder, rename `TemplatePage.tsx` to something that fits, for example `WordMatchPage.tsx`, and rename the function inside it to `WordMatchPage`.
+
+### 3. Fill in the module info in `index.ts`
+
+```ts
+import type { LearningModule } from "../types.ts";
+import WordMatchPage from "./WordMatchPage.tsx";
+
+export const wordMatchModule: LearningModule = {
+  id: "word-match",                 // unique, same as the folder name
+  title: "Word match",              // shown on the home screen and in the nav
+  description: "Match German words to their English meaning.",
+  icon: "🔗",                       // any emoji
+  route: "/word-match",             // unique, starts with "/"
+  component: WordMatchPage,
+  enabled: true,                    // false hides the module
+};
+```
+
+Also update the import inside your page component (`import { templateModule } from "./index.ts"` → `import { wordMatchModule } from "./index.ts"`).
+
+### 4. Add one line to the registry
+
+Open `src/modules/registry.ts`, import your module and add it to the `modules` array. The order in the array is the order on the home screen.
+
+```ts
+import { templateModule } from "./_template/index.ts";
+import { wordMatchModule } from "./word-match/index.ts";
+
+export const modules: LearningModule[] = [
+  templateModule,
+  wordMatchModule,
+];
+```
+
+### 5. Build your screen
+
+Replace the example content in your page component with your learning mode. Use the shared pieces from `src/core/` instead of writing your own:
+
+| Need | Use |
+|---|---|
+| Box around content | `Card` from `src/core/ui/Card.tsx` |
+| Button | `Button` from `src/core/ui/Button.tsx` |
+| Screen title | `PageHeader` from `src/core/ui/PageHeader.tsx` |
+
+More shared building blocks (word lists, progress storage, spaced repetition, answer checking, pronunciation) are added to `src/core/` in later phases. Check [src/core/README.md](../src/core/README.md) for what exists.
+
+### 6. Check it
+
+```bash
+npm run dev
+```
+
+Open the link it prints. Your module should appear on the home screen and in the navigation. Then run the type check:
+
+```bash
+npm run build
+```
+
+## Rules for modules
+
+- **Self-contained:** keep everything the module needs inside its own folder.
+- **Don't import from other modules.** If two modules need the same thing, move it to `src/core/`.
+- **Unique `id` and `route`.** In development the console warns about duplicates.
+- **Sub-pages are allowed.** A module's route matches `/your-module/*`, so it can use `<Routes>` inside its page for screens like `/your-module/results`.
+- **To hide a module,** set `enabled: false` instead of deleting it.
+- The template module is only visible in development (`enabled: import.meta.env.DEV`).
