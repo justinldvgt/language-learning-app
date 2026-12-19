@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 1 – Skeleton (done)
-- **Next step:** Phase 2 – Content, after the user says "continue".
+- **Phase:** 2 – Content (done)
+- **Next step:** Phase 3 – Flashcards, after the user says "continue".
 
 ## Environment notes
 
@@ -17,6 +17,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Homebrew is loaded in new terminals through `~/.zprofile`
 - Run locally: `npm run dev` → http://localhost:5173 (also defined as "dev" in `.claude/launch.json`)
 - Type-check + build: `npm run build`
+- Check content files: `npm run check-content`
 - Package versions at Phase 1: Vite 8, React 19, React Router 8, TypeScript 7, Tailwind CSS 4
 
 ## Phases
@@ -44,10 +45,11 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Notes: app shell lives in `src/app/` (App, Layout, HomePage, NotFoundPage). The module type is in `src/modules/types.ts`. The template module is only enabled in development.
 
 ### Phase 2 – Content
-- [ ] Typed content schema
-- [ ] ~300 words across topics: greetings, family, food, numbers, time, home, travel, work
-- [ ] Each entry: German word, article, plural, English meaning, example sentence + translation, level
-- [ ] Content loader in `src/core/`
+- [x] Typed content schema
+- [x] 310 words across topics: greetings, family, food, numbers, time, home, travel, work
+- [x] Each entry: German word, article, plural, English meaning, example sentence + translation, level
+- [x] Content loader in `src/core/`
+- Notes: schema in `src/core/content/types.ts`; loader in `src/core/content/loader.ts` (auto-finds `src/content/*.json`); word key for progress = `"<topicId>:<wordId>"`. Non-nouns have `article`/`plural` = null; only nouns go into the der/die/das quiz (`getWords({ nounsOnly: true })`). The template module shows a random word and the topic list.
 
 ### Phase 3 – Module "flashcards"
 - [ ] Spaced-repetition engine in `src/core/` (Leitner or SM-2)

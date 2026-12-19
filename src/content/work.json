@@ -1,0 +1,515 @@
+{
+  "id": "work",
+  "title": "Work",
+  "icon": "💼",
+  "description": "Jobs, the office and everyday work life.",
+  "words": [
+    {
+      "id": "arbeit",
+      "german": "Arbeit",
+      "article": "die",
+      "plural": "Arbeiten",
+      "english": "work / job",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Arbeit beginnt um neun.",
+        "english": "Work starts at nine."
+      }
+    },
+    {
+      "id": "beruf",
+      "german": "Beruf",
+      "article": "der",
+      "plural": "Berufe",
+      "english": "profession / occupation",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Was sind Sie von Beruf?",
+        "english": "What do you do for a living?"
+      }
+    },
+    {
+      "id": "buero",
+      "german": "Büro",
+      "article": "das",
+      "plural": "Büros",
+      "english": "office",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich arbeite in einem Büro.",
+        "english": "I work in an office."
+      }
+    },
+    {
+      "id": "firma",
+      "german": "Firma",
+      "article": "die",
+      "plural": "Firmen",
+      "english": "company / firm",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Firma hat 50 Mitarbeiter.",
+        "english": "The company has 50 employees."
+      }
+    },
+    {
+      "id": "chef",
+      "german": "Chef",
+      "article": "der",
+      "plural": "Chefs",
+      "english": "boss (male)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Chef ist sehr nett.",
+        "english": "My boss is very nice."
+      }
+    },
+    {
+      "id": "chefin",
+      "german": "Chefin",
+      "article": "die",
+      "plural": "Chefinnen",
+      "english": "boss (female)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Chefin ist heute nicht da.",
+        "english": "The boss isn't here today."
+      }
+    },
+    {
+      "id": "kollege",
+      "german": "Kollege",
+      "article": "der",
+      "plural": "Kollegen",
+      "english": "colleague (male)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Kollege hilft mir.",
+        "english": "My colleague helps me."
+      }
+    },
+    {
+      "id": "kollegin",
+      "german": "Kollegin",
+      "article": "die",
+      "plural": "Kolleginnen",
+      "english": "colleague (female)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Kollegin kommt aus Polen.",
+        "english": "My colleague is from Poland."
+      }
+    },
+    {
+      "id": "lehrer",
+      "german": "Lehrer",
+      "article": "der",
+      "plural": "Lehrer",
+      "english": "teacher (male)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Lehrer erklärt die Grammatik.",
+        "english": "The teacher explains the grammar."
+      }
+    },
+    {
+      "id": "lehrerin",
+      "german": "Lehrerin",
+      "article": "die",
+      "plural": "Lehrerinnen",
+      "english": "teacher (female)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Unsere Lehrerin ist sehr geduldig.",
+        "english": "Our teacher is very patient."
+      }
+    },
+    {
+      "id": "arzt",
+      "german": "Arzt",
+      "article": "der",
+      "plural": "Ärzte",
+      "english": "doctor (male)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Arzt arbeitet im Krankenhaus.",
+        "english": "The doctor works at the hospital."
+      }
+    },
+    {
+      "id": "aerztin",
+      "german": "Ärztin",
+      "article": "die",
+      "plural": "Ärztinnen",
+      "english": "doctor (female)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Ärztin hat heute keine Zeit.",
+        "english": "The doctor has no time today."
+      }
+    },
+    {
+      "id": "koch",
+      "german": "Koch",
+      "article": "der",
+      "plural": "Köche",
+      "english": "cook / chef",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Koch macht eine Suppe.",
+        "english": "The cook is making soup."
+      }
+    },
+    {
+      "id": "verkaeufer",
+      "german": "Verkäufer",
+      "article": "der",
+      "plural": "Verkäufer",
+      "english": "salesperson (male) / shop assistant",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Verkäufer ist sehr freundlich.",
+        "english": "The shop assistant is very friendly."
+      }
+    },
+    {
+      "id": "student",
+      "german": "Student",
+      "article": "der",
+      "plural": "Studenten",
+      "english": "student (male)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Student lernt für die Prüfung.",
+        "english": "The student is studying for the exam."
+      }
+    },
+    {
+      "id": "computer",
+      "german": "Computer",
+      "article": "der",
+      "plural": "Computer",
+      "english": "computer",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Computer ist zu langsam.",
+        "english": "My computer is too slow."
+      }
+    },
+    {
+      "id": "handy",
+      "german": "Handy",
+      "article": "das",
+      "plural": "Handys",
+      "english": "mobile phone",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Handy ist leer.",
+        "english": "My phone's battery is dead."
+      }
+    },
+    {
+      "id": "e-mail",
+      "german": "E-Mail",
+      "article": "die",
+      "plural": "E-Mails",
+      "english": "email",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich schreibe eine E-Mail.",
+        "english": "I'm writing an email."
+      }
+    },
+    {
+      "id": "telefon",
+      "german": "Telefon",
+      "article": "das",
+      "plural": "Telefone",
+      "english": "telephone",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Telefon klingelt.",
+        "english": "The telephone is ringing."
+      }
+    },
+    {
+      "id": "besprechung",
+      "german": "Besprechung",
+      "article": "die",
+      "plural": "Besprechungen",
+      "english": "meeting",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Besprechung dauert eine Stunde.",
+        "english": "The meeting lasts an hour."
+      }
+    },
+    {
+      "id": "pause",
+      "german": "Pause",
+      "article": "die",
+      "plural": "Pausen",
+      "english": "break",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir machen eine Pause.",
+        "english": "We're taking a break."
+      }
+    },
+    {
+      "id": "geld",
+      "german": "Geld",
+      "article": "das",
+      "plural": null,
+      "english": "money",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich verdiene nicht viel Geld.",
+        "english": "I don't earn much money."
+      }
+    },
+    {
+      "id": "job",
+      "german": "Job",
+      "article": "der",
+      "plural": "Jobs",
+      "english": "job",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sie sucht einen neuen Job.",
+        "english": "She's looking for a new job."
+      }
+    },
+    {
+      "id": "stelle",
+      "german": "Stelle",
+      "article": "die",
+      "plural": "Stellen",
+      "english": "position / job opening",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Stelle ist noch frei.",
+        "english": "The position is still open."
+      }
+    },
+    {
+      "id": "bewerbung",
+      "german": "Bewerbung",
+      "article": "die",
+      "plural": "Bewerbungen",
+      "english": "application",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Meine Bewerbung ist fertig.",
+        "english": "My application is ready."
+      }
+    },
+    {
+      "id": "gehalt",
+      "german": "Gehalt",
+      "article": "das",
+      "plural": "Gehälter",
+      "english": "salary",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Gehalt ist gut.",
+        "english": "The salary is good."
+      }
+    },
+    {
+      "id": "feierabend",
+      "german": "Feierabend",
+      "article": "der",
+      "plural": "Feierabende",
+      "english": "end of the working day",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Endlich Feierabend!",
+        "english": "Finally done for the day!"
+      }
+    },
+    {
+      "id": "aufgabe",
+      "german": "Aufgabe",
+      "article": "die",
+      "plural": "Aufgaben",
+      "english": "task / exercise",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das ist eine schwierige Aufgabe.",
+        "english": "That is a difficult task."
+      }
+    },
+    {
+      "id": "kunde",
+      "german": "Kunde",
+      "article": "der",
+      "plural": "Kunden",
+      "english": "customer (male)",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Kunde wartet schon.",
+        "english": "The customer is already waiting."
+      }
+    },
+    {
+      "id": "vertrag",
+      "german": "Vertrag",
+      "article": "der",
+      "plural": "Verträge",
+      "english": "contract",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich unterschreibe den Vertrag.",
+        "english": "I'm signing the contract."
+      }
+    },
+    {
+      "id": "pruefung",
+      "german": "Prüfung",
+      "article": "die",
+      "plural": "Prüfungen",
+      "english": "exam / test",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Prüfung ist am Freitag.",
+        "english": "The exam is on Friday."
+      }
+    },
+    {
+      "id": "arbeiten",
+      "german": "arbeiten",
+      "article": null,
+      "plural": null,
+      "english": "to work",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich arbeite von Montag bis Freitag.",
+        "english": "I work from Monday to Friday."
+      }
+    },
+    {
+      "id": "schreiben",
+      "german": "schreiben",
+      "article": null,
+      "plural": null,
+      "english": "to write",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Bitte schreiben Sie Ihren Namen hier.",
+        "english": "Please write your name here."
+      }
+    },
+    {
+      "id": "lesen",
+      "german": "lesen",
+      "article": null,
+      "plural": null,
+      "english": "to read",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich lese jeden Morgen meine E-Mails.",
+        "english": "I read my emails every morning."
+      }
+    },
+    {
+      "id": "anrufen",
+      "german": "anrufen",
+      "article": null,
+      "plural": null,
+      "english": "to call / to phone",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich rufe den Chef an.",
+        "english": "I'm calling the boss."
+      }
+    },
+    {
+      "id": "verdienen",
+      "german": "verdienen",
+      "article": null,
+      "plural": null,
+      "english": "to earn",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wie viel verdienst du?",
+        "english": "How much do you earn?"
+      }
+    },
+    {
+      "id": "suchen",
+      "german": "suchen",
+      "article": null,
+      "plural": null,
+      "english": "to look for / to search",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich suche Arbeit.",
+        "english": "I'm looking for work."
+      }
+    },
+    {
+      "id": "beginnen",
+      "german": "beginnen",
+      "article": null,
+      "plural": null,
+      "english": "to begin / to start",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Der Kurs beginnt um acht Uhr.",
+        "english": "The course begins at eight o'clock."
+      }
+    },
+    {
+      "id": "fleissig",
+      "german": "fleißig",
+      "article": null,
+      "plural": null,
+      "english": "hard-working",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Meine Kollegin ist sehr fleißig.",
+        "english": "My colleague is very hard-working."
+      }
+    }
+  ]
+}

@@ -1,39 +1,68 @@
 import { useState } from "react";
+import { getAllWords, getTopics, withArticle } from "../../core/content/index.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { templateModule } from "./index.ts";
 
+/** Picks a random item from a list. */
+function pickRandom<T>(items: T[]): T {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
 /**
  * Example module screen. Copy this folder to start a new module,
  * then replace this component with your own learning mode.
+ * It shows how to use shared UI (src/core/ui) and content (src/core/content).
  */
 export default function TemplatePage() {
-  // Local state example: a simple counter.
-  const [count, setCount] = useState(0);
+  const topics = getTopics();
+  const allWords = getAllWords();
+
+  // Local state example: the word currently shown.
+  const [word, setWord] = useState(() => pickRandom(allWords));
 
   return (
-    <div>
+    <div className="space-y-4">
       <PageHeader
         icon={templateModule.icon}
         title={templateModule.title}
         description={templateModule.description}
       />
 
-      <Card className="space-y-4">
-        <p>
-          This is the template module. It shows how a module uses the shared UI components from{" "}
-          <code className="rounded bg-stone-100 px-1 dark:bg-stone-800">src/core/ui</code>.
+      {/* Example 1: show one word with all its fields. */}
+      <Card className="space-y-3">
+        <p className="text-sm text-stone-500">
+          Random word · {word.level} · {word.type}
         </p>
-        <p className="text-stone-600 dark:text-stone-400">
-          You clicked the button <strong>{count}</strong> {count === 1 ? "time" : "times"}.
-        </p>
-        <div className="flex gap-3">
-          <Button onClick={() => setCount(count + 1)}>Click me</Button>
-          <Button variant="secondary" onClick={() => setCount(0)}>
-            Reset
-          </Button>
-        </div>
+        <p className="text-3xl font-bold">{withArticle(word)}</p>
+        {word.plural && (
+          <p className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</p>
+        )}
+        <p className="text-lg">{word.english}</p>
+        <blockquote className="border-l-4 border-amber-400 pl-3">
+          <p className="italic">{word.example.german}</p>
+          <p className="text-sm text-stone-600 dark:text-stone-400">{word.example.english}</p>
+        </blockquote>
+        <Button onClick={() => setWord(pickRandom(allWords))}>Next word</Button>
+      </Card>
+
+      {/* Example 2: list all topics from src/content/. */}
+      <Card>
+        <h2 className="mb-3 font-semibold">
+          {topics.length} topics · {allWords.length} words
+        </h2>
+        <ul className="divide-y divide-stone-200 dark:divide-stone-800">
+          {topics.map((topic) => (
+            <li key={topic.id} className="flex items-center gap-3 py-2">
+              <span className="text-xl" aria-hidden="true">
+                {topic.icon}
+              </span>
+              <span className="flex-1">{topic.title}</span>
+              <span className="text-sm text-stone-500">{topic.words.length} words</span>
+            </li>
+          ))}
+        </ul>
       </Card>
     </div>
   );

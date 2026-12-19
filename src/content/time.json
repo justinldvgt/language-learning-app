@@ -1,0 +1,515 @@
+{
+  "id": "time",
+  "title": "Time",
+  "icon": "🕒",
+  "description": "Days, times of day, weekdays and seasons.",
+  "words": [
+    {
+      "id": "zeit",
+      "german": "Zeit",
+      "article": "die",
+      "plural": "Zeiten",
+      "english": "time",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Hast du heute Zeit?",
+        "english": "Do you have time today?"
+      }
+    },
+    {
+      "id": "uhr",
+      "german": "Uhr",
+      "article": "die",
+      "plural": "Uhren",
+      "english": "clock / watch / o'clock",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wie viel Uhr ist es?",
+        "english": "What time is it?"
+      }
+    },
+    {
+      "id": "stunde",
+      "german": "Stunde",
+      "article": "die",
+      "plural": "Stunden",
+      "english": "hour",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Film dauert zwei Stunden.",
+        "english": "The film lasts two hours."
+      }
+    },
+    {
+      "id": "minute",
+      "german": "Minute",
+      "article": "die",
+      "plural": "Minuten",
+      "english": "minute",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich komme in fünf Minuten.",
+        "english": "I'm coming in five minutes."
+      }
+    },
+    {
+      "id": "sekunde",
+      "german": "Sekunde",
+      "article": "die",
+      "plural": "Sekunden",
+      "english": "second",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Warte eine Sekunde!",
+        "english": "Wait a second!"
+      }
+    },
+    {
+      "id": "tag",
+      "german": "Tag",
+      "article": "der",
+      "plural": "Tage",
+      "english": "day",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Heute ist ein schöner Tag.",
+        "english": "Today is a beautiful day."
+      }
+    },
+    {
+      "id": "woche",
+      "german": "Woche",
+      "article": "die",
+      "plural": "Wochen",
+      "english": "week",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Nächste Woche habe ich Urlaub.",
+        "english": "Next week I'm on holiday."
+      }
+    },
+    {
+      "id": "monat",
+      "german": "Monat",
+      "article": "der",
+      "plural": "Monate",
+      "english": "month",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Kurs dauert einen Monat.",
+        "english": "The course lasts one month."
+      }
+    },
+    {
+      "id": "jahr",
+      "german": "Jahr",
+      "article": "das",
+      "plural": "Jahre",
+      "english": "year",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich lerne seit einem Jahr Deutsch.",
+        "english": "I've been learning German for a year."
+      }
+    },
+    {
+      "id": "morgen",
+      "german": "Morgen",
+      "article": "der",
+      "plural": "Morgen",
+      "english": "morning",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Morgen trinke ich Kaffee.",
+        "english": "In the morning I drink coffee."
+      }
+    },
+    {
+      "id": "vormittag",
+      "german": "Vormittag",
+      "article": "der",
+      "plural": "Vormittage",
+      "english": "late morning",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Am Vormittag arbeite ich im Büro.",
+        "english": "In the late morning I work in the office."
+      }
+    },
+    {
+      "id": "mittag",
+      "german": "Mittag",
+      "article": "der",
+      "plural": "Mittage",
+      "english": "noon / midday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Mittag essen wir zusammen.",
+        "english": "At midday we eat together."
+      }
+    },
+    {
+      "id": "nachmittag",
+      "german": "Nachmittag",
+      "article": "der",
+      "plural": "Nachmittage",
+      "english": "afternoon",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Nachmittag gehe ich spazieren.",
+        "english": "In the afternoon I go for a walk."
+      }
+    },
+    {
+      "id": "abend",
+      "german": "Abend",
+      "article": "der",
+      "plural": "Abende",
+      "english": "evening",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Abend sehe ich fern.",
+        "english": "In the evening I watch TV."
+      }
+    },
+    {
+      "id": "nacht",
+      "german": "Nacht",
+      "article": "die",
+      "plural": "Nächte",
+      "english": "night",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "In der Nacht ist es kalt.",
+        "english": "It is cold at night."
+      }
+    },
+    {
+      "id": "heute",
+      "german": "heute",
+      "article": null,
+      "plural": null,
+      "english": "today",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Heute ist Montag.",
+        "english": "Today is Monday."
+      }
+    },
+    {
+      "id": "morgen-adverb",
+      "german": "morgen",
+      "article": null,
+      "plural": null,
+      "english": "tomorrow",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Morgen fahre ich nach Berlin.",
+        "english": "Tomorrow I'm going to Berlin."
+      }
+    },
+    {
+      "id": "gestern",
+      "german": "gestern",
+      "article": null,
+      "plural": null,
+      "english": "yesterday",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Gestern war ich im Kino.",
+        "english": "Yesterday I was at the cinema."
+      }
+    },
+    {
+      "id": "jetzt",
+      "german": "jetzt",
+      "article": null,
+      "plural": null,
+      "english": "now",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe jetzt keine Zeit.",
+        "english": "I don't have time now."
+      }
+    },
+    {
+      "id": "spaeter",
+      "german": "später",
+      "article": null,
+      "plural": null,
+      "english": "later",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich rufe dich später an.",
+        "english": "I'll call you later."
+      }
+    },
+    {
+      "id": "frueh",
+      "german": "früh",
+      "article": null,
+      "plural": null,
+      "english": "early",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich stehe früh auf.",
+        "english": "I get up early."
+      }
+    },
+    {
+      "id": "spaet",
+      "german": "spät",
+      "article": null,
+      "plural": null,
+      "english": "late",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Es ist schon spät.",
+        "english": "It's already late."
+      }
+    },
+    {
+      "id": "immer",
+      "german": "immer",
+      "article": null,
+      "plural": null,
+      "english": "always",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Er kommt immer zu spät.",
+        "english": "He is always late."
+      }
+    },
+    {
+      "id": "nie",
+      "german": "nie",
+      "article": null,
+      "plural": null,
+      "english": "never",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke nie Kaffee am Abend.",
+        "english": "I never drink coffee in the evening."
+      }
+    },
+    {
+      "id": "oft",
+      "german": "oft",
+      "article": null,
+      "plural": null,
+      "english": "often",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wir gehen oft ins Kino.",
+        "english": "We often go to the cinema."
+      }
+    },
+    {
+      "id": "manchmal",
+      "german": "manchmal",
+      "article": null,
+      "plural": null,
+      "english": "sometimes",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Manchmal koche ich Pasta.",
+        "english": "Sometimes I cook pasta."
+      }
+    },
+    {
+      "id": "montag",
+      "german": "Montag",
+      "article": "der",
+      "plural": "Montage",
+      "english": "Monday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Montag habe ich einen Termin.",
+        "english": "On Monday I have an appointment."
+      }
+    },
+    {
+      "id": "dienstag",
+      "german": "Dienstag",
+      "article": "der",
+      "plural": "Dienstage",
+      "english": "Tuesday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Kurs ist am Dienstag.",
+        "english": "The course is on Tuesday."
+      }
+    },
+    {
+      "id": "mittwoch",
+      "german": "Mittwoch",
+      "article": "der",
+      "plural": "Mittwoche",
+      "english": "Wednesday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Mittwoch gehe ich schwimmen.",
+        "english": "On Wednesday I go swimming."
+      }
+    },
+    {
+      "id": "donnerstag",
+      "german": "Donnerstag",
+      "article": "der",
+      "plural": "Donnerstage",
+      "english": "Thursday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Donnerstag kommt meine Mutter.",
+        "english": "On Thursday my mother is coming."
+      }
+    },
+    {
+      "id": "freitag",
+      "german": "Freitag",
+      "article": "der",
+      "plural": "Freitage",
+      "english": "Friday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Freitag gehen wir tanzen.",
+        "english": "On Friday we go dancing."
+      }
+    },
+    {
+      "id": "samstag",
+      "german": "Samstag",
+      "article": "der",
+      "plural": "Samstage",
+      "english": "Saturday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Samstag schlafe ich lange.",
+        "english": "On Saturday I sleep in."
+      }
+    },
+    {
+      "id": "sonntag",
+      "german": "Sonntag",
+      "article": "der",
+      "plural": "Sonntage",
+      "english": "Sunday",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Sonntag besuchen wir Oma.",
+        "english": "On Sunday we visit grandma."
+      }
+    },
+    {
+      "id": "wochenende",
+      "german": "Wochenende",
+      "article": "das",
+      "plural": "Wochenenden",
+      "english": "weekend",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Was machst du am Wochenende?",
+        "english": "What are you doing at the weekend?"
+      }
+    },
+    {
+      "id": "fruehling",
+      "german": "Frühling",
+      "article": "der",
+      "plural": "Frühlinge",
+      "english": "spring",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Frühling blühen die Blumen.",
+        "english": "In spring the flowers bloom."
+      }
+    },
+    {
+      "id": "sommer",
+      "german": "Sommer",
+      "article": "der",
+      "plural": "Sommer",
+      "english": "summer",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Sommer fahren wir ans Meer.",
+        "english": "In summer we go to the seaside."
+      }
+    },
+    {
+      "id": "herbst",
+      "german": "Herbst",
+      "article": "der",
+      "plural": "Herbste",
+      "english": "autumn / fall",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Herbst fallen die Blätter.",
+        "english": "In autumn the leaves fall."
+      }
+    },
+    {
+      "id": "winter",
+      "german": "Winter",
+      "article": "der",
+      "plural": "Winter",
+      "english": "winter",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Winter schneit es oft.",
+        "english": "In winter it often snows."
+      }
+    },
+    {
+      "id": "termin",
+      "german": "Termin",
+      "article": "der",
+      "plural": "Termine",
+      "english": "appointment",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe morgen einen Termin beim Arzt.",
+        "english": "I have a doctor's appointment tomorrow."
+      }
+    }
+  ]
+}
