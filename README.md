@@ -74,7 +74,7 @@ src/
               grammar notes, spaced repetition, progress tracking, settings, backup, UI parts)
   content/    Word lists, one JSON file per topic
   modules/    One folder per learning mode + registry.ts (the list of all modes)
-public/       Files served as-is (logo.svg)
+public/       Files served as-is: logo, app icons, web app manifest
 scripts/      Helper scripts (content check)
 docs/         Guides for developers
 .github/      Automatic deployment to GitHub Pages

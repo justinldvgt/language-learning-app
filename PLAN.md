@@ -116,7 +116,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] README: what the app does, how to run it, how to add content and modules (plus data/backup, project structure, publishing)
 - [x] Keep the "Project instructions" section
 - [x] Extra (user request): original Canamany logo, inspired by the user's idea (ring in German flag colours around a maple leaf, deliberately not a copy of the example). `public/logo.svg`, used in the header, on the home page, as the browser tab icon and in the README
-- Notes: there is no PNG app icon yet, so "Add to Home Screen" on iPhone shows a screenshot-style icon; a PNG version could be added later.
+- [x] Extra (user request): home-screen app icon. `public/icon.svg` (logo on a full square, because phones round the corners themselves), PNGs made from it with macOS Quick Look + `sips`: `apple-touch-icon.png` (180 px, iPhone), `icon-192.png`, `icon-512.png` (Android). `public/manifest.webmanifest` makes the app open full-screen ("standalone") from the home screen. If the logo changes, re-create the PNGs from `icon.svg`.
 
 ## Ideas backlog
 
