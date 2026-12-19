@@ -76,12 +76,16 @@ Replace the example content in your page component with your learning mode. Use 
 | Box around content | `Card` from `src/core/ui/Card.tsx` |
 | Button | `Button` from `src/core/ui/Button.tsx` |
 | Screen title | `PageHeader` from `src/core/ui/PageHeader.tsx` |
+| Topic buttons ("All topics", "Food", …) | `TopicPicker` from `src/core/ui/TopicPicker.tsx` |
+| Big number with a label | `Stat` from `src/core/ui/Stat.tsx` |
 | Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts` |
 | Spaced repetition | `rateCard(word.key, "good")`, `getAllCardStates()` from `src/core/srs/index.ts` |
-| Save module settings | `readJSON("my-module:setting", fallback)` / `writeJSON(...)` from `src/core/storage.ts` |
+| Remember a choice between visits | `useStoredState("my-module:topic", null)` from `src/core/useStoredState.ts` |
+| Save other module data | `readJSON("my-module:data", fallback)` / `writeJSON(...)` from `src/core/storage.ts` |
+| Shuffle a list | `shuffle()` / `pickRandom()` from `src/core/random.ts` |
 | Count an answer for the daily goal | `recordAnswer()` from `src/core/activity.ts` |
 
-See [src/core/README.md](../src/core/README.md) for everything that exists. The flashcards module (`src/modules/flashcards/`) is a complete real example.
+See [src/core/README.md](../src/core/README.md) for everything that exists. The flashcards (`src/modules/flashcards/`) and articles-quiz (`src/modules/articles-quiz/`) modules are complete real examples.
 
 ### 6. Check it
 

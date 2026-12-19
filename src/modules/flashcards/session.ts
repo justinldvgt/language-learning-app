@@ -4,6 +4,7 @@
  */
 import type { Word } from "../../core/content/index.ts";
 import type { DayKey } from "../../core/dates.ts";
+import { shuffle } from "../../core/random.ts";
 import { isDue, isLearned, type SrsData } from "../../core/srs/index.ts";
 
 /** At most this many due words per session. */
@@ -26,16 +27,6 @@ export function getDeckStats(words: Word[], srs: SrsData, today: DayKey): DeckSt
     new: words.filter((word) => !srs[word.key]).length,
     learned: words.filter((word) => isLearned(srs[word.key])).length,
   };
-}
-
-/** Returns a shuffled copy of a list (Fisher–Yates shuffle). */
-export function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
 }
 
 export function buildSession(words: Word[], srs: SrsData, today: DayKey): Word[] {

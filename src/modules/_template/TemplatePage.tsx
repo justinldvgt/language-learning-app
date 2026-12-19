@@ -1,14 +1,10 @@
 import { useState } from "react";
 import { getAllWords, getTopics, withArticle } from "../../core/content/index.ts";
+import { pickRandom } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { templateModule } from "./index.ts";
-
-/** Picks a random item from a list. */
-function pickRandom<T>(items: T[]): T {
-  return items[Math.floor(Math.random() * items.length)];
-}
 
 /**
  * Example module screen. Copy this folder to start a new module,

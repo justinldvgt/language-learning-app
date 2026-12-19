@@ -2,16 +2,13 @@ import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getAllCardStates } from "../../core/srs/index.ts";
-import { readJSON, writeJSON } from "../../core/storage.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { useStoredState } from "../../core/useStoredState.ts";
 import { flashcardsModule } from "./index.ts";
 import { buildSession, getDeckStats } from "./session.ts";
 import { SessionSummary } from "./SessionSummary.tsx";
 import { StartScreen } from "./StartScreen.tsx";
 import { StudySession, type SessionResult } from "./StudySession.tsx";
-
-/** Remembers the last chosen topic between visits. */
-const TOPIC_STORAGE_KEY = "flashcards:topic";
 
 type Screen =
   | { name: "start" }
@@ -21,9 +18,8 @@ type Screen =
 /** Flashcards module: start screen → study session → summary. */
 export default function FlashcardsPage() {
   const topics = getTopics();
-  const [topicId, setTopicId] = useState<string | null>(() =>
-    readJSON<string | null>(TOPIC_STORAGE_KEY, null),
-  );
+  // The last chosen topic is remembered between visits.
+  const [topicId, setTopicId] = useStoredState<string | null>("flashcards:topic", null);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
 
   // Recalculated whenever the topic changes or we come back to the start screen.
@@ -34,11 +30,6 @@ export default function FlashcardsPage() {
     return { stats: getDeckStats(words, srs, today), session: buildSession(words, srs, today) };
     // `screen` is a dependency so the numbers refresh after a session.
   }, [topicId, screen]);
-
-  function changeTopic(id: string | null) {
-    setTopicId(id);
-    writeJSON(TOPIC_STORAGE_KEY, id);
-  }
 
   return (
     <div>
@@ -52,7 +43,7 @@ export default function FlashcardsPage() {
         <StartScreen
           topics={topics}
           topicId={topicId}
-          onTopicChange={changeTopic}
+          onTopicChange={setTopicId}
           stats={stats}
           sessionSize={session.length}
           onStart={() => setScreen({ name: "study", cards: session })}
