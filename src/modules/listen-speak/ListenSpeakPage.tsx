@@ -1,0 +1,130 @@
+import { useMemo, useState } from "react";
+import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { isListeningSupported } from "../../core/listening.ts";
+import { shuffle } from "../../core/random.ts";
+import { isSpeechSupported } from "../../core/speech.ts";
+import { Button } from "../../core/ui/Button.tsx";
+import { Card } from "../../core/ui/Card.tsx";
+import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
+import { useStoredState } from "../../core/useStoredState.ts";
+import { AudioLesson } from "./AudioLesson.tsx";
+import { DictationRound } from "./DictationRound.tsx";
+import { wordsForMinutes } from "./lesson.ts";
+import { SpeakingRound } from "./SpeakingRound.tsx";
+
+type Mode = "dictation" | "speaking" | "lesson";
+
+const MODES: { id: Mode; icon: string; title: string; text: string }[] = [
+  { id: "dictation", icon: "🎧", title: "Listen & type", text: "Hear a German word and write what you hear." },
+  { id: "speaking", icon: "🎙️", title: "Speak", text: "Say the word. Get an instant pronunciation score, or practise without scores." },
+  { id: "lesson", icon: "🚶", title: "5-minute audio lesson", text: "Hands-free: listen, repeat out loud, hear the meaning. Good for walks and commutes." },
+];
+
+const ROUND_SIZE = 10;
+
+/** Listen & speak: pick a mode and topic, then play. */
+export default function ListenSpeakPage() {
+  const topics = getTopics();
+  const [topicId, setTopicId] = useStoredState<string | null>("listen-speak:topic", null);
+  const [mode, setMode] = useStoredState<Mode>("listen-speak:mode", "dictation");
+  const [graded, setGraded] = useStoredState<boolean>("listen-speak:graded", true);
+  const [playing, setPlaying] = useState<{ words: Word[]; id: number } | null>(null);
+
+  const words = useMemo(() => getWords(topicId ? { topicIds: [topicId] } : {}), [topicId]);
+  const canSpeak = isSpeechSupported();
+  const canListen = isListeningSupported();
+  const blocked = !canSpeak || (mode === "speaking" && !canListen);
+
+  function start() {
+    const count = mode === "lesson" ? wordsForMinutes(5) : ROUND_SIZE;
+    setPlaying({ words: shuffle(words).slice(0, count), id: Date.now() });
+  }
+
+  const back = () => setPlaying(null);
+  const restart = () => start();
+  const header = <PageHeader icon="🎧" title="Listen & speak" />;
+
+  if (playing) {
+    return (
+      <div key={playing.id}>
+        {header}
+        {mode === "dictation" && <DictationRound words={playing.words} onBack={back} onRestart={restart} />}
+        {mode === "speaking" && <SpeakingRound words={playing.words} graded={graded} onBack={back} onRestart={restart} />}
+        {mode === "lesson" && <AudioLesson words={playing.words} onBack={back} />}
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader
+        icon="🎧"
+        title="Listen & speak"
+        description="Train your ears and your pronunciation, with your browser's voice and microphone."
+      />
+
+      <div className="grid gap-2" role="radiogroup" aria-label="Mode">
+        {MODES.map((m) => (
+          <button
+            key={m.id}
+            type="button"
+            role="radio"
+            aria-checked={mode === m.id}
+            onClick={() => setMode(m.id)}
+            className={`flex gap-3 rounded-2xl border p-4 text-left transition-colors ${
+              mode === m.id
+                ? "border-amber-500 bg-amber-50 dark:bg-amber-950"
+                : "border-stone-200 bg-white hover:border-amber-300 dark:border-stone-800 dark:bg-stone-900"
+            }`}
+          >
+            <span className="text-2xl" aria-hidden="true">
+              {m.icon}
+            </span>
+            <span>
+              <span className="block font-semibold">{m.title}</span>
+              <span className="block text-sm text-stone-600 dark:text-stone-400">{m.text}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      {mode === "speaking" && (
+        <Card>
+          <label className="flex items-center justify-between gap-3">
+            <span>
+              <span className="block font-semibold">Show scores</span>
+              <span className="block text-sm text-stone-600 dark:text-stone-400">
+                Turn off for relaxed practice: no scores, nothing counted.
+              </span>
+            </span>
+            <input type="checkbox" checked={graded} onChange={(e) => setGraded(e.target.checked)} className="size-6 accent-amber-500" />
+          </label>
+        </Card>
+      )}
+
+      <TopicPicker topics={topics} value={topicId} onChange={setTopicId} />
+
+      {!canSpeak && (
+        <Card className="text-sm">This browser can't speak German aloud. Try Chrome, Edge or Safari.</Card>
+      )}
+      {canSpeak && mode === "speaking" && !canListen && (
+        <Card className="text-sm">
+          This browser can't listen to your voice. Speaking works in Chrome, Edge and Safari (not Firefox).
+        </Card>
+      )}
+      {mode === "lesson" && (
+        <p className="text-center text-sm text-stone-500">
+          About {wordsForMinutes(5)} words. Keep the screen on: some phones stop the voice when the screen locks.
+        </p>
+      )}
+      {mode === "speaking" && canListen && (
+        <p className="text-center text-sm text-stone-500">Your browser will ask to use the microphone. Allow it to start.</p>
+      )}
+
+      <Button className="w-full" onClick={start} disabled={blocked || words.length === 0}>
+        {mode === "lesson" ? "▶ Play lesson" : `Start · ${Math.min(ROUND_SIZE, words.length)} words`}
+      </Button>
+    </div>
+  );
+}
