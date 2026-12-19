@@ -7,8 +7,8 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 6 – Text-to-speech (done)
-- **Next step:** Phase 7 – Progress module, after the user says "continue".
+- **Phase:** 7 – Progress dashboard (done)
+- **Next step:** Phase 8 – Settings, after the user says "continue".
 
 ## Environment notes
 
@@ -79,13 +79,18 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] Used in flashcards (word + example), articles quiz (after answering), multiple choice, type the answer, template
 - Notes: picks the best German voice (de-DE, premium/enhanced first, robotic Apple novelty voices last); rate 0.9, tapping the same text again within 5 s plays it at 0.6. 🔊 is never shown before answering when it would reveal the answer. If a device has no German voice, `lang="de-DE"` is still set and the browser does its best. Possible idea for Phase 8: an "auto-play pronunciation" setting.
 
-### Phase 7 – Module "progress"
-- [ ] Daily goal
-- [ ] Streak
-- [ ] Words learned per topic
+### Phase 7 – Module "progress" (dashboard)
+- [x] Daily goal (default 20 answers/day, stored as `lla:settings:daily-goal` in `src/core/goal.ts`)
+- [x] Streak (current and best)
+- [x] Words learned per topic (flashcard words in box 3 or higher)
+- [x] Total practice time, number of sessions, average minutes per session
+- [x] Accuracy trend / improvement score (this week vs. last week)
+- [x] Progress chart over time (last 14 days: answers with goal line, minutes, accuracy; hover readout and table view)
+- [x] Most common mistakes (top 8, with 🔊)
+- Notes: `recordAnswer({ moduleId, correct, wordKey })` now stores answers, correct answers, practice time and sessions per day (`lla:activity`) and wrong answers per word (`lla:mistakes`). Practice time = gaps between answers, max 1 min each; a gap over 10 min or a module switch starts a new session (first answer counts 10 s). A day counts for the streak with ≥ 1 answer; today without practice doesn't break it yet. Improvement score needs ≥ 10 answers in both weeks. Flashcards: "Knew it"/"Hard" count as correct, "Didn't know" as a mistake. Old pre-Phase-7 activity entries (only on the dev machine) are ignored.
 
 ### Phase 8 – Settings
-- [ ] Daily goal
+- [ ] Daily goal (use `setDailyGoal` from `src/core/goal.ts`)
 - [ ] Level filter
 - [ ] Dark mode
 - [ ] Export/import progress as a JSON file
@@ -98,3 +103,10 @@ The full instructions are in the "Project instructions" section of [README.md](R
 ### Phase 10 – Docs
 - [ ] README: what the app does, how to run it, how to add content and modules
 - [ ] Keep the "Project instructions" section
+
+## Ideas backlog
+
+Ideas for after Phase 10. Not scheduled yet; discuss before building.
+
+- **Mistakes deck: flashcards from corrections.** Every wrong answer is already logged per word in `lla:mistakes` (Phase 7). A new module could turn these into a separate flashcard deck to review. Fits the current architecture (new module + core mistake log), no backend needed.
+- **Save practice sessions to review later (requires login).** Conflicts with the project rule "no backend, no login, no accounts". Options: (a) keep a local session history in the browser and include it in the export/import backup (Phase 8), which needs no login; or (b) decide later to drop the no-login rule and add a free backend. Needs a decision from the user.

@@ -51,7 +51,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
       setChosen(option);
       setAnswers((list) => [...list, { word, chosen: option, correct }]);
       stats.current = recordQuizResult(statsKey, stats.current, word.key, correct);
-      recordAnswer();
+      recordAnswer({ moduleId: "multiple-choice", correct: correct, wordKey: word.key });
     },
     [chosen, word, statsKey],
   );

@@ -20,13 +20,16 @@ export function getCardState(wordKey: string): CardState | undefined {
   return getAllCardStates()[wordKey];
 }
 
-/** Applies a rating to a word, saves it and counts it in today's activity. */
-export function rateCard(wordKey: string, rating: Rating): CardState {
+/**
+ * Applies a rating to a word, saves it and counts it in today's activity.
+ * "Knew it" and "Hard" count as correct; "Didn't know" counts as a mistake.
+ */
+export function rateCard(wordKey: string, rating: Rating, moduleId = "flashcards"): CardState {
   const today = toDayKey();
   const data = getAllCardStates();
   const next = review(data[wordKey], rating, today);
   data[wordKey] = next;
   writeJSON(STORAGE_KEY, data);
-  recordAnswer(today);
+  recordAnswer({ moduleId, correct: rating !== "again", wordKey });
   return next;
 }

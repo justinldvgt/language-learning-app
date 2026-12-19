@@ -67,7 +67,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     setCheck(result);
     setAnswers([...answers, { word, typed, check: result }]);
     stats.current = recordQuizResult(statsKey, stats.current, word.key, result.isCorrect);
-    recordAnswer();
+    recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key });
   }
 
   // Exactly right → move on by itself after a moment.

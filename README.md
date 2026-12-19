@@ -7,7 +7,7 @@ A free, simple web app for learning German, made for English speakers at levels 
 - **Built with** Vite, React, TypeScript, Tailwind CSS and React Router.
 - **Hosted for free** on GitHub Pages.
 
-> Status: in development (Phase 6 of 10 done). See [PLAN.md](PLAN.md) for progress.
+> Status: in development (Phase 7 of 10 done). See [PLAN.md](PLAN.md) for progress.
 
 ## License
 
@@ -70,3 +70,10 @@ New instructions and rules given during the project are added here.
 
 - The project lives in `~/Developer/language-learning-app`. The original folder name contained a colon (`:`), which breaks npm scripts.
 - The GitHub repo is named `language-learning-app` (not `german-learning-app` as in Phase 0, step 6).
+- Feature ideas (added before Phase 7) — note them separately or fold them into the next phases:
+  - Save practice sessions to review later (requires login).
+  - See progress over time with metrics like streak counts and improvement scores.
+  - A dashboard with practice streak, total practice time (e.g. "5h across 12 practice sessions, avg. X minutes per session"), most common mistakes, and a progress chart showing improvement over time.
+  - Generate flashcards from corrections that users can review in a separate section.
+
+  How they were handled: the dashboard and progress-over-time ideas became part of Phase 7. The other two are in the "Ideas backlog" in PLAN.md.

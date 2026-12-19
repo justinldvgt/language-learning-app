@@ -11,14 +11,15 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `dates.ts` | Calendar-day helpers (`toDayKey`, `addDays`, `daysBetween`) | Phase 3 |
 | `random.ts` | `shuffle()` and `pickRandom()` | Phase 4 |
 | `useStoredState.ts` | `useState` that is remembered between visits (e.g. chosen topic) | Phase 4 |
-| `activity.ts` | Answers per day (`recordAnswer`); for daily goal and streak | Phase 3 |
+| `activity.ts` | Answers, correct answers, practice time and sessions per day, plus a mistake log per word (`recordAnswer`) | Phase 3, 7 |
+| `goal.ts` | The daily goal (`getDailyGoal`, `setDailyGoal`; default 20 answers) | Phase 7 |
 | `answers.ts` | `checkGermanAnswer()`: accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |
 | `speech.ts` | German pronunciation via the Web Speech API: `speak(text)`, best German voice, tap twice = slower | Phase 6 |
 
 ## Rules
 
-- Every answer a learner gives should be counted with `recordAnswer()` (`rateCard()` already does this).
+- Every answer a learner gives should be counted with `recordAnswer({ moduleId, correct, wordKey })` (`rateCard()` already does this). The progress dashboard is built from it.
 - Save data only through `storage.ts`, so export/import (Phase 8) picks it up automatically.
 - Only offer 🔊 for German the learner may already see; never for an answer they still have to give.
 - Pure logic gets a `*.test.ts` file next to it; run all tests with `npm test`.

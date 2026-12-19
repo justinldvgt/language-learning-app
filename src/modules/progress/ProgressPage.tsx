@@ -1,0 +1,202 @@
+import { Link } from "react-router";
+import { getActivity, getMistakes } from "../../core/activity.ts";
+import { getTopics, getWord, withArticle } from "../../core/content/index.ts";
+import { toDayKey } from "../../core/dates.ts";
+import { getDailyGoal } from "../../core/goal.ts";
+import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
+import { Card } from "../../core/ui/Card.tsx";
+import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
+import { Stat } from "../../core/ui/Stat.tsx";
+import { DayChart } from "./DayChart.tsx";
+import { accuracy, formatDuration, getImprovement, getLastDays, getStreaks, getTotals } from "./stats.ts";
+
+const CHART_DAYS = 14;
+const TOP_MISTAKES = 8;
+
+/** The progress dashboard. Reads everything fresh from storage on each visit. */
+export default function ProgressPage() {
+  const today = toDayKey();
+  const log = getActivity();
+  const goal = getDailyGoal();
+  const todayAnswers = log[today]?.answers ?? 0;
+  const streak = getStreaks(log, today);
+  const totals = getTotals(log);
+  const improvement = getImprovement(log, today);
+  const avgMs = totals.sessions > 0 ? totals.ms / totals.sessions : 0;
+
+  // Words learned per topic, from the flashcards' spaced repetition data.
+  const cards = getAllCardStates();
+  const topics = getTopics().map((topic) => {
+    const states = topic.words.map((w) => cards[w.key]).filter((s) => s !== undefined);
+    return {
+      ...topic,
+      learned: states.filter(isLearned).length,
+      started: states.length,
+    };
+  });
+  const learnedTotal = topics.reduce((sum, t) => sum + t.learned, 0);
+  const wordTotal = topics.reduce((sum, t) => sum + t.words.length, 0);
+
+  // Most common mistakes (words that no longer exist in the content are skipped).
+  const mistakes = Object.entries(getMistakes())
+    .map(([key, m]) => ({ word: getWord(key), ...m }))
+    .filter((m) => m.word !== undefined)
+    .sort((a, b) => b.count - a.count || b.lastDay.localeCompare(a.lastDay))
+    .slice(0, TOP_MISTAKES);
+
+  const goalPercent = Math.min(100, Math.round((todayAnswers / goal) * 100));
+
+  return (
+    <div className="space-y-4">
+      <PageHeader icon="📈" title="Progress" description="Your daily goal, streak and how you're improving over time." />
+
+      {totals.answers === 0 && (
+        <Card className="text-center">
+          <p className="font-medium">No practice yet.</p>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            Answer a few questions in any mode and your progress shows up here.{" "}
+            <Link to="/flashcards" className="text-amber-700 underline dark:text-amber-400">
+              Start with flashcards
+            </Link>
+          </p>
+        </Card>
+      )}
+
+      {/* Today: goal and streak */}
+      <Card>
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-semibold">Today</h2>
+          <span className="text-sm text-stone-500">
+            {todayAnswers >= goal ? "🎉 Goal reached!" : `${goal - todayAnswers} to go`}
+          </span>
+        </div>
+        <div
+          className="mt-3 h-3 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+          role="progressbar"
+          aria-label="Daily goal"
+          aria-valuemin={0}
+          aria-valuemax={goal}
+          aria-valuenow={Math.min(todayAnswers, goal)}
+        >
+          <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${goalPercent}%` }} />
+        </div>
+        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          {todayAnswers} / {goal} answers
+        </p>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Stat value={`🔥 ${streak.current}`} label={streak.current === 1 ? "day streak" : "days streak"} />
+          <Stat value={streak.best} label="best streak" />
+        </div>
+      </Card>
+
+      {/* Practice time */}
+      <Card>
+        <h2 className="font-semibold">Practice time</h2>
+        <p className="mt-1 text-stone-700 dark:text-stone-300">
+          <strong>{formatDuration(totals.ms)}</strong> across <strong>{totals.sessions}</strong>{" "}
+          {totals.sessions === 1 ? "session" : "sessions"}
+          {totals.sessions > 0 && <>, avg. <strong>{formatDuration(avgMs)}</strong> per session</>}.
+        </p>
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          <Stat value={totals.answers} label="answers" />
+          <Stat value={totals.days} label={totals.days === 1 ? "day practiced" : "days practiced"} />
+          <Stat value={accuracy(totals) === null ? "–" : `${accuracy(totals)}%`} label="correct" />
+        </div>
+      </Card>
+
+      {/* Improvement */}
+      <Card>
+        <h2 className="font-semibold">Improvement</h2>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <Stat value={improvement.lastWeek === null ? "–" : `${improvement.lastWeek}%`} label="last week" />
+          <Stat value={improvement.thisWeek === null ? "–" : `${improvement.thisWeek}%`} label="this week" />
+          <Stat
+            value={
+              improvement.change === null
+                ? "–"
+                : `${improvement.change > 0 ? "▲ +" : improvement.change < 0 ? "▼ " : "■ "}${improvement.change}`
+            }
+            label="points"
+          />
+        </div>
+        <p className="mt-3 text-sm text-stone-600 dark:text-stone-400">
+          {improvement.change === null
+            ? "Share of correct answers, compared week by week. Practise at least 10 answers in each week to see your improvement score."
+            : improvement.change > 0
+              ? "You're getting more answers right than last week. Gut gemacht!"
+              : improvement.change < 0
+                ? "A bit fewer right answers than last week. That's normal when you meet new words."
+                : "Same accuracy as last week."}
+        </p>
+      </Card>
+
+      {/* Chart */}
+      <Card>
+        <h2 className="mb-3 font-semibold">Last {CHART_DAYS} days</h2>
+        <DayChart days={getLastDays(log, today, CHART_DAYS)} goal={goal} />
+      </Card>
+
+      {/* Words learned per topic */}
+      <Card>
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-semibold">Words learned</h2>
+          <span className="text-sm text-stone-500 tabular-nums">
+            {learnedTotal} / {wordTotal}
+          </span>
+        </div>
+        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          A word counts as learned once you knew it in flashcards on a few separate days.
+        </p>
+        <ul className="mt-4 space-y-3">
+          {topics.map((topic) => (
+            <li key={topic.id}>
+              <div className="flex justify-between text-sm">
+                <span>
+                  {topic.icon} {topic.title}
+                </span>
+                <span className="text-stone-500 tabular-nums">
+                  {topic.learned} / {topic.words.length}
+                </span>
+              </div>
+              <div
+                className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+                role="progressbar"
+                aria-label={`${topic.title}: words learned`}
+                aria-valuemin={0}
+                aria-valuemax={topic.words.length}
+                aria-valuenow={topic.learned}
+              >
+                <div
+                  className="h-full rounded-full bg-emerald-500"
+                  style={{ width: `${(topic.learned / topic.words.length) * 100}%` }}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      {/* Most common mistakes */}
+      <Card>
+        <h2 className="font-semibold">Most common mistakes</h2>
+        {mistakes.length === 0 ? (
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">No mistakes yet. 👀</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-stone-100 dark:divide-stone-800">
+            {mistakes.map(({ word, count }) => (
+              <li key={word!.key} className="flex items-center gap-3 py-2">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium">{withArticle(word!)}</p>
+                  <p className="truncate text-sm text-stone-500">{word!.english}</p>
+                </div>
+                <span className="text-sm text-stone-500 tabular-nums">{count}×</span>
+                <SpeakButton text={withArticle(word!)} size="sm" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    </div>
+  );
+}

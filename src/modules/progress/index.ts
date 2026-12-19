@@ -1,0 +1,13 @@
+import type { LearningModule } from "../types.ts";
+import ProgressPage from "./ProgressPage.tsx";
+
+/** Progress dashboard: daily goal, streak, practice time, improvement, words learned, mistakes. */
+export const progressModule: LearningModule = {
+  id: "progress",
+  title: "Progress",
+  description: "Daily goal, streak, practice time, improvement over time and your most common mistakes.",
+  icon: "📈",
+  route: "/progress",
+  component: ProgressPage,
+  enabled: true,
+};
