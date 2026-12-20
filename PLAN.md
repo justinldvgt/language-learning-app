@@ -172,7 +172,7 @@ How it was built (all done, 67 tests pass):
 - **Phrase-to-story generator:** a personal phrasebook (save phrases while practising) → review cards (no backend) or short AI stories (only with free on-device AI).
 - **AI podcast creation:** a real 5-minute podcast written by AI from your words. ⚠️ Only with free on-device AI; the "Now" audio lesson is the free version.
 
-### AI tutor for beginners (planned, December 2026, not started)
+### AI tutor for beginners (Step 1 done, December 2026; Step 2 waits)
 
 Why guardrails: absolute beginners don't know enough words for an open chat. The tutor must lead them.
 
@@ -185,6 +185,7 @@ Why guardrails: absolute beginners don't know enough words for an open chat. The
 
 How it will be built: **free only, no money ever** (user decision, December 2026):
 - **Rule:** every AI feature uses only free AI that runs without a paid account, without a secret key and without a backend. If no free option works, the feature is built without AI. No paid AI API, ever.
+- [x] **Step 1 built (module `tutor`, "💬 Tutor chat"):** 5 scenes in `scenarios.ts` (coffee, introduce yourself, bathroom, bakery, train ticket A2), each a small dialogue tree (`next`, loops like "Was kostet das?"). `dialogue.ts` checks replies kindly: any word fits a blank, a one-word answer is understood, a missing "bitte", a wrong article or a typo are accepted with a collapsible 💡 tip; replies too far off get "Entschuldigung, wie bitte?". `glossary.ts` gives every tutor word a meaning and a short breakdown (a test checks coverage; other words fall back to the word lists). Rescue me shows the translation and a reply to use (your name if set). 🔊 read aloud (toggle), 🎙️ voice answers, scenes at your level first, finished scenes saved in `lla:tutor:done`.
 - **Step 1, works everywhere (no AI):** scripted micro-scenarios. Each card is a short, hand-written dialogue tree with reply chips, tap-to-translate (from our word lists), "Rescue me" (hand-written translation and suggested reply) and checks using `checkGermanAnswer()` with gentle tips. This is also the fallback whenever free AI is not available.
 - **Step 2, free AI on the learner's own device (optional upgrade):** browsers are adding built-in AI that runs locally and is free (e.g. Chrome's built-in Translator and Prompt APIs). Where the browser supports it, the app uses it: the Translator for tap-to-translate of words not in our lists, and the Prompt API for freer replies inside the same scenario guardrails. Nothing leaves the device, no key, no cost. Where it is not supported, the app quietly uses Step 1. Check which browser AI is available when building.
 - **Not used:** hosted AI services (even with a free tier), because they need a key that would have to be hidden on a backend, and free tiers can turn paid. Big downloadable in-browser models (WebGPU) are possible but download 1–2 GB, too heavy for phones; only as an opt-in experiment later.
