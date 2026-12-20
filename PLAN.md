@@ -166,11 +166,11 @@ How it was built (all done, 67 tests pass):
 
 - **Simple backend with login**, so several people can use the app with their own progress; then personalised content ("Hi [Username], …"). ⚠️ Conflicts with the original rule "no backend, no login, no accounts, no paid services". A free tier (e.g. Supabase or Firebase) could work; needs a decision.
 - **Smart flashcard decks:** auto-categorised decks by CEFR level and topic (travel, business); image-backed prompts (needs images with a free licence); custom cards (partly done: My exercises). Real push reminders need a backend (the calendar reminder above is the free version).
-- **AI roleplay & voice challenges:** scenario chats, accent/dialect toggles, blind translation prompts. ⚠️ Needs an AI API (costs money, needs a key, so a backend). Planned in detail below as the **AI tutor for beginners**.
+- **AI roleplay & voice challenges:** scenario chats, accent/dialect toggles, blind translation prompts. ⚠️ Only with free on-device AI, otherwise scripted (no money ever). Planned in detail below as the **AI tutor for beginners**.
 - **Post-session feedback reports:** summaries of recurring grammar slips, word choice and phrases worth saving. A simple non-AI version (from the mistake log) is possible without a backend.
 - **Parallel reading & audio:** short stories/news with tap-to-lookup translations and synced audio (browser voice). Mostly content writing; news and podcasts need sources with a licence.
-- **Phrase-to-story generator:** a personal phrasebook (save phrases while practising) → review cards (no backend) or short AI stories (needs an AI API).
-- **AI podcast creation:** a real 5-minute podcast written by AI from your words. ⚠️ Needs an AI API; the "Now" audio lesson is the free version.
+- **Phrase-to-story generator:** a personal phrasebook (save phrases while practising) → review cards (no backend) or short AI stories (only with free on-device AI).
+- **AI podcast creation:** a real 5-minute podcast written by AI from your words. ⚠️ Only with free on-device AI; the "Now" audio lesson is the free version.
 
 ### AI tutor for beginners (planned, December 2026, not started)
 
@@ -183,10 +183,12 @@ Why guardrails: absolute beginners don't know enough words for an open chat. The
 - **Inline gentle corrections:** the AI first replies naturally, then adds a collapsible one-line tip under the learner's message if there was a mistake (e.g. Tip: use "der Apfel" instead of "das Apfel").
 - **Also:** 🔊 read every AI message aloud (existing `speak()`), and optionally answer by voice (existing `listenOnce()`). Mistakes go into the mistake log, so they show up in Progress.
 
-How it could be built (decision needed):
-- ⚠️ A real AI conversation needs an AI API. That costs money per message and needs a secret key, which must not be in the website's code. So it needs a small backend (e.g. a free serverless function) that holds the key, plus usage limits. This breaks the original "no backend, no paid services" rule, so the user has to decide first.
-- The AI would answer in a fixed structure (reply text, word-by-word translations, optional tip, rescue translation, 3 reply chips), which the app shows as chat bubbles, chips and tips.
-- **A free first step without AI is possible:** scripted micro-scenarios. Each card is a short, hand-written dialogue tree with reply chips, tap-to-translate (from our word lists), "Rescue me" and checks using `checkGermanAnswer()` with gentle tips. It would teach the same situations and could be swapped for the AI later.
+How it will be built: **free only, no money ever** (user decision, December 2026):
+- **Rule:** every AI feature uses only free AI that runs without a paid account, without a secret key and without a backend. If no free option works, the feature is built without AI. No paid AI API, ever.
+- **Step 1, works everywhere (no AI):** scripted micro-scenarios. Each card is a short, hand-written dialogue tree with reply chips, tap-to-translate (from our word lists), "Rescue me" (hand-written translation and suggested reply) and checks using `checkGermanAnswer()` with gentle tips. This is also the fallback whenever free AI is not available.
+- **Step 2, free AI on the learner's own device (optional upgrade):** browsers are adding built-in AI that runs locally and is free (e.g. Chrome's built-in Translator and Prompt APIs). Where the browser supports it, the app uses it: the Translator for tap-to-translate of words not in our lists, and the Prompt API for freer replies inside the same scenario guardrails. Nothing leaves the device, no key, no cost. Where it is not supported, the app quietly uses Step 1. Check which browser AI is available when building.
+- **Not used:** hosted AI services (even with a free tier), because they need a key that would have to be hidden on a backend, and free tiers can turn paid. Big downloadable in-browser models (WebGPU) are possible but download 1–2 GB, too heavy for phones; only as an opt-in experiment later.
+- The AI would answer in a fixed structure (reply text, word-by-word translations, optional tip, rescue translation, 3 reply chips), the same shape the scripted scenarios use, so both look identical in the app.
 
 ## Ideas backlog
 
