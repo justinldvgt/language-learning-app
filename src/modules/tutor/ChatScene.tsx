@@ -2,17 +2,19 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import { getAllWords, withArticle } from "../../core/content/index.ts";
 import { isListeningSupported, listenOnce, stopListening } from "../../core/listening.ts";
+import { createChatSession, promptJSON, translateToEnglish, type ChatSession } from "../../core/onDeviceAI.ts";
 import { getName } from "../../core/profile.ts";
 import { isSpeechSupported, speak } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
+import { AI_TURN_SCHEMA, parseAiTurn, systemPrompt, turnPrompt } from "./aiTutor.ts";
 import { fillBlank, fillReaction, matchReply, nextStepIndex, suggestReply } from "./dialogue.ts";
 import { lookupGlossary, splitWords } from "./glossary.ts";
 import { BLANK, type Phrase, type Scenario } from "./scenarios.ts";
 
 type Message =
-  | { id: number; from: "tutor"; phrase: Phrase; confused?: boolean }
+  | { id: number; from: "tutor"; phrase: Phrase; confused?: boolean; ai?: boolean }
   | { id: number; from: "me"; text: string; tip: string | null };
 
 type Stats = { replies: number; tips: number; unclear: number; rescues: number };
@@ -21,6 +23,10 @@ const CONFUSED: Phrase = { de: "Entschuldigung, wie bitte?", en: "Sorry, could y
 
 type Props = {
   scenario: Scenario;
+  /** Use the free on-device AI for answers the script doesn't recognise. */
+  ai: boolean;
+  /** The browser can translate German → English on the device. */
+  canTranslate: boolean;
   readAloud: boolean;
   onReadAloudChange: (value: boolean) => void;
   /** Called once when the scene is finished. */
@@ -42,11 +48,29 @@ function useWordLookup() {
 }
 
 /** A tutor message: every word can be tapped for its meaning, plus 🔊 and an English toggle. */
-function TutorBubble({ message, lookup }: { message: Extract<Message, { from: "tutor" }>; lookup: ReturnType<typeof useWordLookup> }) {
+function TutorBubble({
+  message,
+  lookup,
+  canTranslate,
+}: {
+  message: Extract<Message, { from: "tutor" }>;
+  lookup: ReturnType<typeof useWordLookup>;
+  canTranslate: boolean;
+}) {
   const [tapped, setTapped] = useState<number | null>(null);
   const [showEnglish, setShowEnglish] = useState(false);
+  // On-device translations of words that aren't in our lists ("" = still translating).
+  const [machine, setMachine] = useState<Record<string, string | null>>({});
   const parts = splitWords(message.phrase.de);
-  const info = tapped !== null ? lookup(parts[tapped].text) : null;
+  const tappedWord = tapped !== null ? parts[tapped].text : "";
+  const info = tapped !== null ? lookup(tappedWord) : null;
+
+  useEffect(() => {
+    if (!tappedWord || info || !canTranslate || tappedWord in machine) return;
+    setMachine((m) => ({ ...m, [tappedWord]: "" }));
+    translateToEnglish(tappedWord).then((english) => setMachine((m) => ({ ...m, [tappedWord]: english })));
+  }, [tappedWord, info, canTranslate, machine]);
+  const machineText = machine[tappedWord];
 
   return (
     <div className="flex max-w-[85%] flex-col items-start gap-1">
@@ -85,17 +109,29 @@ function TutorBubble({ message, lookup }: { message: Extract<Message, { from: "t
               = {info.en}
               {info.note && <span className="block text-stone-600 dark:text-stone-400">{info.note}</span>}
             </>
+          ) : machineText ? (
+            <>
+              <span lang="de" className="font-semibold">
+                {tappedWord}
+              </span>{" "}
+              = {machineText} <span className="text-stone-500">(✨ on-device translation)</span>
+            </>
+          ) : machineText === "" ? (
+            <span className="text-stone-500">Translating…</span>
           ) : (
             <>
-              <span className="font-semibold">{parts[tapped].text}</span>: not in the word list yet. Tap “Translate” for the whole sentence.
+              <span className="font-semibold">{tappedWord}</span>: not in the word list yet. Tap “Translate” for the whole sentence.
             </>
           )}
         </div>
       )}
 
-      <button type="button" onClick={() => setShowEnglish(!showEnglish)} className="px-1 text-xs text-stone-500 hover:underline">
-        {showEnglish ? "Hide translation" : "Translate"}
-      </button>
+      <span className="flex gap-2 px-1 text-xs text-stone-500">
+        <button type="button" onClick={() => setShowEnglish(!showEnglish)} className="hover:underline">
+          {showEnglish ? "Hide translation" : "Translate"}
+        </button>
+        {message.ai && <span title="Written by the free AI on your device">✨ AI</span>}
+      </span>
     </div>
   );
 }
@@ -118,9 +154,9 @@ function MyBubble({ message }: { message: Extract<Message, { from: "me" }> }) {
 }
 
 /** One scripted conversation: chat bubbles, reply chips, Rescue me, voice input. */
-export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, onBack, onRestart }: Props) {
+export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudChange, onFinish, onBack, onRestart }: Props) {
   const nextId = useRef(1);
-  const makeTutor = (phrase: Phrase, confused = false): Message => ({ id: nextId.current++, from: "tutor", phrase, confused });
+  const makeTutor = (phrase: Phrase, confused = false, byAi = false): Message => ({ id: nextId.current++, from: "tutor", phrase, confused, ai: byAi });
 
   const [messages, setMessages] = useState<Message[]>(() => [makeTutor(scenario.steps[0].tutor)]);
   const [stepIndex, setStepIndex] = useState(0);
@@ -131,6 +167,23 @@ export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, on
   const [listening, setListening] = useState(false);
   const [micError, setMicError] = useState("");
   const [stats, setStats] = useState<Stats>({ replies: 0, tips: 0, unclear: 0, rescues: 0 });
+  const [thinking, setThinking] = useState(false);
+  const session = useRef<ChatSession | null>(null);
+
+  // Start the on-device AI for this scene (if switched on); close it when leaving.
+  useEffect(() => {
+    if (!ai) return;
+    let cancelled = false;
+    createChatSession(systemPrompt(scenario)).then((created) => {
+      if (cancelled) created?.destroy();
+      else session.current = created;
+    });
+    return () => {
+      cancelled = true;
+      session.current?.destroy();
+      session.current = null;
+    };
+  }, [ai, scenario]);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -155,31 +208,9 @@ export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, on
     if (readAloud && lines.length > 0) speak(lines.map((line) => line.de).join(" "));
   }
 
-  function send(text: string) {
-    const trimmed = text.trim();
-    if (!trimmed || finished) return;
-    const match = matchReply(step, trimmed);
-    const mine: Message = { id: nextId.current++, from: "me", text: trimmed, tip: match.ok ? match.tip : null };
-    recordAnswer({ moduleId: "tutor", correct: match.ok && !match.tip });
-    setInput("");
-    setOpenChip(null);
-    setRescue(false);
-
-    if (!match.ok) {
-      setMessages((list) => [...list, mine, makeTutor(CONFUSED, true)]);
-      setStats((s) => ({ ...s, replies: s.replies + 1, unclear: s.unclear + 1 }));
-      say([CONFUSED]);
-      return;
-    }
-
-    const reply = step.replies[match.replyIndex];
-    const lines: Phrase[] = [];
-    if (reply.reaction) lines.push(fillReaction(reply.reaction, match.fill));
-    const next = nextStepIndex(scenario, stepIndex, reply);
-    if (next >= 0) lines.push(scenario.steps[next].tutor);
-
-    setMessages((list) => [...list, mine, ...lines.map((line) => makeTutor(line))]);
-    setStats((s) => ({ ...s, replies: s.replies + 1, tips: s.tips + (match.tip ? 1 : 0) }));
+  /** Shows the tutor's lines and moves to step `next` (-1 = scene over). */
+  function advance(newMessages: Message[], lines: Phrase[], next: number) {
+    setMessages((list) => [...list, ...newMessages]);
     say(lines);
     if (next >= 0) {
       setStepIndex(next);
@@ -187,6 +218,79 @@ export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, on
       setFinished(true);
       onFinish();
     }
+  }
+
+  function send(text: string) {
+    const trimmed = text.trim();
+    if (!trimmed || finished || thinking) return;
+    const match = matchReply(step, trimmed);
+    setInput("");
+    setOpenChip(null);
+    setRescue(false);
+
+    if (!match.ok) {
+      if (session.current) {
+        askAi(trimmed, session.current);
+        return;
+      }
+      const mine: Message = { id: nextId.current++, from: "me", text: trimmed, tip: null };
+      recordAnswer({ moduleId: "tutor", correct: false });
+      setMessages((list) => [...list, mine, makeTutor(CONFUSED, true)]);
+      setStats((s) => ({ ...s, replies: s.replies + 1, unclear: s.unclear + 1 }));
+      say([CONFUSED]);
+      return;
+    }
+
+    const mine: Message = { id: nextId.current++, from: "me", text: trimmed, tip: match.tip };
+    recordAnswer({ moduleId: "tutor", correct: !match.tip });
+    const reply = step.replies[match.replyIndex];
+    const lines: Phrase[] = [];
+    if (reply.reaction) lines.push(fillReaction(reply.reaction, match.fill));
+    const next = nextStepIndex(scenario, stepIndex, reply);
+    if (next >= 0) lines.push(scenario.steps[next].tutor);
+    setStats((s) => ({ ...s, replies: s.replies + 1, tips: s.tips + (match.tip ? 1 : 0) }));
+    advance([mine, ...lines.map((line) => makeTutor(line))], lines, next);
+  }
+
+  /** The script didn't recognise the answer: let the on-device AI understand it and reply. */
+  async function askAi(text: string, chat: ChatSession) {
+    const mineId = nextId.current++;
+    setMessages((list) => [...list, { id: mineId, from: "me", text, tip: null }]);
+    setThinking(true);
+    const turn = parseAiTurn(await promptJSON(chat, turnPrompt(step, text), AI_TURN_SCHEMA));
+    setThinking(false);
+    const withTip = (tip: string | null) =>
+      setMessages((list) => list.map((m) => (m.id === mineId && m.from === "me" ? { ...m, tip } : m)));
+
+    if (!turn) {
+      // The AI failed: same as without AI.
+      recordAnswer({ moduleId: "tutor", correct: false });
+      setStats((s) => ({ ...s, replies: s.replies + 1, unclear: s.unclear + 1 }));
+      setMessages((list) => [...list, makeTutor(CONFUSED, true)]);
+      say([CONFUSED]);
+      return;
+    }
+
+    withTip(turn.tip);
+    recordAnswer({ moduleId: "tutor", correct: turn.understood && !turn.tip });
+    setStats((s) => ({
+      ...s,
+      replies: s.replies + 1,
+      tips: s.tips + (turn.tip ? 1 : 0),
+      unclear: s.unclear + (turn.understood ? 0 : 1),
+    }));
+
+    if (!turn.understood) {
+      // Ask again, more simply; stay on this step.
+      setMessages((list) => [...list, makeTutor(turn.reply, true, true)]);
+      say([turn.reply]);
+      return;
+    }
+    // Understood: the AI reacts, then the scene goes on as written.
+    const next = stepIndex + 1 < scenario.steps.length ? stepIndex + 1 : -1;
+    const lines: Phrase[] = [turn.reply];
+    if (next >= 0) lines.push(scenario.steps[next].tutor);
+    advance(lines.map((line, i) => makeTutor(line, false, i === 0)), lines, next);
   }
 
   function onSubmit(event: FormEvent) {
@@ -254,7 +358,7 @@ export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, on
             <span className="font-semibold text-stone-800 dark:text-stone-200">
               {scenario.icon} {scenario.title}
             </span>{" "}
-            · The tutor is {scenario.role}. Tap any German word to see what it means.
+            · The tutor is {scenario.role}. Tap any German word to see what it means.{ai && " ✨ Free on-device AI is on."}
           </p>
           {isSpeechSupported() && (
             <label className="flex items-center gap-2 text-sm">
@@ -267,10 +371,17 @@ export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, on
 
       <div className="flex flex-col gap-3" aria-live="polite">
         {messages.map((message) =>
-          message.from === "tutor" ? <TutorBubble key={message.id} message={message} lookup={lookup} /> : <MyBubble key={message.id} message={message} />,
+          message.from === "tutor" ? <TutorBubble key={message.id} message={message} lookup={lookup} canTranslate={canTranslate} /> : <MyBubble key={message.id} message={message} />,
+        )}
+        {thinking && (
+          <p className="w-fit animate-pulse rounded-2xl rounded-tl-sm bg-stone-100 px-4 py-2.5 text-stone-500 dark:bg-stone-800" aria-label="The tutor is thinking">
+            ✨ …
+          </p>
         )}
         {lastTutor?.confused && messages.at(-1) === lastTutor && (
-          <p className="text-sm text-stone-500">I couldn't match that to this scene. Try a reply chip below, or tap 🛟 Rescue me.</p>
+          <p className="text-sm text-stone-500">
+            {lastTutor.ai ? "Not quite yet. Try again, use a reply chip below, or tap 🛟 Rescue me." : "I couldn't match that to this scene. Try a reply chip below, or tap 🛟 Rescue me."}
+          </p>
         )}
         <div ref={endRef} />
       </div>
@@ -386,7 +497,7 @@ export function ChatScene({ scenario, readAloud, onReadAloudChange, onFinish, on
                 🎙️
               </Button>
             )}
-            <Button type="submit" disabled={!input.trim() || hasBlankInInput}>
+            <Button type="submit" disabled={!input.trim() || hasBlankInInput || thinking}>
               Send
             </Button>
           </form>
