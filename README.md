@@ -21,7 +21,7 @@
 | ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
 | 🎧 **Listen & speak** | Dictation (hear German, type it), pronunciation with an instant score (or relaxed, without scores), and a hands-free 5-minute audio lesson. |
-| 💬 **Tutor chat** | Short guided conversations for real situations (order a coffee, introduce yourself, ask for the bathroom, bakery, train ticket): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, no AI, free and offline. |
+| 💬 **Tutor chat** | Short guided conversations for real situations (order a coffee, introduce yourself, ask for the bathroom, bakery, train ticket): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, free and offline. Optional ✨ free on-device AI (Chrome 148+ on computers) understands freer answers; nothing is sent anywhere, no cost. |
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
