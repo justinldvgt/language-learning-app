@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { checkGermanAnswer, type AnswerCheck } from "../../core/answers.ts";
-import type { Word } from "../../core/content/index.ts";
+import { checkTranslation, type AnswerCheck } from "../../core/answers.ts";
+import { getAllWords, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { getGrammarNotes, type Mistake } from "../../core/grammar.ts";
@@ -24,7 +24,10 @@ const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
 function feedback(check: AnswerCheck): { text: string; className: string } {
   switch (check.verdict) {
     case "correct":
-      return { text: "Richtig! ✓", className: "text-emerald-600 dark:text-emerald-400" };
+      return {
+        text: check.taughtWord ? `Richtig! ✓ You can also say: ${check.taughtWord}` : "Richtig! ✓",
+        className: "text-emerald-600 dark:text-emerald-400",
+      };
     case "typo":
       return { text: `Almost! Check the spelling: ${check.expected}`, className: "text-amber-600 dark:text-amber-400" };
     case "wrong-article":
@@ -64,7 +67,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     event.preventDefault();
     if (check) return next(); // second Enter = next question
     if (typed.trim() === "") return;
-    const result = checkGermanAnswer(typed, word);
+    const result = checkTranslation(typed, word, getAllWords());
     setCheck(result);
     setAnswers([...answers, { word, typed, check: result }]);
     stats.current = recordQuizResult(statsKey, stats.current, word.key, result.isCorrect);
@@ -93,7 +96,8 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     "wrong-article": "article",
     wrong: "other",
   };
-  const notes = check ? getGrammarNotes(word, { mistake: MISTAKES[check.verdict] }) : [];
+  // The notes are about the taught word, so mistakes in a synonym get no explanation.
+  const notes = check ? getGrammarNotes(word, { mistake: check.taughtWord ? undefined : MISTAKES[check.verdict] }) : [];
 
   return (
     <div className="space-y-5">
@@ -115,7 +119,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
             <>
               <p className={`flex items-center justify-center gap-2 font-semibold ${shownFeedback.className}`}>
                 <span>{shownFeedback.text}</span>
-                <SpeakButton text={check.expected} size="sm" />
+                <SpeakButton text={check.verdict === "correct" ? (check.taughtWord ?? check.expected) : check.expected} size="sm" />
               </p>
               <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
             </>

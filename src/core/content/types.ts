@@ -30,6 +30,11 @@ export type WordEntry = {
   plural: string | null;
   /** English meaning. Several meanings are separated by " / ", e.g. "please / you're welcome". */
   english: string;
+  /**
+   * Other German words that are also right for the English meaning, nouns with their article,
+   * e.g. ["dekorieren"] or ["der Lift"]. Accepted when translating, but not in a dictation.
+   */
+  synonyms?: string[];
   type: WordType;
   level: Level;
   example: Example;

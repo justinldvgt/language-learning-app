@@ -188,6 +188,7 @@ New instructions and rules given during the project are added here.
 - Login: optional accounts with the **Supabase free plan** (no credit card, email + password, no emails sent) so each user saves their own progress and gets "Hey [Name], bereit für dein Deutsch-Abenteuer? 🚀". Learning without an account must keep working. After logging in, the user lands on the start page; only right after creating an account they stay on the account page. Setup: [docs/ACCOUNTS.md](docs/ACCOUNTS.md).
 - Users who are not signed in get a reminder on the start page to sign in and save their progress ("Not now" hides it for 3 days). The reminder must be obvious and attract attention.
 - Start page: a new word or phrase of the day, today's goal and a progress dashboard, and a dedicated daily learning plan. All other modules stay available for extra XP. Day streak and XP are shown at the top right.
+- If an English word has several German translations, synonyms count as correct too (`synonyms` in the content files).
 - The daily plan includes one Grammar exercise every day.
 - XP rules: every correct answer = +5 XP, finishing the daily plan = 50 XP, 500 XP = level up, everyone starts at level 1, every level up is a reward.
 - Grammar module: foundation topics on an overview page. Each topic page has the rule, examples and an exercise; only the exercise moves on, the rule and the examples stay visible. 80% passes a topic. The best score is visible on every topic card.

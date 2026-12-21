@@ -4,8 +4,8 @@
  * (🔊, example, 💡 grammar note) and waits for "Next". Used by MixedRound.
  */
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { checkGermanAnswer, type AnswerCheck } from "../answers.ts";
-import { withArticle, type Article, type Word } from "../content/index.ts";
+import { checkTranslation, type AnswerCheck } from "../answers.ts";
+import { getAllWords, withArticle, type Article, type Word } from "../content/index.ts";
 import { pickDistractors } from "../distractors.ts";
 import { getGrammarNotes, type Mistake } from "../grammar.ts";
 import { shuffle } from "../random.ts";
@@ -250,7 +250,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
   function submit(event: FormEvent) {
     event.preventDefault();
     if (check || typed.trim() === "") return;
-    const result = checkGermanAnswer(typed, word);
+    const result = checkTranslation(typed, word, getAllWords());
     setCheck(result);
     onAnswer(result.isCorrect, typed);
   }
@@ -262,7 +262,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
   }
 
   const messages: Record<AnswerCheck["verdict"], string> = {
-    correct: "Richtig! ✓",
+    correct: check?.taughtWord ? `Richtig! ✓ You can also say: ${check.taughtWord}` : "Richtig! ✓",
     typo: `Almost! Check the spelling: ${check?.expected}`,
     "wrong-article": `Right word, wrong article: ${check?.expected}`,
     wrong: `The answer is: ${check?.expected}`,
@@ -316,7 +316,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
           correct={check.isCorrect}
           message={messages[check.verdict]}
           word={word}
-          notes={getGrammarNotes(word, { mistake: MISTAKE_FOR[check.verdict] })}
+          notes={getGrammarNotes(word, { mistake: check.taughtWord ? undefined : MISTAKE_FOR[check.verdict] })}
           isLast={isLast}
           onNext={onNext}
         />

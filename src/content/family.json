@@ -23,6 +23,7 @@
       "article": "die",
       "plural": "Mütter",
       "english": "mother",
+      "synonyms": ["die Mama"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -36,6 +37,7 @@
       "article": "der",
       "plural": "Väter",
       "english": "father",
+      "synonyms": ["der Papa"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -49,6 +51,7 @@
       "article": "die",
       "plural": "Mamas",
       "english": "mum",
+      "synonyms": ["die Mutti", "die Mami", "die Mutter"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -62,6 +65,7 @@
       "article": "der",
       "plural": "Papas",
       "english": "dad",
+      "synonyms": ["der Vati", "der Papi", "der Vater"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -140,6 +144,7 @@
       "article": "das",
       "plural": "Babys",
       "english": "baby",
+      "synonyms": ["der Säugling"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -153,6 +158,7 @@
       "article": "die",
       "plural": "Omas",
       "english": "grandma",
+      "synonyms": ["die Omi", "die Großmutter"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -166,6 +172,7 @@
       "article": "der",
       "plural": "Opas",
       "english": "grandpa",
+      "synonyms": ["der Opi", "der Großvater"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -179,6 +186,7 @@
       "article": "die",
       "plural": "Großmütter",
       "english": "grandmother",
+      "synonyms": ["die Oma"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -192,6 +200,7 @@
       "article": "der",
       "plural": "Großväter",
       "english": "grandfather",
+      "synonyms": ["der Opa"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -231,6 +240,7 @@
       "article": "der",
       "plural": "Cousins",
       "english": "cousin (male)",
+      "synonyms": ["der Vetter"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -244,6 +254,7 @@
       "article": "die",
       "plural": "Cousinen",
       "english": "cousin (female)",
+      "synonyms": ["die Kusine", "die Base"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -257,6 +268,7 @@
       "article": "der",
       "plural": "Männer",
       "english": "man / husband",
+      "synonyms": ["der Ehemann"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -270,6 +282,7 @@
       "article": "die",
       "plural": "Frauen",
       "english": "woman / wife / Mrs",
+      "synonyms": ["die Ehefrau"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -283,6 +296,7 @@
       "article": "der",
       "plural": "Jungen",
       "english": "boy",
+      "synonyms": ["der Bub", "der Knabe"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -296,6 +310,7 @@
       "article": "das",
       "plural": "Mädchen",
       "english": "girl",
+      "synonyms": ["das Mädel"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -309,6 +324,7 @@
       "article": "der",
       "plural": "Enkel",
       "english": "grandson / grandchild",
+      "synonyms": ["das Enkelkind", "der Enkelsohn"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -322,6 +338,7 @@
       "article": "die",
       "plural": "Enkelinnen",
       "english": "granddaughter",
+      "synonyms": ["die Enkeltochter"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -335,6 +352,7 @@
       "article": "der",
       "plural": "Ehemänner",
       "english": "husband",
+      "synonyms": ["der Mann", "der Gatte", "der Ehegatte"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -348,6 +366,7 @@
       "article": "die",
       "plural": "Ehefrauen",
       "english": "wife",
+      "synonyms": ["die Frau", "die Gattin", "die Ehegattin"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -361,6 +380,7 @@
       "article": "der",
       "plural": "Partner",
       "english": "partner (male)",
+      "synonyms": ["der Lebensgefährte", "der Lebenspartner"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -374,6 +394,7 @@
       "article": "die",
       "plural": "Hochzeiten",
       "english": "wedding",
+      "synonyms": ["die Trauung", "die Heirat"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -426,6 +447,7 @@
       "article": "die",
       "plural": "Katzen",
       "english": "cat",
+      "synonyms": ["der Kater"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -452,6 +474,7 @@
       "article": null,
       "plural": null,
       "english": "single (not married)",
+      "synonyms": ["unverheiratet", "single", "alleinstehend"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -504,6 +527,7 @@
       "article": null,
       "plural": null,
       "english": "to love",
+      "synonyms": ["lieb haben", "liebhaben"],
       "type": "verb",
       "level": "A1",
       "example": {

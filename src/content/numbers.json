@@ -23,6 +23,7 @@
       "article": null,
       "plural": null,
       "english": "one",
+      "synonyms": ["ein", "eine"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -36,6 +37,7 @@
       "article": null,
       "plural": null,
       "english": "two",
+      "synonyms": ["zwo"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -283,6 +285,7 @@
       "article": null,
       "plural": null,
       "english": "hundred",
+      "synonyms": ["einhundert"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -296,6 +299,7 @@
       "article": null,
       "plural": null,
       "english": "thousand",
+      "synonyms": ["eintausend"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -309,6 +313,7 @@
       "article": "die",
       "plural": "Zahlen",
       "english": "number / figure",
+      "synonyms": ["die Nummer", "die Ziffer"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -400,6 +405,7 @@
       "article": null,
       "plural": null,
       "english": "first",
+      "synonyms": ["der erste", "die erste", "das erste"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -413,6 +419,7 @@
       "article": null,
       "plural": null,
       "english": "second",
+      "synonyms": ["der zweite", "die zweite", "das zweite"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -426,6 +433,7 @@
       "article": null,
       "plural": null,
       "english": "third",
+      "synonyms": ["der dritte", "die dritte", "das dritte"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -452,6 +460,7 @@
       "article": null,
       "plural": null,
       "english": "much / a lot",
+      "synonyms": ["viele", "eine Menge", "sehr viel"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -465,6 +474,7 @@
       "article": null,
       "plural": null,
       "english": "little / not much",
+      "synonyms": ["nicht viel"],
       "type": "adverb",
       "level": "A1",
       "example": {

@@ -1,7 +1,10 @@
 // Tests for answer checking. Run with: npm test
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { checkGermanAnswer, editDistance, normalizeGerman } from "./answers.ts";
+import { checkGermanAnswer, checkTranslation, editDistance, normalizeGerman } from "./answers.ts";
+import type { TopicFile } from "./content/types.ts";
+import { validateTopic } from "./content/validate.ts";
 
 const apfel = { german: "Apfel", article: "der" as const };
 const strasse = { german: "Straße", article: "die" as const };
@@ -49,4 +52,49 @@ test("editDistance", () => {
   assert.equal(editDistance("apfel", "apfl"), 1);
   assert.equal(editDistance("apfle", "apfel"), 1);
   assert.equal(editDistance("kitten", "sitting"), 3);
+});
+
+test("synonyms count when translating, but not in a dictation", () => {
+  const schmuecken = { german: "schmücken", article: null, synonyms: ["dekorieren"] };
+  assert.deepEqual(checkTranslation("dekorieren", schmuecken, []), {
+    verdict: "correct", isCorrect: true, expected: "dekorieren", taughtWord: "schmücken",
+  });
+  assert.equal(checkTranslation("dekoriern", schmuecken, []).verdict, "typo");
+  assert.equal(checkTranslation("schmücken", schmuecken, []).taughtWord, undefined);
+  assert.equal(checkTranslation("singen", schmuecken, []).expected, "schmücken");
+  assert.equal(checkGermanAnswer("dekorieren", schmuecken).isCorrect, false);
+});
+
+test("a synonym has its own article", () => {
+  const meer = { german: "Meer", article: "das" as const, synonyms: ["die See", "der Ozean"] };
+  assert.equal(checkTranslation("See", meer, []).verdict, "correct");
+  assert.equal(checkTranslation("der Ozean", meer, []).verdict, "correct");
+  // "der See" is a lake.
+  assert.equal(checkTranslation("der See", meer, []).verdict, "wrong-article");
+  assert.equal(checkTranslation("der See", meer, []).expected, "die See");
+  const silvester = { german: "Silvester", article: "das" as const, synonyms: ["der Silvester"] };
+  assert.equal(checkTranslation("der Silvester", silvester, []).verdict, "correct");
+  assert.equal(checkTranslation("die Silvester", silvester, []).verdict, "wrong-article");
+});
+
+test("every synonym in the content is accepted", () => {
+  const folder = new URL("../content/", import.meta.url);
+  for (const file of readdirSync(folder).filter((f) => f.endsWith(".json"))) {
+    const topic: TopicFile = JSON.parse(readFileSync(new URL(file, folder), "utf8"));
+    assert.deepEqual(validateTopic(topic, file), []);
+    for (const word of topic.words)
+      for (const synonym of word.synonyms ?? [])
+        assert.equal(checkTranslation(synonym, word, []).verdict, "correct", `${file}: ${synonym}`);
+  }
+});
+
+test("a different word from the app is a mistake, not a typo", () => {
+  const vocabulary = [{ german: "Butter" }, { german: "verheiratet" }, { german: "Cousin" }];
+  const single = { german: "ledig", article: null, synonyms: ["unverheiratet"] };
+  assert.equal(checkTranslation("verheiratet", single, vocabulary).verdict, "wrong");
+  assert.equal(checkTranslation("verheiratet", single, vocabulary).expected, "ledig");
+  assert.equal(checkTranslation("unverheirated", single, vocabulary).verdict, "typo");
+  const mutter = { german: "Mutter", article: "die" as const };
+  assert.equal(checkTranslation("die Butter", mutter, vocabulary).verdict, "wrong");
+  assert.equal(checkTranslation("die Muter", mutter, vocabulary).verdict, "typo");
 });

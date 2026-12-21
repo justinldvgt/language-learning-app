@@ -10,6 +10,7 @@
       "article": "die",
       "plural": "Zeiten",
       "english": "time",
+      "synonyms": ["die Uhrzeit"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -23,6 +24,7 @@
       "article": "die",
       "plural": "Uhren",
       "english": "clock / watch / o'clock",
+      "synonyms": ["die Armbanduhr", "die Wanduhr"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -127,6 +129,7 @@
       "article": "der",
       "plural": "Morgen",
       "english": "morning",
+      "synonyms": ["der Vormittag"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -153,6 +156,7 @@
       "article": "der",
       "plural": "Mittage",
       "english": "noon / midday",
+      "synonyms": ["die Mittagszeit"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -244,6 +248,7 @@
       "article": null,
       "plural": null,
       "english": "now",
+      "synonyms": ["nun", "gerade"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -257,6 +262,7 @@
       "article": null,
       "plural": null,
       "english": "later",
+      "synonyms": ["nachher"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -270,6 +276,7 @@
       "article": null,
       "plural": null,
       "english": "early",
+      "synonyms": ["zeitig"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -296,6 +303,7 @@
       "article": null,
       "plural": null,
       "english": "always",
+      "synonyms": ["stets"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -309,6 +317,7 @@
       "article": null,
       "plural": null,
       "english": "never",
+      "synonyms": ["niemals"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -322,6 +331,7 @@
       "article": null,
       "plural": null,
       "english": "often",
+      "synonyms": ["häufig", "oftmals"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -335,6 +345,7 @@
       "article": null,
       "plural": null,
       "english": "sometimes",
+      "synonyms": ["ab und zu", "hin und wieder", "gelegentlich"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -413,6 +424,7 @@
       "article": "der",
       "plural": "Samstage",
       "english": "Saturday",
+      "synonyms": ["der Sonnabend"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -452,6 +464,7 @@
       "article": "der",
       "plural": "Frühlinge",
       "english": "spring",
+      "synonyms": ["das Frühjahr"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -504,6 +517,7 @@
       "article": "der",
       "plural": "Termine",
       "english": "appointment",
+      "synonyms": ["die Verabredung"],
       "type": "noun",
       "level": "A2",
       "example": {

@@ -10,6 +10,7 @@
       "article": "die",
       "plural": "Arbeiten",
       "english": "work / job",
+      "synonyms": ["der Job", "die Stelle", "die Arbeitsstelle"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -23,6 +24,7 @@
       "article": "der",
       "plural": "Berufe",
       "english": "profession / occupation",
+      "synonyms": ["die Beschäftigung"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -49,6 +51,7 @@
       "article": "die",
       "plural": "Firmen",
       "english": "company / firm",
+      "synonyms": ["das Unternehmen", "der Betrieb"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -62,6 +65,7 @@
       "article": "der",
       "plural": "Chefs",
       "english": "boss (male)",
+      "synonyms": ["der Boss", "der Vorgesetzte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -75,6 +79,7 @@
       "article": "die",
       "plural": "Chefinnen",
       "english": "boss (female)",
+      "synonyms": ["die Vorgesetzte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -88,6 +93,7 @@
       "article": "der",
       "plural": "Kollegen",
       "english": "colleague (male)",
+      "synonyms": ["der Mitarbeiter", "der Arbeitskollege"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -101,6 +107,7 @@
       "article": "die",
       "plural": "Kolleginnen",
       "english": "colleague (female)",
+      "synonyms": ["die Mitarbeiterin", "die Arbeitskollegin"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -140,6 +147,7 @@
       "article": "der",
       "plural": "Ärzte",
       "english": "doctor (male)",
+      "synonyms": ["der Doktor"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -153,6 +161,7 @@
       "article": "die",
       "plural": "Ärztinnen",
       "english": "doctor (female)",
+      "synonyms": ["die Doktorin"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -166,6 +175,7 @@
       "article": "der",
       "plural": "Köche",
       "english": "cook / chef",
+      "synonyms": ["die Köchin", "der Küchenchef"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -192,6 +202,7 @@
       "article": "der",
       "plural": "Studenten",
       "english": "student (male)",
+      "synonyms": ["der Schüler", "der Studierende"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -205,6 +216,7 @@
       "article": "der",
       "plural": "Computer",
       "english": "computer",
+      "synonyms": ["der Rechner", "der PC"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -218,6 +230,7 @@
       "article": "das",
       "plural": "Handys",
       "english": "mobile phone",
+      "synonyms": ["das Mobiltelefon", "das Smartphone"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -231,6 +244,7 @@
       "article": "die",
       "plural": "E-Mails",
       "english": "email",
+      "synonyms": ["die Mail", "das E-Mail"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -257,6 +271,7 @@
       "article": "die",
       "plural": "Besprechungen",
       "english": "meeting",
+      "synonyms": ["das Meeting", "die Sitzung", "das Treffen"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -296,6 +311,7 @@
       "article": "der",
       "plural": "Jobs",
       "english": "job",
+      "synonyms": ["die Arbeit", "die Stelle", "der Arbeitsplatz"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -309,6 +325,7 @@
       "article": "die",
       "plural": "Stellen",
       "english": "position / job opening",
+      "synonyms": ["der Job", "der Arbeitsplatz", "die Arbeitsstelle", "die Position", "das Stellenangebot"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -322,6 +339,7 @@
       "article": "die",
       "plural": "Bewerbungen",
       "english": "application",
+      "synonyms": ["der Antrag", "die Anwendung"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -335,6 +353,7 @@
       "article": "das",
       "plural": "Gehälter",
       "english": "salary",
+      "synonyms": ["der Lohn"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -348,6 +367,7 @@
       "article": "der",
       "plural": "Feierabende",
       "english": "end of the working day",
+      "synonyms": ["der Dienstschluss", "der Arbeitsschluss", "das Arbeitsende"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -361,6 +381,7 @@
       "article": "die",
       "plural": "Aufgaben",
       "english": "task / exercise",
+      "synonyms": ["die Übung"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -400,6 +421,7 @@
       "article": "die",
       "plural": "Prüfungen",
       "english": "exam / test",
+      "synonyms": ["der Test", "das Examen", "die Klausur"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -452,6 +474,7 @@
       "article": null,
       "plural": null,
       "english": "to call / to phone",
+      "synonyms": ["telefonieren"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -491,6 +514,7 @@
       "article": null,
       "plural": null,
       "english": "to begin / to start",
+      "synonyms": ["anfangen", "starten"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -504,6 +528,7 @@
       "article": null,
       "plural": null,
       "english": "hard-working",
+      "synonyms": ["arbeitsam"],
       "type": "adjective",
       "level": "A2",
       "example": {

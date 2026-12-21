@@ -10,6 +10,7 @@
       "article": "das",
       "plural": null,
       "english": "Christmas",
+      "synonyms": ["das Weihnachtsfest", "das Christfest"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -23,6 +24,7 @@
       "article": "der",
       "plural": "Weihnachtsbäume",
       "english": "Christmas tree",
+      "synonyms": ["der Christbaum", "der Tannenbaum"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -36,6 +38,7 @@
       "article": "der",
       "plural": "Tannenbäume",
       "english": "fir tree",
+      "synonyms": ["die Tanne"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -49,6 +52,7 @@
       "article": "das",
       "plural": "Geschenke",
       "english": "present / gift",
+      "synonyms": ["das Präsent"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -127,6 +131,7 @@
       "article": "das",
       "plural": null,
       "english": "Christ Child (brings presents in southern Germany)",
+      "synonyms": ["das Christuskind"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -153,6 +158,7 @@
       "article": "die",
       "plural": "Glocken",
       "english": "bell",
+      "synonyms": ["die Klingel", "das Glöckchen"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -166,6 +172,7 @@
       "article": "der",
       "plural": "Weihnachtsmärkte",
       "english": "Christmas market",
+      "synonyms": ["der Christkindlmarkt", "der Christkindlesmarkt", "der Adventsmarkt"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -192,6 +199,7 @@
       "article": "das",
       "plural": "Plätzchen",
       "english": "Christmas cookie",
+      "synonyms": ["das Weihnachtsplätzchen", "der Weihnachtskeks", "der Keks"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -205,6 +213,7 @@
       "article": "der",
       "plural": "Lebkuchen",
       "english": "gingerbread",
+      "synonyms": ["der Pfefferkuchen"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -218,6 +227,7 @@
       "article": "der",
       "plural": "Adventskalender",
       "english": "Advent calendar",
+      "synonyms": ["der Weihnachtskalender"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -244,6 +254,7 @@
       "article": "der",
       "plural": "Heiligabende",
       "english": "Christmas Eve",
+      "synonyms": ["der Heilige Abend", "der Weihnachtsabend"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -257,6 +268,7 @@
       "article": "das",
       "plural": null,
       "english": "New Year's Eve",
+      "synonyms": ["der Silvester", "der Silvesterabend"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -283,6 +295,7 @@
       "article": "das",
       "plural": "Rentiere",
       "english": "reindeer",
+      "synonyms": ["das Ren"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -296,6 +309,7 @@
       "article": "der",
       "plural": "Schlitten",
       "english": "sleigh / sled",
+      "synonyms": ["der Rodelschlitten", "der Rodel"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -309,6 +323,7 @@
       "article": "die",
       "plural": "Krippen",
       "english": "nativity scene / manger",
+      "synonyms": ["die Weihnachtskrippe"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -335,6 +350,7 @@
       "article": "das",
       "plural": "Familienfeste",
       "english": "family celebration",
+      "synonyms": ["die Familienfeier"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -348,6 +364,7 @@
       "article": null,
       "plural": null,
       "english": "Merry Christmas",
+      "synonyms": ["Fröhliche Weihnachten", "Schöne Weihnachten", "Gesegnete Weihnachten", "Frohes Fest"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -361,6 +378,7 @@
       "article": null,
       "plural": null,
       "english": "Happy New Year (said before New Year)",
+      "synonyms": ["Einen guten Rutsch", "Guten Rutsch ins neue Jahr", "Einen guten Rutsch ins neue Jahr", "Komm gut ins neue Jahr"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -374,6 +392,7 @@
       "article": null,
       "plural": null,
       "english": "Happy New Year (said after New Year)",
+      "synonyms": ["Ein frohes neues Jahr", "Gutes neues Jahr", "Ein gutes neues Jahr", "Frohes Neues", "Prosit Neujahr"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -387,6 +406,7 @@
       "article": null,
       "plural": null,
       "english": "to give (as a present)",
+      "synonyms": ["verschenken"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -426,6 +446,7 @@
       "article": null,
       "plural": null,
       "english": "to decorate",
+      "synonyms": ["dekorieren", "verzieren"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -452,6 +473,7 @@
       "article": null,
       "plural": null,
       "english": "snowy / snow-covered",
+      "synonyms": ["schneebedeckt", "eingeschneit"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -465,6 +487,7 @@
       "article": null,
       "plural": null,
       "english": "festive",
+      "synonyms": ["feierlich"],
       "type": "adjective",
       "level": "A2",
       "example": {

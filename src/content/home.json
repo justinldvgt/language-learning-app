@@ -23,6 +23,7 @@
       "article": "die",
       "plural": "Wohnungen",
       "english": "flat / apartment",
+      "synonyms": ["das Apartment", "das Appartement"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -36,6 +37,7 @@
       "article": "das",
       "plural": "Zimmer",
       "english": "room",
+      "synonyms": ["der Raum"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -62,6 +64,7 @@
       "article": "das",
       "plural": "Bäder",
       "english": "bathroom",
+      "synonyms": ["das Badezimmer", "die Toilette"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -88,6 +91,7 @@
       "article": "das",
       "plural": "Wohnzimmer",
       "english": "living room",
+      "synonyms": ["die Stube"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -153,6 +157,7 @@
       "article": "die",
       "plural": "Treppen",
       "english": "stairs / staircase",
+      "synonyms": ["die Treppen", "das Treppenhaus"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -192,6 +197,7 @@
       "article": "das",
       "plural": "Sofas",
       "english": "sofa / couch",
+      "synonyms": ["die Couch"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -218,6 +224,7 @@
       "article": "der",
       "plural": "Schränke",
       "english": "cupboard / wardrobe",
+      "synonyms": ["der Kleiderschrank", "der Küchenschrank"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -231,6 +238,7 @@
       "article": "das",
       "plural": "Regale",
       "english": "shelf",
+      "synonyms": ["das Regalbrett"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -244,6 +252,7 @@
       "article": "die",
       "plural": "Lampen",
       "english": "lamp",
+      "synonyms": ["die Leuchte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -257,6 +266,7 @@
       "article": "der",
       "plural": "Kühlschränke",
       "english": "fridge",
+      "synonyms": ["der Eisschrank"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -270,6 +280,7 @@
       "article": "der",
       "plural": "Herde",
       "english": "stove / cooker",
+      "synonyms": ["der Ofen"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -296,6 +307,7 @@
       "article": "die",
       "plural": "Toiletten",
       "english": "toilet",
+      "synonyms": ["das WC", "das Klo"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -335,6 +347,7 @@
       "article": "der",
       "plural": "Fernseher",
       "english": "television / TV",
+      "synonyms": ["das Fernsehen", "das Fernsehgerät", "der Fernsehapparat"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -348,6 +361,7 @@
       "article": "die",
       "plural": "Wände",
       "english": "wall",
+      "synonyms": ["die Mauer"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -361,6 +375,7 @@
       "article": "das",
       "plural": "Bilder",
       "english": "picture",
+      "synonyms": ["das Foto", "das Gemälde"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -374,6 +389,7 @@
       "article": "der",
       "plural": "Böden",
       "english": "floor / ground",
+      "synonyms": ["der Fußboden"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -387,6 +403,7 @@
       "article": "die",
       "plural": "Heizungen",
       "english": "heating / radiator",
+      "synonyms": ["der Heizkörper"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -400,6 +417,7 @@
       "article": "der",
       "plural": "Aufzüge",
       "english": "lift / elevator",
+      "synonyms": ["der Lift", "der Fahrstuhl"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -413,6 +431,7 @@
       "article": null,
       "plural": null,
       "english": "big / tall",
+      "synonyms": ["hoch"],
       "type": "adjective",
       "level": "A1",
       "example": {
@@ -452,6 +471,7 @@
       "article": null,
       "plural": null,
       "english": "quiet / calm",
+      "synonyms": ["leise", "still"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -465,6 +485,7 @@
       "article": null,
       "plural": null,
       "english": "to clean",
+      "synonyms": ["reinigen", "säubern", "sauber machen", "saubermachen"],
       "type": "verb",
       "level": "A1",
       "example": {

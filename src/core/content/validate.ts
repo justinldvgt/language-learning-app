@@ -57,6 +57,17 @@ export function validateTopic(data: unknown, fileName: string): string[] {
     if (!TYPES.includes(word.type)) add(`${where}: "type" must be one of ${TYPES.join(", ")}`);
     if (!LEVELS.includes(word.level)) add(`${where}: "level" must be one of ${LEVELS.join(", ")}`);
 
+    if (word.synonyms !== undefined) {
+      const main = word.article ? `${word.article} ${word.german}` : word.german;
+      if (!Array.isArray(word.synonyms) || word.synonyms.length === 0 || !word.synonyms.every(isText)) {
+        add(`${where}: "synonyms" must be a list of texts (leave it out if there are none)`);
+      } else {
+        if (new Set([main, ...word.synonyms]).size !== word.synonyms.length + 1) add(`${where}: duplicate in "synonyms"`);
+        if (word.type === "noun" && !word.synonyms.every((s) => /^(der|die|das) \S/.test(s)))
+          add(`${where}: synonyms of nouns need their article, e.g. "der Lift"`);
+      }
+    }
+
     // Nouns need an article; other word types must not have one.
     if (word.type === "noun") {
       if (!ARTICLES.includes(word.article as string)) add(`${where}: nouns need "article": der, die or das`);

@@ -17,7 +17,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `wordProgress.ts` | Per-word progress from all modes; a word is learned after correct answers on 2 different days (`recordAnswer` updates it) | after Phase 9 |
 | `settings.ts` | Level filter (`getLevelFilter`; used by `getWords` automatically) and colour theme (`initTheme`, `setTheme`) | Phase 8 |
 | `backup.ts` | Save/restore all `lla:` data as a JSON file, delete all data | Phase 8 |
-| `answers.ts` | `checkGermanAnswer()`: accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
+| `answers.ts` | `checkTranslation()` (English → German, also accepts `synonyms`) and `checkGermanAnswer()` (exactly this word, for dictation): accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |
 | `exercises/` | Mixed rounds of all exercise types: `planMixedRound(words)` and `<MixedSession words pool moduleId onBack />` (used by Christmas and My exercises) | Christmas update |
 | `distractors.ts` | `pickDistractors(word, pool)`: wrong options for multiple choice | Phase 5 (moved to core later) |

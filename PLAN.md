@@ -244,6 +244,11 @@ Later (when the user says so):
 - The Guidebook stays as the quick reference (also for pronunciation) and links to Grammar.
 - [ ] Later: more topics (two-way prepositions, adjective endings, comparisons, word order with time and place).
 
+### Synonyms (December 2026, done)
+
+- [x] All words checked: optional `synonyms` in `src/content/*.json`. They count as correct in every "type the German" exercise, and the app shows the taught word too ("You can also say: schmücken").
+- [x] Multiple choice never offers a synonym as a wrong option. Dictation still needs the exact word that was spoken.
+
 ## Ideas backlog
 
 Ideas for after Phase 10. Not scheduled yet; discuss before building.
