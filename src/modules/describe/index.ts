@@ -1,0 +1,14 @@
+import type { LearningModule } from "../types.ts";
+import DescribePage from "./DescribePage.tsx";
+
+/** Describe the picture: write 2–3 German sentences about a picture, get corrections and a sample solution. */
+export const describeModule: LearningModule = {
+  id: "describe",
+  title: "Describe the picture",
+  navTitle: "Describe",
+  description: "Look at a picture and describe it in 2–3 German sentences. Get corrections (articles, spelling, capitals) and see a possible solution.",
+  icon: "🖼️",
+  route: "/describe",
+  component: DescribePage,
+  enabled: true,
+};

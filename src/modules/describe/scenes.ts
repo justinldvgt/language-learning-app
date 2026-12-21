@@ -1,0 +1,201 @@
+/**
+ * The pictures to describe: what is in each one (for feedback) and a sample solution.
+ * The drawings themselves are in pictures.tsx (hand-made SVG, so no copyright issues).
+ *
+ * To add a scene: add an entry here, a drawing with the same id in pictures.tsx,
+ * and list every important thing in the picture under `things` (with article and plural).
+ */
+import type { Article, Level, Phrase } from "./types.ts";
+
+export type Thing = {
+  /** German noun without article, e.g. "Baum". */
+  de: string;
+  article: Article;
+  /** Plural without article, or null. */
+  plural: string | null;
+  en: string;
+};
+
+export type Scene = {
+  id: string;
+  title: string;
+  level: Level;
+  /** Short English description of the picture (for screen readers). */
+  alt: string;
+  /** Important things in the picture. */
+  things: Thing[];
+  /** Helpful verbs for this picture, shown as hints. */
+  verbs: Phrase[];
+  /** A possible solution, 3 sentences. */
+  solution: Phrase[];
+};
+
+const t = (article: Article, de: string, plural: string | null, en: string): Thing => ({ article, de, plural, en });
+
+export const SCENES: Scene[] = [
+  {
+    id: "countryside",
+    title: "In the countryside",
+    level: "A1",
+    alt: "A tree on a green meadow, a red car on a road, a small house, the sun and a cloud.",
+    things: [
+      t("der", "Baum", "Bäume", "tree"),
+      t("das", "Auto", "Autos", "car"),
+      t("die", "Straße", "Straßen", "road / street"),
+      t("die", "Sonne", null, "sun"),
+      t("die", "Wolke", "Wolken", "cloud"),
+      t("das", "Haus", "Häuser", "house"),
+      t("die", "Wiese", "Wiesen", "meadow"),
+    ],
+    verbs: [
+      { de: "ist / sind", en: "is / are" },
+      { de: "fährt", en: "drives" },
+      { de: "steht", en: "stands" },
+      { de: "scheint", en: "shines" },
+    ],
+    solution: [
+      { de: "Da ist ein Baum auf der Wiese.", en: "There is a tree on the meadow." },
+      { de: "Ein rotes Auto fährt auf der Straße neben dem Baum.", en: "A red car drives on the road next to the tree." },
+      { de: "Die Sonne scheint und am Himmel ist eine Wolke.", en: "The sun is shining and there is a cloud in the sky." },
+    ],
+  },
+  {
+    id: "breakfast",
+    title: "Breakfast",
+    level: "A1",
+    alt: "A table with a cup of coffee, a plate with bread, an apple and an egg.",
+    things: [
+      t("der", "Tisch", "Tische", "table"),
+      t("die", "Tasse", "Tassen", "cup"),
+      t("der", "Kaffee", null, "coffee"),
+      t("der", "Teller", "Teller", "plate"),
+      t("das", "Brot", "Brote", "bread"),
+      t("der", "Apfel", "Äpfel", "apple"),
+      t("das", "Ei", "Eier", "egg"),
+    ],
+    verbs: [
+      { de: "steht", en: "stands (upright things)" },
+      { de: "liegt", en: "lies (flat things)" },
+      { de: "es gibt", en: "there is / there are" },
+    ],
+    solution: [
+      { de: "Auf dem Tisch steht eine Tasse Kaffee.", en: "There is a cup of coffee on the table." },
+      { de: "Auf dem Teller liegt ein Brot.", en: "There is bread on the plate." },
+      { de: "Daneben liegen ein Apfel und ein Ei.", en: "Next to it are an apple and an egg." },
+    ],
+  },
+  {
+    id: "park",
+    title: "In the park",
+    level: "A1",
+    alt: "A child plays with a red ball in a park, a dog runs next to it, a bench under a tree, flowers and a bird.",
+    things: [
+      t("der", "Park", "Parks", "park"),
+      t("das", "Kind", "Kinder", "child"),
+      t("der", "Ball", "Bälle", "ball"),
+      t("der", "Hund", "Hunde", "dog"),
+      t("die", "Bank", "Bänke", "bench"),
+      t("der", "Baum", "Bäume", "tree"),
+      t("die", "Blume", "Blumen", "flower"),
+      t("der", "Vogel", "Vögel", "bird"),
+    ],
+    verbs: [
+      { de: "spielt", en: "plays" },
+      { de: "läuft", en: "runs" },
+      { de: "fliegt", en: "flies" },
+      { de: "steht", en: "stands" },
+    ],
+    solution: [
+      { de: "Ein Kind spielt im Park mit einem Ball.", en: "A child plays with a ball in the park." },
+      { de: "Ein Hund läuft neben dem Kind.", en: "A dog runs next to the child." },
+      { de: "Unter dem Baum steht eine Bank.", en: "There is a bench under the tree." },
+    ],
+  },
+  {
+    id: "living-room",
+    title: "In the living room",
+    level: "A1",
+    alt: "A cat sleeps on a sofa, a lamp next to the sofa, a picture and a clock on the wall, a book on a small table.",
+    things: [
+      t("das", "Wohnzimmer", "Wohnzimmer", "living room"),
+      t("das", "Sofa", "Sofas", "sofa"),
+      t("die", "Katze", "Katzen", "cat"),
+      t("die", "Lampe", "Lampen", "lamp"),
+      t("das", "Bild", "Bilder", "picture"),
+      t("die", "Uhr", "Uhren", "clock"),
+      t("das", "Buch", "Bücher", "book"),
+      t("der", "Tisch", "Tische", "table"),
+      t("die", "Wand", "Wände", "wall"),
+    ],
+    verbs: [
+      { de: "schläft", en: "sleeps" },
+      { de: "steht", en: "stands" },
+      { de: "hängt / hängen", en: "hangs / hang" },
+      { de: "liegt", en: "lies" },
+    ],
+    solution: [
+      { de: "Eine Katze schläft auf dem Sofa.", en: "A cat is sleeping on the sofa." },
+      { de: "Neben dem Sofa steht eine Lampe.", en: "There is a lamp next to the sofa." },
+      { de: "An der Wand hängen ein Bild und eine Uhr.", en: "A picture and a clock hang on the wall." },
+    ],
+  },
+  {
+    id: "rainy-city",
+    title: "A rainy day in town",
+    level: "A2",
+    alt: "Rain in a town: a woman with an umbrella walks on the street, a bicycle in front of a house, a traffic light.",
+    things: [
+      t("die", "Stadt", "Städte", "town / city"),
+      t("der", "Regen", null, "rain"),
+      t("die", "Frau", "Frauen", "woman"),
+      t("der", "Regenschirm", "Regenschirme", "umbrella"),
+      t("das", "Fahrrad", "Fahrräder", "bicycle"),
+      t("das", "Haus", "Häuser", "house"),
+      t("das", "Fenster", "Fenster", "window"),
+      t("die", "Ampel", "Ampeln", "traffic light"),
+      t("die", "Straße", "Straßen", "street"),
+    ],
+    verbs: [
+      { de: "es regnet", en: "it is raining" },
+      { de: "geht", en: "walks" },
+      { de: "steht", en: "stands" },
+      { de: "ist rot", en: "is red" },
+    ],
+    solution: [
+      { de: "Es regnet in der Stadt.", en: "It is raining in the town." },
+      { de: "Eine Frau geht mit einem Regenschirm über die Straße.", en: "A woman walks across the street with an umbrella." },
+      { de: "Vor dem Haus steht ein Fahrrad und die Ampel ist rot.", en: "A bicycle is in front of the house and the traffic light is red." },
+    ],
+  },
+  {
+    id: "beach",
+    title: "At the beach",
+    level: "A2",
+    alt: "A man sits under a beach umbrella on the sand, a sailing boat on the sea, the sun, and an ice cream.",
+    things: [
+      t("der", "Strand", "Strände", "beach"),
+      t("das", "Meer", "Meere", "sea"),
+      t("das", "Boot", "Boote", "boat"),
+      t("die", "Sonne", null, "sun"),
+      t("der", "Mann", "Männer", "man"),
+      t("der", "Sonnenschirm", "Sonnenschirme", "beach umbrella"),
+      t("das", "Eis", null, "ice cream"),
+      t("der", "Sand", null, "sand"),
+    ],
+    verbs: [
+      { de: "sitzt", en: "sits" },
+      { de: "isst", en: "eats" },
+      { de: "segelt", en: "sails" },
+      { de: "es ist heiß", en: "it is hot" },
+    ],
+    solution: [
+      { de: "Ein Mann sitzt am Strand unter einem Sonnenschirm.", en: "A man is sitting on the beach under a beach umbrella." },
+      { de: "Er isst ein Eis und auf dem Meer segelt ein Boot.", en: "He is eating an ice cream and a boat is sailing on the sea." },
+      { de: "Die Sonne scheint und es ist heiß.", en: "The sun is shining and it is hot." },
+    ],
+  },
+];
+
+export function getScene(id: string): Scene | undefined {
+  return SCENES.find((scene) => scene.id === id);
+}

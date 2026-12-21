@@ -23,6 +23,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `distractors.ts` | `pickDistractors(word, pool)`: wrong options for multiple choice | Phase 5 (moved to core later) |
 | `listening.ts` | Speech to text: `listenOnce()`, `pronunciationScore(heard, target)`, `isListeningSupported()` | Feature list v2 |
 | `onDeviceAI.ts` | Free AI built into the browser (Chrome): `languageModelAvailability()`, `createChatSession()`, `promptJSON()`, `translateToEnglish()`. No key, no server, no cost; fails softly | AI tutor step 2 |
+| `ui/OnDeviceAiCard.tsx` | `useOnDeviceAI()` (availability, shared on/off switch, download) and the status card shown in modules that use the free AI | Describe the picture |
 | `placement.ts` | Level test: `pickPlacementWords()`, `recommend(answers)`, saved result | Feature list v2 |
 | `difficulty.ts`, `levelFit.ts` | Words that fit the learner: `fitWords(ordered, count, getLevelFit())` (few learned words, A2 step by step) | Level fit |
 | `pacing.ts` | Practice days and time (`getPracticePlan`), weekly streak (`getWeekStats`), calendar reminder (`buildReminderIcs`) | Feature list v2 |

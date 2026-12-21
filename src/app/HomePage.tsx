@@ -55,7 +55,7 @@ export default function HomePage() {
     <div>
       <img src={LOGO_URL} alt="Canamany logo" className="mb-4 size-20" />
       <PageHeader
-        title={name ? `Hallo, ${name}! 👋` : "Willkommen bei Canamany! 👋"}
+        title={name ? `Hi ${name}, es ist Zeit, Deutsch zu lernen! 👋` : "Willkommen bei Canamany! 👋"}
         description="Pick a learning mode to practise your German (A1–A2)."
       />
 
