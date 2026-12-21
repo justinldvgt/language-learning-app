@@ -5,6 +5,8 @@ import type { Level } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal, setDailyGoal } from "../../core/goal.ts";
 import { buildReminderIcs, getPracticePlan, setPracticePlan, WEEKDAYS, type PracticePlan, type Weekday } from "../../core/pacing.ts";
+import { updateName } from "../../core/cloud/auth.ts";
+import { useAccount } from "../../core/cloud/useAccount.ts";
 import { getName, setName } from "../../core/profile.ts";
 import { ALL_LEVELS, applyTheme, getLevelFilter, getTheme, setLevelFilter, setTheme, type Theme } from "../../core/settings.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -46,6 +48,7 @@ export default function SettingsPage() {
   const [theme, setThemeState] = useState(getTheme);
   const [message, setMessage] = useState<Message>(null);
   const [name, setNameState] = useState(getName);
+  const { session } = useAccount();
   const [plan, setPlanState] = useState<PracticePlan>(getPracticePlan);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -143,13 +146,16 @@ export default function SettingsPage() {
       <Card>
         <label className="block">
           <span className="font-semibold">Your name</span>
-          <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">Optional, for a personal greeting. Stays on this device.</span>
+          <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">
+            Optional, for a personal greeting. {session ? "Saved in your account." : "Stays on this device."}
+          </span>
           <input
             value={name}
             onChange={(event) => {
               setNameState(event.target.value);
               setName(event.target.value);
             }}
+            onBlur={() => session && updateName(name).catch(() => undefined)}
             maxLength={40}
             autoComplete="given-name"
             placeholder="e.g. Anna"
