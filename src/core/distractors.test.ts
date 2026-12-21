@@ -44,3 +44,9 @@ test("prefers the same word type", () => {
   const picked = pickDistractors(word("Bett", "bed"), pool, 3);
   assert.ok(picked.every((w) => w.type === "noun"));
 });
+
+test("a synonym is never offered as a wrong option", () => {
+  const tree = { ...word("Weihnachtsbaum", "Christmas tree"), synonyms: ["der Tannenbaum"] };
+  const options = [word("Tannenbaum", "fir tree"), word("Stern", "star"), word("Engel", "angel")];
+  assert.deepEqual(pickDistractors(tree, options).map((w) => w.german).sort(), ["Engel", "Stern"]);
+});

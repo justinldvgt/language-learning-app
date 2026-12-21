@@ -17,7 +17,9 @@ function meanings(english: string): string[] {
 
 /** True if the two words could both be a correct answer. */
 function overlaps(a: Word, b: Word): boolean {
-  if (a.german.toLowerCase() === b.german.toLowerCase()) return true;
+  const all = (w: Word) => [w.german, ...(w.synonyms ?? [])].map((text) => text.toLowerCase().replace(/^(der|die|das) /, ""));
+  const germanB = all(b);
+  if (all(a).some((text) => germanB.includes(text))) return true;
   const other = meanings(b.english);
   return meanings(a.english).some((meaning) => other.includes(meaning));
 }

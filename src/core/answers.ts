@@ -22,9 +22,11 @@ export type AnswerCheck = {
   isCorrect: boolean;
   /** The full expected answer, e.g. "der Apfel". */
   expected: string;
+  /** Set if the learner used a synonym: the word the app teaches, e.g. "schmücken" for "dekorieren". */
+  taughtWord?: string;
 };
 
-const ARTICLES = ["der", "die", "das"];
+const ARTICLES = ["der", "die", "das"] as const;
 
 /** Makes two spellings comparable: "Die Straße!" → "die strasse". */
 export function normalizeGerman(text: string): string {
@@ -69,7 +71,10 @@ function allowedTypos(length: number): number {
   return 2;
 }
 
-/** Checks a typed answer against the German form of a word. */
+/**
+ * Checks a typed answer against exactly this word. Use it for dictation;
+ * for English → German use checkTranslation, which also accepts synonyms.
+ */
 export function checkGermanAnswer(input: string, word: Pick<Word, "german" | "article">): AnswerCheck {
   const expected = word.article ? `${word.article} ${word.german}` : word.german;
   const given = normalizeGerman(input);
@@ -88,11 +93,42 @@ export function checkGermanAnswer(input: string, word: Pick<Word, "german" | "ar
 
   // Split off an article the learner typed, e.g. "die apfel" → "die" + "apfel".
   const [first, ...rest] = given.split(" ");
-  const typedArticle = word.article && ARTICLES.includes(first) && rest.length > 0 ? first : null;
+  const typedArticle = word.article && ARTICLES.some((a) => a === first) && rest.length > 0 ? first : null;
   const typedNoun = typedArticle ? rest.join(" ") : given;
   const nounIsClose = editDistance(typedNoun, bare) <= allowedTypos(bare.length);
 
   if (typedArticle && typedArticle !== word.article && nounIsClose) return result("wrong-article");
   if (nounIsClose) return result("typo");
   return result("wrong");
+}
+
+/** Best first. */
+const VERDICT_ORDER: AnswerVerdict[] = ["correct", "typo", "wrong-article", "wrong"];
+
+/**
+ * Checks an English → German answer: the word itself or one of its synonyms. The best match counts.
+ * `vocabulary`: all words of the app. Typing a different word from it is a mistake, not a typo
+ * ("Butter" for "Mutter", "verheiratet" for "unverheiratet").
+ */
+export function checkTranslation(
+  input: string,
+  word: Pick<Word, "german" | "article" | "synonyms">,
+  vocabulary: Pick<Word, "german">[],
+): AnswerCheck {
+  let best = checkGermanAnswer(input, word);
+  const taughtWord = best.expected;
+  for (const synonym of word.synonyms ?? []) {
+    const article = word.article && ARTICLES.find((a) => synonym.startsWith(`${a} `));
+    const check = checkGermanAnswer(
+      input,
+      article ? { german: synonym.slice(article.length + 1), article } : { german: synonym, article: null },
+    );
+    if (VERDICT_ORDER.indexOf(check.verdict) < VERDICT_ORDER.indexOf(best.verdict)) best = { ...check, taughtWord };
+  }
+  if (best.verdict === "typo") {
+    const typed = normalizeGerman(input).replace(/^(der|die|das) /, "");
+    if (vocabulary.some((other) => normalizeGerman(other.german) === typed))
+      return { verdict: "wrong", isCorrect: false, expected: taughtWord };
+  }
+  return best;
 }

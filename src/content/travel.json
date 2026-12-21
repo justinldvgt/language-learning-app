@@ -10,6 +10,7 @@
       "article": "der",
       "plural": "Bahnhöfe",
       "english": "train station",
+      "synonyms": ["die Bahnstation"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -23,6 +24,7 @@
       "article": "der",
       "plural": "Züge",
       "english": "train",
+      "synonyms": ["die Bahn", "die Eisenbahn"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -36,6 +38,7 @@
       "article": "der",
       "plural": "Busse",
       "english": "bus",
+      "synonyms": ["der Autobus", "der Omnibus"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -49,6 +52,7 @@
       "article": "das",
       "plural": "Autos",
       "english": "car",
+      "synonyms": ["der Wagen", "der PKW"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -62,6 +66,7 @@
       "article": "das",
       "plural": "Fahrräder",
       "english": "bicycle / bike",
+      "synonyms": ["das Rad", "das Velo"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -75,6 +80,7 @@
       "article": "das",
       "plural": "Flugzeuge",
       "english": "plane / aeroplane",
+      "synonyms": ["der Flieger"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -101,6 +107,7 @@
       "article": "die",
       "plural": "Fahrkarten",
       "english": "ticket (train, bus)",
+      "synonyms": ["das Ticket", "der Fahrschein", "die Karte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -114,6 +121,7 @@
       "article": "der",
       "plural": "Fahrpläne",
       "english": "timetable",
+      "synonyms": ["der Stundenplan"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -127,6 +135,7 @@
       "article": "das",
       "plural": "Gleise",
       "english": "platform / track",
+      "synonyms": ["der Bahnsteig"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -153,6 +162,7 @@
       "article": "die",
       "plural": "Taschen",
       "english": "bag / pocket",
+      "synonyms": ["die Handtasche", "die Tüte", "der Beutel"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -166,6 +176,7 @@
       "article": "der",
       "plural": "Pässe",
       "english": "passport",
+      "synonyms": ["der Reisepass"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -192,6 +203,7 @@
       "article": "die",
       "plural": "Reisen",
       "english": "trip / journey",
+      "synonyms": ["der Ausflug", "die Fahrt"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -205,6 +217,7 @@
       "article": "der",
       "plural": "Urlaube",
       "english": "holiday / vacation",
+      "synonyms": ["die Ferien"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -244,6 +257,7 @@
       "article": "der",
       "plural": "Plätze",
       "english": "square / seat / space",
+      "synonyms": ["der Sitzplatz", "der Sitz", "der Raum"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -257,6 +271,7 @@
       "article": "die",
       "plural": "Karten",
       "english": "map / card / ticket",
+      "synonyms": ["die Landkarte", "der Stadtplan", "das Ticket", "die Fahrkarte", "die Eintrittskarte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -270,6 +285,7 @@
       "article": "das",
       "plural": "Meere",
       "english": "sea",
+      "synonyms": ["die See", "der Ozean"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -322,6 +338,7 @@
       "article": "die",
       "plural": "Haltestellen",
       "english": "stop (bus, tram)",
+      "synonyms": ["die Bushaltestelle", "die Station"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -335,6 +352,7 @@
       "article": "der",
       "plural": "Ausgänge",
       "english": "exit",
+      "synonyms": ["die Ausfahrt"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -348,6 +366,7 @@
       "article": "der",
       "plural": "Eingänge",
       "english": "entrance",
+      "synonyms": ["die Einfahrt"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -361,6 +380,7 @@
       "article": null,
       "plural": null,
       "english": "left / on the left",
+      "synonyms": ["nach links", "auf der linken Seite"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -374,6 +394,7 @@
       "article": null,
       "plural": null,
       "english": "right / on the right",
+      "synonyms": ["nach rechts", "auf der rechten Seite"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -387,6 +408,7 @@
       "article": null,
       "plural": null,
       "english": "straight ahead / straight on",
+      "synonyms": ["immer geradeaus"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -400,6 +422,7 @@
       "article": null,
       "plural": null,
       "english": "far",
+      "synonyms": ["weit weg", "fern", "entfernt"],
       "type": "adjective",
       "level": "A1",
       "example": {
@@ -439,6 +462,7 @@
       "article": null,
       "plural": null,
       "english": "to travel",
+      "synonyms": ["verreisen"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -452,6 +476,7 @@
       "article": null,
       "plural": null,
       "english": "to arrive",
+      "synonyms": ["eintreffen"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -465,6 +490,7 @@
       "article": null,
       "plural": null,
       "english": "to depart / to leave",
+      "synonyms": ["losfahren", "wegfahren", "abreisen"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -491,6 +517,7 @@
       "article": null,
       "plural": null,
       "english": "to book",
+      "synonyms": ["reservieren"],
       "type": "verb",
       "level": "A2",
       "example": {

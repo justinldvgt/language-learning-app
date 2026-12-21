@@ -55,6 +55,7 @@ The schema (with comments) is in [`src/core/content/types.ts`](../core/content/t
 | `article` | `"der"`, `"die"` or `"das"` for nouns; `null` for all other types |
 | `plural` | Plural without article (`"Äpfel"`); `null` if the noun has no plural (`Milch`) or for non-nouns |
 | `english` | Meaning; separate several meanings with `" / "`, e.g. `"please / you're welcome"` |
+| `synonyms` | Optional: other German words that are also right for the English, nouns with article, e.g. `["der Lift", "der Fahrstuhl"]`. They count as correct when translating |
 | `type` | `noun`, `verb`, `adjective`, `adverb`, `number` or `phrase` |
 | `level` | `A1` or `A2` |
 | `example` | A short German sentence using the word, plus its English translation |

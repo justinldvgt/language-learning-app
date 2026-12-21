@@ -10,6 +10,7 @@
       "article": "das",
       "plural": "Essen",
       "english": "food / meal",
+      "synonyms": ["die Mahlzeit", "das Gericht", "die Speise", "die Nahrung", "das Lebensmittel", "die Lebensmittel"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -23,6 +24,7 @@
       "article": "das",
       "plural": "Brote",
       "english": "bread / loaf",
+      "synonyms": ["der Laib"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -36,6 +38,7 @@
       "article": "das",
       "plural": "Brötchen",
       "english": "bread roll",
+      "synonyms": ["die Semmel", "die Schrippe"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -75,6 +78,7 @@
       "article": "die",
       "plural": "Kartoffeln",
       "english": "potato",
+      "synonyms": ["der Erdapfel"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -114,6 +118,7 @@
       "article": "das",
       "plural": null,
       "english": "fruit",
+      "synonyms": ["die Frucht", "die Früchte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -153,6 +158,7 @@
       "article": "das",
       "plural": "Hähnchen",
       "english": "chicken (food)",
+      "synonyms": ["das Huhn", "das Hühnchen", "das Hendl", "das Hühnerfleisch"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -179,6 +185,7 @@
       "article": "die",
       "plural": "Würste",
       "english": "sausage",
+      "synonyms": ["das Würstchen"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -244,6 +251,7 @@
       "article": "die",
       "plural": "Nudeln",
       "english": "noodle / pasta",
+      "synonyms": ["die Nudeln", "die Pasta"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -270,6 +278,7 @@
       "article": "der",
       "plural": "Salate",
       "english": "salad / lettuce",
+      "synonyms": ["der Kopfsalat"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -283,6 +292,7 @@
       "article": "der",
       "plural": "Kuchen",
       "english": "cake",
+      "synonyms": ["die Torte"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -426,6 +436,7 @@
       "article": "das",
       "plural": "Abendessen",
       "english": "dinner / supper",
+      "synonyms": ["das Abendbrot"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -439,6 +450,7 @@
       "article": "das",
       "plural": "Restaurants",
       "english": "restaurant",
+      "synonyms": ["das Lokal", "die Gaststätte", "das Gasthaus"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -504,6 +516,7 @@
       "article": null,
       "plural": null,
       "english": "delicious / tasty",
+      "synonyms": ["köstlich", "schmackhaft"],
       "type": "adjective",
       "level": "A1",
       "example": {
@@ -517,6 +530,7 @@
       "article": null,
       "plural": null,
       "english": "to be hungry",
+      "synonyms": ["hungrig sein"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -530,6 +544,7 @@
       "article": null,
       "plural": null,
       "english": "to be thirsty",
+      "synonyms": ["durstig sein"],
       "type": "phrase",
       "level": "A1",
       "example": {
