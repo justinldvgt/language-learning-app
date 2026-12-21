@@ -239,7 +239,7 @@ Later (when the user says so):
 ### Grammar module (December 2026, done)
 
 - [x] `src/modules/grammar/`: overview with 12 foundation topics (9 × A1, 3 × A2). A topic page shows the rule and the examples, which stay visible, next to an exercise that moves on (below it on phones).
-- [x] 6 questions per round, picked at random from 8. 80% passes a topic; the best result is saved (`grammar:best`). Correct answers earn XP.
+- [x] 6 questions per round, picked at random from 8. 80% passes a topic; the best result is saved (`grammar:best`) and shown in percent on every topic card. Correct answers earn XP.
 - [x] Content in `topics.ts` (instructions at the top of the file); tests check every question and that no exercise is already solved in the examples.
 - The Guidebook stays as the quick reference (also for pronunciation) and links to Grammar.
 - [ ] Later: more topics (two-way prepositions, adjective endings, comparisons, word order with time and place), and Grammar in the daily plan.

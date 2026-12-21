@@ -1,7 +1,7 @@
 import { Link, Route, Routes, useParams } from "react-router";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
-import { getBest, isPassed } from "./progress.ts";
+import { getBest, isPassed, percentOf } from "./progress.ts";
 import { TopicPage } from "./TopicPage.tsx";
 import { TOPICS } from "./topics.ts";
 
@@ -50,14 +50,19 @@ function Overview() {
                   <span className="text-(--accent-text) tabular-nums">
                     {String(i + 1).padStart(2, "0")} · {topic.level}
                   </span>
-                  {result &&
-                    (isPassed(result) ? (
-                      <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-white">✓ Passed</span>
-                    ) : (
-                      <span className="glass-inset rounded-full px-2.5 py-0.5">
-                        Best: {result.correct}/{result.total}
-                      </span>
-                    ))}
+                  {result && (
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-0.5 tabular-nums ${isPassed(result) ? "bg-emerald-700 text-white" : "glass-inset"}`}
+                    >
+                      {isPassed(result) && (
+                        <>
+                          <span aria-hidden="true">✓ </span>
+                          <span className="sr-only">Passed. </span>
+                        </>
+                      )}
+                      Best: {percentOf(result)}%
+                    </span>
+                  )}
                 </span>
                 <span className="mt-2 block text-lg leading-tight font-extrabold">{topic.title}</span>
                 <span className="mt-1 block text-sm text-stone-700 dark:text-stone-300">

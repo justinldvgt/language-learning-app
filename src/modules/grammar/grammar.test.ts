@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isPassed, QUESTIONS_PER_ROUND, withResult } from "./progress.ts";
+import { isPassed, percentOf, QUESTIONS_PER_ROUND, withResult } from "./progress.ts";
 import { TOPICS } from "./topics.ts";
 
 test("every topic is complete", () => {
@@ -35,6 +35,7 @@ test("80% passes a topic, and only a better result replaces the old one", () => 
   assert.equal(isPassed(undefined), false);
   assert.equal(isPassed({ correct: 4, total: 6 }), false);
   assert.equal(isPassed({ correct: 5, total: 6 }), true);
+  assert.equal(percentOf({ correct: 5, total: 6 }), 83);
   const best = withResult({}, "a", { correct: 5, total: 6 });
   assert.equal(withResult(best, "a", { correct: 3, total: 6 }), best);
   assert.equal(withResult(best, "a", { correct: 6, total: 6 }).a.correct, 6);
