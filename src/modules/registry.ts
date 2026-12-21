@@ -5,6 +5,7 @@ import { flashcardsModule } from "./flashcards/index.ts";
 import { articlesQuizModule } from "./articles-quiz/index.ts";
 import { multipleChoiceModule } from "./multiple-choice/index.ts";
 import { typeTheAnswerModule } from "./type-the-answer/index.ts";
+import { grammarModule } from "./grammar/index.ts";
 import { guidebookModule } from "./guidebook/index.ts";
 import { listenSpeakModule } from "./listen-speak/index.ts";
 import { tutorModule } from "./tutor/index.ts";
@@ -22,6 +23,7 @@ import { settingsModule } from "./settings/index.ts";
 export const modules: LearningModule[] = [
   christmasModule, // seasonal: only shown around Christmas
   flashcardsModule,
+  grammarModule,
   articlesQuizModule,
   multipleChoiceModule,
   typeTheAnswerModule,

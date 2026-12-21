@@ -1,0 +1,73 @@
+import { Link, Route, Routes, useParams } from "react-router";
+import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { Rich } from "../../core/ui/Rich.tsx";
+import { getBest, isPassed } from "./progress.ts";
+import { TopicPage } from "./TopicPage.tsx";
+import { TOPICS } from "./topics.ts";
+
+/** "/grammar" = all topics, "/grammar/verb-second" = one topic. */
+export default function GrammarPage() {
+  return (
+    <Routes>
+      <Route index element={<Overview />} />
+      <Route path=":topicId" element={<TopicRoute />} />
+      <Route path="*" element={<Overview />} />
+    </Routes>
+  );
+}
+
+function TopicRoute() {
+  const { topicId } = useParams();
+  const index = TOPICS.findIndex((t) => t.id === topicId);
+  if (index === -1) return <Overview />;
+  // The key starts every topic with a fresh exercise.
+  return <TopicPage key={topicId} topic={TOPICS[index]} next={TOPICS[index + 1]} />;
+}
+
+function Overview() {
+  const best = getBest();
+  const passed = TOPICS.filter((t) => isPassed(best[t.id])).length;
+  return (
+    <div>
+      <PageHeader
+        icon="🧩"
+        title="Grammar"
+        description={`${TOPICS.length} topics that build your foundation. Score **80% or more** to pass a topic.`}
+      />
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">
+        {passed} of {TOPICS.length} topics passed
+      </p>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {TOPICS.map((topic, i) => {
+          const result = best[topic.id];
+          return (
+            <li key={topic.id}>
+              <Link
+                to={`/grammar/${topic.id}`}
+                className="glass flex h-full flex-col rounded-3xl p-5 transition hover:-translate-y-0.5 hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) motion-reduce:hover:translate-y-0"
+              >
+                <span className="flex items-center justify-between gap-2 text-sm font-bold">
+                  <span className="text-(--accent-text) tabular-nums">
+                    {String(i + 1).padStart(2, "0")} · {topic.level}
+                  </span>
+                  {result &&
+                    (isPassed(result) ? (
+                      <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-white">✓ Passed</span>
+                    ) : (
+                      <span className="glass-inset rounded-full px-2.5 py-0.5">
+                        Best: {result.correct}/{result.total}
+                      </span>
+                    ))}
+                </span>
+                <span className="mt-2 block text-lg leading-tight font-extrabold">{topic.title}</span>
+                <span className="mt-1 block text-sm text-stone-700 dark:text-stone-300">
+                  <Rich text={topic.summary} />
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
