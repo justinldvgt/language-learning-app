@@ -8,9 +8,9 @@
  */
 export const CLOUD = {
   /** Project URL, e.g. "https://abcdefgh.supabase.co" (Supabase → Project Settings → API). */
-  url: "",
+  url: "https://dznbgejbfuhsszcmlhzp.supabase.co",
   /** The publishable key ("sb_publishable_…") or the older "anon" public key. */
-  key: "",
+  key: "sb_publishable_SdMtnllBLmcyfpJBsRpsgw_V-GcvIe_",
 };
 
 export function isCloudConfigured(): boolean {

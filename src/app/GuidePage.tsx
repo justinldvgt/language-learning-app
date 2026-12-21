@@ -25,8 +25,9 @@ export default function GuidePage() {
 
       <Section icon="👋" title="How it works">
         <p>
-          Pick a learning mode, practise for a few minutes a day, and watch your progress grow. There's no account:
-          your progress is saved in this browser automatically.
+          Pick a learning mode, practise for a few minutes a day, and watch your progress grow. You don't need an
+          account: your progress is saved in this browser automatically. To use it on several devices, create a free{" "}
+          <Link to="/account" className="font-medium text-amber-700 underline dark:text-amber-400">account</Link>.
         </p>
         <p>
           Most modes let you choose a <strong>topic</strong> first (greetings, food, travel …) or practise all topics at
@@ -108,7 +109,7 @@ export default function GuidePage() {
           every day) with a calendar reminder, choose levels (A1, A2) and switch to dark mode.
         </p>
         <p>
-          Your progress stays on this device only. Use <strong>Save backup</strong> to keep a copy or to move your
+          Without an account, your progress stays on this device only. Use <strong>Save backup</strong> to keep a copy or to move your
           progress to another phone or computer, and <strong>Restore backup</strong> to load it there.
         </p>
       </Section>

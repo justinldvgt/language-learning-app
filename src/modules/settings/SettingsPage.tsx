@@ -266,8 +266,9 @@ export default function SettingsPage() {
       <Card>
         <h2 className="font-semibold">Backup</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-          Your progress is stored only in this browser. Save a backup file to keep it safe or to move it to another
-          device.
+          {session
+            ? "Your progress is saved in your account. A backup file is an extra copy for yourself."
+            : "Your progress is stored only in this browser. Save a backup file to keep it safe or to move it to another device."}
         </p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <Button onClick={exportBackup} className="flex-1">

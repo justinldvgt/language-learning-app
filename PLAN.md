@@ -201,14 +201,15 @@ How it will be built: **free only, no money ever** (user decision, December 2026
 - [x] Word help (things + verbs), ä/ö/ü/ß buttons, 🎙️ speak a sentence, 🔊 for the corrected text and the solution, "✓ described n×" per picture.
 - [x] Greeting changed to "Hi [Name], es ist Zeit, Deutsch zu lernen! 👋" (name from Settings, on this device).
 
-### Login with own progress per user (December 2026, built; waiting for the Supabase project)
+### Login with own progress per user (December 2026, built and connected; first real account test open)
 
 Decision: **Supabase free plan**, email + password (no emails are sent, because free email sending is very limited). No new npm package: plain `fetch`.
 - Done: `src/core/cloud/` (config, auth, sync, useAccount), 👤 Account page (`#/account`) with log in / create account, sync status, "Save now", name, log out, delete account and a privacy note; 👤 button in the header; Settings name syncs to the account; greeting "Hi [Name], es ist Zeit, Deutsch zu lernen!" uses the account name.
 - Sync: all `lla:` keys in one row per user (table `progress`, row-level security). Uploads 3 s after a change and when the tab is hidden; on start, the newer side wins; first login with progress on both sides asks which to keep; log out clears the device.
 - Tested locally against a fake Supabase server: sign up, upload, log out (device cleared), wrong password message, log in (progress back), "which progress?" choice, delete account, phone layout. 6 new unit tests.
-- **Still to do (the user):** create the free Supabase project following [docs/ACCOUNTS.md](docs/ACCOUNTS.md), then give Claude the Project URL and publishable key. Claude puts them into `src/core/cloud/config.ts`, tests against the real project, commits and pushes.
-- Until then, `config.ts` is empty and the app looks and works exactly as before (no 👤 button).
+- Connected to the user's free Supabase project (public URL and publishable key in `src/core/cloud/config.ts`). Checked on the real project: sign-up on, email confirmation off, and logged-out visitors can't read, write or call delete.
+- **Still to do (the user):** create the first real account on the live site and test it (sign up, second device, log out, log in). Not yet checked on the real project: signed-in saving and that two users can't see each other's rows.
+- To switch accounts off again, empty both values in `config.ts`.
 
 ## Ideas backlog
 
