@@ -226,7 +226,7 @@ Done:
 - [x] Eye-catching login reminder (red-violet card, moves a few times, shows the XP and streak that could be lost).
 - [x] Word of the day on the start page (`src/core/wordOfDay.ts`): new every day, at the learner's level, no repeats until all words were shown; Christmas words in the Christmas season.
 - [x] Dashboard on the start page: today's goal, XP level, share of words learned (`src/app/HomeToday.tsx`).
-- [x] Daily plan with three exercises (`src/core/dailyPlan.ts`). Flashcards are not in it because they can run out of due cards.
+- [x] Daily plan with four exercises (`src/core/dailyPlan.ts`): vocabulary, articles, one Grammar round (6 questions) and listening/speaking, describing or chatting. Flashcards are not in it because they can run out of due cards.
 - [x] XP (`src/core/xp.ts`), calculated from the activity log: **every correct answer = 5 XP, finishing the daily plan = 50 XP, 500 XP = next level** (was 200 at first), start at level 1. (First idea was 5 XP per minute; changed by the user.) Older practice counts too.
 - [x] Reward for every level up: a badge that is also a German word (die Brezel, der Käse …), with a message (`src/app/RewardToast.tsx`) and a collection on the Progress page.
 - [x] Day streak and XP at the top right of every page.
@@ -242,7 +242,7 @@ Later (when the user says so):
 - [x] 6 questions per round, picked at random from 8. 80% passes a topic; the best result is saved (`grammar:best`) and shown in percent on every topic card. Correct answers earn XP.
 - [x] Content in `topics.ts` (instructions at the top of the file); tests check every question and that no exercise is already solved in the examples.
 - The Guidebook stays as the quick reference (also for pronunciation) and links to Grammar.
-- [ ] Later: more topics (two-way prepositions, adjective endings, comparisons, word order with time and place), and Grammar in the daily plan.
+- [ ] Later: more topics (two-way prepositions, adjective endings, comparisons, word order with time and place).
 
 ## Ideas backlog
 

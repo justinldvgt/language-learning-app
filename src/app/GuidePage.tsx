@@ -90,7 +90,7 @@ export default function GuidePage() {
 
       <Section icon="🗓️" title="Daily plan, XP and levels">
         <p>
-          The start page shows <strong>three exercises for today</strong>. Finish all three to earn <strong>{PLAN_XP} XP</strong>.
+          The start page shows <strong>four exercises for today</strong>, including one in Grammar. Finish all four to earn <strong>{PLAN_XP} XP</strong>.
           Every correct answer, in any mode, gives {XP_PER_CORRECT} XP. Every {XP_PER_LEVEL} XP you reach a new{" "}
           <strong>level</strong> and collect a badge. There's also a new <strong>word of the day</strong> every day.
         </p>

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { applyAnswer, type ActivityLog, type LastAnswer } from "./activity.ts";
 import { getDailyPlan, isPlanDone } from "./dailyPlan.ts";
+import { QUESTIONS_PER_ROUND } from "../modules/grammar/progress.ts";
 import { addDays, toDayKey } from "./dates.ts";
 import { pickOfDay } from "./wordOfDay.ts";
 import { dayXp, getLevel, getReward, totalXp } from "./xp.ts";
@@ -41,10 +42,12 @@ test("answering everything in the daily plan marks the day as done, once", () =>
   assert.equal(dayXp(log[today]), 55);
 });
 
-test("the plan has three different modules every day and isn't done when empty", () => {
+test("the plan has four different modules every day, always one grammar round, and isn't done when empty", () => {
   for (let i = 0; i < 12; i++) {
     const d = addDays("2026-12-22", i);
-    assert.equal(new Set(getDailyPlan(d).map((t) => t.moduleId)).size, 3);
+    const plan = getDailyPlan(d);
+    assert.equal(new Set(plan.map((t) => t.moduleId)).size, 4);
+    assert.equal(plan.find((t) => t.moduleId === "grammar")?.target, QUESTIONS_PER_ROUND);
     assert.equal(isPlanDone(d, {}), false);
   }
 });
