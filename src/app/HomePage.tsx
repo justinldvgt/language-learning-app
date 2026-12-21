@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { getPlacementResult } from "../core/placement.ts";
-import { getName } from "../core/profile.ts";
+import { getName, greeting } from "../core/profile.ts";
 import { getLevelFilter } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
@@ -55,7 +55,7 @@ export default function HomePage() {
     <div>
       <img src={LOGO_URL} alt="Canamany logo" className="mb-4 size-20" />
       <PageHeader
-        title={name ? `Hi ${name}, es ist Zeit, Deutsch zu lernen! 👋` : "Willkommen bei Canamany! 👋"}
+        title={greeting(name)}
         description="Pick a learning mode to practise your German (A1–A2)."
       />
 
