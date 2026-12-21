@@ -216,7 +216,7 @@ Decision: **Supabase free plan**, email + password (no emails are sent, because 
 - Sync: all `lla:` keys in one row per user (table `progress`, row-level security). Uploads 3 s after a change and when the tab is hidden; on start, the newer side wins; first login with progress on both sides asks which to keep; log out clears the device.
 - Tested locally against a fake Supabase server: sign up, upload, log out (device cleared), wrong password message, log in (progress back), "which progress?" choice, delete account, phone layout. 6 new unit tests.
 - Connected to the user's free Supabase project (public URL and publishable key in `src/core/cloud/config.ts`). Checked on the real project: sign-up on, email confirmation off, and logged-out visitors can't read, write or call delete.
-- **Still to do (the user):** optional privacy test with a second account (two users must not see each other's progress). Signing up, saving, logging out and back in were tested by the user on the live site.
+- Tested by the user on the live site: sign up, save, log out, log in, and a second account that starts empty. Row-level security confirmed in the database: protection is on, and the read / add / change rules all require `auth.uid() = user_id`. "Delete my account" is only tested against the fake server so far.
 - To switch accounts off again, empty both values in `config.ts`.
 
 ## Ideas backlog
