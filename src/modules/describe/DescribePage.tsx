@@ -153,7 +153,7 @@ export default function DescribePage() {
 
   return (
     <div>
-      <PageHeader icon="🖼️" title="Describe the picture" description="Look at the picture and describe it in 2–3 German sentences. Then get corrections and see a possible solution." />
+      <PageHeader icon="🖼️" title="Describe the picture" description="Look at the picture and describe it in **2–3 German sentences**. Then get corrections and see a possible solution." />
       <OnDeviceAiCard
         ai={ai}
         uses="The AI built into your browser also reads your description and gives extra corrections and tips."
@@ -179,7 +179,7 @@ export default function DescribePage() {
             {showHelp ? "Hide word help" : "💡 Need words? Show word help"}
           </button>
           {showHelp && (
-            <div className="mt-2 space-y-2 rounded-xl bg-stone-50 p-3 text-sm dark:bg-stone-800/60">
+            <div className="mt-2 space-y-2 rounded-xl glass-inset p-3 text-sm">
               <p className="flex flex-wrap gap-x-3 gap-y-1">
                 {scene.things.map((thing) => (
                   <span key={thing.de}>
@@ -221,7 +221,7 @@ export default function DescribePage() {
             spellCheck={false}
             autoCapitalize="sentences"
             placeholder="Da ist …"
-            className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-lg focus:border-amber-500 focus:outline-none dark:border-stone-700 dark:bg-stone-900"
+            className="w-full rounded-xl border border-stone-300 glass-field px-4 py-3 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
           />
           <div className="flex flex-wrap items-center gap-2">
             {SPECIAL_LETTERS.map((letter) => (
@@ -230,7 +230,7 @@ export default function DescribePage() {
                 type="button"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insert(letter)}
-                className="size-10 rounded-lg border border-stone-300 bg-white text-lg dark:border-stone-700 dark:bg-stone-900"
+                className="size-10 rounded-lg border border-stone-300 glass-field text-lg dark:border-white/20"
                 aria-label={`Insert ${letter}`}
               >
                 {letter}
@@ -259,7 +259,7 @@ export default function DescribePage() {
           {feedback.corrections.length > 0 ? (
             <div className="space-y-2">
               <h3 className="text-sm font-semibold text-stone-500">Your text, corrected</h3>
-              <div className="flex items-start gap-2 rounded-xl bg-stone-50 p-3 dark:bg-stone-800/60">
+              <div className="flex items-start gap-2 rounded-xl glass-inset p-3">
                 <CorrectedText text={checkedText} feedback={feedback} />
                 <SpeakButton text={feedback.corrected} size="sm" />
               </div>
@@ -272,7 +272,7 @@ export default function DescribePage() {
               </ul>
             </div>
           ) : (
-            <div className="flex items-start gap-2 rounded-xl bg-stone-50 p-3 dark:bg-stone-800/60">
+            <div className="flex items-start gap-2 rounded-xl glass-inset p-3">
               <p lang="de" className="text-lg">
                 {checkedText}
               </p>
@@ -353,7 +353,7 @@ export default function DescribePage() {
               <h3 className="text-sm font-semibold text-stone-500">A possible solution</h3>
               <ul className="space-y-2">
                 {scene.solution.map((sentence) => (
-                  <li key={sentence.de} className="flex items-center gap-2 rounded-xl bg-stone-50 px-3 py-2 dark:bg-stone-800/60">
+                  <li key={sentence.de} className="flex items-center gap-2 rounded-xl glass-inset px-3 py-2">
                     <span className="flex-1">
                       <span lang="de" className="block font-medium">
                         {sentence.de}

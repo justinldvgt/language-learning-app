@@ -86,11 +86,11 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-stone-500 tabular-nums">
+      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">
         Question {index + 1} of {questions.length}
       </p>
 
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
           {direction === "de-en" ? "What does this mean?" : "How do you say this in German?"}
         </p>
@@ -107,7 +107,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
               <p className={`font-semibold ${isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
                 {isCorrect ? "Richtig! ✓" : `Not quite: ${withArticle(word)} = ${word.english}`}
               </p>
-              <ExampleSentence example={word.example} className="mt-2" />
+              <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
             </>
           )}
         </div>
@@ -136,7 +136,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
         </Button>
       )}
 
-      <div className="flex items-center justify-between text-sm text-stone-500">
+      <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
         <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
           End round
         </button>

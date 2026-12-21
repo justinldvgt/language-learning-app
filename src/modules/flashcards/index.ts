@@ -5,8 +5,9 @@ import FlashcardsPage from "./FlashcardsPage.tsx";
 export const flashcardsModule: LearningModule = {
   id: "flashcards",
   title: "Flashcards",
-  description: "Flip cards and rate yourself. Words come back right before you'd forget them.",
+  description: "**Flip cards** and rate yourself. Words come back **right before you'd forget them**.",
   icon: "🃏",
+  color: "#ff8a00",
   route: "/flashcards",
   component: FlashcardsPage,
   enabled: true,

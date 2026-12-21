@@ -68,7 +68,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
   return (
     <div className="space-y-4">
       <Progress index={index} total={words.length} label="🎧 Listen & type" />
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl glass p-6 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">What do you hear?</p>
         <div className="mt-3 flex justify-center gap-3">
           <Button onClick={() => speak(withArticle(word), { rate: 0.85 })} aria-label="Play again">
@@ -99,7 +99,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
           spellCheck={false}
           aria-label="What you heard, in German"
           placeholder="Type what you hear…"
-          className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-lg outline-none dark:bg-stone-900 ${
+          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
         />
@@ -114,7 +114,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
                     setTyped(typed + letter);
                     input.current?.focus();
                   }}
-                  className="min-h-11 flex-1 rounded-lg border border-stone-300 bg-white text-lg font-semibold hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+                  className="min-h-11 flex-1 rounded-lg border border-stone-300 glass-field text-lg font-semibold dark:border-white/20"
                 >
                   {letter}
                 </button>
@@ -126,10 +126,10 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
           </>
         ) : (
           <div className="space-y-3" aria-live="polite">
-            <p className={`text-center font-semibold ${check.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
+            <p className={`on-backdrop text-center font-semibold ${check.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
               {check.verdict === "correct" ? "Richtig! ✓" : check.verdict === "typo" ? `Almost! It's spelled ${check.expected}` : `It was: ${check.expected}`}
             </p>
-            <ExampleSentence example={word.example} />
+            <ExampleSentence example={word.example} highlight={word.german} className="on-backdrop" />
             <GrammarNote notes={getGrammarNotes(word, { mistake: check.isCorrect ? undefined : "spelling" })} />
             <Button type="submit" className="w-full" autoFocus>
               {index + 1 >= words.length ? "See results" : "Next"}

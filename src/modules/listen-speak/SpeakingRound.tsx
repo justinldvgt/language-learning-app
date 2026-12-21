@@ -89,7 +89,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
     <div className="space-y-4">
       <Progress index={index} total={words.length} label={graded ? "🎙️ Speak" : "🎙️ Speak · practice"} />
 
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl glass p-6 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">Say it in German</p>
         <p className="mt-2 flex items-center justify-center gap-3 text-3xl font-bold">
           {target} <SpeakButton text={target} />
@@ -123,7 +123,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
                   🐢 Hear it slowly
                 </button>
               )}
-              <ExampleSentence example={word.example} />
+              <ExampleSentence example={word.example} highlight={word.german} />
             </>
           )}
         </Card>
@@ -132,7 +132,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
       <Button variant="secondary" className="w-full" onClick={next}>
         {index + 1 >= words.length ? "See results" : attempt ? "Next" : "Skip"}
       </Button>
-      <p className="text-center text-xs text-stone-500">
+      <p className="on-backdrop text-center text-xs text-stone-500">
         Scores come from your browser's speech recognition. It isn't perfect: if it keeps mishearing you, that's okay.
       </p>
     </div>

@@ -59,7 +59,7 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader icon="📈" title="Progress" description="Your daily goal, streak and how you're improving over time." />
+      <PageHeader icon="📈" title="Progress" description="Your **daily goal**, **streak** and how you're improving over time." />
 
       {totals.answers === 0 && (
         <Card className="text-center">
@@ -82,14 +82,14 @@ export default function ProgressPage() {
           </span>
         </div>
         <div
-          className="mt-3 h-3 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+          className="mt-3 h-3 overflow-hidden rounded-full glass-inset"
           role="progressbar"
           aria-label="Daily goal"
           aria-valuemin={0}
           aria-valuemax={goal}
           aria-valuenow={Math.min(todayAnswers, goal)}
         >
-          <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${goalPercent}%` }} />
+          <div className="h-full rounded-full bar-fill transition-all" style={{ width: `${goalPercent}%` }} />
         </div>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
           {todayAnswers} / {goal} answers
@@ -196,7 +196,7 @@ export default function ProgressPage() {
                 </span>
               </div>
               <div
-                className="mt-1 h-2 overflow-hidden rounded-full bg-stone-100 dark:bg-stone-800"
+                className="mt-1 h-2 overflow-hidden rounded-full glass-inset"
                 role="progressbar"
                 aria-label={`${topic.title}: words learned`}
                 aria-valuemin={0}

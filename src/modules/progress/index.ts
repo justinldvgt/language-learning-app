@@ -5,8 +5,9 @@ import ProgressPage from "./ProgressPage.tsx";
 export const progressModule: LearningModule = {
   id: "progress",
   title: "Progress",
-  description: "Daily goal, streak, practice time, improvement over time and your most common mistakes.",
+  description: "**Daily goal, streak**, practice time, improvement over time and your most common mistakes.",
   icon: "📈",
+  color: "#4f46ff",
   route: "/progress",
   component: ProgressPage,
   enabled: true,

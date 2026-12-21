@@ -1,29 +1,30 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { Backdrop } from "./Backdrop.tsx";
 import { APP_NAME, LOGO_URL } from "./brand.ts";
 import { useAccount } from "../core/cloud/useAccount.ts";
 import { enabledModules } from "../modules/registry.ts";
 
 /** Home plus every enabled module, in registry order. */
 const NAV_ITEMS = [
-  { to: "/", label: "Home", icon: "🏠", end: true },
-  ...enabledModules.map((m) => ({ to: m.route, label: m.navTitle ?? m.title, icon: m.icon, end: false })),
+  { to: "/", label: "Home", icon: "🏠", color: undefined as string | undefined, end: true },
+  ...enabledModules.map((m) => ({ to: m.route, label: m.navTitle ?? m.title, icon: m.icon, color: m.color, end: false })),
 ];
 
 /** Style for a navigation pill in the desktop row; highlighted when its page is open. */
 function pillClass({ isActive }: { isActive: boolean }) {
   const base = "shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors";
   return isActive
-    ? `${base} bg-amber-500 text-stone-950`
-    : `${base} text-stone-600 hover:bg-stone-200 dark:text-stone-300 dark:hover:bg-stone-800`;
+    ? `${base} gel text-stone-950`
+    : `${base} text-stone-700 hover:bg-(--inset-fill) dark:text-stone-300`;
 }
 
 /** Style for a row in the mobile menu. */
 function rowClass({ isActive }: { isActive: boolean }) {
   const base = "flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium";
   return isActive
-    ? `${base} bg-amber-500 text-stone-950`
-    : `${base} hover:bg-stone-100 dark:hover:bg-stone-800`;
+    ? `${base} gel text-stone-950`
+    : `${base} hover:bg-(--inset-fill)`;
 }
 
 /**
@@ -81,10 +82,14 @@ export default function Layout() {
   }, [menuOpen]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-10 border-b border-stone-200 bg-stone-50/90 backdrop-blur dark:border-stone-800 dark:bg-stone-950/90">
-        <div ref={menu} className="relative flex items-center gap-4 px-4 py-2.5">
-          <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-bold">
+    <div
+      className="flex min-h-dvh flex-col"
+      style={current.color ? ({ "--accent": current.color } as CSSProperties) : undefined}
+    >
+      <Backdrop />
+      <header className="sticky top-2 z-10 mx-2 mt-2">
+        <div ref={menu} className="glass relative flex items-center gap-4 rounded-full px-4 py-2">
+          <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-black tracking-tight">
             <img src={LOGO_URL} alt="" className="size-8" /> {APP_NAME}
           </Link>
 
@@ -116,7 +121,7 @@ export default function Layout() {
             <Link
               ref={accountButton}
               to="/account"
-              className={`${fits ? "" : "ml-auto"} flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-stone-700`}
+              className={`${fits ? "" : "ml-auto"} flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
               title={session ? "Your account" : "Log in to save your progress in an account"}
             >
               <span aria-hidden="true">{status.state === "choose" || status.state === "offline" ? "⚠️" : "👤"}</span>
@@ -132,7 +137,7 @@ export default function Layout() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className={`${configured ? "" : "ml-auto"} flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-stone-700`}
+            className={`${configured ? "" : "ml-auto"} flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
           >
             <span aria-hidden="true">{current.icon}</span>
             <span className="max-w-36 truncate">{current.label}</span>
@@ -147,7 +152,7 @@ export default function Layout() {
             <nav
               id="mobile-menu"
               aria-label="Modules"
-              className="absolute inset-x-2 top-full mt-1 grid gap-1 rounded-2xl border border-stone-200 bg-white p-2 shadow-lg dark:border-stone-800 dark:bg-stone-900"
+              className="absolute inset-x-0 top-full mt-2 grid max-h-[80dvh] gap-1 overflow-y-auto rounded-3xl glass-solid p-2"
             >
               {NAV_ITEMS.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={rowClass}>
@@ -167,7 +172,9 @@ export default function Layout() {
       </main>
 
       <footer className="mx-auto w-full max-w-2xl px-4 pb-6 text-center text-xs text-stone-500">
-        {APP_NAME} · Free and open source · {session ? "Your progress is saved in your account." : "Your progress stays in this browser."}
+        <p className="on-backdrop mx-auto w-fit">
+          {APP_NAME} · Free and open source · {session ? "Your progress is saved in your account." : "Your progress stays in this browser."}
+        </p>
       </footer>
     </div>
   );

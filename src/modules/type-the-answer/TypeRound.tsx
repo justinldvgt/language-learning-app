@@ -97,11 +97,11 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-stone-500 tabular-nums">
+      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">
         Question {index + 1} of {questions.length}
       </p>
 
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
           Type in German · {word.type}
         </p>
@@ -117,7 +117,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
                 <span>{shownFeedback.text}</span>
                 <SpeakButton text={check.expected} size="sm" />
               </p>
-              <ExampleSentence example={word.example} className="mt-2" />
+              <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
             </>
           )}
         </div>
@@ -139,7 +139,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
           spellCheck={false}
           aria-label="Your answer in German"
           placeholder="Type the German word…"
-          className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-lg outline-none dark:bg-stone-900 ${
+          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             check === null
               ? "border-stone-300 focus:border-amber-500 dark:border-stone-700"
               : check.isCorrect
@@ -157,7 +157,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
               onClick={() => insertLetter(letter)}
               disabled={check !== null}
               aria-label={`Insert ${letter}`}
-              className="min-h-11 flex-1 rounded-lg border border-stone-300 bg-white text-lg font-semibold hover:bg-stone-100 disabled:opacity-40 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+              className="min-h-11 flex-1 rounded-lg border border-stone-300 glass-field text-lg font-semibold disabled:opacity-40 dark:border-white/20"
             >
               {letter}
             </button>
@@ -169,7 +169,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
         </Button>
       </form>
 
-      <div className="flex items-center justify-between text-sm text-stone-500">
+      <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
         <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
           End round
         </button>

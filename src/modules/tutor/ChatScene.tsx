@@ -74,7 +74,7 @@ function TutorBubble({
 
   return (
     <div className="flex max-w-[85%] flex-col items-start gap-1">
-      <div className="rounded-2xl rounded-tl-sm bg-stone-100 px-4 py-2.5 dark:bg-stone-800">
+      <div className="rounded-2xl rounded-tl-sm glass-solid px-4 py-2.5">
         <div className="flex items-start gap-2">
           <p lang="de" className="text-lg leading-relaxed">
             {parts.map((part, i) =>
@@ -100,7 +100,7 @@ function TutorBubble({
       </div>
 
       {tapped !== null && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm dark:border-amber-700 dark:bg-amber-950/40" role="status">
+        <div className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm dark:border-amber-700 dark:bg-amber-950" role="status">
           {info ? (
             <>
               <span lang="de" className="font-semibold">
@@ -126,7 +126,7 @@ function TutorBubble({
         </div>
       )}
 
-      <span className="flex gap-2 px-1 text-xs text-stone-500">
+      <span className="on-backdrop flex gap-2 text-xs text-stone-500">
         <button type="button" onClick={() => setShowEnglish(!showEnglish)} className="hover:underline">
           {showEnglish ? "Hide translation" : "Translate"}
         </button>
@@ -140,11 +140,11 @@ function TutorBubble({
 function MyBubble({ message }: { message: Extract<Message, { from: "me" }> }) {
   return (
     <div className="flex max-w-[85%] flex-col items-end gap-1 self-end">
-      <p lang="de" className="rounded-2xl rounded-tr-sm bg-amber-500 px-4 py-2.5 text-lg text-stone-950">
+      <p lang="de" className="rounded-2xl rounded-tr-sm gel px-4 py-2.5 text-lg text-stone-950">
         {message.text}
       </p>
       {message.tip && (
-        <details className="max-w-full rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-sm dark:border-sky-800 dark:bg-sky-950/40">
+        <details className="max-w-full rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-sm dark:border-sky-800 dark:bg-sky-950">
           <summary className="cursor-pointer text-sky-800 dark:text-sky-300">💡 Tip</summary>
           <p className="mt-1">{message.tip}</p>
         </details>
@@ -374,12 +374,12 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           message.from === "tutor" ? <TutorBubble key={message.id} message={message} lookup={lookup} canTranslate={canTranslate} /> : <MyBubble key={message.id} message={message} />,
         )}
         {thinking && (
-          <p className="w-fit animate-pulse rounded-2xl rounded-tl-sm bg-stone-100 px-4 py-2.5 text-stone-500 dark:bg-stone-800" aria-label="The tutor is thinking">
+          <p className="w-fit animate-pulse rounded-2xl rounded-tl-sm glass-solid px-4 py-2.5 text-stone-500" aria-label="The tutor is thinking">
             ✨ …
           </p>
         )}
         {lastTutor?.confused && messages.at(-1) === lastTutor && (
-          <p className="text-sm text-stone-500">
+          <p className="on-backdrop text-sm text-stone-500">
             {lastTutor.ai ? "Not quite yet. Try again, use a reply chip below, or tap 🛟 Rescue me." : "I couldn't match that to this scene. Try a reply chip below, or tap 🛟 Rescue me."}
           </p>
         )}
@@ -441,7 +441,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
                 className={`rounded-full border px-3 py-1.5 text-left text-sm transition ${
                   openChip === index
                     ? "border-amber-500 bg-amber-100 dark:bg-amber-900/40"
-                    : "border-stone-300 bg-white hover:bg-amber-50 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+                    : "border-stone-300 glass-field dark:border-white/20"
                 }`}
               >
                 <span lang="de" className="font-medium">
@@ -453,7 +453,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           </div>
 
           {openChip !== null && step.replies[openChip].de.includes(BLANK) && (
-            <div className="flex flex-wrap items-center gap-2 text-sm">
+            <div className="on-backdrop flex flex-wrap items-center gap-2 text-sm">
               <span className="text-stone-500">Fill the blank:</span>
               {(step.replies[openChip].fill?.length ? step.replies[openChip].fill! : name ? [{ de: name, en: name }] : []).map((fill) => (
                 <button
@@ -464,7 +464,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
                     setOpenChip(null);
                     inputRef.current?.focus();
                   }}
-                  className="rounded-full border border-amber-400 bg-amber-50 px-3 py-1 dark:bg-amber-950/40"
+                  className="rounded-full border border-amber-400 bg-amber-50 px-3 py-1 dark:bg-amber-950"
                 >
                   <span lang="de">{fill.de}</span> <span className="text-xs text-stone-500">{fill.en}</span>
                 </button>
@@ -484,7 +484,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               spellCheck={false}
               placeholder="Type your answer in German…"
               aria-label="Your answer in German"
-              className="min-h-12 min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-stone-700 dark:bg-stone-900"
+              className="min-h-12 min-w-0 flex-1 rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
             />
             {isListeningSupported() && (
               <Button
@@ -501,8 +501,8 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               Send
             </Button>
           </form>
-          {hasBlankInInput && <p className="text-sm text-stone-500">Replace ___ with a word first.</p>}
-          {micError && <p className="text-sm text-red-700 dark:text-red-400">{micError}</p>}
+          {hasBlankInInput && <p className="on-backdrop text-sm text-stone-500">Replace ___ with a word first.</p>}
+          {micError && <p className="on-backdrop text-sm text-red-700 dark:text-red-400">{micError}</p>}
 
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" onClick={openRescue} className="!min-h-10 text-sm">

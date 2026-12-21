@@ -68,7 +68,7 @@ export function AudioLesson({ words, onBack }: Props) {
 
   if (done) {
     return (
-      <div className="space-y-4 text-center">
+      <div className="glass space-y-4 rounded-3xl p-5 text-center">
         <p className="text-4xl" aria-hidden="true">
           🎉
         </p>
@@ -88,7 +88,7 @@ export function AudioLesson({ words, onBack }: Props) {
     <div className="space-y-4">
       <Progress index={wordIndex} total={words.length} label="🚶 Audio lesson" />
 
-      <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+      <div className="rounded-3xl glass p-8 text-center">
         {showText ? (
           <>
             <p className="text-3xl font-bold">{withArticle(word)}</p>
@@ -119,7 +119,7 @@ export function AudioLesson({ words, onBack }: Props) {
         </Button>
       </div>
 
-      <label className="flex items-center justify-center gap-2 text-sm text-stone-600 dark:text-stone-400">
+      <label className="on-backdrop flex items-center justify-center gap-2 text-sm text-stone-600 dark:text-stone-400">
         <input type="checkbox" checked={showText} onChange={(e) => setShowText(e.target.checked)} className="accent-amber-500" />
         Show the words (turn off for ears only)
       </label>
@@ -130,7 +130,7 @@ export function AudioLesson({ words, onBack }: Props) {
           stopSpeaking();
           onBack();
         }}
-        className="text-sm text-stone-500 underline-offset-2 hover:underline"
+        className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline"
       >
         End lesson
       </button>

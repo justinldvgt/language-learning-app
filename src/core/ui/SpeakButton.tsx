@@ -42,7 +42,7 @@ export function SpeakButton({ text, size = "md", className = "" }: SpeakButtonPr
       onMouseDown={(event) => event.preventDefault()}
       aria-label={`Pronounce "${text}"`}
       title="Listen (tap again for slower)"
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white transition hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800 ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-stone-300 glass-field transition focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-white/20 ${
         speaking ? "animate-pulse border-amber-500" : ""
       } ${sizeClass} ${className}`}
     >

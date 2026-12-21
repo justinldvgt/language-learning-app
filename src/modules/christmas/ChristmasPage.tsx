@@ -36,7 +36,7 @@ export default function ChristmasPage() {
       <PageHeader
         icon="🎄"
         title="Christmas special"
-        description="Frohe Weihnachten! Learn the words of a German Christmas, from the Weihnachtsmarkt to Silvester."
+        description="*Frohe Weihnachten!* Learn the words of a German Christmas, from the *Weihnachtsmarkt* to *Silvester*."
       />
 
       <Card className="relative overflow-hidden bg-gradient-to-br from-rose-50 to-emerald-50 dark:from-rose-950 dark:to-emerald-950">
@@ -58,7 +58,7 @@ export default function ChristmasPage() {
       <Button className="w-full" onClick={() => setPlaying(true)} disabled={words.length === 0}>
         🎁 Start · {Math.min(ROUND_SIZE, words.length)} exercises
       </Button>
-      <p className="text-center text-sm text-stone-500">
+      <p className="on-backdrop text-center text-sm text-stone-500">
         The Christmas words are also in every other mode: pick the 🎄 Christmas topic there.
       </p>
     </div>

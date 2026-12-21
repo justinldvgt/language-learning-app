@@ -43,8 +43,9 @@ import WordMatchPage from "./WordMatchPage.tsx";
 export const wordMatchModule: LearningModule = {
   id: "word-match",                 // unique, same as the folder name
   title: "Word match",              // shown on the home screen and in the nav
-  description: "Match German words to their English meaning.",
+  description: "**Match** German words to their English meaning.", // **bold** and *italic* are highlighted
   icon: "🔗",                       // any emoji
+  color: "#ff3d8b",                 // optional: the module's own vivid colour
   route: "/word-match",             // unique, starts with "/"
   component: WordMatchPage,
   enabled: true,                    // false hides the module

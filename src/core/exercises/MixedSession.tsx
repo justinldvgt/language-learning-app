@@ -66,21 +66,21 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between text-sm text-stone-500">
+      <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
         <span className="tabular-nums">
           {index + 1} / {round.length}
         </span>
         <span>{EXERCISE_LABELS[exercise.kind]}</span>
       </div>
       <div
-        className="h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800"
+        className="h-2 overflow-hidden rounded-full glass-inset"
         role="progressbar"
         aria-label="Exercises done"
         aria-valuemin={0}
         aria-valuemax={round.length}
         aria-valuenow={index}
       >
-        <div className="h-full bg-amber-500 transition-all" style={{ width: `${(index / round.length) * 100}%` }} />
+        <div className="h-full bar-fill transition-all" style={{ width: `${(index / round.length) * 100}%` }} />
       </div>
 
       {/* key: a fresh exercise screen for every question */}
@@ -97,7 +97,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         onNext={() => (isLast ? setFinished(true) : setIndex(index + 1))}
       />
 
-      <button type="button" onClick={onBack} className="text-sm text-stone-500 underline-offset-2 hover:underline">
+      <button type="button" onClick={onBack} className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline">
         End round
       </button>
     </div>

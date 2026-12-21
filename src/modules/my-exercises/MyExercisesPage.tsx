@@ -18,7 +18,7 @@ const TYPES: { id: ItemType; label: string }[] = [
 const ARTICLES: Article[] = ["der", "die", "das"];
 
 const inputClass =
-  "w-full rounded-xl border border-stone-300 bg-white px-3 py-2 outline-none focus:border-amber-500 dark:border-stone-700 dark:bg-stone-900";
+  "w-full rounded-xl border border-stone-300 glass-field px-3 py-2 outline-none focus:border-amber-500 dark:border-white/20";
 
 /** Create your own word lists and practise them with a mix of all exercise types. */
 export default function MyExercisesPage() {
@@ -74,7 +74,7 @@ export default function MyExercisesPage() {
       <PageHeader
         icon="✏️"
         title="My exercises"
-        description="Make your own word lists, e.g. words from your German class, and practise them with all exercise types."
+        description="Make **your own word lists**, e.g. words from your German class, and practise them with all exercise types."
       />
 
       {sets.length === 0 && (
@@ -119,7 +119,7 @@ export default function MyExercisesPage() {
       <Button variant="secondary" className="w-full" onClick={createSet}>
         ＋ New exercise
       </Button>
-      <p className="text-center text-xs text-stone-500">
+      <p className="on-backdrop text-center text-xs text-stone-500">
         Saved in this browser only. Use Settings → Save backup to keep them safe.
       </p>
     </div>
@@ -162,11 +162,11 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
 
   return (
     <div className="space-y-4">
-      <button type="button" onClick={onBack} className="text-sm text-stone-500 underline-offset-2 hover:underline">
+      <button type="button" onClick={onBack} className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline">
         ← All exercises
       </button>
 
-      <label className="block">
+      <label className="on-backdrop block">
         <span className="text-sm text-stone-500">Name</span>
         <input
           value={set.name}
@@ -187,7 +187,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
                 aria-pressed={type === t.id}
                 onClick={() => setType(t.id)}
                 className={`rounded-full border px-3 py-1 text-sm ${
-                  type === t.id ? "border-amber-500 bg-amber-500 text-stone-950" : "border-stone-300 dark:border-stone-700"
+                  type === t.id ? "gel border-transparent text-stone-950" : "border-stone-300 dark:border-stone-700"
                 }`}
               >
                 {t.label}
@@ -204,7 +204,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
                   aria-pressed={article === a}
                   onClick={() => setArticle(a)}
                   className={`min-h-10 rounded-xl border font-semibold ${
-                    article === a ? "border-amber-500 bg-amber-500 text-stone-950" : "border-stone-300 dark:border-stone-700"
+                    article === a ? "gel border-transparent text-stone-950" : "border-stone-300 dark:border-stone-700"
                   }`}
                 >
                   {a}
@@ -299,7 +299,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
         ▶ Practise {set.items.length > 0 && `· ${Math.min(10, set.items.length)} exercises`}
       </Button>
       {set.items.length > 0 && set.items.length < 4 && (
-        <p className="text-center text-xs text-stone-500">
+        <p className="on-backdrop text-center text-xs text-stone-500">
           Tip: with 4 or more words, multiple choice uses your own words as options.
         </p>
       )}

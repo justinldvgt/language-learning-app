@@ -19,9 +19,9 @@ type StudySessionProps = {
 const REPEAT_AFTER = 3;
 
 const RATING_BUTTONS: { rating: Rating; label: string; shortcut: string; className: string }[] = [
-  { rating: "again", label: "Didn't know", shortcut: "1", className: "bg-rose-500 text-white hover:bg-rose-400" },
-  { rating: "hard", label: "Hard", shortcut: "2", className: "bg-amber-400 text-stone-950 hover:bg-amber-300" },
-  { rating: "good", label: "Knew it", shortcut: "3", className: "bg-emerald-500 text-white hover:bg-emerald-400" },
+  { rating: "again", label: "Didn't know", shortcut: "1", className: "bg-rose-600 text-white" },
+  { rating: "hard", label: "Hard", shortcut: "2", className: "bg-amber-400 text-stone-950" },
+  { rating: "good", label: "Knew it", shortcut: "3", className: "bg-emerald-700 text-white" },
 ];
 
 /**
@@ -81,7 +81,7 @@ export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
       {/* Progress bar */}
       <div className="flex items-center gap-3">
         <div
-          className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800"
+          className="h-2 flex-1 overflow-hidden rounded-full glass-inset"
           role="progressbar"
           aria-valuemin={0}
           aria-valuemax={cards.length}
@@ -89,11 +89,11 @@ export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
           aria-label="Cards finished"
         >
           <div
-            className="h-full rounded-full bg-amber-500 transition-all"
+            className="h-full rounded-full bar-fill transition-all"
             style={{ width: `${(done / cards.length) * 100}%` }}
           />
         </div>
-        <span className="text-sm text-stone-500 tabular-nums">
+        <span className="on-backdrop text-sm text-stone-500 tabular-nums">
           {done}/{cards.length}
         </span>
       </div>
@@ -122,7 +122,7 @@ export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
         </Button>
       )}
 
-      <div className="flex items-center justify-between text-sm text-stone-500">
+      <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
         <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
           End session
         </button>

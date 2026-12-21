@@ -5,8 +5,9 @@ import MyExercisesPage from "./MyExercisesPage.tsx";
 export const myExercisesModule: LearningModule = {
   id: "my-exercises",
   title: "My exercises",
-  description: "Make your own word lists, e.g. from your German class, and practise them with every exercise type.",
+  description: "Make **your own word lists**, e.g. from your German class, and practise them with every exercise type.",
   icon: "✏️",
+  color: "#c02bff",
   route: "/my-exercises",
   component: MyExercisesPage,
   enabled: true,

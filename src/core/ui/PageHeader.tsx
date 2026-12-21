@@ -1,5 +1,8 @@
+import { Rich } from "./Rich.tsx";
+
 type PageHeaderProps = {
   icon?: string;
+  /** May contain **bold** and *italic* words, like the description. */
   title: string;
   description?: string;
 };
@@ -7,12 +10,22 @@ type PageHeaderProps = {
 /** Title block at the top of a screen. Modules use it so all screens look alike. */
 export function PageHeader({ icon, title, description }: PageHeaderProps) {
   return (
-    <header className="mb-6">
-      <h1 className="flex items-center gap-2 text-2xl font-bold">
-        {icon && <span aria-hidden="true">{icon}</span>}
-        {title}
-      </h1>
-      {description && <p className="mt-1 text-stone-600 dark:text-stone-400">{description}</p>}
+    <header className="mb-6 flex items-center gap-4">
+      {icon && (
+        <span aria-hidden="true" className="gel icon-tile flex size-14 shrink-0 items-center justify-center rounded-2xl text-3xl">
+          {icon}
+        </span>
+      )}
+      <div>
+        <h1 className="text-3xl leading-tight font-black tracking-tight text-balance">
+          <Rich text={title} />
+        </h1>
+        {description && (
+          <p className="mt-1 text-stone-700 dark:text-stone-300">
+            <Rich text={description} />
+          </p>
+        )}
+      </div>
     </header>
   );
 }

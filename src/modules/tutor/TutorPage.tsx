@@ -28,7 +28,7 @@ export default function TutorPage() {
   // Scenes at the learner's level first.
   const scenarios = [...SCENARIOS].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
 
-  const header = <PageHeader icon="💬" title="Tutor chat" description="Short, guided conversations for real situations. No open chat: the tutor leads, you answer." />;
+  const header = <PageHeader icon="💬" title="Tutor chat" description="Short, guided conversations for **real situations**. No open chat: the tutor leads, you answer." />;
 
   if (playing) {
     return (
@@ -75,7 +75,7 @@ export default function TutorPage() {
               key={scenario.id}
               type="button"
               onClick={() => setPlaying({ scenario, id: Date.now() })}
-              className="flex gap-3 rounded-2xl border border-stone-200 bg-white p-4 text-left shadow-sm transition hover:border-amber-400 hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-stone-800 dark:bg-stone-900 dark:hover:bg-stone-800"
+              className="flex gap-3 rounded-2xl glass p-4 text-left transition hover:border-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
             >
               <span className="text-3xl" aria-hidden="true">
                 {scenario.icon}
@@ -85,7 +85,7 @@ export default function TutorPage() {
                   <span className="font-semibold">{scenario.title}</span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                      fits ? "bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200" : "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400"
+                      fits ? "bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200" : "glass-inset text-stone-600 dark:text-stone-400"
                     }`}
                   >
                     {scenario.level}

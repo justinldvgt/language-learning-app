@@ -47,7 +47,7 @@ const BAD = "text-rose-600 dark:text-rose-400";
 /** The question box. */
 function Prompt({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-sm dark:border-stone-800 dark:bg-stone-900">
+    <div className="rounded-3xl glass p-6 text-center">
       <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{label}</p>
       <div className="mt-2">{children}</div>
     </div>
@@ -59,12 +59,12 @@ function Feedback(props: { correct: boolean; message: string; word: Word; notes:
   const { correct, message, word, notes, isLast, onNext } = props;
   return (
     <div className="space-y-3" aria-live="polite">
-      <div className="text-center">
+      <div className="on-backdrop py-3 text-center">
         <p className={`flex items-center justify-center gap-2 font-semibold ${correct ? OK : BAD}`}>
           <span>{message}</span>
           <SpeakButton text={withArticle(word)} size="sm" />
         </p>
-        <ExampleSentence example={word.example} className="mt-2" />
+        <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
       </div>
       <GrammarNote notes={notes} />
       <Button className="w-full" onClick={onNext} autoFocus>
@@ -86,7 +86,7 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
         {shown && (
           <>
             <p className="mt-3 text-xl">{word.english}</p>
-            <ExampleSentence example={word.example} className="mt-2" />
+            <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
           </>
         )}
       </Prompt>
@@ -98,7 +98,7 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <Button
-            className="bg-rose-600 text-white hover:bg-rose-500"
+            className="bg-rose-600 text-white"
             onClick={() => {
               onAnswer(false, "didn't know");
               onNext();
@@ -107,7 +107,7 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
             Didn't know
           </Button>
           <Button
-            className="bg-emerald-600 text-white hover:bg-emerald-500"
+            className="bg-emerald-700 text-white"
             onClick={() => {
               onAnswer(true, word.english);
               onNext();
@@ -123,9 +123,9 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
 
 const ARTICLES: Article[] = ["der", "die", "das"];
 const ARTICLE_BUTTONS: Record<Article, string> = {
-  der: "bg-sky-600 text-white hover:bg-sky-500",
-  die: "bg-rose-600 text-white hover:bg-rose-500",
-  das: "bg-emerald-600 text-white hover:bg-emerald-500",
+  der: "bg-blue-600 text-white",
+  die: "bg-rose-600 text-white",
+  das: "bg-emerald-700 text-white",
 };
 
 /** der, die or das? */
@@ -287,7 +287,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
           spellCheck={false}
           aria-label="Your answer in German"
           placeholder="Type the German word…"
-          className={`w-full rounded-xl border-2 bg-white px-4 py-3 text-lg outline-none dark:bg-stone-900 ${
+          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
         />
@@ -299,7 +299,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
                   key={letter}
                   type="button"
                   onClick={() => insert(letter)}
-                  className="min-h-11 flex-1 rounded-lg border border-stone-300 bg-white text-lg font-semibold hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+                  className="min-h-11 flex-1 rounded-lg border border-stone-300 glass-field text-lg font-semibold dark:border-white/20"
                 >
                   {letter}
                 </button>

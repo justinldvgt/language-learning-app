@@ -41,7 +41,7 @@ export default function TemplatePage() {
           <p className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</p>
         )}
         <p className="text-lg">{word.english}</p>
-        <ExampleSentence example={word.example} className="justify-start" />
+        <ExampleSentence example={word.example} highlight={word.german} className="justify-start" />
         <Button onClick={() => setWord(pickRandom(allWords))}>Next word</Button>
       </Card>
 

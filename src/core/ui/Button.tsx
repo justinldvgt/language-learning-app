@@ -5,9 +5,9 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variantClasses = {
-  primary: "bg-amber-500 text-stone-950 hover:bg-amber-400",
+  primary: "gel text-stone-950",
   secondary:
-    "border border-stone-300 bg-white text-stone-800 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:hover:bg-stone-800",
+    "border border-stone-300 glass-field text-stone-800 dark:border-white/20 dark:text-stone-100",
 };
 
 /** Shared button. Large tap target (min 48px high) for phones. */
@@ -15,7 +15,7 @@ export function Button({ variant = "primary", className = "", ...props }: Button
   return (
     <button
       type="button"
-      className={`min-h-12 rounded-xl px-5 font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:opacity-50 ${variantClasses[variant]} ${className}`}
+      className={`min-h-12 rounded-2xl px-5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:opacity-50 ${variantClasses[variant]} ${className}`}
       {...props}
     />
   );

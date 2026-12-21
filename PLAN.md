@@ -129,6 +129,14 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - [x] Navigation: with more modules, the tab row is shown only when it measurably fits (else the Menu button). Modules can set a short `navTitle` ("Christmas", "Typing").
 - [x] Tested in the browser (phone size): Christmas round with all 4 types, own list create → add → practise 5/5, errors, number keys, backup contains own lists. 52 tests pass.
 
+### Design update (December 2026, user request)
+
+- [x] Vivid colours, liquid glass panels, highlighted words and Roboto. All in `src/index.css` (tokens + `.glass`, `.glass-solid`, `.glass-field`, `.glass-inset`, `.gel`); works in light and dark mode.
+- [x] Roboto is bundled (`@fontsource-variable/roboto`), so nothing is loaded from Google.
+- [x] Each module has an optional `color`; `Layout.tsx` sets it as `--accent` for the whole page (icon tile, highlights, one cloud in the sky).
+- [x] `src/app/Backdrop.tsx` + `src/app/Skyline.tsx`: the Frankfurt skyline as hand-drawn SVG, softened with `--skyline` in `index.css` (Commerzbank Tower, Messeturm, Main Tower, Westend Tower, Twin Towers, Europaturm, ECB, Omniturm, Trianon, Silberturm, Kaiserdom) under a blurry sky; separate arrangements for phones and wide screens. Text directly on the background needs the `on-backdrop` class.
+- [x] `**bold**` / `*italic*` marks in titles and descriptions (`src/core/ui/Rich.tsx`). Grammar notes and the practised word in example sentences are highlighted automatically (`src/core/emphasis.ts`, tested).
+
 ## Feature list v2 (user's "last feature list", December 2026)
 
 Rule from the user: build what is **quick and easy now**; the rest waits until the user says so.

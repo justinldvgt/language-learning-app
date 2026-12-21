@@ -45,7 +45,7 @@ export function QuizStart({
       <Button className="w-full" onClick={onStart} disabled={startDisabled}>
         {startLabel}
       </Button>
-      {note && <p className="text-center text-xs text-stone-500">{note}</p>}
+      {note && <p className="on-backdrop text-center text-xs text-stone-500">{note}</p>}
     </div>
   );
 }

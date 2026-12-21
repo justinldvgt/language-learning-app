@@ -1,4 +1,6 @@
 import { withArticle, type Word } from "../../core/content/index.ts";
+import { markWord } from "../../core/emphasis.ts";
+import { Rich } from "../../core/ui/Rich.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 
 type FlashcardProps = {
@@ -9,7 +11,7 @@ type FlashcardProps = {
 
 /** Shared styles for both sides of the card. */
 const face =
-  "absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-stone-200 bg-white p-6 text-center shadow-md backface-hidden dark:border-stone-800 dark:bg-stone-900";
+  "absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl glass-solid p-6 text-center backface-hidden";
 
 /**
  * A card that flips over when tapped: German on the front, English + details on the back.
@@ -37,7 +39,7 @@ export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
             <span className="text-xs font-medium tracking-wide text-stone-500 uppercase">
               {word.type} · {word.level}
             </span>
-            <span className="text-4xl font-bold">{withArticle(word)}</span>
+            <span className="text-5xl font-black tracking-tight">{withArticle(word)}</span>
             <span className="mt-4 text-sm text-stone-500">Tap to see the answer</span>
           </div>
 
@@ -49,7 +51,7 @@ export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
               <span className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</span>
             )}
             <span className="mt-2 border-t border-stone-200 pt-3 dark:border-stone-800">
-              <span className="block italic">{word.example.german}</span>
+              <span className="block italic"><Rich text={markWord(word.example.german, word.german)} /></span>
               <span className="block text-sm text-stone-600 dark:text-stone-400">
                 {word.example.english}
               </span>

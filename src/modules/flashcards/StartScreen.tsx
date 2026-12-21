@@ -44,7 +44,7 @@ export function StartScreen({ topics, topicId, onTopicChange, stats, sessionSize
         </Card>
       )}
 
-      <p className="text-center text-xs text-stone-500">
+      <p className="on-backdrop text-center text-xs text-stone-500">
         Each session: words that are due, plus up to 10 new words.
       </p>
     </div>
