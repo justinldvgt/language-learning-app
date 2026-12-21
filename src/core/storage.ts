@@ -8,6 +8,19 @@
 
 const PREFIX = "lla:";
 
+/** Functions to call whenever something is saved or deleted (used by account sync). */
+const listeners = new Set<(key: string) => void>();
+
+/** Calls `listener` after every change. Returns a function that stops listening. */
+export function onStorageChange(listener: (key: string) => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function notify(key: string) {
+  for (const listener of listeners) listener(key);
+}
+
 /** Reads a value. Returns `fallback` if nothing is stored or the data is unreadable. */
 export function readJSON<T>(key: string, fallback: T): T {
   try {
@@ -22,6 +35,7 @@ export function readJSON<T>(key: string, fallback: T): T {
 export function writeJSON(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    notify(key);
     return true;
   } catch {
     return false;
@@ -32,6 +46,7 @@ export function writeJSON(key: string, value: unknown): boolean {
 export function removeKey(key: string): void {
   try {
     localStorage.removeItem(PREFIX + key);
+    notify(key);
   } catch {
     // Nothing to do: storage is unavailable.
   }

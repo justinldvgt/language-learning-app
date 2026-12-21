@@ -201,14 +201,14 @@ How it will be built: **free only, no money ever** (user decision, December 2026
 - [x] Word help (things + verbs), ä/ö/ü/ß buttons, 🎙️ speak a sentence, 🔊 for the corrected text and the solution, "✓ described n×" per picture.
 - [x] Greeting changed to "Hi [Name], es ist Zeit, Deutsch zu lernen! 👋" (name from Settings, on this device).
 
-### Login with own progress per user (asked December 2026, decision needed)
+### Login with own progress per user (December 2026, built; waiting for the Supabase project)
 
-GitHub Pages only serves files, it can't store accounts. Options, all without paying:
-1. **Free login service (recommended): Supabase free plan.** Email login (magic link, no password to remember) plus a small database for each user's progress. The website talks to it directly; the public key in the website is safe because the database only lets each user read and write their own rows. Free plan, no credit card needed, so it can't charge anything. Limits (check again before building): plenty of users for this app, small database, and the project pauses after about a week without any visits (one click to wake it up). The user creates the free account; Claude can't create accounts.
-2. Firebase (Google) free plan: same idea, also no credit card.
-3. No service: several **profiles on one device** (each person picks their name, own progress). Free and private, but no sync between devices.
-- Then: progress syncs between devices, the greeting uses the account name, and the backup export stays as it is.
-- Note: storing email addresses means the app needs a short privacy note (what is stored, how to delete the account).
+Decision: **Supabase free plan**, email + password (no emails are sent, because free email sending is very limited). No new npm package: plain `fetch`.
+- Done: `src/core/cloud/` (config, auth, sync, useAccount), 👤 Account page (`#/account`) with log in / create account, sync status, "Save now", name, log out, delete account and a privacy note; 👤 button in the header; Settings name syncs to the account; greeting "Hi [Name], es ist Zeit, Deutsch zu lernen!" uses the account name.
+- Sync: all `lla:` keys in one row per user (table `progress`, row-level security). Uploads 3 s after a change and when the tab is hidden; on start, the newer side wins; first login with progress on both sides asks which to keep; log out clears the device.
+- Tested locally against a fake Supabase server: sign up, upload, log out (device cleared), wrong password message, log in (progress back), "which progress?" choice, delete account, phone layout. 6 new unit tests.
+- **Still to do (the user):** create the free Supabase project following [docs/ACCOUNTS.md](docs/ACCOUNTS.md), then give Claude the Project URL and publishable key. Claude puts them into `src/core/cloud/config.ts`, tests against the real project, commits and pushes.
+- Until then, `config.ts` is empty and the app looks and works exactly as before (no 👤 button).
 
 ## Ideas backlog
 

@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { APP_NAME, LOGO_URL } from "./brand.ts";
+import { useAccount } from "../core/cloud/useAccount.ts";
 import { enabledModules } from "../modules/registry.ts";
 
 /** Home plus every enabled module, in registry order. */
@@ -37,7 +38,9 @@ export default function Layout() {
   const menu = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLAnchorElement>(null);
   const measure = useRef<HTMLDivElement>(null);
+  const accountButton = useRef<HTMLAnchorElement>(null);
   const [fits, setFits] = useState(false);
+  const { configured, session, status } = useAccount();
 
   // Measure an invisible copy of the tab row and compare it with the free space.
   useLayoutEffect(() => {
@@ -47,7 +50,8 @@ export default function Layout() {
       const style = getComputedStyle(row);
       const free = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const GAP = 16; // gap-4 between logo and tabs
-      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth <= free);
+      const account = accountButton.current ? accountButton.current.offsetWidth + GAP : 0;
+      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account <= free);
     }
     check();
     const observer = new ResizeObserver(check);
@@ -107,6 +111,20 @@ export default function Layout() {
             </nav>
           )}
 
+          {/* Account: "Log in", or the name when logged in (only when accounts are set up). */}
+          {configured && (
+            <Link
+              ref={accountButton}
+              to="/account"
+              className={`${fits ? "" : "ml-auto"} flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-stone-700`}
+              title={session ? "Your account" : "Log in to save your progress in an account"}
+            >
+              <span aria-hidden="true">{status.state === "choose" || status.state === "offline" ? "⚠️" : "👤"}</span>
+              <span className="hidden max-w-24 truncate sm:inline">{session ? session.user.name || "Account" : "Log in"}</span>
+              <span className="sr-only sm:hidden">{session ? "Your account" : "Log in"}</span>
+            </Link>
+          )}
+
           {/* Not enough room: menu button showing the current page. */}
           {!fits && (
           <button
@@ -114,7 +132,7 @@ export default function Layout() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className="ml-auto flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-stone-700"
+            className={`${configured ? "" : "ml-auto"} flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-stone-700`}
           >
             <span aria-hidden="true">{current.icon}</span>
             <span className="max-w-36 truncate">{current.label}</span>
@@ -149,7 +167,7 @@ export default function Layout() {
       </main>
 
       <footer className="mx-auto w-full max-w-2xl px-4 pb-6 text-center text-xs text-stone-500">
-        {APP_NAME} · Free and open source · Your progress stays in this browser.
+        {APP_NAME} · Free and open source · {session ? "Your progress is saved in your account." : "Your progress stays in this browser."}
       </footer>
     </div>
   );

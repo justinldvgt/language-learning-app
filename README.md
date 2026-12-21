@@ -6,7 +6,7 @@
 
 **👉 Open the app: https://justinldvgt.github.io/language-learning-app/** (works on phones and computers)
 
-- **Free and private:** no login, no accounts, no ads, no paid services. Your progress is stored only in your own browser.
+- **Free and private:** no ads, no paid services. Your progress is stored in your own browser; an optional free account (Supabase free plan) saves it across devices. Learning without an account always works.
 - **Works on your phone:** open the link and use "Add to Home Screen" to start it like an app.
 - **Built to grow:** every learning mode is a self-contained module, so new modes can be added without touching the others.
 
@@ -184,5 +184,5 @@ New instructions and rules given during the project are added here.
 - **Never spend money.** This is the most important rule. AI features may only use free AI (for example AI built into the learner's browser, running on their device) with no paid account, no secret key and no backend. If no free option works, build the feature without AI (e.g. scripted dialogues).
 - New module "Describe the picture": show a picture, the learner describes it in German in 2–3 sentences, then gets feedback and corrections; a possible solution appears behind a "Show possible solution" button after handing in.
 - Greeting on the home page: "Hi [Name], es ist Zeit, Deutsch zu lernen!".
-- Wanted: a login so each user can save their own progress (only with free services; see PLAN.md, decision needed).
+- Login: optional accounts with the **Supabase free plan** (no credit card, email + password, no emails sent) so each user saves their own progress and gets "Hi [Name], es ist Zeit, Deutsch zu lernen!". Learning without an account must keep working. Setup: [docs/ACCOUNTS.md](docs/ACCOUNTS.md).
 - The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.
