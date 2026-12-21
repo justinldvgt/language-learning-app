@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { CloudError, deleteAccount, logIn, signUp, updateName } from "../core/cloud/auth.ts";
 import { afterLogin, clearAfterDelete, logOutAndClear, resolveLogin, syncNow } from "../core/cloud/sync.ts";
 import { useAccount } from "../core/cloud/useAccount.ts";
@@ -35,7 +35,9 @@ function PrivacyNote() {
 export default function AccountPage() {
   const { configured, session, status } = useAccount();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  // "#/account?new" (from the reminder on the start page) opens "Create account" directly.
+  const [params] = useSearchParams();
+  const [mode, setMode] = useState<"login" | "signup">(params.has("new") ? "signup" : "login");
   const [name, setNameField] = useState(getName());
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

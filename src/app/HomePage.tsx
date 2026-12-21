@@ -8,6 +8,7 @@ import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
 import { enabledModules } from "../modules/registry.ts";
 import { LOGO_URL } from "./brand.ts";
+import LoginReminder from "./LoginReminder.tsx";
 
 /** "2026-12-19" → "19 Dec 2026". */
 function formatDay(day: string): string {
@@ -59,6 +60,8 @@ export default function HomePage() {
           description="Pick a **learning mode** to practise your German (A1–A2)."
         />
       </div>
+
+      <LoginReminder />
 
       {/* Two banners of the same size between the intro line and the module cards. */}
       <div className="mb-4 grid gap-3 sm:grid-cols-2">
