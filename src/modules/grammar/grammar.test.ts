@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { isPassed, QUESTIONS_PER_ROUND, withResult } from "./progress.ts";
+import { TOPICS } from "./topics.ts";
+
+test("every topic is complete", () => {
+  assert.equal(new Set(TOPICS.map((t) => t.id)).size, TOPICS.length);
+  for (const t of TOPICS) {
+    assert.ok(t.rules.length >= 3 && t.examples.length >= 3, t.id);
+    assert.ok(t.questions.length >= QUESTIONS_PER_ROUND, t.id);
+    assert.equal(new Set(t.questions.map((q) => q.text)).size, t.questions.length, t.id);
+  }
+});
+
+test("every question has one gap, different options, a translation and a reason", () => {
+  for (const q of TOPICS.flatMap((t) => t.questions)) {
+    assert.equal(q.text.split("___").length, 2, q.text);
+    assert.ok(q.options.length >= 2, q.text);
+    assert.equal(new Set(q.options).size, q.options.length, q.text);
+    assert.ok(q.en && q.why, q.text);
+    // An answer at the start of a sentence is capitalised, and all options look alike.
+    const upper = (s: string) => s[0] === s[0].toUpperCase();
+    if (q.text.startsWith("___")) assert.ok(q.options.every(upper), q.text);
+  }
+});
+
+test("no exercise sentence is already solved in the examples", () => {
+  for (const t of TOPICS) {
+    const examples = t.examples.map((e) => e.de.replaceAll("*", ""));
+    for (const q of t.questions) assert.ok(!examples.includes(q.text.replace("___", q.options[0])), q.text);
+  }
+});
+
+test("80% passes a topic, and only a better result replaces the old one", () => {
+  assert.equal(isPassed(undefined), false);
+  assert.equal(isPassed({ correct: 4, total: 6 }), false);
+  assert.equal(isPassed({ correct: 5, total: 6 }), true);
+  const best = withResult({}, "a", { correct: 5, total: 6 });
+  assert.equal(withResult(best, "a", { correct: 3, total: 6 }), best);
+  assert.equal(withResult(best, "a", { correct: 6, total: 6 }).a.correct, 6);
+});

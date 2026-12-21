@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
@@ -124,6 +125,15 @@ export default function GuidebookPage() {
           <ChapterCard key={chapter.id} chapter={chapter} />
         ))}
       </div>
+      {part === "grammar" && (
+        <Card className="text-sm text-stone-600 dark:text-stone-400">
+          Want to practise the rules?{" "}
+          <Link to="/grammar" className="font-medium text-amber-700 underline dark:text-amber-400">
+            Go to 🧩 Grammar
+          </Link>{" "}
+          for topics with exercises.
+        </Card>
+      )}
       {part === "pronunciation" && (
         <Card className="text-sm text-stone-600 dark:text-stone-400">
           Want feedback on your own pronunciation? Try 🎧 Listen & speak → 🎙️ Speak.
