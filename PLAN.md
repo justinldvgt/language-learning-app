@@ -192,6 +192,24 @@ How it will be built: **free only, no money ever** (user decision, December 2026
 - **Not used:** hosted AI services (even with a free tier), because they need a key that would have to be hidden on a backend, and free tiers can turn paid. Big downloadable in-browser models (WebGPU) are possible but download 1–2 GB, too heavy for phones; only as an opt-in experiment later.
 - The AI would answer in a fixed structure (reply text, word-by-word translations, optional tip, rescue translation, 3 reply chips), the same shape the scripted scenarios use, so both look identical in the app.
 
+### Describe the picture (December 2026, done)
+
+- [x] New module `describe` ("🖼️ Describe the picture"): a picture, the learner writes 2–3 German sentences, gets feedback and corrections, and a "Show possible solution" button appears after checking.
+- [x] 6 hand-drawn SVG pictures (`pictures.tsx`, made for the app, no copyright issues): countryside, breakfast, park, living room (A1), rainy town, beach (A2). `scenes.ts` lists the things in each (article + plural), helpful verbs and a 3-sentence solution with English.
+- [x] Feedback without AI (`feedback.ts`, always works): articles must fit the noun's gender (all nouns of the word lists are checked); after in/auf/neben … with a verb of being somewhere (liegt, steht, ist …) only the dative fits, after "es gibt" and "Der Hund hat …" the accusative; when unsure it only flags articles that fit no case, so correct German is never "corrected". Also capital letters (nouns, sentence starts), small spelling slips in known words (a missing umlaut first), 2–3 sentences, a verb and a full stop per sentence, and which things were described / are still in the picture. The corrected text highlights every change.
+- [x] Optional ✨ AI feedback from the free on-device AI (`aiFeedback.ts`): corrected text, up to 3 tips, praise. The AI gets a text description of the picture. One shared on/off switch for all modules (`core/ui/OnDeviceAiCard.tsx`, `lla:settings:on-device-ai`).
+- [x] Word help (things + verbs), ä/ö/ü/ß buttons, 🎙️ speak a sentence, 🔊 for the corrected text and the solution, "✓ described n×" per picture.
+- [x] Greeting changed to "Hi [Name], es ist Zeit, Deutsch zu lernen! 👋" (name from Settings, on this device).
+
+### Login with own progress per user (asked December 2026, decision needed)
+
+GitHub Pages only serves files, it can't store accounts. Options, all without paying:
+1. **Free login service (recommended): Supabase free plan.** Email login (magic link, no password to remember) plus a small database for each user's progress. The website talks to it directly; the public key in the website is safe because the database only lets each user read and write their own rows. Free plan, no credit card needed, so it can't charge anything. Limits (check again before building): plenty of users for this app, small database, and the project pauses after about a week without any visits (one click to wake it up). The user creates the free account; Claude can't create accounts.
+2. Firebase (Google) free plan: same idea, also no credit card.
+3. No service: several **profiles on one device** (each person picks their name, own progress). Free and private, but no sync between devices.
+- Then: progress syncs between devices, the greeting uses the account name, and the backup export stays as it is.
+- Note: storing email addresses means the app needs a short privacy note (what is stored, how to delete the account).
+
 ## Ideas backlog
 
 Ideas for after Phase 10. Not scheduled yet; discuss before building.
