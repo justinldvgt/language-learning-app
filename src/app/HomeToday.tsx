@@ -87,7 +87,7 @@ export function Dashboard() {
   );
 }
 
-/** Start page: today's three exercises. Finishing all of them earns bonus XP. */
+/** Start page: today's exercises. Finishing all of them earns bonus XP. */
 export function DailyPlan() {
   const log = useActivity();
   const today = toDayKey();

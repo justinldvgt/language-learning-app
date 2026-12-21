@@ -1,5 +1,5 @@
 /**
- * The daily plan: three short exercises, chosen by the date (the same all day, different tomorrow).
+ * The daily plan: four short exercises, chosen by the date (the same all day, different tomorrow).
  * activity.ts checks it after every answer and marks the day as done, which earns the plan XP.
  *
  * Every exercise here must always be available. Flashcards are left out on purpose:
@@ -20,7 +20,9 @@ const VOCABULARY: PlanTask[] = [
   { moduleId: "multiple-choice", target: 10, text: "Choose 10 translations" },
   { moduleId: "type-the-answer", target: 10, text: "Type 10 answers" },
 ];
-const GRAMMAR: PlanTask = { moduleId: "articles-quiz", target: 10, text: "Pick 10 articles: der, die or das" };
+const ARTICLES: PlanTask = { moduleId: "articles-quiz", target: 10, text: "Pick 10 articles: der, die or das" };
+/** One round of a grammar topic (QUESTIONS_PER_ROUND in the grammar module; a test compares them). */
+const GRAMMAR: PlanTask = { moduleId: "grammar", target: 6, text: "Do 1 exercise with 6 questions" };
 const LANGUAGE_USE: PlanTask[] = [
   { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
   { moduleId: "describe", target: 1, text: "Describe 1 picture" },
@@ -35,7 +37,7 @@ export function dayNumber(day: DayKey): number {
 
 export function getDailyPlan(day: DayKey): PlanTask[] {
   const n = dayNumber(day);
-  return [VOCABULARY[n % VOCABULARY.length], GRAMMAR, LANGUAGE_USE[n % LANGUAGE_USE.length]];
+  return [VOCABULARY[n % VOCABULARY.length], ARTICLES, GRAMMAR, LANGUAGE_USE[n % LANGUAGE_USE.length]];
 }
 
 /** `counts`: answers per module on that day. */
