@@ -16,10 +16,10 @@ test("correct answer = 5 XP, finished plan = 50 XP, wrong answers and time give 
   assert.equal(totalXp({ "2026-12-20": day(1), "2026-12-21": day(0, true) }), 55);
 });
 
-test("everyone starts at level 1; every 200 XP is a level up with a badge", () => {
+test("everyone starts at level 1; every 500 XP is a level up with a badge", () => {
   assert.deepEqual(getLevel(0), { level: 1, xpInLevel: 0 });
-  assert.deepEqual(getLevel(199), { level: 1, xpInLevel: 199 });
-  assert.deepEqual(getLevel(200), { level: 2, xpInLevel: 0 });
+  assert.deepEqual(getLevel(499), { level: 1, xpInLevel: 499 });
+  assert.deepEqual(getLevel(500), { level: 2, xpInLevel: 0 });
   assert.equal(getReward(1), null);
   assert.equal(getReward(2)?.german, "die Brezel");
   assert.equal(getReward(99)?.german, "die Medaille");
