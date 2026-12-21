@@ -87,8 +87,8 @@ export function OnDeviceAiCard({ ai, uses, fallback }: { ai: OnDeviceAI; uses: s
       </p>
       {progress !== null || status === "downloading" ? (
         <div className="mt-3">
-          <div className="h-2 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-amber-500 transition-all" style={{ width: `${percent}%` }} />
+          <div className="h-2 overflow-hidden rounded-full glass-inset" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full bar-fill transition-all" style={{ width: `${percent}%` }} />
           </div>
           <p className="mt-1">Downloading… {percent}%. You can keep practising meanwhile.</p>
         </div>

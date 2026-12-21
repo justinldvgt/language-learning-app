@@ -5,8 +5,9 @@ import GuidebookPage from "./GuidebookPage.tsx";
 export const guidebookModule: LearningModule = {
   id: "guidebook",
   title: "Guidebook",
-  description: "Bite-sized grammar and pronunciation notes: word order, verb endings, der/den, ä/ö/ü, ch and more.",
+  description: "Bite-sized **grammar and pronunciation** notes: word order, verb endings, *der/den, ä/ö/ü, ch* and more.",
   icon: "📖",
+  color: "#00a896",
   route: "/guidebook",
   component: GuidebookPage,
   enabled: true,

@@ -10,12 +10,14 @@ export type LearningModule = {
   id: string;
   /** Short name shown on the home screen and in the navigation. */
   title: string;
-  /** One sentence explaining what the learner does in this module. */
+  /** One sentence explaining what the learner does in this module. **Bold** and *italic* (German) words are highlighted. */
   description: string;
   /** Optional shorter name for the navigation tabs, e.g. "Typing" for "Type the answer". */
   navTitle?: string;
   /** An emoji used as the module's icon. */
   icon: string;
+  /** The module's own vivid colour, as hex. Used for its icon, highlights and background. */
+  color?: string;
   /** URL path, starting with "/", e.g. "/flashcards". Must be unique. */
   route: string;
   /** The module's main screen. It may define its own sub-routes. */

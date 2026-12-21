@@ -5,8 +5,9 @@ import ArticlesQuizPage from "./ArticlesQuizPage.tsx";
 export const articlesQuizModule: LearningModule = {
   id: "articles-quiz",
   title: "der, die, das",
-  description: "Pick the right article for each noun. Mistakes come back until they stick.",
+  description: "Pick the **right article** for each noun. Mistakes come back until they stick.",
   icon: "🎯",
+  color: "#1f6bff",
   route: "/articles-quiz",
   component: ArticlesQuizPage,
   enabled: true,

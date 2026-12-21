@@ -5,8 +5,9 @@ import MultipleChoicePage from "./MultipleChoicePage.tsx";
 export const multipleChoiceModule: LearningModule = {
   id: "multiple-choice",
   title: "Multiple choice",
-  description: "Choose the right translation out of four options, in either direction.",
+  description: "Choose the **right translation** out of four options, in either direction.",
   icon: "✅",
+  color: "#00b86b",
   route: "/multiple-choice",
   component: MultipleChoicePage,
   enabled: true,

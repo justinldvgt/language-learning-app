@@ -6,10 +6,11 @@ import { useAccount } from "../core/cloud/useAccount.ts";
 import { getName, greeting, setName } from "../core/profile.ts";
 import { Button } from "../core/ui/Button.tsx";
 import { Card } from "../core/ui/Card.tsx";
+import { Rich } from "../core/ui/Rich.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 
 const input =
-  "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 bg-white px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-stone-700 dark:bg-stone-900";
+  "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20";
 
 function timeAgo(ms: number): string {
   const minutes = Math.round((Date.now() - ms) / 60000);
@@ -21,7 +22,7 @@ function timeAgo(ms: number): string {
 /** What is stored, and how to delete it (shown before and after logging in). */
 function PrivacyNote() {
   return (
-    <p className="text-sm text-stone-500">
+    <p className="on-backdrop text-sm text-stone-500">
       🔒 With an account, your email, your name and your learning progress are stored with Supabase (a database service, free plan) so you can use
       them on all your devices. Other
       users can't see them; only the app owner can access the database. Your password is stored encrypted by Supabase, never by this app. You can delete your
@@ -128,7 +129,7 @@ export default function AccountPage() {
         <Card className="space-y-2">
           <label className="block">
             <span className="font-semibold">Your name</span>
-            <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">Used for your greeting: “{greeting(name || "…")}”</span>
+            <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">Used for your greeting: “<Rich text={greeting(name || "…")} />”</span>
             <input
               value={name}
               onChange={(e) => {
@@ -182,7 +183,7 @@ export default function AccountPage() {
                 setMode(m);
                 setError("");
               }}
-              className={`flex-1 rounded-xl px-4 py-2 font-semibold ${mode === m ? "bg-amber-500 text-stone-950" : "bg-stone-100 dark:bg-stone-800"}`}
+              className={`flex-1 rounded-xl px-4 py-2 font-semibold ${mode === m ? "gel text-stone-950" : "glass-inset"}`}
             >
               {m === "login" ? "Log in" : "Create account"}
             </button>
@@ -224,7 +225,7 @@ export default function AccountPage() {
           {mode === "login" && <p className="text-sm text-stone-500">Forgot your password? Ask the app owner to reset it.</p>}
         </form>
       </Card>
-      <p className="text-sm text-stone-600 dark:text-stone-400">
+      <p className="on-backdrop text-sm text-stone-600 dark:text-stone-400">
         No account needed: you can keep learning without one, and your progress stays in this browser.{" "}
         <Link to="/" className="font-medium text-amber-700 underline dark:text-amber-400">
           Back to learning

@@ -1,9 +1,11 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { getPlacementResult } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
 import { getLevelFilter } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
+import { Rich } from "../core/ui/Rich.tsx";
 import { enabledModules } from "../modules/registry.ts";
 import { LOGO_URL } from "./brand.ts";
 
@@ -13,16 +15,13 @@ function formatDay(day: string): string {
   return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
 
-/** A highlighted link card above the modules. */
+/** Sets the colour of a card and everything highlighted in it. */
+const accent = (color: string | undefined) => (color ? ({ "--accent": color } as CSSProperties) : undefined);
+
+/** A solid, vivid link card above the modules. */
 const BANNER_COLORS = {
-  amber: {
-    box: "border-amber-300 bg-amber-50 hover:border-amber-500 focus-visible:outline-amber-500 dark:border-amber-800 dark:bg-amber-950",
-    arrow: "text-amber-600",
-  },
-  sky: {
-    box: "border-sky-300 bg-sky-50 hover:border-sky-500 focus-visible:outline-sky-500 dark:border-sky-800 dark:bg-sky-950",
-    arrow: "text-sky-600 dark:text-sky-400",
-  },
+  gold: "bg-[#ffc400] text-stone-950",
+  blue: "bg-[#1f5fff] text-white",
 };
 
 function Banner(props: { to: string; icon: string; title: string; text: string; color: keyof typeof BANNER_COLORS }) {
@@ -30,16 +29,16 @@ function Banner(props: { to: string; icon: string; title: string; text: string; 
   return (
     <Link
       to={to}
-      className={`flex h-full items-center gap-4 rounded-2xl border p-4 transition hover:shadow-md focus-visible:outline-2 ${BANNER_COLORS[color].box}`}
+      className={`gel flex h-full items-center gap-4 rounded-3xl p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${BANNER_COLORS[color]}`}
     >
-      <span className="text-3xl" aria-hidden="true">
+      <span className="text-4xl" aria-hidden="true">
         {icon}
       </span>
       <span className="flex-1">
-        <span className="block font-semibold">{title}</span>
-        <span className="block text-sm text-stone-700 dark:text-stone-300">{text}</span>
+        <span className="block text-lg leading-tight font-black">{title}</span>
+        <span className="mt-1 block text-sm">{text}</span>
       </span>
-      <span aria-hidden="true" className={`text-xl ${BANNER_COLORS[color].arrow}`}>
+      <span aria-hidden="true" className="text-2xl font-black">
         →
       </span>
     </Link>
@@ -53,17 +52,19 @@ export default function HomePage() {
   const levels = getLevelFilter().join(" + ");
   return (
     <div>
-      <img src={LOGO_URL} alt="Canamany logo" className="mb-4 size-20" />
-      <PageHeader
-        title={greeting(name)}
-        description="Pick a learning mode to practise your German (A1–A2)."
-      />
+      <div className="glass mb-4 flex items-center gap-5 rounded-[2rem] p-5 sm:p-7 [&>header]:mb-0">
+        <img src={LOGO_URL} alt="Canamany logo" className="size-20 shrink-0 drop-shadow-lg sm:size-24" />
+        <PageHeader
+          title={greeting(name)}
+          description="Pick a **learning mode** to practise your German (A1–A2)."
+        />
+      </div>
 
       {/* Two banners of the same size between the intro line and the module cards. */}
       <div className="mb-4 grid gap-3 sm:grid-cols-2">
         <Banner
           to="/guide"
-          color="amber"
+          color="gold"
           icon="🚀"
           title="New here? Get started"
           text="A 2-minute guide to all features: modes, grammar notes, progress, backup and more."
@@ -71,7 +72,7 @@ export default function HomePage() {
         {placement ? (
           <Banner
             to="/level-test"
-            color="sky"
+            color="blue"
             icon="🧭"
             title={`Your level: ${levels}`}
             text={`Every mode picks words at this level. Tested on ${formatDay(placement.day)}. Retake the level test any time.`}
@@ -79,7 +80,7 @@ export default function HomePage() {
         ) : (
           <Banner
             to="/level-test"
-            color="sky"
+            color="blue"
             icon="🧭"
             title="Find your level"
             text="A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard."
@@ -99,15 +100,16 @@ export default function HomePage() {
             <li key={module.id}>
               <Link
                 to={module.route}
-                className="flex h-full gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:border-amber-400 hover:shadow-md focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-stone-800 dark:bg-stone-900"
+                style={accent(module.color)}
+                className="glass flex h-full gap-4 rounded-3xl p-5 transition hover:-translate-y-0.5 hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) motion-reduce:hover:translate-y-0"
               >
-                <span className="text-3xl" aria-hidden="true">
+                <span aria-hidden="true" className="gel icon-tile flex size-13 shrink-0 items-center justify-center rounded-2xl text-3xl">
                   {module.icon}
                 </span>
                 <span>
-                  <span className="block font-semibold">{module.title}</span>
-                  <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">
-                    {module.description}
+                  <span className="block text-lg leading-tight font-extrabold">{module.title}</span>
+                  <span className="mt-1 block text-sm text-stone-700 dark:text-stone-300">
+                    <Rich text={module.description} />
                   </span>
                 </span>
               </Link>

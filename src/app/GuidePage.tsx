@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
+import { Rich } from "../core/ui/Rich.tsx";
 import { LEARNED_AFTER_DAYS } from "../core/wordProgress.ts";
 import { enabledModules } from "../modules/registry.ts";
 import { APP_NAME } from "./brand.ts";
@@ -21,7 +22,7 @@ function Section({ icon, title, children }: { icon: string; title: string; child
 export default function GuidePage() {
   return (
     <div className="space-y-4">
-      <PageHeader icon="🚀" title="Get started" description={`Everything you need to know about ${APP_NAME}, in two minutes.`} />
+      <PageHeader icon="🚀" title="Get started" description={`Everything you need to know about ${APP_NAME}, in **two minutes**.`} />
 
       <Section icon="👋" title="How it works">
         <p>
@@ -57,7 +58,7 @@ export default function GuidePage() {
                 <Link to={module.route} className="font-medium text-amber-700 underline dark:text-amber-400">
                   {module.title}
                 </Link>
-                : {module.description}
+                : <Rich text={module.description} />
               </span>
             </li>
           ))}
@@ -125,7 +126,7 @@ export default function GuidePage() {
 
       <Link
         to="/"
-        className="block rounded-xl bg-amber-500 py-3 text-center font-semibold text-stone-950 hover:bg-amber-400"
+        className="block gel rounded-2xl py-3 text-center font-bold text-stone-950"
       >
         Let's start learning →
       </Link>

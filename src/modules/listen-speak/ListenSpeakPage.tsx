@@ -63,7 +63,7 @@ export default function ListenSpeakPage() {
       <PageHeader
         icon="🎧"
         title="Listen & speak"
-        description="Train your ears and your pronunciation, with your browser's voice and microphone."
+        description="Train your **ears** and your **pronunciation**, with your browser's voice and microphone."
       />
 
       <div className="grid gap-2" role="radiogroup" aria-label="Mode">
@@ -77,7 +77,7 @@ export default function ListenSpeakPage() {
             className={`flex gap-3 rounded-2xl border p-4 text-left transition-colors ${
               mode === m.id
                 ? "border-amber-500 bg-amber-50 dark:bg-amber-950"
-                : "border-stone-200 bg-white hover:border-amber-300 dark:border-stone-800 dark:bg-stone-900"
+                : "border-stone-300 glass-field hover:border-amber-400 dark:border-white/20"
             }`}
           >
             <span className="text-2xl" aria-hidden="true">
@@ -116,12 +116,12 @@ export default function ListenSpeakPage() {
         </Card>
       )}
       {mode === "lesson" && (
-        <p className="text-center text-sm text-stone-500">
+        <p className="on-backdrop text-center text-sm text-stone-500">
           About {wordsForMinutes(5)} words. Keep the screen on: some phones stop the voice when the screen locks.
         </p>
       )}
       {mode === "speaking" && canListen && (
-        <p className="text-center text-sm text-stone-500">Your browser will ask to use the microphone. Allow it to start.</p>
+        <p className="on-backdrop text-center text-sm text-stone-500">Your browser will ask to use the microphone. Allow it to start.</p>
       )}
 
       <Button className="w-full" onClick={start} disabled={blocked || words.length === 0}>

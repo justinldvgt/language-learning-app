@@ -11,9 +11,9 @@ export function getName(): string {
   return typeof name === "string" ? name.trim() : "";
 }
 
-/** The welcome sentence on the home page. */
+/** The welcome sentence on the home page (**bold** marks are shown by PageHeader). */
 export function greeting(name: string): string {
-  return name ? `Hey ${name}, bereit für dein Deutsch-Abenteuer? 🚀` : "Willkommen bei Canamany! 👋";
+  return name ? `Hey ${name}, bereit für dein **Deutsch-Abenteuer**? 🚀` : "Willkommen bei **Canamany**! 👋";
 }
 
 export function setName(name: string): void {

@@ -73,8 +73,8 @@ export default function MultipleChoicePage() {
                   onClick={() => setDirection(value)}
                   className={`rounded-xl border px-3 py-2 text-sm font-medium ${
                     direction === value
-                      ? "border-amber-500 bg-amber-500 text-stone-950"
-                      : "border-stone-300 hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-800"
+                      ? "gel border-transparent text-stone-950"
+                      : "border-stone-300 glass-field dark:border-white/20"
                   }`}
                 >
                   {label}

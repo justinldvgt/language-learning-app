@@ -30,8 +30,8 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
       onClick={onClick}
       className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-medium transition-colors ${
         active
-          ? "border-amber-500 bg-amber-500 text-stone-950"
-          : "border-stone-300 bg-white hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+          ? "gel border-transparent text-stone-950"
+          : "border-stone-300 glass-field dark:border-white/20"
       }`}
     >
       {children}
@@ -159,7 +159,7 @@ export default function SettingsPage() {
             maxLength={40}
             autoComplete="given-name"
             placeholder="e.g. Anna"
-            className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 outline-none focus:border-amber-500 dark:border-stone-700 dark:bg-stone-900"
+            className="mt-2 w-full rounded-xl border border-stone-300 glass-field px-3 py-2 outline-none focus:border-amber-500 dark:border-white/20"
           />
         </label>
       </Card>
@@ -182,7 +182,7 @@ export default function SettingsPage() {
             max={500}
             value={goal}
             onChange={(event) => changeGoal(event.target.valueAsNumber)}
-            className="w-24 rounded-lg border border-stone-300 bg-white px-2 py-1 tabular-nums dark:border-stone-700 dark:bg-stone-900"
+            className="w-24 rounded-lg border border-stone-300 glass-field px-2 py-1 tabular-nums dark:border-white/20"
           />
           answers per day
         </label>
@@ -203,8 +203,8 @@ export default function SettingsPage() {
               onClick={() => toggleDay(w.day)}
               className={`min-h-11 rounded-xl border text-sm font-medium ${
                 plan.days.includes(w.day)
-                  ? "border-amber-500 bg-amber-500 text-stone-950"
-                  : "border-stone-300 bg-white hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+                  ? "gel border-transparent text-stone-950"
+                  : "border-stone-300 glass-field dark:border-white/20"
               }`}
             >
               {w.short}
@@ -221,7 +221,7 @@ export default function SettingsPage() {
               type="time"
               value={plan.time}
               onChange={(event) => event.target.value && changePlan({ ...plan, time: event.target.value })}
-              className="rounded-lg border border-stone-300 bg-white px-2 py-1 tabular-nums dark:border-stone-700 dark:bg-stone-900"
+              className="rounded-lg border border-stone-300 glass-field px-2 py-1 tabular-nums dark:border-white/20"
             />
           </label>
           <Button variant="secondary" onClick={downloadReminder} className="flex-1">

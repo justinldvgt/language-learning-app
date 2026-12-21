@@ -17,10 +17,10 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
         active
-          ? "border-amber-500 bg-amber-500 text-stone-950"
-          : "border-stone-300 bg-white hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+          ? "gel border-transparent text-stone-950"
+          : "border-stone-300 glass-field dark:border-white/20"
       }`}
     >
       {children}

@@ -19,9 +19,9 @@ type QuizRoundProps = {
 
 /** Colors by gender, a common learning aid: der = blue, die = red, das = green. */
 export const ARTICLE_COLORS: Record<Article, string> = {
-  der: "bg-sky-600 text-white hover:bg-sky-500",
-  die: "bg-rose-600 text-white hover:bg-rose-500",
-  das: "bg-emerald-600 text-white hover:bg-emerald-500",
+  der: "bg-blue-600 text-white",
+  die: "bg-rose-600 text-white",
+  das: "bg-emerald-700 text-white",
 };
 export const ARTICLE_TEXT: Record<Article, string> = {
   der: "text-sky-600 dark:text-sky-400",
@@ -86,13 +86,13 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
 
   return (
     <div className="space-y-5">
-      <p className="text-sm text-stone-500 tabular-nums">
+      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">
         Question {index + 1} of {questions.length}
       </p>
 
       {/* The noun */}
       <div
-        className={`rounded-3xl border-2 bg-white p-8 text-center shadow-sm transition-colors dark:bg-stone-900 ${
+        className={`glass rounded-3xl border-2 p-8 text-center shadow-sm transition-colors ${
           chosen === null
             ? "border-stone-200 dark:border-stone-800"
             : isCorrect
@@ -155,7 +155,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
         </Button>
       )}
 
-      <div className="flex items-center justify-between text-sm text-stone-500">
+      <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
         <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
           End round
         </button>

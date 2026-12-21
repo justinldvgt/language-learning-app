@@ -5,8 +5,9 @@ import SettingsPage from "./SettingsPage.tsx";
 export const settingsModule: LearningModule = {
   id: "settings",
   title: "Settings",
-  description: "Daily goal, levels, dark mode, and saving or restoring a backup of your progress.",
+  description: "Daily goal, levels, **dark mode**, and saving or restoring a backup of your progress.",
   icon: "⚙️",
+  color: "#5b6b8c",
   route: "/settings",
   component: SettingsPage,
   enabled: true,

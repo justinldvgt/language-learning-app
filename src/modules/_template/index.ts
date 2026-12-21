@@ -10,6 +10,7 @@ export const templateModule: LearningModule = {
   title: "Template",
   description: "An example module to copy when building a new learning mode.",
   icon: "🧩",
+  color: "#64748b",
   route: "/template",
   component: TemplatePage,
   // Only visible while developing locally (npm run dev), hidden in the live app.

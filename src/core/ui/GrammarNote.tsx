@@ -1,3 +1,6 @@
+import { markNote } from "../emphasis.ts";
+import { Rich } from "./Rich.tsx";
+
 type GrammarNoteProps = {
   /** Notes from getGrammarNotes(); renders nothing if empty. */
   notes: string[];
@@ -11,7 +14,9 @@ export function GrammarNote({ notes }: GrammarNoteProps) {
       {notes.map((note) => (
         <p key={note} className="flex gap-2">
           <span aria-hidden="true">💡</span>
-          <span>{note}</span>
+          <span>
+            <Rich text={markNote(note)} />
+          </span>
         </p>
       ))}
     </div>

@@ -52,7 +52,7 @@ export function DayChart({ days, goal }: DayChartProps) {
             className={`rounded-full px-3 py-1 text-sm transition ${
               metric === m.id
                 ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900"
-                : "text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800"
+                : "text-stone-600 hover:bg-(--inset-fill) dark:text-stone-400"
             }`}
           >
             {m.label}

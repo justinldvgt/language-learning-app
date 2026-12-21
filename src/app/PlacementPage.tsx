@@ -18,7 +18,7 @@ export default function PlacementPage() {
   const [answers, setAnswers] = useState<PlacementAnswer[]>([]);
   const [applied, setApplied] = useState(false);
 
-  const header = <PageHeader icon="🧭" title="Level test" description="12 quick questions to find the right level for you." />;
+  const header = <PageHeader icon="🧭" title="Level test" description="**12 quick questions** to find the right level for you." />;
 
   if (!started) {
     return (
@@ -72,7 +72,7 @@ export default function PlacementPage() {
             <Button className="w-full" onClick={apply}>
               Use {result.levels.join(" + ")} (now: {current})
             </Button>
-            <p className="text-center text-sm text-stone-500">You can change it any time in Settings.</p>
+            <p className="on-backdrop text-center text-sm text-stone-500">You can change it any time in Settings.</p>
           </>
         )}
         <button
@@ -95,7 +95,7 @@ export default function PlacementPage() {
   return (
     <div className="space-y-4">
       {header}
-      <div className="flex justify-between text-sm text-stone-500">
+      <div className="on-backdrop flex justify-between text-sm text-stone-500">
         <span className="tabular-nums">
           {index + 1} / {questions.length}
         </span>

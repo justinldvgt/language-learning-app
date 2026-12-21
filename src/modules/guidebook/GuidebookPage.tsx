@@ -14,7 +14,7 @@ const PARTS: { id: Part; label: string }[] = [
 /** One chapter, opened and closed like an accordion. */
 function ChapterCard({ chapter }: { chapter: Chapter }) {
   return (
-    <details className="group rounded-2xl border border-stone-200 bg-white shadow-sm open:border-amber-400 dark:border-stone-800 dark:bg-stone-900">
+    <details className="group rounded-2xl glass open:border-amber-400">
       <summary className="flex cursor-pointer list-none items-center gap-3 p-4">
         <span className="text-2xl" aria-hidden="true">
           {chapter.icon}
@@ -66,7 +66,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
           <h3 className="mb-1 text-sm font-semibold text-stone-500">Examples</h3>
           <ul className="space-y-2">
             {chapter.examples.map((example) => (
-              <li key={example.de} className="flex items-center gap-2 rounded-xl bg-stone-50 px-3 py-2 dark:bg-stone-800/60">
+              <li key={example.de} className="flex items-center gap-2 rounded-xl glass-inset px-3 py-2">
                 <span className="flex-1">
                   <span lang="de" className="block font-medium">
                     {example.de}
@@ -99,7 +99,7 @@ export default function GuidebookPage() {
       <PageHeader
         icon="📖"
         title="Guidebook"
-        description="Bite-sized notes on sentence structure, verbs and sounds. Tap a chapter to open it, 🔊 to hear examples."
+        description="Bite-sized notes on **sentence structure, verbs and sounds**. Tap a chapter to open it, 🔊 to hear examples."
       />
       <div className="grid grid-cols-2 gap-2" role="tablist">
         {PARTS.map((p) => (
@@ -111,8 +111,8 @@ export default function GuidebookPage() {
             onClick={() => setPart(p.id)}
             className={`min-h-11 rounded-xl border font-medium ${
               part === p.id
-                ? "border-amber-500 bg-amber-500 text-stone-950"
-                : "border-stone-300 bg-white hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:hover:bg-stone-800"
+                ? "gel border-transparent text-stone-950"
+                : "border-stone-300 glass-field dark:border-white/20"
             }`}
           >
             {p.label}
