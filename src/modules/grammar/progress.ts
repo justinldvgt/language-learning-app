@@ -11,6 +11,9 @@ export type BestResults = Record<string, Result>;
 
 const shareOf = (r: Result) => (r.total > 0 ? r.correct / r.total : 0);
 
+/** The result in percent, e.g. 83. */
+export const percentOf = (r: Result) => Math.round(shareOf(r) * 100);
+
 export function isPassed(result: Result | undefined): boolean {
   return result !== undefined && shareOf(result) >= PASS_SHARE;
 }
