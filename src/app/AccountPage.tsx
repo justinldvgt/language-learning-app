@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { CloudError, deleteAccount, logIn, signUp, updateName } from "../core/cloud/auth.ts";
 import { afterLogin, clearAfterDelete, logOutAndClear, resolveLogin, syncNow } from "../core/cloud/sync.ts";
 import { useAccount } from "../core/cloud/useAccount.ts";
-import { getName, setName } from "../core/profile.ts";
+import { getName, greeting, setName } from "../core/profile.ts";
 import { Button } from "../core/ui/Button.tsx";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
@@ -23,7 +23,8 @@ function PrivacyNote() {
   return (
     <p className="text-sm text-stone-500">
       🔒 With an account, your email, your name and your learning progress are stored with Supabase (a database service, free plan) so you can use
-      them on all your devices. Nobody else can see them. Your password is stored encrypted by Supabase, never by this app. You can delete your
+      them on all your devices. Other
+      users can't see them; only the app owner can access the database. Your password is stored encrypted by Supabase, never by this app. You can delete your
       account and all its data at any time on this page. Without an account, everything stays in this browser only.
     </p>
   );
@@ -32,6 +33,7 @@ function PrivacyNote() {
 /** Log in / create account, or (when logged in) sync status, name, log out and delete. */
 export default function AccountPage() {
   const { configured, session, status } = useAccount();
+  const navigate = useNavigate();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setNameField] = useState(getName());
   const [email, setEmail] = useState("");
@@ -49,7 +51,9 @@ export default function AccountPage() {
       if (mode === "signup" && name.trim()) setName(name);
       else if (!getName() && newSession.user.name) setName(newSession.user.name);
       setPassword("");
-      await afterLogin(newSession);
+      const result = await afterLogin(newSession);
+      // Logging in leads to the start page; only a new account stays here (or an open choice).
+      if (mode === "login" && result === "done") navigate("/");
     } catch (caught) {
       setError(caught instanceof CloudError ? caught.message : "Something went wrong. Please try again.");
     } finally {
@@ -82,7 +86,7 @@ export default function AccountPage() {
             <p className="text-stone-600 dark:text-stone-400">This device and your account both have learning progress. Choose one; the other is replaced.</p>
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => resolveLogin("account")}>Use my account's progress</Button>
-              <Button variant="secondary" onClick={() => resolveLogin("device")}>
+              <Button variant="secondary" onClick={() => resolveLogin("device").then(() => navigate("/"))}>
                 Use this device's progress
               </Button>
             </div>
@@ -104,9 +108,15 @@ export default function AccountPage() {
             </Button>
             <Button
               variant="secondary"
-              onClick={() => {
-                if (window.confirm("Log out? Your progress is saved in your account. This device is then cleared, so the next person starts fresh.")) {
-                  void logOutAndClear();
+              onClick={async () => {
+                const question =
+                  status.state === "choose"
+                    ? "Log out? Your account and this device both keep their own progress."
+                    : "Log out? Your progress is saved in your account. This device is then cleared, so the next person starts fresh.";
+                if (!window.confirm(question)) return;
+                if ((await logOutAndClear()) === "done") return;
+                if (window.confirm("Your latest progress couldn't be saved to your account right now. Log out anyway and lose what isn't saved? Choose Cancel to stay logged in and try again later.")) {
+                  void logOutAndClear(true);
                 }
               }}
             >
@@ -118,7 +128,7 @@ export default function AccountPage() {
         <Card className="space-y-2">
           <label className="block">
             <span className="font-semibold">Your name</span>
-            <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">Used for “Hi {name || "…"}, es ist Zeit, Deutsch zu lernen!”</span>
+            <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">Used for your greeting: “{greeting(name || "…")}”</span>
             <input
               value={name}
               onChange={(e) => {

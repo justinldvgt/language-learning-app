@@ -115,12 +115,13 @@ async function upload(session: Session, keepalive = false): Promise<void> {
 /** While true, our own changes (e.g. applying downloaded data) don't count as new local changes. */
 let applying = false;
 
-/** Replaces this device's progress with the account's, then reloads the app to show it. */
-function applyRemote(session: Session, remote: NonNullable<Remote>) {
+/** Replaces this device's progress with the account's, then reloads the app to show it (on the start page after a login). */
+function applyRemote(session: Session, remote: NonNullable<Remote>, goHome = false) {
   applying = true;
   restoreBackup({ app: "language-learning-app", version: 1, exportedAt: new Date(remote.updatedAt).toISOString(), data: remote.data });
   applying = false;
   writeMeta({ userId: session.user.id, lastSyncedAt: remote.updatedAt, localChangedAt: remote.updatedAt });
+  if (goHome) window.location.hash = "#/";
   window.location.reload();
 }
 
@@ -133,11 +134,12 @@ async function run(task: () => Promise<void>) {
   }
 }
 
-/** Uploads now (e.g. "Sync now" or before logging out). */
-export async function syncNow(): Promise<void> {
+/** Uploads now (e.g. "Save now" or before logging out). Returns true if everything was saved. */
+export async function syncNow(): Promise<boolean> {
   const session = await getSession();
-  if (!session) return;
+  if (!session) return false;
   await run(() => upload(session));
+  return status.state === "synced";
 }
 
 // ---------- Login / logout ----------
@@ -150,7 +152,7 @@ export async function afterLogin(session: Session): Promise<"done" | "ask"> {
     setStatus({ state: "choose", lastSyncedAt: null });
     return "ask";
   }
-  if (decision === "download" && remote) applyRemote(session, remote);
+  if (decision === "download" && remote) applyRemote(session, remote, true);
   else await run(() => upload(session));
   return "done";
 }
@@ -161,12 +163,22 @@ export async function resolveLogin(choice: "account" | "device"): Promise<void> 
   if (!session) return;
   if (choice === "device") return run(() => upload(session));
   const remote = await download(session);
-  if (remote) applyRemote(session, remote);
+  if (remote) applyRemote(session, remote, true);
 }
 
-/** Saves once more, logs out and clears this device for the next person. */
-export async function logOutAndClear(): Promise<void> {
-  await syncNow();
+/**
+ * Saves once more, logs out and clears this device for the next person.
+ * - If saving fails, nothing happens and it returns "not-saved" (unless `force`), so no progress is lost.
+ * - If this device was never synced (e.g. the learner hasn't chosen which progress to keep),
+ *   it only logs out: the account and this device both keep their progress.
+ */
+export async function logOutAndClear(force = false): Promise<"done" | "not-saved"> {
+  if (!readMeta()) {
+    await logOut();
+    setStatus({ state: "off", lastSyncedAt: null });
+    return "done";
+  }
+  if (!(await syncNow()) && !force) return "not-saved";
   await logOut();
   applying = true;
   deleteAllData();
@@ -174,6 +186,7 @@ export async function logOutAndClear(): Promise<void> {
   writeMeta(null);
   setStatus({ state: "off", lastSyncedAt: null });
   window.location.reload();
+  return "done";
 }
 
 /** After deleting the account: clear this device too. */
