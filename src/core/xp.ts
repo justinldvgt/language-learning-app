@@ -3,13 +3,13 @@
  * so practice from before XP existed counts too.
  * - every correct answer = 5 XP
  * - finishing the daily plan = 50 XP
- * - every 200 XP = next level (everyone starts at level 1)
+ * - every 500 XP = next level (everyone starts at level 1)
  */
 import type { ActivityLog, DayActivity } from "./activity.ts";
 
 export const XP_PER_CORRECT = 5;
 export const PLAN_XP = 50;
-export const XP_PER_LEVEL = 200;
+export const XP_PER_LEVEL = 500;
 
 export function dayXp(day: DayActivity | undefined): number {
   if (!day) return 0;

@@ -21,7 +21,10 @@ export function RewardToast() {
     const justFinished = planDone && !planWasDone.current;
     planWasDone.current = planDone;
     const reward = getReward(level);
-    if (level > readJSON<number>(SEEN_KEY, 1) && reward) {
+    const seen = readJSON<number>(SEEN_KEY, 1);
+    // The level can drop when the XP rules change. Then celebrate reaching it again.
+    if (seen > level) writeJSON(SEEN_KEY, level);
+    if (level > seen && reward) {
       writeJSON(SEEN_KEY, level);
       setToast({
         icon: reward.icon,
