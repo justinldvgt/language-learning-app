@@ -217,6 +217,7 @@ Decision: **Supabase free plan**, email + password (no emails are sent, because 
 - Tested locally against a fake Supabase server: sign up, upload, log out (device cleared), wrong password message, log in (progress back), "which progress?" choice, delete account, phone layout. 6 new unit tests.
 - Connected to the user's free Supabase project (public URL and publishable key in `src/core/cloud/config.ts`). Checked on the real project: sign-up on, email confirmation off, and logged-out visitors can't read, write or call delete.
 - Tested by the user on the live site: sign up, save, log out, log in, and a second account that starts empty. Row-level security confirmed in the database: protection is on, and the read / add / change rules all require `auth.uid() = user_id`. "Delete my account" is only tested against the fake server so far.
+- Reminder on the start page for users who are not logged in (`src/app/LoginReminder.tsx`, rule in `src/core/cloud/reminder.ts`): create account / log in / "Not now" (hidden for 3 days).
 - To switch accounts off again, empty both values in `config.ts`.
 
 ## Ideas backlog
