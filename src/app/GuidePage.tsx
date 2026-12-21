@@ -4,6 +4,7 @@ import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
 import { LEARNED_AFTER_DAYS } from "../core/wordProgress.ts";
+import { PLAN_XP, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
 import { enabledModules } from "../modules/registry.ts";
 import { APP_NAME } from "./brand.ts";
 
@@ -85,6 +86,14 @@ export default function GuidePage() {
             <strong>Keyboard:</strong> on a computer, press 1, 2, 3 … to choose an answer.
           </li>
         </ul>
+      </Section>
+
+      <Section icon="🗓️" title="Daily plan, XP and levels">
+        <p>
+          The start page shows <strong>three exercises for today</strong>. Finish all three to earn <strong>{PLAN_XP} XP</strong>.
+          Every correct answer, in any mode, gives {XP_PER_CORRECT} XP. Every {XP_PER_LEVEL} XP you reach a new{" "}
+          <strong>level</strong> and collect a badge. There's also a new <strong>word of the day</strong> every day.
+        </p>
       </Section>
 
       <Section icon="📈" title="Your progress">

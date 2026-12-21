@@ -217,8 +217,24 @@ Decision: **Supabase free plan**, email + password (no emails are sent, because 
 - Tested locally against a fake Supabase server: sign up, upload, log out (device cleared), wrong password message, log in (progress back), "which progress?" choice, delete account, phone layout. 6 new unit tests.
 - Connected to the user's free Supabase project (public URL and publishable key in `src/core/cloud/config.ts`). Checked on the real project: sign-up on, email confirmation off, and logged-out visitors can't read, write or call delete.
 - Tested by the user on the live site: sign up, save, log out, log in, and a second account that starts empty. Row-level security confirmed in the database: protection is on, and the read / add / change rules all require `auth.uid() = user_id`. "Delete my account" is only tested against the fake server so far.
-- Reminder on the start page for users who are not logged in (`src/app/LoginReminder.tsx`, rule in `src/core/cloud/reminder.ts`): create account / log in / "Not now" (hidden for 3 days).
+- Reminder on the start page for users who are not logged in (vivid, animated card in `src/app/LoginReminder.tsx`, rule in `src/core/cloud/reminder.ts`): create account / log in / "Not now" (hidden for 3 days).
 - To switch accounts off again, empty both values in `config.ts`.
+
+### Daily learning: plan, XP, levels, word of the day (December 2026, user request)
+
+Done:
+- [x] Eye-catching login reminder (red-violet card, moves a few times, shows the XP and streak that could be lost).
+- [x] Word of the day on the start page (`src/core/wordOfDay.ts`): new every day, at the learner's level, no repeats until all words were shown; Christmas words in the Christmas season.
+- [x] Dashboard on the start page: today's goal, XP level, share of words learned (`src/app/HomeToday.tsx`).
+- [x] Daily plan with three exercises (`src/core/dailyPlan.ts`). Flashcards are not in it because they can run out of due cards.
+- [x] XP (`src/core/xp.ts`), calculated from the activity log: **every correct answer = 5 XP, finishing the daily plan = 50 XP, 200 XP = next level**, start at level 1. (First idea was 5 XP per minute; changed by the user.) Older practice counts too.
+- [x] Reward for every level up: a badge that is also a German word (die Brezel, der Käse …), with a message (`src/app/RewardToast.tsx`) and a collection on the Progress page.
+- [x] Day streak and XP at the top right of every page.
+
+Later (when the user says so):
+- [ ] **German history module.** The most important events in recent German history, each with a short informative text in English and a few German words to learn for that context. Suggested topics: 1918/19 end of the Empire and Weimar Republic, 1933–45 Nazi dictatorship, war and Holocaust, 1945 "Stunde Null" and occupation zones, 1949 two German states, 1950s "Wirtschaftswunder" and guest workers, 1961 Berlin Wall, 1968 and Willy Brandt's Ostpolitik, 1989 fall of the Wall, 1990 reunification, 2002 the euro. Needs careful, fact-checked and respectful texts (check every date with reliable sources). Structure: one JSON file per event (text, year, vocabulary), a timeline as start page, then a short word quiz with the existing exercises, so it earns XP too.
+- [ ] Bigger level rewards, e.g. unlockable themes or bonus content.
+- [ ] Flashcards in the daily plan (needs a fallback when no cards are due).
 
 ## Ideas backlog
 

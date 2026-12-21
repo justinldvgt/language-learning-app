@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
+import { getActivity } from "../core/activity.ts";
 import { getPlacementResult } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
 import { getLevelFilter } from "../core/settings.ts";
@@ -8,6 +9,7 @@ import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
 import { enabledModules } from "../modules/registry.ts";
 import { LOGO_URL } from "./brand.ts";
+import { DailyPlan, Dashboard, WordOfDay } from "./HomeToday.tsx";
 import LoginReminder from "./LoginReminder.tsx";
 
 /** "2026-12-19" → "19 Dec 2026". */
@@ -51,6 +53,36 @@ export default function HomePage() {
   const name = getName();
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
+  const started = Object.keys(getActivity()).length > 0;
+  // Two link cards of the same size.
+  const banners = (
+    <div className="mb-4 grid gap-3 sm:grid-cols-2">
+      <Banner
+        to="/guide"
+        color="gold"
+        icon="🚀"
+        title="New here? Get started"
+        text="A 2-minute guide to all features: modes, grammar notes, progress, backup and more."
+      />
+      {placement ? (
+        <Banner
+          to="/level-test"
+          color="blue"
+          icon="🧭"
+          title={`Your German level: ${levels}`}
+          text={`Every mode picks words at this level. Tested on ${formatDay(placement.day)}. Retake the level test any time.`}
+        />
+      ) : (
+        <Banner
+          to="/level-test"
+          color="blue"
+          icon="🧭"
+          title="Find your German level"
+          text="A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard."
+        />
+      )}
+    </div>
+  );
   return (
     <div>
       <div className="glass mb-4 flex items-center gap-5 rounded-[2rem] p-5 sm:p-7 [&>header]:mb-0">
@@ -63,34 +95,14 @@ export default function HomePage() {
 
       <LoginReminder />
 
-      {/* Two banners of the same size between the intro line and the module cards. */}
-      <div className="mb-4 grid gap-3 sm:grid-cols-2">
-        <Banner
-          to="/guide"
-          color="gold"
-          icon="🚀"
-          title="New here? Get started"
-          text="A 2-minute guide to all features: modes, grammar notes, progress, backup and more."
-        />
-        {placement ? (
-          <Banner
-            to="/level-test"
-            color="blue"
-            icon="🧭"
-            title={`Your level: ${levels}`}
-            text={`Every mode picks words at this level. Tested on ${formatDay(placement.day)}. Retake the level test any time.`}
-          />
-        ) : (
-          <Banner
-            to="/level-test"
-            color="blue"
-            icon="🧭"
-            title="Find your level"
-            text="A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard."
-          />
-        )}
-      </div>
+      {/* Beginners see the guide and level test first; later the daily plan comes first. */}
+      {!started && banners}
+      <Dashboard />
+      <DailyPlan />
+      <WordOfDay />
+      {started && banners}
 
+      <h2 className="on-backdrop mb-3 w-fit text-xl font-black">All learning modes</h2>
       {enabledModules.length === 0 ? (
         <Card>
           <p className="text-stone-600 dark:text-stone-400">
