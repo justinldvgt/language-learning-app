@@ -188,6 +188,26 @@
   .bar-fill {
     background-image: linear-gradient(90deg, #ffb800, var(--accent));
   }
+
+  /* Login reminder: the loudest card on the start page. It moves a few times, then rests. */
+  .login-reminder {
+    border: 2px solid rgb(255 255 255 / 0.55);
+    background: linear-gradient(120deg, #c40038, #d3004f 45%, #8a1fd0);
+    box-shadow: 0 14px 34px -10px rgb(211 0 79 / 0.7);
+    animation: reminder-glow 1.6s ease-in-out 4;
+  }
+  .reminder-icon {
+    animation: reminder-wiggle 1.6s ease-in-out 4;
+  }
+
+  /* Word of the day: a card on a solid yellow block. */
+  .word-of-day {
+    box-shadow: 0.5rem 0.5rem 0 #ffb800;
+  }
+
+  .reward-toast {
+    animation: toast-in 350ms ease-out;
+  }
 }
 
 /* Solid panels for people who ask their device for less transparency. */
@@ -199,7 +219,28 @@
   }
 }
 
+@keyframes reminder-glow {
+  50% {
+    box-shadow: 0 0 0 7px rgb(255 184 0 / 0.55), 0 14px 40px -8px rgb(211 0 79 / 0.9);
+  }
+}
+@keyframes reminder-wiggle {
+  20% { transform: rotate(-12deg) scale(1.12); }
+  40% { transform: rotate(10deg) scale(1.12); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(4deg); }
+}
+@keyframes toast-in {
+  from { transform: translateY(150%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .login-reminder,
+  .reminder-icon,
+  .reward-toast {
+    animation: none;
+  }
+
   button.gel,
   a.gel {
     transition: none;

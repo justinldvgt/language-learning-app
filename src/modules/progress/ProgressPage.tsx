@@ -7,6 +7,7 @@ import { getPracticePlan, getWeekStats } from "../../core/pacing.ts";
 import { ALL_LEVELS } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
 import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
+import { getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../../core/xp.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
@@ -29,6 +30,8 @@ export default function ProgressPage() {
   const practisedDays = Object.keys(log).filter((day) => log[day].answers > 0);
   const weekly = plan.days.length < 7 ? getWeekStats(practisedDays, today, plan.days.length) : null;
   const totals = getTotals(log);
+  const xp = totalXp(log);
+  const { level, xpInLevel } = getLevel(xp);
   const improvement = getImprovement(log, today);
   const avgMs = totals.sessions > 0 ? totals.ms / totals.sessions : 0;
 
@@ -113,6 +116,27 @@ export default function ProgressPage() {
             {weekly.thisWeek >= plan.days.length ? " · ✓ reached this week!" : ""}. Best: {weekly.best}{" "}
             {weekly.best === 1 ? "week" : "weeks"} in a row.
           </p>
+        )}
+      </Card>
+
+      {/* Level and badges */}
+      <Card>
+        <h2 className="font-semibold">
+          Level {level} · {xp} XP
+        </h2>
+        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+          {XP_PER_LEVEL - xpInLevel} XP to level {level + 1}. You get {XP_PER_CORRECT} XP for every correct answer and {PLAN_XP} XP for
+          finishing the daily plan. Every new level earns a badge.
+        </p>
+        {level > 1 && (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {Array.from({ length: Math.min(level - 1, 11) }, (_, i) => getReward(i + 2)!).map((badge) => (
+              <li key={badge.german} className="glass-inset rounded-2xl px-3 py-2 text-sm">
+                <span aria-hidden="true">{badge.icon}</span> <span lang="de">{badge.german}</span>
+                <span className="text-stone-500"> · {badge.english}</span>
+              </li>
+            ))}
+          </ul>
         )}
       </Card>
 

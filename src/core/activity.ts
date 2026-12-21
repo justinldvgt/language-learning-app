@@ -7,6 +7,7 @@
  * so leaving the app open doesn't count as practice. A gap of more than 10 minutes,
  * or switching to another module, starts a new practice session.
  */
+import { isPlanDone } from "./dailyPlan.ts";
 import { toDayKey, type DayKey } from "./dates.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 import { recordWordAnswer } from "./wordProgress.ts";
@@ -25,6 +26,10 @@ export type DayActivity = {
   /** Practice time in milliseconds. */
   ms: number;
   sessions: number;
+  /** Answers per module (since December 2026), for the daily plan. */
+  modules?: Record<string, number>;
+  /** True once the daily plan was finished on this day. Earns XP (see xp.ts). */
+  planDone?: boolean;
 };
 
 /** Activity per day, e.g. { "2026-12-19": { answers: 25, correct: 20, ms: 540000, sessions: 2 } }. */
@@ -85,6 +90,8 @@ export function applyAnswer(
   today.correct += answer.correct ? 1 : 0;
   today.ms += isNewSession ? FIRST_ANSWER_MS : Math.min(gap, MAX_ANSWER_MS);
   today.sessions += isNewSession ? 1 : 0;
+  today.modules = { ...today.modules, [answer.moduleId]: (today.modules?.[answer.moduleId] ?? 0) + 1 };
+  if (isPlanDone(day, today.modules)) today.planDone = true;
 
   const nextMistakes = { ...mistakes };
   if (!answer.correct && answer.wordKey) {

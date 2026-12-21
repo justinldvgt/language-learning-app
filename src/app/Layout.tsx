@@ -3,7 +3,12 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Backdrop } from "./Backdrop.tsx";
 import { APP_NAME, LOGO_URL } from "./brand.ts";
 import { useAccount } from "../core/cloud/useAccount.ts";
+import { toDayKey } from "../core/dates.ts";
+import { useActivity } from "../core/useActivity.ts";
+import { getLevel, totalXp } from "../core/xp.ts";
+import { getStreaks } from "../modules/progress/stats.ts";
 import { enabledModules } from "../modules/registry.ts";
+import { RewardToast } from "./RewardToast.tsx";
 
 /** Home plus every enabled module, in registry order. */
 const NAV_ITEMS = [
@@ -40,8 +45,12 @@ export default function Layout() {
   const logo = useRef<HTMLAnchorElement>(null);
   const measure = useRef<HTMLDivElement>(null);
   const accountButton = useRef<HTMLAnchorElement>(null);
+  const statsButton = useRef<HTMLAnchorElement>(null);
   const [fits, setFits] = useState(false);
   const { configured, session, status } = useAccount();
+  const log = useActivity();
+  const streak = getStreaks(log, toDayKey()).current;
+  const xp = totalXp(log);
 
   // Measure an invisible copy of the tab row and compare it with the free space.
   useLayoutEffect(() => {
@@ -52,11 +61,13 @@ export default function Layout() {
       const free = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const GAP = 16; // gap-4 between logo and tabs
       const account = accountButton.current ? accountButton.current.offsetWidth + GAP : 0;
-      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account <= free);
+      const stats = statsButton.current ? statsButton.current.offsetWidth + GAP : 0;
+      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats <= free);
     }
     check();
     const observer = new ResizeObserver(check);
     if (menu.current) observer.observe(menu.current);
+    if (statsButton.current) observer.observe(statsButton.current);
     return () => observer.disconnect();
   }, []);
 
@@ -88,9 +99,9 @@ export default function Layout() {
     >
       <Backdrop />
       <header className="sticky top-2 z-10 mx-2 mt-2">
-        <div ref={menu} className="glass relative flex items-center gap-4 rounded-full px-4 py-2">
+        <div ref={menu} className="glass relative flex items-center gap-2 rounded-full px-4 sm:gap-4 py-2">
           <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-black tracking-tight">
-            <img src={LOGO_URL} alt="" className="size-8" /> {APP_NAME}
+            <img src={LOGO_URL} alt="" className="size-8" /> <span className="max-[30rem]:sr-only">{APP_NAME}</span>
           </Link>
 
           {/* Invisible copy of the tab row, only used to measure its width.
@@ -116,12 +127,24 @@ export default function Layout() {
             </nav>
           )}
 
+          {/* Day streak and XP, always visible. */}
+          <Link
+            ref={statsButton}
+            to="/progress"
+            aria-label={`${streak}-day streak, ${xp} XP, level ${getLevel(xp).level}. Open progress`}
+            title={`${streak}-day streak · ${xp} XP · Level ${getLevel(xp).level}`}
+            className={`${fits ? "" : "ml-auto"} flex shrink-0 items-center gap-2 text-sm font-extrabold tabular-nums`}
+          >
+            <span className="gel flex min-h-9 items-center gap-1 rounded-full px-3 text-stone-950">🔥 {streak}</span>
+            <span>{xp} XP</span>
+          </Link>
+
           {/* Account: "Log in", or the name when logged in (only when accounts are set up). */}
           {configured && (
             <Link
               ref={accountButton}
               to="/account"
-              className={`${fits ? "" : "ml-auto"} flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
+              className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
               title={session ? "Your account" : "Log in to save your progress in an account"}
             >
               <span aria-hidden="true">{status.state === "choose" || status.state === "offline" ? "⚠️" : "👤"}</span>
@@ -137,10 +160,10 @@ export default function Layout() {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            className={`${configured ? "" : "ml-auto"} flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
+            className="flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20"
           >
             <span aria-hidden="true">{current.icon}</span>
-            <span className="max-w-36 truncate">{current.label}</span>
+            <span className="max-w-36 truncate max-[30rem]:sr-only">{current.label}</span>
             <span aria-hidden="true" className="text-stone-400">
               {menuOpen ? "✕" : "☰"}
             </span>
@@ -170,6 +193,8 @@ export default function Layout() {
       <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6">
         <Outlet />
       </main>
+
+      <RewardToast />
 
       <footer className="mx-auto w-full max-w-2xl px-4 pb-6 text-center text-xs text-stone-500">
         <p className="on-backdrop mx-auto w-fit">

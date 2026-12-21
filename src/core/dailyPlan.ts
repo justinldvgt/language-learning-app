@@ -1,0 +1,44 @@
+/**
+ * The daily plan: three short exercises, chosen by the date (the same all day, different tomorrow).
+ * activity.ts checks it after every answer and marks the day as done, which earns the plan XP.
+ *
+ * Every exercise here must always be available. Flashcards are left out on purpose:
+ * they can run out of due cards, and then the plan could not be finished.
+ */
+import { type DayKey } from "./dates.ts";
+
+export type PlanTask = {
+  /** Module id from the registry. */
+  moduleId: string;
+  /** Answers needed today in this module. */
+  target: number;
+  /** What the learner does, e.g. "Answer 10 questions". */
+  text: string;
+};
+
+const VOCABULARY: PlanTask[] = [
+  { moduleId: "multiple-choice", target: 10, text: "Choose 10 translations" },
+  { moduleId: "type-the-answer", target: 10, text: "Type 10 answers" },
+];
+const GRAMMAR: PlanTask = { moduleId: "articles-quiz", target: 10, text: "Pick 10 articles: der, die or das" };
+const LANGUAGE_USE: PlanTask[] = [
+  { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
+  { moduleId: "describe", target: 1, text: "Describe 1 picture" },
+  { moduleId: "tutor", target: 3, text: "Send 3 chat replies" },
+];
+
+/** Whole days since 1970, so consecutive days get consecutive numbers. */
+export function dayNumber(day: DayKey): number {
+  const [y, m, d] = day.split("-").map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+}
+
+export function getDailyPlan(day: DayKey): PlanTask[] {
+  const n = dayNumber(day);
+  return [VOCABULARY[n % VOCABULARY.length], GRAMMAR, LANGUAGE_USE[n % LANGUAGE_USE.length]];
+}
+
+/** `counts`: answers per module on that day. */
+export function isPlanDone(day: DayKey, counts: Record<string, number>): boolean {
+  return getDailyPlan(day).every((task) => (counts[task.moduleId] ?? 0) >= task.target);
+}

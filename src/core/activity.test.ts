@@ -27,7 +27,7 @@ function play(answers: { at: number; moduleId?: string; correct?: boolean; wordK
 
 test("counts answers, correct answers and one session", () => {
   const { log } = play([{ at: 0 }, { at: 5, correct: false }, { at: 12 }]);
-  assert.deepEqual(log[DAY], { answers: 3, correct: 2, ms: FIRST_ANSWER_MS + 5 * SECOND + 7 * SECOND, sessions: 1 });
+  assert.deepEqual(log[DAY], { answers: 3, correct: 2, ms: FIRST_ANSWER_MS + 5 * SECOND + 7 * SECOND, sessions: 1, modules: { flashcards: 3 } });
 });
 
 test("long pauses are capped, very long pauses start a new session", () => {

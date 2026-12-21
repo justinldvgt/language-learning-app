@@ -1,0 +1,181 @@
+import type { CSSProperties, ReactNode } from "react";
+import { Link } from "react-router";
+import { getAllWords, getWords, withArticle } from "../core/content/index.ts";
+import { getDailyPlan } from "../core/dailyPlan.ts";
+import { toDayKey } from "../core/dates.ts";
+import { markWord } from "../core/emphasis.ts";
+import { getDailyGoal } from "../core/goal.ts";
+import { getAllCardStates, isLearned } from "../core/srs/index.ts";
+import { Card } from "../core/ui/Card.tsx";
+import { Rich } from "../core/ui/Rich.tsx";
+import { SpeakButton } from "../core/ui/SpeakButton.tsx";
+import { useActivity } from "../core/useActivity.ts";
+import { pickOfDay } from "../core/wordOfDay.ts";
+import { getWordProgress, isWordLearned } from "../core/wordProgress.ts";
+import { dayXp, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
+import { isChristmasSeason } from "../modules/christmas/season.ts";
+import { enabledModules } from "../modules/registry.ts";
+
+function Box(props: { to: string; title: string; value: ReactNode; of?: string; percent: number; note: string; className?: string }) {
+  const { to, title, value, of, percent, note, className = "" } = props;
+  return (
+    <Link
+      to={to}
+      className={`glass block rounded-3xl p-4 transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-amber-500 motion-reduce:hover:translate-y-0 ${className}`}
+    >
+      <span className="block text-sm font-bold">{title}</span>
+      <span className="mt-1 block text-3xl font-black tabular-nums">
+        {value}
+        {of && <span className="text-base font-bold text-stone-500"> {of}</span>}
+      </span>
+      <span
+        className="mt-2 block h-2.5 overflow-hidden rounded-full glass-inset"
+        role="progressbar"
+        aria-label={title}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+      >
+        <span className="block h-full rounded-full bar-fill" style={{ width: `${percent}%` }} />
+      </span>
+      <span className="mt-2 block text-xs text-stone-700 dark:text-stone-300">{note}</span>
+    </Link>
+  );
+}
+
+const share = (part: number, whole: number) => (whole > 0 ? Math.min(100, Math.round((part / whole) * 100)) : 0);
+
+/** Start page: today's goal, the level and how much of the course is learned. */
+export function Dashboard() {
+  const log = useActivity();
+  const today = toDayKey();
+  const goal = getDailyGoal();
+  const answers = log[today]?.answers ?? 0;
+  const { level, xpInLevel } = getLevel(totalXp(log));
+
+  const progress = getWordProgress(today);
+  const cards = getAllCardStates();
+  const words = getAllWords();
+  const learned = words.filter((w) => isWordLearned(progress[w.key]) || isLearned(cards[w.key])).length;
+
+  return (
+    <section aria-label="Your progress" className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <Box
+        to="/settings"
+        className="col-span-2 sm:col-span-1"
+        title="🎯 Today's goal"
+        value={answers}
+        of={`/ ${goal} answers`}
+        percent={share(answers, goal)}
+        note={`${answers >= goal ? "🎉 Goal reached!" : `${goal - answers} to go`} · ${dayXp(log[today])} XP today`}
+      />
+      <Box
+        to="/progress"
+        title={`${getReward(level)?.icon ?? "🌱"} XP level`}
+        value={level}
+        percent={share(xpInLevel, XP_PER_LEVEL)}
+        note={`${XP_PER_LEVEL - xpInLevel} XP to level ${level + 1}`}
+      />
+      <Box
+        to="/progress"
+        title="📚 Course"
+        value={`${share(learned, words.length)}%`}
+        percent={share(learned, words.length)}
+        note={`${learned} of ${words.length} words learned`}
+      />
+    </section>
+  );
+}
+
+/** Start page: today's three exercises. Finishing all of them earns bonus XP. */
+export function DailyPlan() {
+  const log = useActivity();
+  const today = toDayKey();
+  const entry = log[today];
+  const done = entry?.planDone === true;
+  const tasks = getDailyPlan(today).flatMap((task) => {
+    const module = enabledModules.find((m) => m.id === task.moduleId);
+    return module ? [{ ...task, module, count: Math.min(entry?.modules?.[task.moduleId] ?? 0, task.target) }] : [];
+  });
+
+  return (
+    <Card className="mb-4">
+      <section aria-label="Today's plan">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-lg font-extrabold">🗓️ Today's plan</h2>
+          <span className={`rounded-full px-3 py-1 text-sm font-bold ${done ? "bg-emerald-700 text-white" : "gel text-stone-950"}`}>
+            {done ? `✓ +${PLAN_XP} XP earned` : `+${PLAN_XP} XP`}
+          </span>
+        </div>
+        <ul className="mt-3 space-y-2">
+          {tasks.map(({ module, text, count, target }) => (
+            <li key={module.id}>
+              <Link
+                to={module.route}
+                style={module.color ? ({ "--accent": module.color } as CSSProperties) : undefined}
+                className="glass-field flex items-center gap-3 rounded-2xl border border-stone-300 p-3 transition hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) dark:border-white/20"
+              >
+                <span aria-hidden="true" className="gel icon-tile flex size-11 shrink-0 items-center justify-center rounded-xl text-2xl">
+                  {module.icon}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block leading-tight font-bold">{module.title}</span>
+                  <span className="block text-sm text-stone-700 dark:text-stone-300">{text}</span>
+                </span>
+                <span className="shrink-0 font-bold tabular-nums">
+                  {count >= target ? (
+                    <>
+                      <span aria-hidden="true">✅</span>
+                      <span className="sr-only">Done</span>
+                    </>
+                  ) : (
+                    `${count}/${target}`
+                  )}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-stone-700 dark:text-stone-300">
+          {done ? "All done for today. Super! " : ""}Every correct answer gives +{XP_PER_CORRECT} XP, in all modes.
+        </p>
+      </section>
+    </Card>
+  );
+}
+
+/** Start page: a new German word every day, at the learner's level (Christmas words around Christmas). */
+export function WordOfDay() {
+  const christmas = isChristmasSeason();
+  const word = pickOfDay(
+    getWords().filter((w) => (w.topicId === "christmas") === christmas && w.type !== "number"),
+    toDayKey(),
+  );
+  if (!word) return null;
+  const text = withArticle(word);
+  return (
+    <section aria-label="Word of the day" className="word-of-day glass-solid mr-2 mb-6 rounded-3xl p-5 sm:p-6">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-xs font-bold tracking-widest text-stone-500 uppercase">
+            {christmas ? "🎄" : "☀️"} {word.type === "phrase" ? "Phrase" : "Word"} of the day
+          </h2>
+          <p lang="de" className="mt-2 text-3xl leading-tight font-black break-words text-(--accent-text) sm:text-4xl">
+            {text}
+          </p>
+          <p className="mt-1 text-lg text-stone-700 dark:text-stone-300">{word.english}</p>
+        </div>
+        <SpeakButton text={text} />
+      </div>
+      <div className="mt-4 flex items-center gap-3 border-l-4 border-[#ffb800] pl-4">
+        <div className="min-w-0 flex-1">
+          <p lang="de" className="text-lg">
+            <Rich text={markWord(word.example.german, word.german)} />
+          </p>
+          <p className="text-sm text-stone-700 dark:text-stone-300">{word.example.english}</p>
+        </div>
+        <SpeakButton text={word.example.german} size="sm" />
+      </div>
+    </section>
+  );
+}

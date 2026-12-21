@@ -24,6 +24,9 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `listening.ts` | Speech to text: `listenOnce()`, `pronunciationScore(heard, target)`, `isListeningSupported()` | Feature list v2 |
 | `onDeviceAI.ts` | Free AI built into the browser (Chrome): `languageModelAvailability()`, `createChatSession()`, `promptJSON()`, `translateToEnglish()`. No key, no server, no cost; fails softly | AI tutor step 2 |
 | `cloud/` | Optional accounts and progress sync with the Supabase free plan: `auth.ts`, `sync.ts`, `useAccount.ts`, `config.ts` (empty = off). See docs/ACCOUNTS.md | Login |
+| `dailyPlan.ts` | `getDailyPlan(day)`: today's three exercises; `isPlanDone()` (checked by `activity.ts`) | Daily learning |
+| `xp.ts` | XP and levels from the activity log: `dayXp()`, `totalXp()`, `getLevel()`, `getReward()` | Daily learning |
+| `wordOfDay.ts`, `useActivity.ts` | `pickOfDay(items, day)`; the activity log as a live React hook | Daily learning |
 | `ui/OnDeviceAiCard.tsx` | `useOnDeviceAI()` (availability, shared on/off switch, download) and the status card shown in modules that use the free AI | Describe the picture |
 | `placement.ts` | Level test: `pickPlacementWords()`, `recommend(answers)`, saved result | Feature list v2 |
 | `difficulty.ts`, `levelFit.ts` | Words that fit the learner: `fitWords(ordered, count, getLevelFit())` (few learned words, A2 step by step) | Level fit |

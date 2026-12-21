@@ -1,0 +1,60 @@
+import { useEffect, useRef, useState } from "react";
+import { toDayKey } from "../core/dates.ts";
+import { readJSON, writeJSON } from "../core/storage.ts";
+import { useActivity } from "../core/useActivity.ts";
+import { getLevel, getReward, PLAN_XP, totalXp } from "../core/xp.ts";
+
+const SEEN_KEY = "xp:level-seen";
+const SHOW_MS = 9000;
+
+type Toast = { icon: string; title: string; text: string };
+
+/** Celebrates a finished daily plan and every new level, on any page, without interrupting the exercise. */
+export function RewardToast() {
+  const log = useActivity();
+  const [toast, setToast] = useState<Toast | null>(null);
+  const { level } = getLevel(totalXp(log));
+  const planDone = log[toDayKey()]?.planDone === true;
+  const planWasDone = useRef(planDone);
+
+  useEffect(() => {
+    const justFinished = planDone && !planWasDone.current;
+    planWasDone.current = planDone;
+    const reward = getReward(level);
+    if (level > readJSON<number>(SEEN_KEY, 1) && reward) {
+      writeJSON(SEEN_KEY, level);
+      setToast({
+        icon: reward.icon,
+        title: `Level ${level}! Super gemacht!`,
+        text: `${justFinished ? `Plan done, +${PLAN_XP} XP. ` : ""}Your new badge: ${reward.german} (${reward.english}).`,
+      });
+    } else if (justFinished) {
+      setToast({ icon: "🎉", title: `Plan done: +${PLAN_XP} XP!`, text: "You finished today's plan. Bis morgen!" });
+    }
+  }, [level, planDone]);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(null), SHOW_MS);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  return (
+    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-4 z-20 flex justify-center">
+      {toast && (
+        <div className="reward-toast gel pointer-events-auto flex w-full max-w-md items-center gap-4 rounded-3xl p-4 text-stone-950">
+          <span aria-hidden="true" className="text-5xl">
+            {toast.icon}
+          </span>
+          <span className="flex-1">
+            <span className="block text-lg leading-tight font-black">{toast.title}</span>
+            <span className="mt-0.5 block text-sm">{toast.text}</span>
+          </span>
+          <button type="button" onClick={() => setToast(null)} aria-label="Close" className="size-11 shrink-0 rounded-full text-xl font-bold">
+            ✕
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
