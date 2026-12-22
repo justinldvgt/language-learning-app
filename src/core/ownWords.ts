@@ -2,8 +2,8 @@
  * The learner's own exercise sets: lists of German words with their meaning.
  * Saved in this browser (key "lla:my-exercises:sets") and included in backups.
  */
-import type { Article, Word, WordType } from "../../core/content/index.ts";
-import { readJSON, writeJSON } from "../../core/storage.ts";
+import type { Article, Word, WordType } from "./content/index.ts";
+import { readJSON, writeJSON } from "./storage.ts";
 
 const KEY = "my-exercises:sets";
 

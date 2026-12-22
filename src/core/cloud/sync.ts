@@ -19,6 +19,7 @@ type Meta = { userId: string; lastSyncedAt: number; localChangedAt: number };
 
 const META_KEY = "lla-sync:meta";
 const UPLOAD_DELAY_MS = 3000;
+const KEEPALIVE_LIMIT = 60_000;
 
 // ---------- Pure decisions (tested) ----------
 
@@ -98,13 +99,14 @@ export async function download(session: Session): Promise<Remote> {
 }
 
 async function upload(session: Session, keepalive = false): Promise<void> {
-  const data = createBackup().data;
+  const body = JSON.stringify([{ user_id: session.user.id, data: createBackup().data, updated_at: new Date().toISOString() }]);
   const rows = await cloudRequest<Row[]>("/rest/v1/progress?on_conflict=user_id", {
     method: "POST",
     token: session.accessToken,
-    keepalive,
+    // Browsers refuse keepalive requests above 64 KB; bigger ones are sent normally.
+    keepalive: keepalive && new Blob([body]).size < KEEPALIVE_LIMIT,
     headers: { Prefer: "resolution=merge-duplicates,return=representation" },
-    body: JSON.stringify([{ user_id: session.user.id, data, updated_at: new Date().toISOString() }]),
+    body,
   });
   const updatedAt = rows[0] ? Date.parse(rows[0].updated_at) : Date.now();
   const meta = readMeta();

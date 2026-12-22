@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import type { Word } from "../../core/content/index.ts";
-import { rateCard, type Rating } from "../../core/srs/index.ts";
-import { Button } from "../../core/ui/Button.tsx";
-import { getGrammarNotes } from "../../core/grammar.ts";
-import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
+import type { Word } from "../content/index.ts";
+import { askedForEnglish } from "../history.ts";
+import { rateCard, type Rating } from "../srs/index.ts";
+import { Button } from "../ui/Button.tsx";
+import { getGrammarNotes } from "../grammar.ts";
+import { GrammarNote } from "../ui/GrammarNote.tsx";
 import { Flashcard } from "./Flashcard.tsx";
 
 /** How many answers of each kind were given in a session. */
@@ -11,6 +12,8 @@ export type SessionResult = Record<Rating, number>;
 
 type StudySessionProps = {
   cards: Word[];
+  /** Which module the answers count for. */
+  moduleId?: string;
   onFinish: (result: SessionResult) => void;
   onQuit: () => void;
 };
@@ -28,7 +31,7 @@ const RATING_BUTTONS: { rating: Rating; label: string; shortcut: string; classNa
  * Shows one card at a time. The learner flips it, then rates it.
  * Keyboard: Space = flip, 1/2/3 = rate.
  */
-export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
+export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit }: StudySessionProps) {
   const [queue, setQueue] = useState(cards);
   const [flipped, setFlipped] = useState(false);
   const [step, setStep] = useState(0); // increases with every answer; used as the card's key
@@ -42,7 +45,8 @@ export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
   const rate = useCallback(
     (rating: Rating) => {
       if (!current || !flipped) return;
-      rateCard(current.key, rating);
+      const label = RATING_BUTTONS.find((b) => b.rating === rating)!.label;
+      rateCard(current.key, rating, moduleId, askedForEnglish(current, label));
 
       const rest = queue.slice(1);
       // A card the learner didn't know comes back a little later in this session.
@@ -55,7 +59,7 @@ export function StudySession({ cards, onFinish, onQuit }: StudySessionProps) {
       setQueue(rest);
       if (rest.length === 0) onFinish(nextResult);
     },
-    [current, flipped, queue, result, step, onFinish],
+    [current, flipped, moduleId, queue, result, step, onFinish],
   );
 
   // Keyboard shortcuts for desktop users.

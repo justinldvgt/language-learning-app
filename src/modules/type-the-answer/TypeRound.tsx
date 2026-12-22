@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
+import { askedForGerman } from "../../core/history.ts";
 import { checkTranslation, type AnswerCheck } from "../../core/answers.ts";
 import { getAllWords, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
@@ -71,7 +72,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     setCheck(result);
     setAnswers([...answers, { word, typed, check: result }]);
     stats.current = recordQuizResult(statsKey, stats.current, word.key, result.isCorrect);
-    recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key });
+    recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key, detail: askedForGerman(word, typed.trim()) });
   }
 
   /** Inserts ä/ö/ü/ß at the cursor position. */

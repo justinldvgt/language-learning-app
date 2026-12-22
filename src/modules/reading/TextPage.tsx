@@ -33,7 +33,8 @@ export function TextPage({ text, next, bestKey }: Props) {
     if (chosen[index] !== undefined) return;
     const answers = { ...chosen, [index]: option };
     setChosen(answers);
-    recordAnswer({ moduleId: "reading", correct: option === questions[index].answer });
+    const { question, answer } = questions[index];
+    recordAnswer({ moduleId: "reading", correct: option === answer, detail: { question: `${text.title}: ${question}`, answer, given: option } });
     if (Object.keys(answers).length === total) saveResult(bestKey, text.id, { correct: countCorrect(answers), total });
   }
 

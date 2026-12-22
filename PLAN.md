@@ -265,9 +265,13 @@ Later (when the user says so):
 - "Listen & speak" stays for single words, pronunciation and the audio lesson.
 - [ ] Later: more sentences.
 
+### Ideas backlog, built (December 2026, done)
+
+- [x] **Mistakes deck** (`src/modules/mistakes/`): flashcards from `lla:mistakes` for words of all topics and My exercises. A word leaves the deck once it is learned again (right on 2 different days, any mode); a new mistake brings it back.
+- [x] **Practice history** (`src/core/history.ts`, page `src/app/HistoryPage.tsx`, `#/progress/history`): last 30 sessions (up to 400 answers) with question, right answer and the learner's answer; "Mistakes only" filter. Stored in `lla:history`, so it works without login, is in the backup file, and syncs to the account.
+- New modules: pass `detail` to `recordAnswer()` so their answers show up in the history.
+- Shared code moved to core: flashcard session (`src/core/flashcards/`), own word lists (`src/core/ownWords.ts`).
+
 ## Ideas backlog
 
-Ideas for after Phase 10. Not scheduled yet; discuss before building.
-
-- **Mistakes deck: flashcards from corrections.** Every wrong answer is already logged per word in `lla:mistakes` (Phase 7). A new module could turn these into a separate flashcard deck to review. Fits the current architecture (new module + core mistake log), no backend needed.
-- **Save practice sessions to review later (requires login).** Conflicts with the project rule "no backend, no login, no accounts". Options: (a) keep a local session history in the browser and include it in the export/import backup (Phase 8), which needs no login; or (b) decide later to drop the no-login rule and add a free backend. Needs a decision from the user.
+Empty: both ideas are built. Later ideas are listed in the sections above.

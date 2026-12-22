@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
+import { askedForGerman } from "../../core/history.ts";
 import type { Article, Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { getGrammarNotes } from "../../core/grammar.ts";
@@ -50,7 +51,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
       setChosen(article);
       setAnswers((list) => [...list, { word, chosen: article, correct }]);
       stats.current = recordQuizResult(STATS_KEY, stats.current, word.key, correct);
-      recordAnswer({ moduleId: "articles-quiz", correct: correct, wordKey: word.key });
+      recordAnswer({ moduleId: "articles-quiz", correct, wordKey: word.key, detail: askedForGerman(word, article) });
     },
     [chosen, word],
   );

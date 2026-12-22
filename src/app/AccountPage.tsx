@@ -23,7 +23,7 @@ function timeAgo(ms: number): string {
 function PrivacyNote() {
   return (
     <p className="on-backdrop text-sm text-stone-500">
-      🔒 With an account, your email, your name and your learning progress are stored with Supabase (a database service, free plan) so you can use
+      🔒 With an account, your email, your name and your learning progress (including your answers from the last 30 sessions) are stored with Supabase (a database service, free plan) so you can use
       them on all your devices. Other
       users can't see them; only the app owner can access the database. Your password is stored encrypted by Supabase, never by this app. You can delete your
       account and all its data at any time on this page. Without an account, everything stays in this browser only.

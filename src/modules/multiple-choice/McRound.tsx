@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
+import { askedForEnglish, askedForGerman } from "../../core/history.ts";
 import { withArticle, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { shuffle } from "../../core/random.ts";
@@ -51,9 +52,10 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
       setChosen(option);
       setAnswers((list) => [...list, { word, chosen: option, correct }]);
       stats.current = recordQuizResult(statsKey, stats.current, word.key, correct);
-      recordAnswer({ moduleId: "multiple-choice", correct: correct, wordKey: word.key });
+      const detail = direction === "de-en" ? askedForEnglish(word, option.english) : askedForGerman(word, withArticle(option));
+      recordAnswer({ moduleId: "multiple-choice", correct, wordKey: word.key, detail });
     },
-    [chosen, word, statsKey],
+    [chosen, direction, word, statsKey],
   );
 
   const next = useCallback(() => {

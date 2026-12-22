@@ -1,7 +1,7 @@
-import { withArticle, type Word } from "../../core/content/index.ts";
-import { markWord } from "../../core/emphasis.ts";
-import { Rich } from "../../core/ui/Rich.tsx";
-import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
+import { withArticle, type Word } from "../content/index.ts";
+import { markWord } from "../emphasis.ts";
+import { Rich } from "../ui/Rich.tsx";
+import { SpeakButton } from "../ui/SpeakButton.tsx";
 
 type FlashcardProps = {
   word: Word;
@@ -50,19 +50,22 @@ export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
             {word.plural && (
               <span className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</span>
             )}
-            <span className="mt-2 border-t border-stone-200 pt-3 dark:border-stone-800">
-              <span className="block italic"><Rich text={markWord(word.example.german, word.german)} /></span>
-              <span className="block text-sm text-stone-600 dark:text-stone-400">
-                {word.example.english}
+            {/* The learner's own words may have no example. */}
+            {word.example.german && (
+              <span className="mt-2 border-t border-stone-200 pt-3 dark:border-stone-800">
+                <span className="block italic"><Rich text={markWord(word.example.german, word.german)} /></span>
+                <span className="block text-sm text-stone-600 dark:text-stone-400">
+                  {word.example.english}
+                </span>
               </span>
-            </span>
+            )}
           </div>
         </div>
       </button>
 
       {/* Pronounce the word (both sides) and, on the back, the example sentence. */}
       <SpeakButton text={withArticle(word)} className="absolute top-3 right-3" />
-      {flipped && (
+      {flipped && word.example.german && (
         <SpeakButton text={word.example.german} size="sm" className="absolute right-3 bottom-3" />
       )}
     </div>

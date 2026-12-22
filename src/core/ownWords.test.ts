@@ -1,7 +1,7 @@
 // Tests for the learner's own exercise sets. Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { makeItem, setToWords, type MyItem } from "./sets.ts";
+import { makeItem, setToWords, type MyItem } from "./ownWords.ts";
 
 const base = { english: "apple", type: "noun" as const, article: null };
 

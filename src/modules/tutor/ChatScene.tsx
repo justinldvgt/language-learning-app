@@ -220,6 +220,9 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
     }
   }
 
+  /** For the practice history: the tutor's line, the reply and the tip. */
+  const detailFor = (given: string, tip?: string | null) => ({ question: step.tutor.de, given, note: tip ?? undefined });
+
   function send(text: string) {
     const trimmed = text.trim();
     if (!trimmed || finished || thinking) return;
@@ -234,7 +237,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
         return;
       }
       const mine: Message = { id: nextId.current++, from: "me", text: trimmed, tip: null };
-      recordAnswer({ moduleId: "tutor", correct: false });
+      recordAnswer({ moduleId: "tutor", correct: false, detail: detailFor(trimmed) });
       setMessages((list) => [...list, mine, makeTutor(CONFUSED, true)]);
       setStats((s) => ({ ...s, replies: s.replies + 1, unclear: s.unclear + 1 }));
       say([CONFUSED]);
@@ -242,7 +245,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
     }
 
     const mine: Message = { id: nextId.current++, from: "me", text: trimmed, tip: match.tip };
-    recordAnswer({ moduleId: "tutor", correct: !match.tip });
+    recordAnswer({ moduleId: "tutor", correct: !match.tip, detail: detailFor(trimmed, match.tip) });
     const reply = step.replies[match.replyIndex];
     const lines: Phrase[] = [];
     if (reply.reaction) lines.push(fillReaction(reply.reaction, match.fill));
@@ -264,7 +267,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
 
     if (!turn) {
       // The AI failed: same as without AI.
-      recordAnswer({ moduleId: "tutor", correct: false });
+      recordAnswer({ moduleId: "tutor", correct: false, detail: detailFor(text) });
       setStats((s) => ({ ...s, replies: s.replies + 1, unclear: s.unclear + 1 }));
       setMessages((list) => [...list, makeTutor(CONFUSED, true)]);
       say([CONFUSED]);
@@ -272,7 +275,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
     }
 
     withTip(turn.tip);
-    recordAnswer({ moduleId: "tutor", correct: turn.understood && !turn.tip });
+    recordAnswer({ moduleId: "tutor", correct: turn.understood && !turn.tip, detail: detailFor(text, turn.tip) });
     setStats((s) => ({
       ...s,
       replies: s.replies + 1,

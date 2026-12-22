@@ -2,6 +2,7 @@ import type { LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
 import { christmasModule } from "./christmas/index.ts";
 import { flashcardsModule } from "./flashcards/index.ts";
+import { mistakesModule } from "./mistakes/index.ts";
 import { articlesQuizModule } from "./articles-quiz/index.ts";
 import { multipleChoiceModule } from "./multiple-choice/index.ts";
 import { typeTheAnswerModule } from "./type-the-answer/index.ts";
@@ -25,6 +26,7 @@ import { settingsModule } from "./settings/index.ts";
 export const modules: LearningModule[] = [
   christmasModule, // seasonal: only shown around Christmas
   flashcardsModule,
+  mistakesModule,
   grammarModule,
   readingModule,
   articlesQuizModule,

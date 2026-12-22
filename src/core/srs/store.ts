@@ -4,6 +4,7 @@
  */
 import { recordAnswer } from "../activity.ts";
 import { toDayKey } from "../dates.ts";
+import type { AnswerDetail } from "../history.ts";
 import { readJSON, writeJSON } from "../storage.ts";
 import { review, type CardState, type Rating } from "./leitner.ts";
 
@@ -24,12 +25,12 @@ export function getCardState(wordKey: string): CardState | undefined {
  * Applies a rating to a word, saves it and counts it in today's activity.
  * "Knew it" and "Hard" count as correct; "Didn't know" counts as a mistake.
  */
-export function rateCard(wordKey: string, rating: Rating, moduleId = "flashcards"): CardState {
+export function rateCard(wordKey: string, rating: Rating, moduleId = "flashcards", detail?: AnswerDetail): CardState {
   const today = toDayKey();
   const data = getAllCardStates();
   const next = review(data[wordKey], rating, today);
   data[wordKey] = next;
   writeJSON(STORAGE_KEY, data);
-  recordAnswer({ moduleId, correct: rating !== "again", wordKey });
+  recordAnswer({ moduleId, correct: rating !== "again", wordKey, detail });
   return next;
 }

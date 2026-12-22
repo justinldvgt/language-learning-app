@@ -7,9 +7,9 @@ import { useStoredState } from "../../core/useStoredState.ts";
 import { flashcardsModule } from "./index.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { buildSession, getDeckStats } from "./session.ts";
-import { SessionSummary } from "./SessionSummary.tsx";
+import { SessionSummary } from "../../core/flashcards/SessionSummary.tsx";
 import { StartScreen } from "./StartScreen.tsx";
-import { StudySession, type SessionResult } from "./StudySession.tsx";
+import { StudySession, type SessionResult } from "../../core/flashcards/StudySession.tsx";
 
 type Screen =
   | { name: "start" }

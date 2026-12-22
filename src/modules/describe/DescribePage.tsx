@@ -108,7 +108,7 @@ export default function DescribePage() {
     setCheckedText(trimmed);
     setFeedback(result);
     setShowSolution(false);
-    recordAnswer({ moduleId: "describe", correct: result.verdict === "great" });
+    recordAnswer({ moduleId: "describe", correct: result.verdict === "great", detail: { question: scene.title, given: trimmed } });
     const log = readJSON<DoneLog>(DONE_KEY, {});
     const next = { ...log, [scene.id]: { count: (log[scene.id]?.count ?? 0) + 1, lastDay: toDayKey() } };
     writeJSON(DONE_KEY, next);
