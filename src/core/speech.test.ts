@@ -1,7 +1,7 @@
 // Tests for German voice selection. Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chooseGermanVoice, isSpeechSupported, speak } from "./speech.ts";
+import { chooseGermanVoice, isSpeechSupported, speak, toSentences } from "./speech.ts";
 
 const voice = (name: string, lang: string) => ({ name, lang, localService: true });
 
@@ -34,4 +34,10 @@ test("avoids robotic novelty voices", () => {
 test("speak() does nothing outside a browser", () => {
   assert.equal(isSpeechSupported(), false);
   assert.equal(speak("Hallo"), null);
+});
+
+test("toSentences splits a paragraph, but not dates", () => {
+  assert.deepEqual(toSentences("Er ist da! „Hallo“, sagt sie. „Komm rein!“ Es ist der 6. Dezember. Gut?"), [
+    "Er ist da!", "„Hallo“, sagt sie.", "„Komm rein!“", "Es ist der 6. Dezember.", "Gut?",
+  ]);
 });

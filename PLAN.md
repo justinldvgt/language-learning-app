@@ -249,6 +249,13 @@ Later (when the user says so):
 - [x] All words checked: optional `synonyms` in `src/content/*.json`. They count as correct in every "type the German" exercise, and the app shows the taught word too ("You can also say: schmücken").
 - [x] Multiple choice never offers a synonym as a wrong option. Dictation still needs the exact word that was spoken.
 
+### Reading module (December 2026, done)
+
+- [x] `src/modules/reading/`: 8 texts from A1 to A2+, each with level, minutes (calculated from the length), glossary, "Hear this paragraph" and 3 questions in English. The answer is proven by a quote from the text.
+- [x] Content in `texts.ts` (instructions at the top); tests check that every quote is really in the text.
+- [x] Best score per text (`reading:best`). Grammar and Reading share `src/core/bestResults.ts`. Correct answers earn XP.
+- [ ] Later: more texts, and Reading in the daily plan.
+
 ## Ideas backlog
 
 Ideas for after Phase 10. Not scheduled yet; discuss before building.

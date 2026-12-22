@@ -50,6 +50,8 @@ export function getGermanVoice(): SpeechSynthesisVoice | null {
 }
 
 let last = { text: "", time: 0 };
+/** Counts every start and stop, so speakLong() notices when something else took over. */
+let turn = 0;
 
 /**
  * Speaks German text. Stops anything that is still playing first.
@@ -66,6 +68,7 @@ export function speak(text: string, options: SpeakOptions = {}): SpeechSynthesis
   if (!isSpeechSupported() || text.trim() === "") return null;
   const synth = window.speechSynthesis;
   synth.cancel();
+  turn++;
 
   const now = Date.now();
   const isRepeat = text === last.text && now - last.time < REPEAT_WINDOW_MS;
@@ -88,8 +91,30 @@ export function speak(text: string, options: SpeakOptions = {}): SpeechSynthesis
   return utterance;
 }
 
+/** Splits a text into sentences; the dot in a date ("6. Dezember") doesn't end one. */
+export function toSentences(text: string): string[] {
+  return text.split(/(?<=[^\d\s][.!?][“"]?)\s+(?=[„"A-ZÄÖÜ0-9])/).filter((sentence) => sentence.trim() !== "");
+}
+
+/**
+ * Speaks a whole paragraph, one sentence at a time (Chrome cuts off long texts after about 15 seconds).
+ * Calls `onDone` at the end, or when it was stopped or something else is spoken.
+ */
+export function speakLong(text: string, onDone: () => void): void {
+  const sentences = toSentences(text);
+  function say(index: number) {
+    const utterance = index < sentences.length ? speak(sentences[index], { rate: NORMAL_RATE }) : null;
+    if (!utterance) return onDone();
+    const myTurn = turn;
+    utterance.onend = () => (turn === myTurn ? say(index + 1) : onDone());
+    utterance.onerror = () => onDone();
+  }
+  say(0);
+}
+
 /** Stops speaking. */
 export function stopSpeaking(): void {
+  turn++;
   if (isSpeechSupported()) window.speechSynthesis.cancel();
 }
 

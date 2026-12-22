@@ -24,6 +24,7 @@
 | 💬 **Tutor chat** | Short guided conversations for real situations (order a coffee, introduce yourself, ask for the bathroom, bakery, train ticket): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, free and offline. Optional ✨ free on-device AI (Chrome 148+ on computers) understands freer answers; nothing is sent anywhere, no cost. |
 | 🖼️ **Describe the picture** | Describe a picture in 2–3 German sentences and get corrections (articles, dative/accusative, capitals, spelling), notes on what's still in the picture, and a possible solution behind a button. Optional ✨ AI feedback from the free on-device AI. |
 | 🧩 Grammar | 12 foundation topics with the rule, examples and an exercise side by side. Score 80% to pass a topic. |
+| 📰 Reading | 8 short German texts (A1 to A2+) with read-aloud, a glossary and 3 questions in English. |
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
@@ -191,6 +192,7 @@ New instructions and rules given during the project are added here.
 - If an English word has several German translations, synonyms count as correct too (`synonyms` in the content files).
 - The daily plan includes one Grammar exercise every day.
 - XP rules: every correct answer = +5 XP, finishing the daily plan = 50 XP, 500 XP = level up, everyone starts at level 1, every level up is a reward.
+- Reading module: short German texts, each with a level, a minute estimate, a glossary and 3 multiple-choice questions in English. After answering, a quote from the text shows why.
 - Grammar module: foundation topics on an overview page. Each topic page has the rule, examples and an exercise; only the exercise moves on, the rule and the examples stay visible. 80% passes a topic. The best score is visible on every topic card.
 - Wanted later: a German history module (short English texts plus vocabulary for each event), see PLAN.md.
 - The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.
