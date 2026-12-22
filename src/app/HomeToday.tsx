@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
+import { useShowsRewards } from "../core/cloud/useAccount.ts";
 import { getAllWords, getWords, withArticle } from "../core/content/index.ts";
 import { getDailyPlan } from "../core/dailyPlan.ts";
 import { toDayKey } from "../core/dates.ts";
@@ -46,8 +47,9 @@ function Box(props: { to: string; title: string; value: ReactNode; of?: string; 
 
 const share = (part: number, whole: number) => (whole > 0 ? Math.min(100, Math.round((part / whole) * 100)) : 0);
 
-/** Start page: today's goal, the level and how much of the course is learned. */
+/** Start page: today's goal, the level (only when logged in) and how much of the course is learned. */
 export function Dashboard() {
+  const showRewards = useShowsRewards();
   const log = useActivity();
   const today = toDayKey();
   const goal = getDailyGoal();
@@ -60,16 +62,17 @@ export function Dashboard() {
   const learned = words.filter((w) => isWordLearned(progress[w.key]) || isLearned(cards[w.key])).length;
 
   return (
-    <section aria-label="Your progress" className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <section aria-label="Your progress" className={`mb-4 grid grid-cols-2 gap-3 ${showRewards ? "sm:grid-cols-3" : ""}`}>
       <Box
         to="/settings"
-        className="col-span-2 sm:col-span-1"
+        className={showRewards ? "col-span-2 sm:col-span-1" : ""}
         title="🎯 Today's goal"
         value={answers}
         of={`/ ${goal} answers`}
         percent={share(answers, goal)}
-        note={`${answers >= goal ? "🎉 Goal reached!" : `${goal - answers} to go`} · ${dayXp(log[today])} XP today`}
+        note={`${answers >= goal ? "🎉 Goal reached!" : `${goal - answers} to go`}${showRewards ? ` · ${dayXp(log[today])} XP today` : ""}`}
       />
+      {showRewards && (
       <Box
         to="/progress"
         title={`${getReward(level)?.icon ?? "🌱"} XP level`}
@@ -77,6 +80,7 @@ export function Dashboard() {
         percent={share(xpInLevel, XP_PER_LEVEL)}
         note={`${XP_PER_LEVEL - xpInLevel} XP to level ${level + 1}`}
       />
+      )}
       <Box
         to="/progress"
         title="📚 Course"
@@ -90,6 +94,7 @@ export function Dashboard() {
 
 /** Start page: today's exercises. Finishing all of them earns bonus XP. */
 export function DailyPlan() {
+  const showRewards = useShowsRewards();
   const log = useActivity();
   const today = toDayKey();
   const entry = log[today];
@@ -105,9 +110,11 @@ export function DailyPlan() {
       <section aria-label="Today's plan">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-lg font-extrabold">🗓️ Today's plan</h2>
-          <span className={`rounded-full px-3 py-1 text-sm font-bold ${done ? "bg-emerald-700 text-white" : "gel text-stone-950"}`}>
-            {done ? `✓ +${PLAN_XP} XP earned` : `+${PLAN_XP} XP`}
-          </span>
+          {(showRewards || done) && (
+            <span className={`rounded-full px-3 py-1 text-sm font-bold ${done ? "bg-emerald-700 text-white" : "gel text-stone-950"}`}>
+              {!showRewards ? "✓ Done" : done ? `✓ +${PLAN_XP} XP earned` : `+${PLAN_XP} XP`}
+            </span>
+          )}
         </div>
         <ul className="mt-3 space-y-2">
           {tasks.map(({ module, suggestion, text, count, target }) => (
@@ -138,9 +145,12 @@ export function DailyPlan() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm text-stone-700 dark:text-stone-300">
-          {done ? "All done for today. Super! " : ""}Every correct answer gives +{XP_PER_CORRECT} XP, in all modes.
-        </p>
+        {(showRewards || done) && (
+          <p className="mt-3 text-sm text-stone-700 dark:text-stone-300">
+            {done ? "All done for today. Super! " : ""}
+            {showRewards && `Every correct answer gives +${XP_PER_CORRECT} XP, in all modes.`}
+          </p>
+        )}
       </section>
     </Card>
   );
