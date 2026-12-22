@@ -1,7 +1,8 @@
 import { Link, Route, Routes, useParams } from "react-router";
+import { getBest, percentOf } from "../../core/bestResults.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
-import { getBest, isPassed, percentOf } from "./progress.ts";
+import { BEST_KEY, isPassed } from "./progress.ts";
 import { TopicPage } from "./TopicPage.tsx";
 import { TOPICS } from "./topics.ts";
 
@@ -25,7 +26,7 @@ function TopicRoute() {
 }
 
 function Overview() {
-  const best = getBest();
+  const best = getBest(BEST_KEY);
   const passed = TOPICS.filter((t) => isPassed(best[t.id])).length;
   return (
     <div>

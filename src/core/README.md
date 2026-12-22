@@ -32,7 +32,8 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `difficulty.ts`, `levelFit.ts` | Words that fit the learner: `fitWords(ordered, count, getLevelFit())` (few learned words, A2 step by step) | Level fit |
 | `pacing.ts` | Practice days and time (`getPracticePlan`), weekly streak (`getWeekStats`), calendar reminder (`buildReminderIcs`) | Feature list v2 |
 | `profile.ts` | The learner's optional name (`getName`, `setName`) | Feature list v2 |
-| `speech.ts` | German pronunciation via the Web Speech API: `speak(text, { language, rate })`, best German voice, tap twice = slower | Phase 6 |
+| `speech.ts` | German pronunciation via the Web Speech API: `speak(text, { language, rate })`, best German voice, tap twice = slower; `speakLong()` for whole paragraphs | Phase 6 |
+| `bestResults.ts` | Best result per topic or text: `getBest(key)`, `saveResult(key, id, result)`, `percentOf()` | Grammar, Reading |
 
 ## Rules
 

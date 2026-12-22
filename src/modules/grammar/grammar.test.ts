@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { isPassed, percentOf, QUESTIONS_PER_ROUND, withResult } from "./progress.ts";
+import { percentOf, withResult } from "../../core/bestResults.ts";
+import { isPassed, QUESTIONS_PER_ROUND } from "./progress.ts";
 import { TOPICS } from "./topics.ts";
 
 test("every topic is complete", () => {
