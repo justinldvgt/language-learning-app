@@ -8,6 +8,7 @@ import { typeTheAnswerModule } from "./type-the-answer/index.ts";
 import { grammarModule } from "./grammar/index.ts";
 import { readingModule } from "./reading/index.ts";
 import { guidebookModule } from "./guidebook/index.ts";
+import { listeningModule } from "./listening/index.ts";
 import { listenSpeakModule } from "./listen-speak/index.ts";
 import { tutorModule } from "./tutor/index.ts";
 import { describeModule } from "./describe/index.ts";
@@ -29,6 +30,7 @@ export const modules: LearningModule[] = [
   articlesQuizModule,
   multipleChoiceModule,
   typeTheAnswerModule,
+  listeningModule,
   listenSpeakModule,
   tutorModule,
   describeModule,

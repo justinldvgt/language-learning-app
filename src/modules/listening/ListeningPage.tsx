@@ -1,0 +1,180 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { recordAnswer } from "../../core/activity.ts";
+import { getLevelFilter } from "../../core/settings.ts";
+import { isSpeechSupported, NORMAL_RATE, speak, stopSpeaking } from "../../core/speech.ts";
+import { Button } from "../../core/ui/Button.tsx";
+import { Card } from "../../core/ui/Card.tsx";
+import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { useStoredState } from "../../core/useStoredState.ts";
+import { checkSentence, isUnderstood, pickSentence, type ListeningCheck, type ListeningStats } from "./check.ts";
+import { SENTENCES, type Sentence } from "./sentences.ts";
+
+const SLOWLY = 0.55;
+const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
+
+/** Play a sentence, type it, see which words were right, go on to the next one. */
+export default function ListeningPage() {
+  const [stats, setStats] = useStoredState<ListeningStats>("listening:stats", {});
+  const [sentence, setSentence] = useState<Sentence>(() => pickSentence(SENTENCES, stats, getLevelFilter()));
+  const [typed, setTyped] = useState("");
+  const [check, setCheck] = useState<ListeningCheck | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const understood = SENTENCES.filter((s) => isUnderstood(stats, s.id)).length;
+
+  // Be quiet when the page is left.
+  useEffect(() => () => stopSpeaking(), []);
+
+  function play(rate: number) {
+    speak(sentence.de, { rate });
+    if (!check) input.current?.focus();
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (check || typed.trim() === "") return;
+    const result = checkSentence(typed, sentence.de);
+    setCheck(result);
+    setStats({ ...stats, [sentence.id]: { best: Math.max(result.percent, stats[sentence.id]?.best ?? 0), at: Date.now() } });
+    recordAnswer({ moduleId: "listening", correct: result.passed });
+  }
+
+  function next() {
+    const following = pickSentence(SENTENCES, stats, getLevelFilter(), sentence.id);
+    setSentence(following);
+    setTyped("");
+    setCheck(null);
+    speak(following.de, { rate: NORMAL_RATE });
+    input.current?.focus();
+  }
+
+  function insert(letter: string) {
+    const field = input.current;
+    const start = field?.selectionStart ?? typed.length;
+    const end = field?.selectionEnd ?? typed.length;
+    setTyped(typed.slice(0, start) + letter + typed.slice(end));
+    requestAnimationFrame(() => {
+      field?.focus();
+      field?.setSelectionRange(start + 1, start + 1);
+    });
+  }
+
+  const header = (
+    <PageHeader
+      icon="👂"
+      title="Listening"
+      description="Play the sentence, then **type exactly what you hear**. Capital letters and punctuation don't count."
+    />
+  );
+
+  if (!isSpeechSupported()) {
+    return (
+      <div>
+        {header}
+        <Card>This browser can't speak German aloud. Try Chrome, Edge or Safari.</Card>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {header}
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">
+        {understood === SENTENCES.length ? "🏆 All " : `${understood} of `}
+        {SENTENCES.length} sentences understood
+      </p>
+
+      <Card className="sm:p-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button onClick={() => play(NORMAL_RATE)}>🔊 Play sentence</Button>
+          <Button variant="secondary" onClick={() => play(SLOWLY)}>
+            🐢 Play slowly
+          </Button>
+          <span className="glass-inset ml-auto rounded-full px-2.5 py-0.5 text-sm font-bold">{sentence.level}</span>
+        </div>
+
+        <form onSubmit={submit} className="mt-6">
+          <label htmlFor="heard" className="font-bold">
+            What did you hear?
+          </label>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+            <input
+              id="heard"
+              ref={input}
+              value={typed}
+              onChange={(event) => setTyped(event.target.value)}
+              readOnly={check !== null}
+              lang="de"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              className={`glass-field min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-lg outline-none ${
+                !check
+                  ? "border-stone-300 focus:border-amber-500 dark:border-stone-700"
+                  : check.passed
+                    ? "border-emerald-500"
+                    : "border-rose-500"
+              }`}
+            />
+            {!check && (
+              <Button type="submit" disabled={typed.trim() === ""}>
+                Check
+              </Button>
+            )}
+          </div>
+          {!check && (
+            <div className="mt-2 flex gap-2">
+              {SPECIAL_LETTERS.map((letter) => (
+                <button
+                  key={letter}
+                  type="button"
+                  onClick={() => insert(letter)}
+                  aria-label={`Insert ${letter}`}
+                  className="glass-field min-h-11 flex-1 rounded-lg border border-stone-300 text-lg font-semibold dark:border-white/20"
+                >
+                  {letter}
+                </button>
+              ))}
+            </div>
+          )}
+        </form>
+
+        <div aria-live="polite">
+          {check && (
+            <div className="mt-5 border-t border-stone-300 pt-5 dark:border-white/15">
+              <p className={`font-bold ${check.passed ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
+                {check.percent === 100 ? "Perfekt! " : check.passed ? "Sehr gut! " : ""}
+                {check.percent}% of the words right
+              </p>
+              <p lang="de" className="mt-2 text-2xl leading-snug font-bold">
+                {check.words.map((word, i) => (
+                  <span key={i}>
+                    {i > 0 && " "}
+                    {word.right ? (
+                      word.text
+                    ) : (
+                      <mark className="bg-transparent text-rose-700 underline decoration-2 underline-offset-4 dark:text-rose-400">{word.text}</mark>
+                    )}
+                  </span>
+                ))}
+              </p>
+              <p className="mt-1 text-stone-700 dark:text-stone-300">{sentence.en}</p>
+              {check.percent < 100 && (
+                <p className="mt-2 text-sm text-stone-700 dark:text-stone-300">Listen again and follow the underlined words.</p>
+              )}
+            </div>
+          )}
+        </div>
+        {check && (
+          <Button className="mt-4 w-full sm:w-auto" onClick={next} autoFocus>
+            Next sentence
+          </Button>
+        )}
+      </Card>
+
+      <p className="on-backdrop mt-4 text-sm">
+        The voice comes from your device. If you hear nothing or the accent sounds wrong, add a German voice in your device's speech settings.
+      </p>
+    </div>
+  );
+}

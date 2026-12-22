@@ -258,6 +258,13 @@ Later (when the user says so):
 - [x] Best score per text (`reading:best`). Grammar and Reading share `src/core/bestResults.ts`. Correct answers earn XP.
 - [ ] Later: more texts, and Reading in the daily plan.
 
+### Listening module (December 2026, done)
+
+- [x] `src/modules/listening/`: 15 sentences (8 × A1, 7 × A2) in `sentences.ts`, "Play sentence" and "Play slowly". Shows the share of right words and underlines the missed ones; 80% counts as understood and earns XP.
+- [x] Every sentence comes once, then the ones that weren't understood come back first (`listening:stats`).
+- "Listen & speak" stays for single words, pronunciation and the audio lesson.
+- [ ] Later: more sentences.
+
 ## Ideas backlog
 
 Ideas for after Phase 10. Not scheduled yet; discuss before building.
