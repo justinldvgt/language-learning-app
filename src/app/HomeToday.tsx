@@ -10,6 +10,7 @@ import { Card } from "../core/ui/Card.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
 import { SpeakButton } from "../core/ui/SpeakButton.tsx";
 import { useActivity } from "../core/useActivity.ts";
+import { useToday } from "../core/useToday.ts";
 import { pickOfDay } from "../core/wordOfDay.ts";
 import { getWordProgress, isWordLearned } from "../core/wordProgress.ts";
 import { dayXp, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
@@ -146,10 +147,11 @@ export function DailyPlan() {
 
 /** Start page: a new German word every day, at the learner's level (Christmas words around Christmas). */
 export function WordOfDay() {
+  const today = useToday();
   const christmas = isChristmasSeason();
   const word = pickOfDay(
     getWords().filter((w) => (w.topicId === "christmas") === christmas && w.type !== "number"),
-    toDayKey(),
+    today,
   );
   if (!word) return null;
   const text = withArticle(word);

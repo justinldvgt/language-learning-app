@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import { getAllWords } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
@@ -15,11 +15,10 @@ import { useStoredState } from "../../core/useStoredState.ts";
 import { AI_FEEDBACK_SCHEMA, SYSTEM_PROMPT, feedbackPrompt, parseAiFeedback, type AiFeedback } from "./aiFeedback.ts";
 import { checkDescription, splitText, type Feedback, type Noun } from "./feedback.ts";
 import { ScenePicture } from "./pictures.tsx";
-import { SCENES } from "./scenes.ts";
+import { pickScene, SCENES, type DoneLog } from "./scenes.ts";
 
 const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
 const DONE_KEY = "describe:done";
-type DoneLog = Record<string, { count: number; lastDay: string }>;
 
 const VERDICT = {
   great: { title: "Sehr gut! 🎉", text: "No mistakes found." },
@@ -75,6 +74,12 @@ export default function DescribePage() {
   const [micError, setMicError] = useState("");
   const [done, setDone] = useState<DoneLog>(() => readJSON<DoneLog>(DONE_KEY, {}));
   const field = useRef<HTMLTextAreaElement>(null);
+
+  // A new day starts with a new picture (only when the page opens, never while writing).
+  useEffect(() => {
+    setSceneId(pickScene(scenes, done, sceneId, toDayKey()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const ai = useOnDeviceAI();
 
   // The app's word lists: articles of all known nouns are checked, and known words count for spelling.
