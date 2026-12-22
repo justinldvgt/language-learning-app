@@ -234,6 +234,7 @@ Done:
 Later (when the user says so):
 - [ ] **German history module.** The most important events in recent German history, each with a short informative text in English and a few German words to learn for that context. Suggested topics: 1918/19 end of the Empire and Weimar Republic, 1933–45 Nazi dictatorship, war and Holocaust, 1945 "Stunde Null" and occupation zones, 1949 two German states, 1950s "Wirtschaftswunder" and guest workers, 1961 Berlin Wall, 1968 and Willy Brandt's Ostpolitik, 1989 fall of the Wall, 1990 reunification, 2002 the euro. Needs careful, fact-checked and respectful texts (check every date with reliable sources). Structure: one JSON file per event (text, year, vocabulary), a timeline as start page, then a short word quiz with the existing exercises, so it earns XP too.
 - [ ] Bigger level rewards, e.g. unlockable themes or bonus content.
+- [x] Checked that every day is new: the tasks rotate, quiz words from the day before only come back after a mistake, the page notices midnight by itself (`useToday.ts`), and "Describe the picture" opens a new picture each day.
 - [ ] Flashcards in the daily plan (needs a fallback when no cards are due).
 
 ### Grammar module (December 2026, done)

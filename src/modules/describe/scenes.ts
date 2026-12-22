@@ -199,3 +199,19 @@ export const SCENES: Scene[] = [
 export function getScene(id: string): Scene | undefined {
   return SCENES.find((scene) => scene.id === id);
 }
+
+/** How often each picture was described, and when last. */
+export type DoneLog = Record<string, { count: number; lastDay: string }>;
+
+/**
+ * Which picture to open: the current one, unless it was already described on an earlier day.
+ * Then the one described least often (the first of them in the list).
+ */
+export function pickScene(scenes: Scene[], done: DoneLog, currentId: string, today: string): string {
+  const last = done[currentId]?.lastDay;
+  if (last === undefined || last >= today) return currentId;
+  const others = scenes.filter((scene) => scene.id !== currentId);
+  const count = (scene: Scene) => done[scene.id]?.count ?? 0;
+  const fewest = Math.min(...others.map(count));
+  return others.find((scene) => count(scene) === fewest)?.id ?? currentId;
+}
