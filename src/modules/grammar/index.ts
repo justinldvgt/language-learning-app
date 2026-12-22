@@ -1,5 +1,6 @@
 import type { LearningModule } from "../types.ts";
 import GrammarPage from "./GrammarPage.tsx";
+import { getTopicOfDay } from "./suggestion.ts";
 
 /** Grammar: foundation topics, each with the rule, examples and a short exercise. */
 export const grammarModule: LearningModule = {
@@ -10,5 +11,9 @@ export const grammarModule: LearningModule = {
   color: "#e6007a",
   route: "/grammar",
   component: GrammarPage,
+  getSuggestion: () => {
+    const topic = getTopicOfDay();
+    return topic && { title: topic.title, route: `/grammar/${topic.id}` };
+  },
   enabled: true,
 };

@@ -24,6 +24,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `listening.ts` | Speech to text: `listenOnce()`, `pronunciationScore(heard, target)`, `isListeningSupported()` | Feature list v2 |
 | `onDeviceAI.ts` | Free AI built into the browser (Chrome): `languageModelAvailability()`, `createChatSession()`, `promptJSON()`, `translateToEnglish()`. No key, no server, no cost; fails softly | AI tutor step 2 |
 | `cloud/` | Optional accounts and progress sync with the Supabase free plan: `auth.ts`, `sync.ts`, `useAccount.ts`, `config.ts` (empty = off). See docs/ACCOUNTS.md | Login |
+| `suggestion.ts` | `pickForToday(items, done, …)`: one new grammar topic or chat per day; `markDone()` | Daily learning |
 | `useToday.ts` | `useToday()`: the current day, updates by itself at midnight | Daily learning |
 | `dailyPlan.ts` | `getDailyPlan(day)`: today's four exercises; `isPlanDone()` (checked by `activity.ts`) | Daily learning |
 | `xp.ts` | XP and levels from the activity log: `dayXp()`, `totalXp()`, `getLevel()`, `getReward()` | Daily learning |

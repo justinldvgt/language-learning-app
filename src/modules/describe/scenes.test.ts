@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays } from "../../core/dates.ts";
-import { pickScene, SCENES, type DoneLog } from "./scenes.ts";
+import type { DoneLog } from "../../core/suggestion.ts";
+import { pickScene, SCENES } from "./scenes.ts";
 
 test("one picture a day: every picture comes once before any comes again", () => {
   const done: DoneLog = {};

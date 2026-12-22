@@ -3,6 +3,7 @@ import { getBest, percentOf } from "../../core/bestResults.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
 import { BEST_KEY, isPassed } from "./progress.ts";
+import { getTopicOfDay } from "./suggestion.ts";
 import { TopicPage } from "./TopicPage.tsx";
 import { TOPICS } from "./topics.ts";
 
@@ -27,6 +28,7 @@ function TopicRoute() {
 
 function Overview() {
   const best = getBest(BEST_KEY);
+  const topicOfDay = getTopicOfDay();
   const passed = TOPICS.filter((t) => isPassed(best[t.id])).length;
   return (
     <div>
@@ -50,6 +52,7 @@ function Overview() {
                 <span className="flex items-center justify-between gap-2 text-sm font-bold">
                   <span className="text-(--accent-text) tabular-nums">
                     {String(i + 1).padStart(2, "0")} · {topic.level}
+                    {topic.id === topicOfDay?.id && " · ⭐ Today"}
                   </span>
                   {result && (
                     <span

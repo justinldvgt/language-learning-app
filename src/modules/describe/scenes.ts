@@ -5,6 +5,7 @@
  * To add a scene: add an entry here, a drawing with the same id in pictures.tsx,
  * and list every important thing in the picture under `things` (with article and plural).
  */
+import type { DoneLog } from "../../core/suggestion.ts";
 import type { Article, Level, Phrase } from "./types.ts";
 
 export type Thing = {
@@ -199,9 +200,6 @@ export const SCENES: Scene[] = [
 export function getScene(id: string): Scene | undefined {
   return SCENES.find((scene) => scene.id === id);
 }
-
-/** How often each picture was described, and when last. */
-export type DoneLog = Record<string, { count: number; lastDay: string }>;
 
 /**
  * Which picture to open: the current one, unless it was already described on an earlier day.

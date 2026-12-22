@@ -22,6 +22,8 @@ export type LearningModule = {
   route: string;
   /** The module's main screen. It may define its own sub-routes. */
   component: ComponentType;
+  /** Optional: today's suggested item. The daily plan names it and links to it. */
+  getSuggestion?: () => { title: string; route: string } | undefined;
   /** Set to false to hide the module without deleting it. */
   enabled: boolean;
 };

@@ -1,4 +1,5 @@
 import type { LearningModule } from "../types.ts";
+import { getScenarioOfDay } from "./suggestion.ts";
 import TutorPage from "./TutorPage.tsx";
 
 /**
@@ -14,5 +15,9 @@ export const tutorModule: LearningModule = {
   color: "#ff3d8b",
   route: "/tutor",
   component: TutorPage,
+  getSuggestion: () => {
+    const scenario = getScenarioOfDay();
+    return scenario && { title: scenario.title, route: `/tutor?scene=${scenario.id}` };
+  },
   enabled: true,
 };

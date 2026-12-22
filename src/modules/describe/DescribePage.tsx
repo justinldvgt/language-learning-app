@@ -6,6 +6,7 @@ import { isListeningSupported, listenOnce, stopListening } from "../../core/list
 import { createChatSession, promptJSON } from "../../core/onDeviceAI.ts";
 import { getLevelFilter } from "../../core/settings.ts";
 import { readJSON, writeJSON } from "../../core/storage.ts";
+import type { DoneLog } from "../../core/suggestion.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { OnDeviceAiCard, useOnDeviceAI } from "../../core/ui/OnDeviceAiCard.tsx";
@@ -15,7 +16,7 @@ import { useStoredState } from "../../core/useStoredState.ts";
 import { AI_FEEDBACK_SCHEMA, SYSTEM_PROMPT, feedbackPrompt, parseAiFeedback, type AiFeedback } from "./aiFeedback.ts";
 import { checkDescription, splitText, type Feedback, type Noun } from "./feedback.ts";
 import { ScenePicture } from "./pictures.tsx";
-import { pickScene, SCENES, type DoneLog } from "./scenes.ts";
+import { pickScene, SCENES } from "./scenes.ts";
 
 const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
 const DONE_KEY = "describe:done";

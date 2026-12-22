@@ -190,7 +190,7 @@ New instructions and rules given during the project are added here.
 - Users who are not signed in get a reminder on the start page to sign in and save their progress ("Not now" hides it for 3 days). The reminder must be obvious and attract attention.
 - Start page: a new word or phrase of the day, today's goal and a progress dashboard, and a dedicated daily learning plan. All other modules stay available for extra XP. Day streak and XP are shown at the top right.
 - If an English word has several German translations, synonyms count as correct too (`synonyms` in the content files).
-- The daily plan includes one Grammar exercise every day.
+- The daily plan includes one Grammar exercise every day. Every day brings new tasks and questions; for Grammar and Tutor chat the plan suggests a new topic each day.
 - XP rules: every correct answer = +5 XP, finishing the daily plan = 50 XP, 500 XP = level up, everyone starts at level 1, every level up is a reward.
 - Reading module: short German texts, each with a level, a minute estimate, a glossary and 3 multiple-choice questions in English. After answering, a quote from the text shows why.
 - Grammar module: foundation topics on an overview page. Each topic page has the rule, examples and an exercise; only the exercise moves on, the rule and the examples stay visible. 80% passes a topic. The best score is visible on every topic card.
