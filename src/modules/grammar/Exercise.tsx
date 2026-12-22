@@ -35,7 +35,7 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
       const isCorrect = option === question.answer;
       setChosen(option);
       if (isCorrect) setCorrect((n) => n + 1);
-      recordAnswer({ moduleId: "grammar", correct: isCorrect });
+      recordAnswer({ moduleId: "grammar", correct: isCorrect, detail: { question: question.text, answer: question.answer, given: option } });
     },
     [chosen, question],
   );

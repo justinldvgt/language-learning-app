@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from "react-router";
 import { enabledModules } from "../modules/registry.ts";
 import AccountPage from "./AccountPage.tsx";
 import GuidePage from "./GuidePage.tsx";
+import HistoryPage from "./HistoryPage.tsx";
 import HomePage from "./HomePage.tsx";
 import Layout from "./Layout.tsx";
 import NotFoundPage from "./NotFoundPage.tsx";
@@ -20,6 +21,7 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="guide" element={<GuidePage />} />
           <Route path="level-test" element={<PlacementPage />} />
+          <Route path="progress/history" element={<HistoryPage />} />
           <Route path="account" element={<AccountPage />} />
 
           {/* One route per enabled module, generated from the registry.

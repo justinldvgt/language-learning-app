@@ -1,5 +1,5 @@
-import { Button } from "../../core/ui/Button.tsx";
-import { Card } from "../../core/ui/Card.tsx";
+import { Button } from "../ui/Button.tsx";
+import { Card } from "../ui/Card.tsx";
 import type { SessionResult } from "./StudySession.tsx";
 
 type SessionSummaryProps = {

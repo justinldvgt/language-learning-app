@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { recordAnswer } from "../activity.ts";
 import { withArticle, type Word } from "../content/index.ts";
+import { askedForEnglish, askedForGerman } from "../history.ts";
 import { getLevelFit } from "../levelFit.ts";
 import { RoundSummary } from "../ui/RoundSummary.tsx";
 import { ArticleExercise, ChoiceExercise, FlipExercise, TypeExercise, type ExerciseProps } from "./ExerciseViews.tsx";
@@ -92,7 +93,9 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         isLast={isLast}
         onAnswer={(correct, given) => {
           setResults((list) => [...list, { word: exercise.word, correct, given }]);
-          recordAnswer({ moduleId, correct, wordKey: exercise.word.key });
+          const { kind, word, direction } = exercise;
+          const inEnglish = kind === "flip" || (kind === "choice" && direction === "de-en");
+          recordAnswer({ moduleId, correct, wordKey: word.key, detail: (inEnglish ? askedForEnglish : askedForGerman)(word, given) });
         }}
         onNext={() => (isLast ? setFinished(true) : setIndex(index + 1))}
       />

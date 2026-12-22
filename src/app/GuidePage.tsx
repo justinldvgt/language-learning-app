@@ -103,6 +103,10 @@ export default function GuidePage() {
           common mistakes.
         </p>
         <p>
+          Words you get wrong are collected in the <strong>🔁 Mistakes deck</strong> until you know them again. Under Progress,{" "}
+          <strong>🕘 Practice history</strong> shows your last 30 sessions with every question and answer.
+        </p>
+        <p>
           A word counts as <strong>learned</strong> when you answer it correctly on {LEARNED_AFTER_DAYS} different days,
           in any mode, without a mistake in between. Words you've practised but not learned yet are "in progress".
         </p>

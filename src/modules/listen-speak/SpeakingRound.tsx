@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
+import { askedForGerman } from "../../core/history.ts";
 import { withArticle, type Word } from "../../core/content/index.ts";
 import { listenOnce, pronunciationScore, scoreLabel, stopListening } from "../../core/listening.ts";
 import { speak } from "../../core/speech.ts";
@@ -67,7 +68,10 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
         const isFirst = best[index] === undefined;
         setBest((list) => Object.assign([...list], { [index]: Math.max(list[index] ?? 0, score) }));
         // The first try counts for progress, like an answer in the other modes.
-        if (isFirst) recordAnswer({ moduleId: "listen-speak", correct: score >= PASS, wordKey: word.key });
+        if (isFirst) {
+          const detail = askedForGerman(word, `${heard[0] || "(nothing heard)"} (${score}%)`);
+          recordAnswer({ moduleId: "listen-speak", correct: score >= PASS, wordKey: word.key, detail });
+        }
       }
     } catch (error) {
       setAttempt({ error: (error as Error).message });

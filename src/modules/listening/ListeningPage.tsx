@@ -35,7 +35,7 @@ export default function ListeningPage() {
     const result = checkSentence(typed, sentence.de);
     setCheck(result);
     setStats({ ...stats, [sentence.id]: { best: Math.max(result.percent, stats[sentence.id]?.best ?? 0), at: Date.now() } });
-    recordAnswer({ moduleId: "listening", correct: result.passed });
+    recordAnswer({ moduleId: "listening", correct: result.passed, detail: { question: sentence.en, answer: sentence.de, given: typed.trim() } });
   }
 
   function next() {

@@ -5,7 +5,7 @@ import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
-import { loadSets, makeItem, newId, saveSets, setToWords, type ItemType, type MySet } from "./sets.ts";
+import { loadSets, makeItem, newId, saveSets, setToWords, type ItemType, type MySet } from "../../core/ownWords.ts";
 
 type View = { screen: "list" } | { screen: "edit"; setId: string } | { screen: "practise"; setId: string };
 

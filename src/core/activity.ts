@@ -9,6 +9,7 @@
  */
 import { isPlanDone } from "./dailyPlan.ts";
 import { toDayKey, type DayKey } from "./dates.ts";
+import { recordHistory, type AnswerDetail } from "./history.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 import { recordWordAnswer } from "./wordProgress.ts";
 
@@ -47,6 +48,8 @@ export type Answer = {
   correct: boolean;
   /** The word's key ("food:apfel"), so mistakes can be counted per word. */
   wordKey?: string;
+  /** Question and answer, for the practice history. */
+  detail?: AnswerDetail;
 };
 
 const KEYS = { activity: "activity", mistakes: "mistakes", last: "activity:last" };
@@ -113,6 +116,7 @@ export function recordAnswer(answer: Answer, now: number = Date.now()): void {
   writeJSON(KEYS.activity, result.log);
   writeJSON(KEYS.mistakes, result.mistakes);
   writeJSON(KEYS.last, result.last);
+  if (answer.detail) recordHistory(answer.moduleId, answer.correct, answer.detail, now, SESSION_GAP_MS);
   // Per-word progress for "words learned" (all modes count).
   if (answer.wordKey) recordWordAnswer(answer.wordKey, answer.correct, toDayKey(new Date(now)));
 }

@@ -155,6 +155,15 @@ export default function ProgressPage() {
         </div>
       </Card>
 
+      {/* Practice history */}
+      <Card>
+        <h2 className="font-semibold">Practice history</h2>
+        <p className="mt-1 text-stone-700 dark:text-stone-300">Look at your last sessions again, with every question and answer.</p>
+        <Link to="/progress/history" className="mt-2 inline-block py-2 font-medium text-(--accent-text) underline underline-offset-2">
+          🕘 Open practice history
+        </Link>
+      </Card>
+
       {/* Improvement */}
       <Card>
         <h2 className="font-semibold">Improvement</h2>
@@ -260,6 +269,11 @@ export default function ProgressPage() {
               </li>
             ))}
           </ul>
+        )}
+        {mistakes.length > 0 && (
+          <Link to="/mistakes" className="mt-2 inline-block py-2 font-medium text-(--accent-text) underline underline-offset-2">
+            🔁 Practise them in the mistakes deck
+          </Link>
         )}
       </Card>
     </div>

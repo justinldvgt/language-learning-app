@@ -17,6 +17,7 @@
 | 🚀 **Get started** | A short guide to every feature. The banner on the home page opens it. |
 | 🎄 **Christmas special** | Christmas words in a random mix of all exercise types. Shown from 25 November to 6 January. |
 | 🃏 **Flashcards** | Turn cards over and rate yourself. Spaced repetition brings words back right before you'd forget them. |
+| 🔁 **Mistakes deck** | Words you got wrong in any mode, collected as flashcards. A word leaves after right answers on 2 different days. |
 | 🎯 **der, die, das** | Pick the right article for each noun. Mistakes come back until they stick. |
 | ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
@@ -29,7 +30,7 @@
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
-| 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. |
+| 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. **Practice history** shows the last 30 sessions with every question and answer. |
 | ⚙️ **Settings** | Your name, daily goal, practice days (e.g. 3 a week, with a weekly streak) and a calendar reminder, levels (A1/A2), light/dark mode, backup and restore, start over. |
 
 Everywhere:
@@ -193,6 +194,7 @@ New instructions and rules given during the project are added here.
 - If an English word has several German translations, synonyms count as correct too (`synonyms` in the content files).
 - The daily plan includes one Grammar exercise every day. Every day brings new tasks and questions; for Grammar and Tutor chat the plan suggests a new topic each day.
 - XP rules: every correct answer = +5 XP, finishing the daily plan = 50 XP, 500 XP = level up, everyone starts at level 1, every level up is a reward.
+- Mistakes deck and practice history: wrong words from every mode become flashcards; the last sessions can be reviewed under Progress. Both work without login and are saved in the account when logged in.
 - Listening module: the computer reads a sentence aloud and the learner types it. "Play slowly" is always offered. Sentences stay easy (A1/A2).
 - Reading module: short German texts, each with a level, a minute estimate, a glossary and 3 multiple-choice questions in English. After answering, a quote from the text shows why.
 - Grammar module: foundation topics on an overview page. Each topic page has the rule, examples and an exercise; only the exercise moves on, the rule and the examples stay visible. 80% passes a topic. The best score is visible on every topic card.

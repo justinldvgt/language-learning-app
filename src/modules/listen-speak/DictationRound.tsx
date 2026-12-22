@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
+import { askedForGerman } from "../../core/history.ts";
 import { checkGermanAnswer, type AnswerCheck } from "../../core/answers.ts";
 import { withArticle, type Word } from "../../core/content/index.ts";
 import { getGrammarNotes } from "../../core/grammar.ts";
@@ -56,7 +57,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
     const result = checkGermanAnswer(typed, word);
     setCheck(result);
     setResults([...results, { word, given: typed, correct: result.isCorrect }]);
-    recordAnswer({ moduleId: "listen-speak", correct: result.isCorrect, wordKey: word.key });
+    recordAnswer({ moduleId: "listen-speak", correct: result.isCorrect, wordKey: word.key, detail: askedForGerman(word, typed.trim()) });
   }
 
   function next() {
