@@ -2,12 +2,14 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { recordAnswer } from "../../core/activity.ts";
 import { saveResult } from "../../core/bestResults.ts";
+import { toDayKey } from "../../core/dates.ts";
+import { markDone } from "../../core/suggestion.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
-import { BEST_KEY, isPassed, QUESTIONS_PER_ROUND } from "./progress.ts";
+import { BEST_KEY, DONE_KEY, isPassed, QUESTIONS_PER_ROUND } from "./progress.ts";
 import type { GrammarTopic } from "./topics.ts";
 
 /** A new round: some of the topic's questions, in random order, with shuffled options. */
@@ -40,7 +42,10 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
 
   const goOn = useCallback(() => {
     if (chosen === null) return;
-    if (index + 1 === total) saveResult(BEST_KEY, topic.id, { correct, total });
+    if (index + 1 === total) {
+      saveResult(BEST_KEY, topic.id, { correct, total });
+      markDone(DONE_KEY, topic.id, toDayKey());
+    }
     setIndex(index + 1);
     setChosen(null);
   }, [chosen, correct, index, topic.id, total]);

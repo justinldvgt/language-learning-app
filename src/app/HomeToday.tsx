@@ -96,7 +96,8 @@ export function DailyPlan() {
   const done = entry?.planDone === true;
   const tasks = getDailyPlan(today).flatMap((task) => {
     const module = enabledModules.find((m) => m.id === task.moduleId);
-    return module ? [{ ...task, module, count: Math.min(entry?.modules?.[task.moduleId] ?? 0, task.target) }] : [];
+    const suggestion = module?.getSuggestion?.();
+    return module ? [{ ...task, module, suggestion, count: Math.min(entry?.modules?.[task.moduleId] ?? 0, task.target) }] : [];
   });
 
   return (
@@ -109,10 +110,10 @@ export function DailyPlan() {
           </span>
         </div>
         <ul className="mt-3 space-y-2">
-          {tasks.map(({ module, text, count, target }) => (
+          {tasks.map(({ module, suggestion, text, count, target }) => (
             <li key={module.id}>
               <Link
-                to={module.route}
+                to={suggestion?.route ?? module.route}
                 style={module.color ? ({ "--accent": module.color } as CSSProperties) : undefined}
                 className="glass-field flex items-center gap-3 rounded-2xl border border-stone-300 p-3 transition hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) dark:border-white/20"
               >
@@ -121,7 +122,7 @@ export function DailyPlan() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block leading-tight font-bold">{module.title}</span>
-                  <span className="block text-sm text-stone-700 dark:text-stone-300">{text}</span>
+                  <span className="block text-sm text-stone-700 dark:text-stone-300">{suggestion ? `Today: ${suggestion.title}` : text}</span>
                 </span>
                 <span className="shrink-0 font-bold tabular-nums">
                   {count >= target ? (

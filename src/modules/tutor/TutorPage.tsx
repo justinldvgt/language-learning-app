@@ -1,32 +1,31 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { OnDeviceAiCard, useOnDeviceAI } from "../../core/ui/OnDeviceAiCard.tsx";
 import { toDayKey } from "../../core/dates.ts";
 import { getLevelFilter } from "../../core/settings.ts";
-import { readJSON, writeJSON } from "../../core/storage.ts";
+import { getDone, markDone } from "../../core/suggestion.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { ChatScene } from "./ChatScene.tsx";
-import { SCENARIOS, type Scenario } from "./scenarios.ts";
+import { getScenario, SCENARIOS, type Scenario } from "./scenarios.ts";
+import { DONE_KEY, getScenarioOfDay } from "./suggestion.ts";
 
-/** How often each scene was finished, saved per scenario id. */
-type DoneLog = Record<string, { count: number; lastDay: string }>;
-const DONE_KEY = "tutor:done";
-
-function markDone(id: string) {
-  const log = readJSON<DoneLog>(DONE_KEY, {});
-  writeJSON(DONE_KEY, { ...log, [id]: { count: (log[id]?.count ?? 0) + 1, lastDay: toDayKey() } });
-}
-
-/** Tutor chat: pick a micro-scenario, then talk through it. */
+/** Tutor chat: pick a micro-scenario, then talk through it. "/tutor?scene=coffee" starts one directly. */
 export default function TutorPage() {
-  const [playing, setPlaying] = useState<{ scenario: Scenario; id: number } | null>(null);
+  const [params, setParams] = useSearchParams();
+  const [playing, setPlaying] = useState<{ scenario: Scenario; id: number } | null>(() => {
+    const scenario = getScenario(params.get("scene") ?? "");
+    return scenario ? { scenario, id: Date.now() } : null;
+  });
   const [readAloud, setReadAloud] = useStoredState<boolean>("tutor:read-aloud", true);
-  const [done, setDone] = useState<DoneLog>(() => readJSON<DoneLog>(DONE_KEY, {}));
+  const [done, setDone] = useState(() => getDone(DONE_KEY));
   const ai = useOnDeviceAI();
   const levels = getLevelFilter();
   // Scenes at the learner's level first.
   const scenarios = [...SCENARIOS].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
+
+  const scenarioOfDay = getScenarioOfDay();
 
   const header = <PageHeader icon="💬" title="Tutor chat" description="Short, guided conversations for **real situations**. No open chat: the tutor leads, you answer." />;
 
@@ -41,10 +40,13 @@ export default function TutorPage() {
           readAloud={readAloud}
           onReadAloudChange={setReadAloud}
           onFinish={() => {
-            markDone(playing.scenario.id);
-            setDone(readJSON<DoneLog>(DONE_KEY, {}));
+            markDone(DONE_KEY, playing.scenario.id, toDayKey());
+            setDone(getDone(DONE_KEY));
           }}
-          onBack={() => setPlaying(null)}
+          onBack={() => {
+            setPlaying(null);
+            setParams({}, { replace: true });
+          }}
           onRestart={() => setPlaying({ scenario: playing.scenario, id: Date.now() })}
         />
       </div>
@@ -90,6 +92,7 @@ export default function TutorPage() {
                   >
                     {scenario.level}
                   </span>
+                  {scenario.id === scenarioOfDay?.id && <span className="text-xs font-bold text-(--accent-text)">⭐ Today</span>}
                   {count > 0 && <span className="text-xs text-green-700 dark:text-green-400">✓ done {count}×</span>}
                 </span>
                 <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">{scenario.goal}</span>
