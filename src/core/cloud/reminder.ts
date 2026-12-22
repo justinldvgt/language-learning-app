@@ -14,6 +14,15 @@ export function shouldRemind(state: { configured: boolean; loggedIn: boolean; hi
   return !state.hiddenUntil || state.today >= state.hiddenUntil;
 }
 
+/**
+ * Rule (tested): XP, levels and streaks are only shown to people who are logged in.
+ * They are still counted, so they appear after logging in.
+ * If accounts are switched off, nobody could log in, so everyone sees them.
+ */
+export function showsRewards(state: { configured: boolean; loggedIn: boolean }): boolean {
+  return state.loggedIn || !state.configured;
+}
+
 export function getHiddenUntil(): DayKey | null {
   const value = readJSON<unknown>(KEY, null);
   return typeof value === "string" ? value : null;

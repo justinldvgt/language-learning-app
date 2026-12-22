@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Backdrop } from "./Backdrop.tsx";
 import { APP_NAME, LOGO_URL } from "./brand.ts";
-import { useAccount } from "../core/cloud/useAccount.ts";
+import { useAccount, useShowsRewards } from "../core/cloud/useAccount.ts";
 import { toDayKey } from "../core/dates.ts";
 import { useActivity } from "../core/useActivity.ts";
 import { getLevel, totalXp } from "../core/xp.ts";
@@ -48,6 +48,7 @@ export default function Layout() {
   const statsButton = useRef<HTMLAnchorElement>(null);
   const [fits, setFits] = useState(false);
   const { configured, session, status } = useAccount();
+  const showRewards = useShowsRewards();
   const log = useActivity();
   const streak = getStreaks(log, toDayKey()).current;
   const xp = totalXp(log);
@@ -69,7 +70,7 @@ export default function Layout() {
     if (menu.current) observer.observe(menu.current);
     if (statsButton.current) observer.observe(statsButton.current);
     return () => observer.disconnect();
-  }, []);
+  }, [showRewards]);
 
   // The page shown on the menu button, e.g. "📈 Progress".
   const current =
@@ -127,7 +128,8 @@ export default function Layout() {
             </nav>
           )}
 
-          {/* Day streak and XP, always visible. */}
+          {/* Day streak and XP, only when logged in. */}
+          {showRewards && (
           <Link
             ref={statsButton}
             to="/progress"
@@ -138,13 +140,14 @@ export default function Layout() {
             <span className="gel flex min-h-9 items-center gap-1 rounded-full px-3 text-stone-950">🔥 {streak}</span>
             <span>{xp} XP</span>
           </Link>
+          )}
 
           {/* Account: "Log in", or the name when logged in (only when accounts are set up). */}
           {configured && (
             <Link
               ref={accountButton}
               to="/account"
-              className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
+              className={`${fits || showRewards ? "" : "ml-auto"} flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
               title={session ? "Your account" : "Log in to save your progress in an account"}
             >
               <span aria-hidden="true">{status.state === "choose" || status.state === "offline" ? "⚠️" : "👤"}</span>

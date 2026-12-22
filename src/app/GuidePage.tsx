@@ -93,6 +93,7 @@ export default function GuidePage() {
           The start page shows <strong>four exercises for today</strong>, including one in Grammar. Finish all four to earn <strong>{PLAN_XP} XP</strong>.
           Every correct answer, in any mode, gives {XP_PER_CORRECT} XP. Every {XP_PER_LEVEL} XP you reach a new{" "}
           <strong>level</strong> and collect a badge. There's also a new <strong>word of the day</strong> every day.
+          XP, levels and streaks are shown <strong>when you're logged in</strong> (free).
         </p>
       </Section>
 

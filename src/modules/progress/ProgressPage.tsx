@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { getActivity, getMistakes } from "../../core/activity.ts";
+import { useShowsRewards } from "../../core/cloud/useAccount.ts";
 import { getAllWords, getTopics, getWord, withArticle } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
@@ -20,6 +21,7 @@ const TOP_MISTAKES = 8;
 
 /** The progress dashboard. Reads everything fresh from storage on each visit. */
 export default function ProgressPage() {
+  const showRewards = useShowsRewards(); // XP, level and streak: only when logged in
   const today = toDayKey();
   const log = getActivity();
   const goal = getDailyGoal();
@@ -62,7 +64,7 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-4">
-      <PageHeader icon="📈" title="Progress" description="Your **daily goal**, **streak** and how you're improving over time." />
+      <PageHeader icon="📈" title="Progress" description={`Your **daily goal**${showRewards ? ", **streak**" : ""} and how you're improving over time.`} />
 
       {totals.answers === 0 && (
         <Card className="text-center">
@@ -76,7 +78,7 @@ export default function ProgressPage() {
         </Card>
       )}
 
-      {/* Today: goal and streak */}
+      {/* Today: goal and (when logged in) streak */}
       <Card>
         <div className="flex items-baseline justify-between">
           <h2 className="font-semibold">Today</h2>
@@ -97,6 +99,7 @@ export default function ProgressPage() {
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
           {todayAnswers} / {goal} answers
         </p>
+        {showRewards && (
         <div className="mt-4 grid grid-cols-2 gap-2">
           {weekly ? (
             <>
@@ -110,7 +113,8 @@ export default function ProgressPage() {
             </>
           )}
         </div>
-        {weekly && (
+        )}
+        {showRewards && weekly && (
           <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
             Your plan: {plan.days.length} practice {plan.days.length === 1 ? "day" : "days"} a week
             {weekly.thisWeek >= plan.days.length ? " · ✓ reached this week!" : ""}. Best: {weekly.best}{" "}
@@ -120,6 +124,18 @@ export default function ProgressPage() {
       </Card>
 
       {/* Level and badges */}
+      {!showRewards && (
+        <Card>
+          <h2 className="font-semibold">🔒 XP, level and streak</h2>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            Log in to see them. What you practise now is still counted. If your account already has progress, you choose which one to keep.
+          </p>
+          <Link to="/account" className="mt-2 inline-block py-2 font-medium text-(--accent-text) underline underline-offset-2">
+            👤 Log in or create a free account
+          </Link>
+        </Card>
+      )}
+      {showRewards && (
       <Card>
         <h2 className="font-semibold">
           Level {level} · {xp} XP
@@ -139,6 +155,7 @@ export default function ProgressPage() {
           </ul>
         )}
       </Card>
+      )}
 
       {/* Practice time */}
       <Card>

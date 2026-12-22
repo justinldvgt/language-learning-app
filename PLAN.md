@@ -272,6 +272,11 @@ Later (when the user says so):
 - New modules: pass `detail` to `recordAnswer()` so their answers show up in the history.
 - Shared code moved to core: flashcard session (`src/core/flashcards/`), own word lists (`src/core/ownWords.ts`).
 
+### XP and streaks only when logged in (December 2026, done)
+
+- [x] Logged out: no XP, level or streak in the header, start page, daily plan, Progress page, login reminder or reward messages. Daily goal, words learned and practice time stay visible.
+- [x] Practice is still counted and appears after logging in. Rule: `showsRewards()` in `src/core/cloud/reminder.ts`, hook `useShowsRewards()`. If accounts are switched off in `config.ts`, everyone sees them.
+
 ## Ideas backlog
 
 Empty: both ideas are built. Later ideas are listed in the sections above.

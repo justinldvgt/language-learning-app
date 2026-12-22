@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useShowsRewards } from "../core/cloud/useAccount.ts";
 import { toDayKey } from "../core/dates.ts";
 import { readJSON, writeJSON } from "../core/storage.ts";
 import { useActivity } from "../core/useActivity.ts";
@@ -9,8 +10,12 @@ const SHOW_MS = 9000;
 
 type Toast = { icon: string; title: string; text: string };
 
-/** Celebrates a finished daily plan and every new level, on any page, without interrupting the exercise. */
+/**
+ * Celebrates a finished daily plan and every new level, on any page, without interrupting the exercise.
+ * Logged out: no XP or levels. A level reached meanwhile is celebrated after logging in.
+ */
 export function RewardToast() {
+  const showRewards = useShowsRewards();
   const log = useActivity();
   const [toast, setToast] = useState<Toast | null>(null);
   const { level } = getLevel(totalXp(log));
@@ -20,6 +25,11 @@ export function RewardToast() {
   useEffect(() => {
     const justFinished = planDone && !planWasDone.current;
     planWasDone.current = planDone;
+    if (!showRewards) {
+      // Also after logging out: no old message with XP stays on screen.
+      setToast(justFinished ? { icon: "🎉", title: "Plan done!", text: "You finished today's plan. Bis morgen!" } : null);
+      return;
+    }
     const reward = getReward(level);
     const seen = readJSON<number>(SEEN_KEY, 1);
     // The level can drop when the XP rules change. Then celebrate reaching it again.
@@ -34,7 +44,7 @@ export function RewardToast() {
     } else if (justFinished) {
       setToast({ icon: "🎉", title: `Plan done: +${PLAN_XP} XP!`, text: "You finished today's plan. Bis morgen!" });
     }
-  }, [level, planDone]);
+  }, [level, planDone, showRewards]);
 
   useEffect(() => {
     if (!toast) return;
