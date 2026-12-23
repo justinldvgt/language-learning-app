@@ -22,13 +22,14 @@
       "german": "Wohnung",
       "article": "die",
       "plural": "Wohnungen",
-      "english": "flat / apartment",
+      "english": "apartment",
       "synonyms": ["das Apartment", "das Appartement"],
+      "englishSynonyms": ["flat"],
       "type": "noun",
       "level": "A1",
       "example": {
         "german": "Meine Wohnung ist klein, aber schön.",
-        "english": "My flat is small but nice."
+        "english": "My apartment is small but nice."
       }
     },
     {
@@ -42,7 +43,7 @@
       "level": "A1",
       "example": {
         "german": "Die Wohnung hat drei Zimmer.",
-        "english": "The flat has three rooms."
+        "english": "The apartment has three rooms."
       }
     },
     {
@@ -65,6 +66,7 @@
       "plural": "Bäder",
       "english": "bathroom",
       "synonyms": ["das Badezimmer", "die Toilette"],
+      "englishSynonyms": ["bath", "restroom"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -105,6 +107,7 @@
       "article": "der",
       "plural": "Gärten",
       "english": "garden",
+      "englishSynonyms": ["yard", "backyard"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -158,6 +161,7 @@
       "plural": "Treppen",
       "english": "stairs / staircase",
       "synonyms": ["die Treppen", "das Treppenhaus"],
+      "englishPlural": "stairs",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -198,6 +202,7 @@
       "plural": "Sofas",
       "english": "sofa / couch",
       "synonyms": ["die Couch"],
+      "englishSynonyms": ["settee"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -223,13 +228,14 @@
       "german": "Schrank",
       "article": "der",
       "plural": "Schränke",
-      "english": "cupboard / wardrobe",
+      "english": "closet / cupboard",
       "synonyms": ["der Kleiderschrank", "der Küchenschrank"],
+      "englishSynonyms": ["wardrobe", "cabinet"],
       "type": "noun",
       "level": "A1",
       "example": {
         "german": "Die Kleider sind im Schrank.",
-        "english": "The clothes are in the wardrobe."
+        "english": "The clothes are in the closet."
       }
     },
     {
@@ -239,6 +245,8 @@
       "plural": "Regale",
       "english": "shelf",
       "synonyms": ["das Regalbrett"],
+      "englishSynonyms": ["bookshelf"],
+      "englishPlural": "shelves",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -265,7 +273,7 @@
       "german": "Kühlschrank",
       "article": "der",
       "plural": "Kühlschränke",
-      "english": "fridge",
+      "english": "refrigerator / fridge",
       "synonyms": ["der Eisschrank"],
       "type": "noun",
       "level": "A1",
@@ -279,8 +287,9 @@
       "german": "Herd",
       "article": "der",
       "plural": "Herde",
-      "english": "stove / cooker",
+      "english": "stove",
       "synonyms": ["der Ofen"],
+      "englishSynonyms": ["cooker", "range"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -306,8 +315,9 @@
       "german": "Toilette",
       "article": "die",
       "plural": "Toiletten",
-      "english": "toilet",
+      "english": "toilet / restroom",
       "synonyms": ["das WC", "das Klo"],
+      "englishSynonyms": ["bathroom", "loo", "WC"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -376,6 +386,7 @@
       "plural": "Bilder",
       "english": "picture",
       "synonyms": ["das Foto", "das Gemälde"],
+      "englishSynonyms": ["photo", "painting"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -404,6 +415,8 @@
       "plural": "Heizungen",
       "english": "heating / radiator",
       "synonyms": ["der Heizkörper"],
+      "englishSynonyms": ["heater", "heat"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A2",
       "example": {
@@ -416,13 +429,14 @@
       "german": "Aufzug",
       "article": "der",
       "plural": "Aufzüge",
-      "english": "lift / elevator",
+      "english": "elevator",
       "synonyms": ["der Lift", "der Fahrstuhl"],
+      "englishSynonyms": ["lift"],
       "type": "noun",
       "level": "A2",
       "example": {
         "german": "Das Haus hat keinen Aufzug.",
-        "english": "The building has no lift."
+        "english": "The building has no elevator."
       }
     },
     {
@@ -432,6 +446,7 @@
       "plural": null,
       "english": "big / tall",
       "synonyms": ["hoch"],
+      "englishSynonyms": ["large"],
       "type": "adjective",
       "level": "A1",
       "example": {
@@ -462,7 +477,7 @@
       "level": "A1",
       "example": {
         "german": "Die Wohnung ist hell und ruhig.",
-        "english": "The flat is bright and quiet."
+        "english": "The apartment is bright and quiet."
       }
     },
     {
@@ -490,7 +505,7 @@
       "level": "A1",
       "example": {
         "german": "Am Samstag putze ich die Wohnung.",
-        "english": "On Saturday I clean the flat."
+        "english": "On Saturday I clean the apartment."
       }
     },
     {
@@ -512,6 +527,7 @@
       "article": null,
       "plural": null,
       "english": "to move (house)",
+      "englishSynonyms": ["to move house", "to relocate"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -529,7 +545,528 @@
       "level": "A2",
       "example": {
         "german": "Ich möchte eine Wohnung mieten.",
-        "english": "I'd like to rent a flat."
+        "english": "I'd like to rent an apartment."
+      }
+    },
+    {
+      "id": "moebel",
+      "german": "Möbel",
+      "article": "die",
+      "plural": "Möbel",
+      "english": "furniture",
+      "synonyms": ["das Mobiliar", "die Einrichtung"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Möbel sind neu.",
+        "english": "The furniture is new."
+      }
+    },
+    {
+      "id": "spiegel",
+      "german": "Spiegel",
+      "article": "der",
+      "plural": "Spiegel",
+      "english": "mirror",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Spiegel hängt im Bad.",
+        "english": "The mirror is in the bathroom."
+      }
+    },
+    {
+      "id": "teppich",
+      "german": "Teppich",
+      "article": "der",
+      "plural": "Teppiche",
+      "english": "carpet / rug",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Katze liegt auf dem Teppich.",
+        "english": "The cat is lying on the carpet."
+      }
+    },
+    {
+      "id": "vorhang",
+      "german": "Vorhang",
+      "article": "der",
+      "plural": "Vorhänge",
+      "english": "curtain",
+      "synonyms": ["die Gardine"],
+      "englishSynonyms": ["drape"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Bitte mach den Vorhang zu.",
+        "english": "Please close the curtain."
+      }
+    },
+    {
+      "id": "decke",
+      "german": "Decke",
+      "article": "die",
+      "plural": "Decken",
+      "english": "blanket / ceiling",
+      "synonyms": ["die Bettdecke", "die Zimmerdecke"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mir ist kalt. Hast du eine Decke?",
+        "english": "I'm cold. Do you have a blanket?"
+      }
+    },
+    {
+      "id": "kissen",
+      "german": "Kissen",
+      "article": "das",
+      "plural": "Kissen",
+      "english": "pillow / cushion",
+      "synonyms": ["das Kopfkissen"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Kissen ist sehr weich.",
+        "english": "The pillow is very soft."
+      }
+    },
+    {
+      "id": "handtuch",
+      "german": "Handtuch",
+      "article": "das",
+      "plural": "Handtücher",
+      "english": "towel",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wo sind die Handtücher?",
+        "english": "Where are the towels?"
+      }
+    },
+    {
+      "id": "seife",
+      "german": "Seife",
+      "article": "die",
+      "plural": "Seifen",
+      "english": "soap",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Seife riecht gut.",
+        "english": "The soap smells good."
+      }
+    },
+    {
+      "id": "waschmaschine",
+      "german": "Waschmaschine",
+      "article": "die",
+      "plural": "Waschmaschinen",
+      "english": "washing machine",
+      "englishSynonyms": ["washer"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Waschmaschine ist kaputt.",
+        "english": "The washing machine is broken."
+      }
+    },
+    {
+      "id": "spuelmaschine",
+      "german": "Spülmaschine",
+      "article": "die",
+      "plural": "Spülmaschinen",
+      "english": "dishwasher",
+      "synonyms": ["der Geschirrspüler", "die Geschirrspülmaschine"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Spülmaschine ist voll.",
+        "english": "The dishwasher is full."
+      }
+    },
+    {
+      "id": "muell",
+      "german": "Müll",
+      "article": "der",
+      "plural": null,
+      "english": "trash / garbage",
+      "synonyms": ["der Abfall", "der Kehricht"],
+      "englishSynonyms": ["rubbish", "waste", "litter"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Bring bitte den Müll raus.",
+        "english": "Please take out the trash."
+      }
+    },
+    {
+      "id": "licht",
+      "german": "Licht",
+      "article": "das",
+      "plural": "Lichter",
+      "english": "light",
+      "synonyms": ["die Lampe"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mach bitte das Licht an.",
+        "english": "Please turn on the light."
+      }
+    },
+    {
+      "id": "steckdose",
+      "german": "Steckdose",
+      "article": "die",
+      "plural": "Steckdosen",
+      "english": "outlet / socket",
+      "englishSynonyms": ["power outlet", "plug socket", "power point"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Gibt es hier eine Steckdose?",
+        "english": "Is there an outlet here?"
+      }
+    },
+    {
+      "id": "badewanne",
+      "german": "Badewanne",
+      "article": "die",
+      "plural": "Badewannen",
+      "english": "bathtub",
+      "synonyms": ["die Wanne"],
+      "englishSynonyms": ["bath", "tub"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir haben nur eine Badewanne, keine Dusche.",
+        "english": "We only have a bathtub, no shower."
+      }
+    },
+    {
+      "id": "keller",
+      "german": "Keller",
+      "article": "der",
+      "plural": "Keller",
+      "english": "basement / cellar",
+      "synonyms": ["das Untergeschoss"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Fahrräder sind im Keller.",
+        "english": "The bicycles are in the basement."
+      }
+    },
+    {
+      "id": "dach",
+      "german": "Dach",
+      "article": "das",
+      "plural": "Dächer",
+      "english": "roof",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Dach ist rot.",
+        "english": "The roof is red."
+      }
+    },
+    {
+      "id": "flur",
+      "german": "Flur",
+      "article": "der",
+      "plural": "Flure",
+      "english": "hallway / corridor",
+      "synonyms": ["der Gang", "die Diele", "der Korridor"],
+      "englishSynonyms": ["hall"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Schuhe stehen im Flur.",
+        "english": "The shoes are in the hallway."
+      }
+    },
+    {
+      "id": "garage",
+      "german": "Garage",
+      "article": "die",
+      "plural": "Garagen",
+      "english": "garage",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Auto steht in der Garage.",
+        "english": "The car is in the garage."
+      }
+    },
+    {
+      "id": "vermieter",
+      "german": "Vermieter",
+      "article": "der",
+      "plural": "Vermieter",
+      "english": "landlord",
+      "synonyms": ["die Vermieterin"],
+      "englishSynonyms": ["landlady"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Vermieter ist sehr nett.",
+        "english": "The landlord is very nice."
+      }
+    },
+    {
+      "id": "stock",
+      "german": "Stock",
+      "article": "der",
+      "plural": "Stockwerke",
+      "english": "floor (of a building)",
+      "synonyms": ["das Stockwerk", "die Etage", "das Geschoss"],
+      "englishSynonyms": ["story", "storey", "level"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir wohnen im dritten Stock.",
+        "english": "We live on the fourth floor."
+      }
+    },
+    {
+      "id": "leer",
+      "german": "leer",
+      "article": null,
+      "plural": null,
+      "english": "empty",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Kühlschrank ist leer.",
+        "english": "The fridge is empty."
+      }
+    },
+    {
+      "id": "voll",
+      "german": "voll",
+      "article": null,
+      "plural": null,
+      "english": "full",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Schrank ist voll.",
+        "english": "The closet is full."
+      }
+    },
+    {
+      "id": "dunkel",
+      "german": "dunkel",
+      "article": null,
+      "plural": null,
+      "english": "dark",
+      "synonyms": ["finster"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Im Keller ist es dunkel.",
+        "english": "It's dark in the basement."
+      }
+    },
+    {
+      "id": "bequem",
+      "german": "bequem",
+      "article": null,
+      "plural": null,
+      "english": "comfortable",
+      "synonyms": ["gemütlich", "komfortabel"],
+      "englishSynonyms": ["comfy"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Sofa ist sehr bequem.",
+        "english": "The sofa is very comfortable."
+      }
+    },
+    {
+      "id": "gemuetlich",
+      "german": "gemütlich",
+      "article": null,
+      "plural": null,
+      "english": "cozy",
+      "synonyms": ["behaglich", "heimelig"],
+      "englishSynonyms": ["cosy", "comfortable"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Wohnzimmer ist gemütlich.",
+        "english": "The living room is cozy."
+      }
+    },
+    {
+      "id": "sauber",
+      "german": "sauber",
+      "article": null,
+      "plural": null,
+      "english": "clean",
+      "synonyms": ["rein"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Küche ist sauber.",
+        "english": "The kitchen is clean."
+      }
+    },
+    {
+      "id": "schmutzig",
+      "german": "schmutzig",
+      "article": null,
+      "plural": null,
+      "english": "dirty",
+      "synonyms": ["dreckig", "verschmutzt"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Deine Schuhe sind schmutzig.",
+        "english": "Your shoes are dirty."
+      }
+    },
+    {
+      "id": "laut",
+      "german": "laut",
+      "article": null,
+      "plural": null,
+      "english": "loud / noisy",
+      "synonyms": ["lärmend"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Straße ist sehr laut.",
+        "english": "The street is very noisy."
+      }
+    },
+    {
+      "id": "kaputt",
+      "german": "kaputt",
+      "article": null,
+      "plural": null,
+      "english": "broken",
+      "synonyms": ["defekt", "zerbrochen", "gebrochen"],
+      "englishSynonyms": ["out of order"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Lampe ist kaputt.",
+        "english": "The lamp is broken."
+      }
+    },
+    {
+      "id": "aufraeumen",
+      "german": "aufräumen",
+      "article": null,
+      "plural": null,
+      "english": "to tidy up / to clean up",
+      "synonyms": ["Ordnung machen"],
+      "englishSynonyms": ["to tidy"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich räume mein Zimmer auf.",
+        "english": "I'm tidying up my room."
+      }
+    },
+    {
+      "id": "waschen",
+      "german": "waschen",
+      "article": null,
+      "plural": null,
+      "english": "to wash",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Er wäscht seine Hemden.",
+        "english": "He washes his shirts."
+      }
+    },
+    {
+      "id": "oeffnen",
+      "german": "öffnen",
+      "article": null,
+      "plural": null,
+      "english": "to open",
+      "synonyms": ["aufmachen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Kannst du das Fenster öffnen?",
+        "english": "Can you open the window?"
+      }
+    },
+    {
+      "id": "schliessen",
+      "german": "schließen",
+      "article": null,
+      "plural": null,
+      "english": "to close / to shut",
+      "synonyms": ["zumachen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Bitte schließen Sie die Tür.",
+        "english": "Please close the door."
+      }
+    },
+    {
+      "id": "reparieren",
+      "german": "reparieren",
+      "article": null,
+      "plural": null,
+      "english": "to repair / to fix",
+      "englishSynonyms": ["to mend"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Papa repariert mein Fahrrad.",
+        "english": "Dad is repairing my bicycle."
+      }
+    },
+    {
+      "id": "sitzen",
+      "german": "sitzen",
+      "article": null,
+      "plural": null,
+      "english": "to sit",
+      "englishSynonyms": ["to be sitting"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir sitzen auf dem Balkon.",
+        "english": "We're sitting on the balcony."
+      }
+    },
+    {
+      "id": "stehen",
+      "german": "stehen",
+      "article": null,
+      "plural": null,
+      "english": "to stand",
+      "englishSynonyms": ["to be standing"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Er steht vor der Tür.",
+        "english": "He's standing in front of the door."
+      }
+    },
+    {
+      "id": "liegen",
+      "german": "liegen",
+      "article": null,
+      "plural": null,
+      "english": "to lie (be lying down)",
+      "englishSynonyms": ["to be lying"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Das Baby liegt im Bett.",
+        "english": "The baby is lying in bed."
       }
     }
   ]

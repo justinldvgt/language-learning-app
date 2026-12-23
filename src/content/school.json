@@ -1,0 +1,548 @@
+{
+  "id": "school",
+  "title": "School & learning",
+  "icon": "🎓",
+  "description": "School, studying and the classroom.",
+  "words": [
+    {
+      "id": "schule",
+      "german": "Schule",
+      "article": "die",
+      "plural": "Schulen",
+      "english": "school",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Schule beginnt um acht.",
+        "english": "School starts at eight."
+      }
+    },
+    {
+      "id": "schueler",
+      "german": "Schüler",
+      "article": "der",
+      "plural": "Schüler",
+      "english": "student / pupil",
+      "synonyms": ["die Schülerin", "der Student"],
+      "englishSynonyms": ["schoolboy"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "In der Klasse sind zwanzig Schüler.",
+        "english": "There are twenty students in the class."
+      }
+    },
+    {
+      "id": "universitaet",
+      "german": "Universität",
+      "article": "die",
+      "plural": "Universitäten",
+      "english": "university",
+      "synonyms": ["die Uni", "die Hochschule"],
+      "englishSynonyms": ["college"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie studiert an der Universität.",
+        "english": "She's studying at the university."
+      }
+    },
+    {
+      "id": "klasse",
+      "german": "Klasse",
+      "article": "die",
+      "plural": "Klassen",
+      "english": "class (group)",
+      "synonyms": ["die Schulklasse"],
+      "englishSynonyms": ["grade", "form"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Unsere Klasse macht einen Ausflug.",
+        "english": "Our class is going on a trip."
+      }
+    },
+    {
+      "id": "kurs",
+      "german": "Kurs",
+      "article": "der",
+      "plural": "Kurse",
+      "english": "course / class",
+      "synonyms": ["der Lehrgang"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Kurs ist am Montag.",
+        "english": "The course is on Monday."
+      }
+    },
+    {
+      "id": "unterricht",
+      "german": "Unterricht",
+      "article": "der",
+      "plural": null,
+      "english": "lessons / classes",
+      "synonyms": ["die Schulstunde", "die Stunde"],
+      "englishSynonyms": ["teaching", "class", "lesson"],
+      "englishPlural": "lessons",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Unterricht ist um eins zu Ende.",
+        "english": "Classes finish at one."
+      }
+    },
+    {
+      "id": "hausaufgabe",
+      "german": "Hausaufgabe",
+      "article": "die",
+      "plural": "Hausaufgaben",
+      "english": "homework",
+      "synonyms": ["die Hausaufgaben", "die Hausarbeit"],
+      "englishSynonyms": ["homework assignment"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich mache meine Hausaufgaben.",
+        "english": "I'm doing my homework."
+      }
+    },
+    {
+      "id": "wort",
+      "german": "Wort",
+      "article": "das",
+      "plural": "Wörter",
+      "english": "word",
+      "synonyms": ["die Vokabel"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Dieses Wort ist neu für mich.",
+        "english": "This word is new to me."
+      }
+    },
+    {
+      "id": "satz",
+      "german": "Satz",
+      "article": "der",
+      "plural": "Sätze",
+      "english": "sentence",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Satz ist zu lang.",
+        "english": "The sentence is too long."
+      }
+    },
+    {
+      "id": "buchstabe",
+      "german": "Buchstabe",
+      "article": "der",
+      "plural": "Buchstaben",
+      "english": "letter (of the alphabet)",
+      "synonyms": ["das Schriftzeichen"],
+      "englishSynonyms": ["character"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Wort hat fünf Buchstaben.",
+        "english": "The word has five letters."
+      }
+    },
+    {
+      "id": "brief",
+      "german": "Brief",
+      "article": "der",
+      "plural": "Briefe",
+      "english": "letter (mail)",
+      "synonyms": ["das Schreiben"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich schreibe einen Brief an meine Tante.",
+        "english": "I'm writing a letter to my aunt."
+      }
+    },
+    {
+      "id": "text",
+      "german": "Text",
+      "article": "der",
+      "plural": "Texte",
+      "english": "text",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Lesen Sie bitte den Text.",
+        "english": "Please read the text."
+      }
+    },
+    {
+      "id": "seite",
+      "german": "Seite",
+      "article": "die",
+      "plural": "Seiten",
+      "english": "page / side",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Buch hat zweihundert Seiten.",
+        "english": "The book has two hundred pages."
+      }
+    },
+    {
+      "id": "frage",
+      "german": "Frage",
+      "article": "die",
+      "plural": "Fragen",
+      "english": "question",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe eine Frage.",
+        "english": "I have a question."
+      }
+    },
+    {
+      "id": "antwort",
+      "german": "Antwort",
+      "article": "die",
+      "plural": "Antworten",
+      "english": "answer",
+      "synonyms": ["die Erwiderung"],
+      "englishSynonyms": ["reply", "response"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Antwort ist richtig.",
+        "english": "The answer is right."
+      }
+    },
+    {
+      "id": "loesung",
+      "german": "Lösung",
+      "article": "die",
+      "plural": "Lösungen",
+      "english": "solution",
+      "englishSynonyms": ["answer"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Es gibt eine einfache Lösung.",
+        "english": "There's a simple solution."
+      }
+    },
+    {
+      "id": "beispiel",
+      "german": "Beispiel",
+      "article": "das",
+      "plural": "Beispiele",
+      "english": "example",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Kannst du mir ein Beispiel geben?",
+        "english": "Can you give me an example?"
+      }
+    },
+    {
+      "id": "note",
+      "german": "Note",
+      "article": "die",
+      "plural": "Noten",
+      "english": "grade / note (music)",
+      "synonyms": ["die Schulnote", "die Zensur"],
+      "englishSynonyms": ["mark"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie hat gute Noten.",
+        "english": "She has good grades."
+      }
+    },
+    {
+      "id": "heft",
+      "german": "Heft",
+      "article": "das",
+      "plural": "Hefte",
+      "english": "notebook",
+      "synonyms": ["das Notizbuch", "das Schulheft"],
+      "englishSynonyms": ["exercise book"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Schreibt das bitte ins Heft.",
+        "english": "Please write that in your notebook."
+      }
+    },
+    {
+      "id": "stift",
+      "german": "Stift",
+      "article": "der",
+      "plural": "Stifte",
+      "english": "pen / pencil",
+      "synonyms": ["der Kugelschreiber", "der Bleistift", "der Kuli", "der Füller"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Hast du einen Stift für mich?",
+        "english": "Do you have a pen for me?"
+      }
+    },
+    {
+      "id": "papier",
+      "german": "Papier",
+      "article": "das",
+      "plural": "Papiere",
+      "english": "paper",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche ein Stück Papier.",
+        "english": "I need a piece of paper."
+      }
+    },
+    {
+      "id": "schere",
+      "german": "Schere",
+      "article": "die",
+      "plural": "Scheren",
+      "english": "scissors",
+      "englishSynonyms": ["pair of scissors"],
+      "englishPlural": "scissors",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Schere liegt auf dem Tisch.",
+        "english": "The scissors are on the table."
+      }
+    },
+    {
+      "id": "woerterbuch",
+      "german": "Wörterbuch",
+      "article": "das",
+      "plural": "Wörterbücher",
+      "english": "dictionary",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Wort steht nicht im Wörterbuch.",
+        "english": "The word isn't in the dictionary."
+      }
+    },
+    {
+      "id": "bibliothek",
+      "german": "Bibliothek",
+      "article": "die",
+      "plural": "Bibliotheken",
+      "english": "library",
+      "synonyms": ["die Bücherei"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "In der Bibliothek ist es ruhig.",
+        "english": "It's quiet in the library."
+      }
+    },
+    {
+      "id": "regel",
+      "german": "Regel",
+      "article": "die",
+      "plural": "Regeln",
+      "english": "rule",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Diese Regel ist wichtig.",
+        "english": "This rule is important."
+      }
+    },
+    {
+      "id": "geschichte",
+      "german": "Geschichte",
+      "article": "die",
+      "plural": "Geschichten",
+      "english": "story / history",
+      "synonyms": ["die Erzählung"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Erzähl mir eine Geschichte.",
+        "english": "Tell me a story."
+      }
+    },
+    {
+      "id": "richtig",
+      "german": "richtig",
+      "article": null,
+      "plural": null,
+      "english": "right / correct",
+      "synonyms": ["korrekt"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Deine Antwort ist richtig.",
+        "english": "Your answer is right."
+      }
+    },
+    {
+      "id": "falsch",
+      "german": "falsch",
+      "article": null,
+      "plural": null,
+      "english": "wrong / false",
+      "synonyms": ["verkehrt"],
+      "englishSynonyms": ["incorrect"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das ist leider falsch.",
+        "english": "Unfortunately, that's wrong."
+      }
+    },
+    {
+      "id": "einfach",
+      "german": "einfach",
+      "article": null,
+      "plural": null,
+      "english": "easy / simple",
+      "synonyms": ["leicht", "simpel"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Übung ist einfach.",
+        "english": "The exercise is easy."
+      }
+    },
+    {
+      "id": "schwierig",
+      "german": "schwierig",
+      "article": null,
+      "plural": null,
+      "english": "difficult",
+      "synonyms": ["schwer", "kompliziert"],
+      "englishSynonyms": ["hard"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Deutsch ist nicht schwierig!",
+        "english": "German isn't difficult!"
+      }
+    },
+    {
+      "id": "lernen",
+      "german": "lernen",
+      "article": null,
+      "plural": null,
+      "english": "to learn / to study",
+      "synonyms": ["studieren", "pauken"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich lerne seit einem Jahr Deutsch.",
+        "english": "I've been learning German for a year."
+      }
+    },
+    {
+      "id": "studieren",
+      "german": "studieren",
+      "article": null,
+      "plural": null,
+      "english": "to study (at university)",
+      "synonyms": ["lernen"],
+      "englishSynonyms": ["to go to college"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Er studiert Medizin.",
+        "english": "He's studying medicine."
+      }
+    },
+    {
+      "id": "fragen",
+      "german": "fragen",
+      "article": null,
+      "plural": null,
+      "english": "to ask",
+      "synonyms": ["nachfragen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Darf ich dich etwas fragen?",
+        "english": "May I ask you something?"
+      }
+    },
+    {
+      "id": "antworten",
+      "german": "antworten",
+      "article": null,
+      "plural": null,
+      "english": "to answer",
+      "synonyms": ["erwidern", "beantworten"],
+      "englishSynonyms": ["to reply", "to respond"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Bitte antworte mir bald.",
+        "english": "Please answer me soon."
+      }
+    },
+    {
+      "id": "erklaeren",
+      "german": "erklären",
+      "article": null,
+      "plural": null,
+      "english": "to explain",
+      "synonyms": ["erläutern"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Können Sie mir das erklären?",
+        "english": "Can you explain that to me?"
+      }
+    },
+    {
+      "id": "uebersetzen",
+      "german": "übersetzen",
+      "article": null,
+      "plural": null,
+      "english": "to translate",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Bitte übersetzen Sie den Satz.",
+        "english": "Please translate the sentence."
+      }
+    },
+    {
+      "id": "wiederholen",
+      "german": "wiederholen",
+      "article": null,
+      "plural": null,
+      "english": "to repeat / to review",
+      "synonyms": ["noch einmal sagen"],
+      "englishSynonyms": ["to revise", "to say again"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Können Sie das bitte wiederholen?",
+        "english": "Could you repeat that, please?"
+      }
+    },
+    {
+      "id": "ueben",
+      "german": "üben",
+      "article": null,
+      "plural": null,
+      "english": "to practice",
+      "synonyms": ["trainieren"],
+      "englishSynonyms": ["to practise"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich übe jeden Tag zehn Minuten.",
+        "english": "I practice for ten minutes every day."
+      }
+    }
+  ]
+}

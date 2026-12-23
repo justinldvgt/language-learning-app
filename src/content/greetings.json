@@ -11,6 +11,7 @@
       "plural": null,
       "english": "hello",
       "synonyms": ["Hi", "Servus", "Grüß dich", "Guten Tag"],
+      "englishSynonyms": ["hi", "hey"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -28,7 +29,7 @@
       "level": "A1",
       "example": {
         "german": "Guten Morgen, Frau Weber!",
-        "english": "Good morning, Mrs Weber!"
+        "english": "Good morning, Mrs. Weber!"
       }
     },
     {
@@ -38,6 +39,7 @@
       "plural": null,
       "english": "hello / good day (formal)",
       "synonyms": ["Grüß Gott"],
+      "englishSynonyms": ["good afternoon"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -78,6 +80,7 @@
       "plural": null,
       "english": "bye",
       "synonyms": ["Tschau", "Ciao", "Tschüssi", "Servus"],
+      "englishSynonyms": ["bye-bye", "goodbye"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -92,11 +95,12 @@
       "plural": null,
       "english": "goodbye (formal)",
       "synonyms": ["Wiedersehen", "Auf Wiederschauen"],
+      "englishSynonyms": ["bye", "good bye"],
       "type": "phrase",
       "level": "A1",
       "example": {
         "german": "Auf Wiedersehen, Herr Müller!",
-        "english": "Goodbye, Mr Müller!"
+        "english": "Goodbye, Mr. Müller!"
       }
     },
     {
@@ -120,6 +124,7 @@
       "plural": null,
       "english": "see you later",
       "synonyms": ["Bis nachher", "Bis dann"],
+      "englishSynonyms": ["see you"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -134,6 +139,7 @@
       "plural": null,
       "english": "thank you / thanks",
       "synonyms": ["Dankeschön", "Danke schön", "Vielen Dank"],
+      "englishSynonyms": ["thanks a lot", "many thanks"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -148,6 +154,7 @@
       "plural": null,
       "english": "thank you very much",
       "synonyms": ["Dankeschön", "Vielen Dank", "Danke sehr", "Herzlichen Dank", "Besten Dank"],
+      "englishSynonyms": ["thanks a lot", "many thanks", "thank you so much"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -176,6 +183,7 @@
       "plural": null,
       "english": "excuse me / sorry",
       "synonyms": ["Entschuldigen Sie", "Entschuldige", "Verzeihung", "Sorry", "Es tut mir leid", "Tut mir leid"],
+      "englishSynonyms": ["pardon me", "I'm sorry"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -190,6 +198,7 @@
       "plural": null,
       "english": "I'm sorry",
       "synonyms": ["Tut mir leid", "Entschuldigung", "Verzeihung", "Sorry"],
+      "englishSynonyms": ["I am sorry", "sorry"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -204,6 +213,7 @@
       "plural": null,
       "english": "how are you? (informal)",
       "synonyms": ["Wie geht es dir?", "Wie geht's dir?", "Wie geht es euch?", "Wie geht es?"],
+      "englishSynonyms": ["how's it going?", "how are you doing?"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -218,11 +228,12 @@
       "plural": null,
       "english": "how are you? (formal)",
       "synonyms": ["Wie geht's Ihnen?"],
+      "englishSynonyms": ["how are you doing?"],
       "type": "phrase",
       "level": "A1",
       "example": {
         "german": "Guten Tag, Frau Klein. Wie geht es Ihnen?",
-        "english": "Good afternoon, Mrs Klein. How are you?"
+        "english": "Good afternoon, Mrs. Klein. How are you?"
       }
     },
     {
@@ -285,6 +296,7 @@
       "plural": null,
       "english": "my name is …",
       "synonyms": ["Mein Name ist …"],
+      "englishSynonyms": ["I'm …", "I am …", "I'm called …", "my name's …"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -299,6 +311,7 @@
       "plural": null,
       "english": "nice to meet you",
       "synonyms": ["Es freut mich", "Sehr erfreut", "Angenehm", "Freut mich, dich kennenzulernen", "Freut mich, Sie kennenzulernen", "Schön, dich kennenzulernen", "Schön, Sie kennenzulernen", "Nett, dich kennenzulernen", "Nett, Sie kennenzulernen"],
+      "englishSynonyms": ["pleased to meet you", "good to meet you"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -324,12 +337,14 @@
       "german": "Herr",
       "article": "der",
       "plural": "Herren",
-      "english": "Mr / gentleman",
+      "english": "Mr. / gentleman",
+      "englishSynonyms": ["Mister", "sir"],
+      "englishPlural": "gentlemen",
       "type": "noun",
       "level": "A1",
       "example": {
         "german": "Das ist Herr Schmidt.",
-        "english": "This is Mr Schmidt."
+        "english": "This is Mr. Schmidt."
       }
     },
     {
@@ -353,6 +368,7 @@
       "plural": "Freunde",
       "english": "friend (male) / boyfriend",
       "synonyms": ["der Kumpel"],
+      "englishSynonyms": ["pal", "buddy"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -378,13 +394,14 @@
       "german": "Nachbar",
       "article": "der",
       "plural": "Nachbarn",
-      "english": "neighbour",
+      "english": "neighbor",
       "synonyms": ["die Nachbarin"],
+      "englishSynonyms": ["neighbour"],
       "type": "noun",
       "level": "A2",
       "example": {
         "german": "Unser Nachbar ist sehr freundlich.",
-        "english": "Our neighbour is very friendly."
+        "english": "Our neighbor is very friendly."
       }
     },
     {
@@ -476,6 +493,7 @@
       "plural": null,
       "english": "once more, please",
       "synonyms": ["Nochmal, bitte", "Noch mal, bitte", "Nochmals, bitte", "Bitte noch einmal", "Bitte nochmal", "Noch einmal"],
+      "englishSynonyms": ["again, please", "one more time, please"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -503,11 +521,486 @@
       "article": null,
       "plural": null,
       "english": "to introduce oneself",
+      "englishSynonyms": ["to introduce yourself"],
       "type": "verb",
       "level": "A2",
       "example": {
         "german": "Darf ich mich vorstellen? Ich bin Eva.",
         "english": "May I introduce myself? I'm Eva."
+      }
+    },
+    {
+      "id": "wie-heisst-du",
+      "german": "Wie heißt du?",
+      "article": null,
+      "plural": null,
+      "english": "what's your name? (informal)",
+      "synonyms": ["Wie ist dein Name?"],
+      "englishSynonyms": ["what is your name?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Hallo, wie heißt du?",
+        "english": "Hi, what's your name?"
+      }
+    },
+    {
+      "id": "wie-heissen-sie",
+      "german": "Wie heißen Sie?",
+      "article": null,
+      "plural": null,
+      "english": "what's your name? (formal)",
+      "synonyms": ["Wie ist Ihr Name?"],
+      "englishSynonyms": ["what is your name?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Guten Tag, wie heißen Sie?",
+        "english": "Hello, what's your name?"
+      }
+    },
+    {
+      "id": "woher-kommst-du",
+      "german": "Woher kommst du?",
+      "article": null,
+      "plural": null,
+      "english": "where are you from?",
+      "synonyms": ["Woher kommen Sie?", "Wo kommst du her?", "Wo kommen Sie her?"],
+      "englishSynonyms": ["where do you come from?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Woher kommst du? – Aus Toronto.",
+        "english": "Where are you from? – From Toronto."
+      }
+    },
+    {
+      "id": "ich-komme-aus",
+      "german": "Ich komme aus …",
+      "article": null,
+      "plural": null,
+      "english": "I'm from …",
+      "synonyms": ["Ich bin aus …"],
+      "englishSynonyms": ["I come from …", "I am from …"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich komme aus Kanada.",
+        "english": "I'm from Canada."
+      }
+    },
+    {
+      "id": "ich-wohne-in",
+      "german": "Ich wohne in …",
+      "article": null,
+      "plural": null,
+      "english": "I live in …",
+      "synonyms": ["Ich lebe in …"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich wohne in Hamburg.",
+        "english": "I live in Hamburg."
+      }
+    },
+    {
+      "id": "wie-alt-bist-du",
+      "german": "Wie alt bist du?",
+      "article": null,
+      "plural": null,
+      "english": "how old are you?",
+      "synonyms": ["Wie alt sind Sie?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wie alt bist du? – Ich bin zwölf.",
+        "english": "How old are you? – I'm twelve."
+      }
+    },
+    {
+      "id": "ich-bin-jahre-alt",
+      "german": "Ich bin … Jahre alt",
+      "article": null,
+      "plural": null,
+      "english": "I'm … years old",
+      "englishSynonyms": ["I am … years old"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin dreißig Jahre alt.",
+        "english": "I'm thirty years old."
+      }
+    },
+    {
+      "id": "sprechen-sie-englisch",
+      "german": "Sprechen Sie Englisch?",
+      "article": null,
+      "plural": null,
+      "english": "do you speak English?",
+      "synonyms": ["Sprichst du Englisch?", "Können Sie Englisch?", "Kannst du Englisch?"],
+      "englishSynonyms": ["can you speak English?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Entschuldigung, sprechen Sie Englisch?",
+        "english": "Excuse me, do you speak English?"
+      }
+    },
+    {
+      "id": "ich-verstehe-nicht",
+      "german": "Ich verstehe nicht",
+      "article": null,
+      "plural": null,
+      "english": "I don't understand",
+      "synonyms": ["Das verstehe ich nicht", "Ich verstehe das nicht"],
+      "englishSynonyms": ["I do not understand"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Tut mir leid, ich verstehe nicht.",
+        "english": "Sorry, I don't understand."
+      }
+    },
+    {
+      "id": "ich-weiss-nicht",
+      "german": "Ich weiß nicht",
+      "article": null,
+      "plural": null,
+      "english": "I don't know",
+      "synonyms": ["Ich weiß es nicht", "Weiß ich nicht", "Keine Ahnung"],
+      "englishSynonyms": ["I do not know", "no idea"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wo ist er? – Ich weiß nicht.",
+        "english": "Where is he? – I don't know."
+      }
+    },
+    {
+      "id": "wie-bitte",
+      "german": "Wie bitte?",
+      "article": null,
+      "plural": null,
+      "english": "pardon? / sorry, what did you say?",
+      "synonyms": ["Entschuldigung?", "Was?"],
+      "englishSynonyms": ["excuse me?", "what did you say?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wie bitte? Es ist so laut hier.",
+        "english": "Pardon? It's so loud here."
+      }
+    },
+    {
+      "id": "langsamer-bitte",
+      "german": "Langsamer, bitte",
+      "article": null,
+      "plural": null,
+      "english": "more slowly, please",
+      "synonyms": ["Bitte langsamer", "Sprechen Sie bitte langsamer", "Können Sie bitte langsamer sprechen?"],
+      "englishSynonyms": ["slower, please"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Langsamer, bitte. Ich lerne noch.",
+        "english": "More slowly, please. I'm still learning."
+      }
+    },
+    {
+      "id": "kein-problem",
+      "german": "Kein Problem",
+      "article": null,
+      "plural": null,
+      "english": "no problem",
+      "synonyms": ["Kein Thema", "Gern geschehen", "Macht nichts"],
+      "englishSynonyms": ["no worries"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Danke! – Kein Problem.",
+        "english": "Thank you! – No problem."
+      }
+    },
+    {
+      "id": "alles-klar",
+      "german": "Alles klar",
+      "article": null,
+      "plural": null,
+      "english": "all right / got it",
+      "synonyms": ["Okay", "In Ordnung", "Verstanden"],
+      "englishSynonyms": ["okay", "alright", "understood"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wir treffen uns um acht. – Alles klar!",
+        "english": "We're meeting at eight. – All right!"
+      }
+    },
+    {
+      "id": "natuerlich",
+      "german": "natürlich",
+      "article": null,
+      "plural": null,
+      "english": "of course / naturally",
+      "synonyms": ["selbstverständlich", "klar", "na klar"],
+      "englishSynonyms": ["sure", "certainly"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Natürlich helfe ich dir.",
+        "english": "Of course I'll help you."
+      }
+    },
+    {
+      "id": "vielleicht",
+      "german": "vielleicht",
+      "article": null,
+      "plural": null,
+      "english": "maybe / perhaps",
+      "synonyms": ["eventuell", "möglicherweise"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Vielleicht komme ich morgen.",
+        "english": "Maybe I'll come tomorrow."
+      }
+    },
+    {
+      "id": "genau",
+      "german": "genau",
+      "article": null,
+      "plural": null,
+      "english": "exactly",
+      "synonyms": ["stimmt", "richtig", "exakt"],
+      "englishSynonyms": ["precisely", "that's right"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Genau, das meine ich.",
+        "english": "Exactly, that's what I mean."
+      }
+    },
+    {
+      "id": "viel-glueck",
+      "german": "Viel Glück",
+      "article": null,
+      "plural": null,
+      "english": "good luck",
+      "synonyms": ["Viel Erfolg", "Alles Gute"],
+      "englishSynonyms": ["best of luck"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Viel Glück bei der Prüfung!",
+        "english": "Good luck with the exam!"
+      }
+    },
+    {
+      "id": "viel-spass",
+      "german": "Viel Spaß",
+      "article": null,
+      "plural": null,
+      "english": "have fun",
+      "synonyms": ["Viel Vergnügen"],
+      "englishSynonyms": ["enjoy yourself", "enjoy"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Viel Spaß im Kino!",
+        "english": "Have fun at the movies!"
+      }
+    },
+    {
+      "id": "gute-reise",
+      "german": "Gute Reise",
+      "article": null,
+      "plural": null,
+      "english": "have a good trip",
+      "synonyms": ["Gute Fahrt", "Schöne Reise"],
+      "englishSynonyms": ["safe travels", "have a nice trip", "have a good journey"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Gute Reise und bis bald!",
+        "english": "Have a good trip and see you soon!"
+      }
+    },
+    {
+      "id": "schoenen-tag-noch",
+      "german": "Schönen Tag noch",
+      "article": null,
+      "plural": null,
+      "english": "have a nice day",
+      "synonyms": ["Einen schönen Tag noch", "Schönen Tag", "Einen schönen Tag"],
+      "englishSynonyms": ["have a good day"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Tschüss und schönen Tag noch!",
+        "english": "Bye and have a nice day!"
+      }
+    },
+    {
+      "id": "schoenes-wochenende",
+      "german": "Schönes Wochenende",
+      "article": null,
+      "plural": null,
+      "english": "have a nice weekend",
+      "synonyms": ["Ein schönes Wochenende", "Schönes Wochenende noch"],
+      "englishSynonyms": ["have a good weekend"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Bis Montag! Schönes Wochenende!",
+        "english": "See you on Monday! Have a nice weekend!"
+      }
+    },
+    {
+      "id": "bis-morgen",
+      "german": "Bis morgen",
+      "article": null,
+      "plural": null,
+      "english": "see you tomorrow",
+      "synonyms": ["Wir sehen uns morgen"],
+      "englishSynonyms": ["until tomorrow"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Gute Nacht und bis morgen!",
+        "english": "Good night and see you tomorrow!"
+      }
+    },
+    {
+      "id": "mir-geht-s-gut",
+      "german": "Mir geht's gut",
+      "article": null,
+      "plural": null,
+      "english": "I'm fine",
+      "synonyms": ["Mir geht es gut", "Es geht mir gut", "Gut"],
+      "englishSynonyms": ["I'm doing well", "I am fine", "I'm good", "I'm well"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Danke, mir geht's gut.",
+        "english": "Thanks, I'm fine."
+      }
+    },
+    {
+      "id": "und-dir",
+      "german": "Und dir?",
+      "article": null,
+      "plural": null,
+      "english": "and you? (informal)",
+      "synonyms": ["Und du?", "Und selbst?"],
+      "englishSynonyms": ["how about you?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Mir geht's gut. Und dir?",
+        "english": "I'm fine. And you?"
+      }
+    },
+    {
+      "id": "und-ihnen",
+      "german": "Und Ihnen?",
+      "article": null,
+      "plural": null,
+      "english": "and you? (formal)",
+      "synonyms": ["Und Sie?"],
+      "englishSynonyms": ["how about you?"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Danke, gut. Und Ihnen?",
+        "english": "I'm well, thank you. And you?"
+      }
+    },
+    {
+      "id": "prost",
+      "german": "Prost",
+      "article": null,
+      "plural": null,
+      "english": "cheers (when drinking)",
+      "synonyms": ["Zum Wohl", "Prosit"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Prost! Auf dich!",
+        "english": "Cheers! To you!"
+      }
+    },
+    {
+      "id": "gesundheit",
+      "german": "Gesundheit",
+      "article": null,
+      "plural": null,
+      "english": "bless you (after a sneeze)",
+      "synonyms": ["Zum Wohl"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Hatschi! – Gesundheit!",
+        "english": "Achoo! – Bless you!"
+      }
+    },
+    {
+      "id": "koennen-sie-mir-helfen",
+      "german": "Können Sie mir helfen?",
+      "article": null,
+      "plural": null,
+      "english": "can you help me?",
+      "synonyms": ["Kannst du mir helfen?", "Können Sie mir bitte helfen?", "Kannst du mir bitte helfen?"],
+      "englishSynonyms": ["could you help me?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Entschuldigung, können Sie mir helfen?",
+        "english": "Excuse me, can you help me?"
+      }
+    },
+    {
+      "id": "was-bedeutet-das",
+      "german": "Was bedeutet das?",
+      "article": null,
+      "plural": null,
+      "english": "what does that mean?",
+      "synonyms": ["Was heißt das?"],
+      "englishSynonyms": ["what does this mean?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Was bedeutet das? Ich kenne das Wort nicht.",
+        "english": "What does that mean? I don't know the word."
+      }
+    },
+    {
+      "id": "wie-schreibt-man-das",
+      "german": "Wie schreibt man das?",
+      "article": null,
+      "plural": null,
+      "english": "how do you spell that?",
+      "synonyms": ["Wie wird das geschrieben?", "Wie schreiben Sie das?"],
+      "englishSynonyms": ["how do you write that?", "how is that spelled?"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Ihr Name, bitte? Wie schreibt man das?",
+        "english": "Your name, please? How do you spell that?"
+      }
+    },
+    {
+      "id": "schoen-dich-zu-sehen",
+      "german": "Schön, dich zu sehen",
+      "article": null,
+      "plural": null,
+      "english": "good to see you",
+      "synonyms": ["Schön, Sie zu sehen", "Es ist schön, dich zu sehen", "Gut, dich zu sehen"],
+      "englishSynonyms": ["nice to see you", "great to see you"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Hallo Tim! Schön, dich zu sehen.",
+        "english": "Hi Tim! Good to see you."
       }
     }
   ]

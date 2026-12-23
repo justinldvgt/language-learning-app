@@ -1,0 +1,617 @@
+{
+  "id": "health",
+  "title": "Health & body",
+  "icon": "🩺",
+  "description": "The body, feeling ill, and visiting the doctor.",
+  "words": [
+    {
+      "id": "koerper",
+      "german": "Körper",
+      "article": "der",
+      "plural": "Körper",
+      "english": "body",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sport ist gut für den Körper.",
+        "english": "Exercise is good for the body."
+      }
+    },
+    {
+      "id": "kopf",
+      "german": "Kopf",
+      "article": "der",
+      "plural": "Köpfe",
+      "english": "head",
+      "synonyms": ["das Haupt"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Kopf tut weh.",
+        "english": "My head hurts."
+      }
+    },
+    {
+      "id": "haar",
+      "german": "Haar",
+      "article": "das",
+      "plural": "Haare",
+      "english": "hair",
+      "synonyms": ["die Haare"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sie hat lange Haare.",
+        "english": "She has long hair."
+      }
+    },
+    {
+      "id": "gesicht",
+      "german": "Gesicht",
+      "article": "das",
+      "plural": "Gesichter",
+      "english": "face",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich wasche mir das Gesicht.",
+        "english": "I'm washing my face."
+      }
+    },
+    {
+      "id": "auge",
+      "german": "Auge",
+      "article": "das",
+      "plural": "Augen",
+      "english": "eye",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Er hat blaue Augen.",
+        "english": "He has blue eyes."
+      }
+    },
+    {
+      "id": "ohr",
+      "german": "Ohr",
+      "article": "das",
+      "plural": "Ohren",
+      "english": "ear",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Ohr tut weh.",
+        "english": "My ear hurts."
+      }
+    },
+    {
+      "id": "nase",
+      "german": "Nase",
+      "article": "die",
+      "plural": "Nasen",
+      "english": "nose",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Nase ist kalt.",
+        "english": "My nose is cold."
+      }
+    },
+    {
+      "id": "mund",
+      "german": "Mund",
+      "article": "der",
+      "plural": "Münder",
+      "english": "mouth",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mach bitte den Mund auf.",
+        "english": "Please open your mouth."
+      }
+    },
+    {
+      "id": "zahn",
+      "german": "Zahn",
+      "article": "der",
+      "plural": "Zähne",
+      "english": "tooth",
+      "englishPlural": "teeth",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich putze mir die Zähne.",
+        "english": "I'm brushing my teeth."
+      }
+    },
+    {
+      "id": "hals",
+      "german": "Hals",
+      "article": "der",
+      "plural": "Hälse",
+      "english": "neck / throat",
+      "synonyms": ["der Nacken", "die Kehle"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Hals tut weh.",
+        "english": "My throat hurts."
+      }
+    },
+    {
+      "id": "arm",
+      "german": "Arm",
+      "article": "der",
+      "plural": "Arme",
+      "english": "arm",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sein Arm ist gebrochen.",
+        "english": "His arm is broken."
+      }
+    },
+    {
+      "id": "hand",
+      "german": "Hand",
+      "article": "die",
+      "plural": "Hände",
+      "english": "hand",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Gib mir deine Hand.",
+        "english": "Give me your hand."
+      }
+    },
+    {
+      "id": "finger",
+      "german": "Finger",
+      "article": "der",
+      "plural": "Finger",
+      "english": "finger",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe mir in den Finger geschnitten.",
+        "english": "I cut my finger."
+      }
+    },
+    {
+      "id": "bein",
+      "german": "Bein",
+      "article": "das",
+      "plural": "Beine",
+      "english": "leg",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Bein ist wieder gesund.",
+        "english": "The leg is healthy again."
+      }
+    },
+    {
+      "id": "fuss",
+      "german": "Fuß",
+      "article": "der",
+      "plural": "Füße",
+      "english": "foot",
+      "englishPlural": "feet",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Füße sind müde.",
+        "english": "My feet are tired."
+      }
+    },
+    {
+      "id": "knie",
+      "german": "Knie",
+      "article": "das",
+      "plural": "Knie",
+      "english": "knee",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Knie tut beim Laufen weh.",
+        "english": "My knee hurts when I run."
+      }
+    },
+    {
+      "id": "ruecken",
+      "german": "Rücken",
+      "article": "der",
+      "plural": "Rücken",
+      "english": "back",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Rücken tut weh.",
+        "english": "My back hurts."
+      }
+    },
+    {
+      "id": "bauch",
+      "german": "Bauch",
+      "article": "der",
+      "plural": "Bäuche",
+      "english": "stomach / belly",
+      "synonyms": ["der Magen"],
+      "englishSynonyms": ["tummy"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Bauch ist voll.",
+        "english": "My stomach is full."
+      }
+    },
+    {
+      "id": "schulter",
+      "german": "Schulter",
+      "article": "die",
+      "plural": "Schultern",
+      "english": "shoulder",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Tasche hängt über der Schulter.",
+        "english": "The bag is hanging over the shoulder."
+      }
+    },
+    {
+      "id": "haut",
+      "german": "Haut",
+      "article": "die",
+      "plural": null,
+      "english": "skin",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ihre Haut ist sehr trocken.",
+        "english": "Her skin is very dry."
+      }
+    },
+    {
+      "id": "herz",
+      "german": "Herz",
+      "article": "das",
+      "plural": "Herzen",
+      "english": "heart",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Herz schlägt schnell.",
+        "english": "My heart is beating fast."
+      }
+    },
+    {
+      "id": "blut",
+      "german": "Blut",
+      "article": "das",
+      "plural": null,
+      "english": "blood",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Arzt nimmt Blut ab.",
+        "english": "The doctor is taking blood."
+      }
+    },
+    {
+      "id": "krankenhaus",
+      "german": "Krankenhaus",
+      "article": "das",
+      "plural": "Krankenhäuser",
+      "english": "hospital",
+      "synonyms": ["die Klinik", "das Spital"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sie liegt im Krankenhaus.",
+        "english": "She's in the hospital."
+      }
+    },
+    {
+      "id": "apotheke",
+      "german": "Apotheke",
+      "article": "die",
+      "plural": "Apotheken",
+      "english": "pharmacy / drugstore",
+      "englishSynonyms": ["chemist's", "chemist"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Apotheke ist gegenüber.",
+        "english": "The pharmacy is across the street."
+      }
+    },
+    {
+      "id": "medikament",
+      "german": "Medikament",
+      "article": "das",
+      "plural": "Medikamente",
+      "english": "medicine / medication",
+      "synonyms": ["die Medizin", "die Arznei", "das Arzneimittel"],
+      "englishSynonyms": ["drug"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich nehme das Medikament jeden Morgen.",
+        "english": "I take the medicine every morning."
+      }
+    },
+    {
+      "id": "tablette",
+      "german": "Tablette",
+      "article": "die",
+      "plural": "Tabletten",
+      "english": "pill / tablet",
+      "synonyms": ["die Pille"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Nehmen Sie eine Tablette nach dem Essen.",
+        "english": "Take one pill after your meal."
+      }
+    },
+    {
+      "id": "rezept",
+      "german": "Rezept",
+      "article": "das",
+      "plural": "Rezepte",
+      "english": "prescription / recipe",
+      "synonyms": ["das Kochrezept"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Für das Medikament brauchen Sie ein Rezept.",
+        "english": "You need a prescription for the medicine."
+      }
+    },
+    {
+      "id": "pflaster",
+      "german": "Pflaster",
+      "article": "das",
+      "plural": "Pflaster",
+      "english": "Band-Aid / bandage",
+      "englishSynonyms": ["plaster", "sticking plaster"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hast du ein Pflaster für mich?",
+        "english": "Do you have a Band-Aid for me?"
+      }
+    },
+    {
+      "id": "krankheit",
+      "german": "Krankheit",
+      "article": "die",
+      "plural": "Krankheiten",
+      "english": "illness / disease",
+      "synonyms": ["die Erkrankung"],
+      "englishSynonyms": ["sickness"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das ist keine schlimme Krankheit.",
+        "english": "It's not a serious illness."
+      }
+    },
+    {
+      "id": "fieber",
+      "german": "Fieber",
+      "article": "das",
+      "plural": null,
+      "english": "fever",
+      "englishSynonyms": ["temperature"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Kind hat Fieber.",
+        "english": "The child has a fever."
+      }
+    },
+    {
+      "id": "husten",
+      "german": "Husten",
+      "article": "der",
+      "plural": null,
+      "english": "cough",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Gegen Husten hilft Tee.",
+        "english": "Tea helps with a cough."
+      }
+    },
+    {
+      "id": "erkaeltung",
+      "german": "Erkältung",
+      "article": "die",
+      "plural": "Erkältungen",
+      "english": "cold (illness)",
+      "synonyms": ["der Schnupfen"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe eine Erkältung.",
+        "english": "I have a cold."
+      }
+    },
+    {
+      "id": "schmerz",
+      "german": "Schmerz",
+      "article": "der",
+      "plural": "Schmerzen",
+      "english": "pain",
+      "synonyms": ["die Schmerzen"],
+      "englishSynonyms": ["ache"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe starke Schmerzen.",
+        "english": "I'm in a lot of pain."
+      }
+    },
+    {
+      "id": "kopfschmerzen",
+      "german": "Kopfschmerzen",
+      "article": "die",
+      "plural": "Kopfschmerzen",
+      "english": "headache",
+      "synonyms": ["das Kopfweh", "der Kopfschmerz"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe Kopfschmerzen.",
+        "english": "I have a headache."
+      }
+    },
+    {
+      "id": "zahnarzt",
+      "german": "Zahnarzt",
+      "article": "der",
+      "plural": "Zahnärzte",
+      "english": "dentist",
+      "synonyms": ["die Zahnärztin"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich muss zum Zahnarzt.",
+        "english": "I have to go to the dentist."
+      }
+    },
+    {
+      "id": "unfall",
+      "german": "Unfall",
+      "article": "der",
+      "plural": "Unfälle",
+      "english": "accident",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Es gab einen Unfall.",
+        "english": "There was an accident."
+      }
+    },
+    {
+      "id": "notfall",
+      "german": "Notfall",
+      "article": "der",
+      "plural": "Notfälle",
+      "english": "emergency",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Notfall rufen Sie 112 an.",
+        "english": "In an emergency, call 112."
+      }
+    },
+    {
+      "id": "krank",
+      "german": "krank",
+      "article": null,
+      "plural": null,
+      "english": "sick / ill",
+      "synonyms": ["erkrankt"],
+      "englishSynonyms": ["unwell"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Er ist heute krank.",
+        "english": "He's sick today."
+      }
+    },
+    {
+      "id": "gesund",
+      "german": "gesund",
+      "article": null,
+      "plural": null,
+      "english": "healthy",
+      "englishSynonyms": ["well"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Obst ist gesund.",
+        "english": "Fruit is healthy."
+      }
+    },
+    {
+      "id": "verletzt",
+      "german": "verletzt",
+      "article": null,
+      "plural": null,
+      "english": "injured / hurt",
+      "synonyms": ["verwundet"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Spieler ist verletzt.",
+        "english": "The player is injured."
+      }
+    },
+    {
+      "id": "gute-besserung",
+      "german": "Gute Besserung",
+      "article": null,
+      "plural": null,
+      "english": "get well soon",
+      "synonyms": ["Werd schnell wieder gesund"],
+      "englishSynonyms": ["feel better soon", "feel better"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Du bist krank? Gute Besserung!",
+        "english": "You're sick? Get well soon!"
+      }
+    },
+    {
+      "id": "mir-ist-schlecht",
+      "german": "Mir ist schlecht",
+      "article": null,
+      "plural": null,
+      "english": "I feel sick",
+      "synonyms": ["Mir ist übel", "Ich fühle mich schlecht"],
+      "englishSynonyms": ["I feel nauseous", "I'm feeling sick"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Mir ist schlecht. Ich möchte nach Hause.",
+        "english": "I feel sick. I want to go home."
+      }
+    },
+    {
+      "id": "wehtun",
+      "german": "wehtun",
+      "article": null,
+      "plural": null,
+      "english": "to hurt",
+      "synonyms": ["schmerzen", "weh tun"],
+      "englishSynonyms": ["to ache"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Meine Füße tun weh.",
+        "english": "My feet hurt."
+      }
+    },
+    {
+      "id": "untersuchen",
+      "german": "untersuchen",
+      "article": null,
+      "plural": null,
+      "english": "to examine",
+      "synonyms": ["prüfen"],
+      "englishSynonyms": ["to check"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Die Ärztin untersucht das Kind.",
+        "english": "The doctor is examining the child."
+      }
+    }
+  ]
+}

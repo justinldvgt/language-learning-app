@@ -37,7 +37,7 @@ Everywhere:
 - 🔍 **Search** at the top right finds every module, also by topic ("articles", "dictation").
 - 🔊 **Pronunciation** with your device's German voice (tap twice to hear it slower).
 - 💡 **Short grammar notes** after you answer, with an explanation when you make a mistake.
-- **346 words** in 9 topics: greetings, family, food & drink, numbers, time, home, travel, work, and Christmas.
+- **1,069 words and phrases** in 20 topics: greetings, everyday words, family, feelings, food & drink, numbers, time, weather, home, city, travel, shopping, clothes & colors, health, work, school, hobbies, nature, technology, and Christmas.
 
 A word counts as **learned** when you answer it correctly on 2 different days, in any mode, without a mistake in between.
 

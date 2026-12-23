@@ -1,0 +1,421 @@
+{
+  "id": "weather",
+  "title": "Weather",
+  "icon": "🌦️",
+  "description": "Sun, rain, temperatures and the seasons outside.",
+  "words": [
+    {
+      "id": "wetter",
+      "german": "Wetter",
+      "article": "das",
+      "plural": null,
+      "english": "weather",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Wetter ist heute schön.",
+        "english": "The weather is nice today."
+      }
+    },
+    {
+      "id": "sonne",
+      "german": "Sonne",
+      "article": "die",
+      "plural": "Sonnen",
+      "english": "sun",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Sonne scheint.",
+        "english": "The sun is shining."
+      }
+    },
+    {
+      "id": "regen",
+      "german": "Regen",
+      "article": "der",
+      "plural": null,
+      "english": "rain",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Regen hört nicht auf.",
+        "english": "The rain won't stop."
+      }
+    },
+    {
+      "id": "wind",
+      "german": "Wind",
+      "article": "der",
+      "plural": "Winde",
+      "english": "wind",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Wind ist sehr stark.",
+        "english": "The wind is very strong."
+      }
+    },
+    {
+      "id": "wolke",
+      "german": "Wolke",
+      "article": "die",
+      "plural": "Wolken",
+      "english": "cloud",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Himmel ist keine Wolke.",
+        "english": "There isn't a cloud in the sky."
+      }
+    },
+    {
+      "id": "gewitter",
+      "german": "Gewitter",
+      "article": "das",
+      "plural": "Gewitter",
+      "english": "thunderstorm",
+      "synonyms": ["das Unwetter"],
+      "englishSynonyms": ["storm"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Heute Abend gibt es ein Gewitter.",
+        "english": "There will be a thunderstorm tonight."
+      }
+    },
+    {
+      "id": "sturm",
+      "german": "Sturm",
+      "article": "der",
+      "plural": "Stürme",
+      "english": "storm",
+      "synonyms": ["das Unwetter"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Sturm kommt aus dem Norden.",
+        "english": "The storm is coming from the north."
+      }
+    },
+    {
+      "id": "nebel",
+      "german": "Nebel",
+      "article": "der",
+      "plural": null,
+      "english": "fog",
+      "synonyms": ["der Dunst"],
+      "englishSynonyms": ["mist"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Nebel sieht man wenig.",
+        "english": "You can't see much in the fog."
+      }
+    },
+    {
+      "id": "blitz",
+      "german": "Blitz",
+      "article": "der",
+      "plural": "Blitze",
+      "english": "lightning",
+      "englishSynonyms": ["flash of lightning"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Hund hat Angst vor dem Blitz.",
+        "english": "The dog is afraid of the lightning."
+      }
+    },
+    {
+      "id": "donner",
+      "german": "Donner",
+      "article": "der",
+      "plural": null,
+      "english": "thunder",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hörst du den Donner?",
+        "english": "Can you hear the thunder?"
+      }
+    },
+    {
+      "id": "himmel",
+      "german": "Himmel",
+      "article": "der",
+      "plural": null,
+      "english": "sky / heaven",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Himmel ist blau.",
+        "english": "The sky is blue."
+      }
+    },
+    {
+      "id": "temperatur",
+      "german": "Temperatur",
+      "article": "die",
+      "plural": "Temperaturen",
+      "english": "temperature",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Temperatur fällt in der Nacht.",
+        "english": "The temperature drops at night."
+      }
+    },
+    {
+      "id": "grad",
+      "german": "Grad",
+      "article": "der",
+      "plural": "Grade",
+      "english": "degree",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Heute sind es zwanzig Grad.",
+        "english": "It's twenty degrees today."
+      }
+    },
+    {
+      "id": "regenschirm",
+      "german": "Regenschirm",
+      "article": "der",
+      "plural": "Regenschirme",
+      "english": "umbrella",
+      "synonyms": ["der Schirm"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Nimm einen Regenschirm mit.",
+        "english": "Take an umbrella with you."
+      }
+    },
+    {
+      "id": "klima",
+      "german": "Klima",
+      "article": "das",
+      "plural": null,
+      "english": "climate",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Klima ist hier sehr mild.",
+        "english": "The climate is very mild here."
+      }
+    },
+    {
+      "id": "hitze",
+      "german": "Hitze",
+      "article": "die",
+      "plural": null,
+      "english": "heat",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Bei dieser Hitze bleibe ich zu Hause.",
+        "english": "I'm staying home in this heat."
+      }
+    },
+    {
+      "id": "glatteis",
+      "german": "Glatteis",
+      "article": "das",
+      "plural": null,
+      "english": "black ice / ice on the road",
+      "synonyms": ["die Glätte"],
+      "englishSynonyms": ["ice"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Vorsicht, auf der Straße ist Glatteis!",
+        "english": "Careful, there's black ice on the road!"
+      }
+    },
+    {
+      "id": "warm",
+      "german": "warm",
+      "article": null,
+      "plural": null,
+      "english": "warm",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Im Mai ist es schon warm.",
+        "english": "It's already warm in May."
+      }
+    },
+    {
+      "id": "kalt",
+      "german": "kalt",
+      "article": null,
+      "plural": null,
+      "english": "cold",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Mir ist kalt.",
+        "english": "I'm cold."
+      }
+    },
+    {
+      "id": "heiss",
+      "german": "heiß",
+      "article": null,
+      "plural": null,
+      "english": "hot",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Tee ist noch heiß.",
+        "english": "The tea is still hot."
+      }
+    },
+    {
+      "id": "kuehl",
+      "german": "kühl",
+      "article": null,
+      "plural": null,
+      "english": "cool",
+      "synonyms": ["frisch"],
+      "englishSynonyms": ["chilly"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Am Abend wird es kühl.",
+        "english": "It gets cool in the evening."
+      }
+    },
+    {
+      "id": "sonnig",
+      "german": "sonnig",
+      "article": null,
+      "plural": null,
+      "english": "sunny",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Morgen wird es sonnig.",
+        "english": "It will be sunny tomorrow."
+      }
+    },
+    {
+      "id": "windig",
+      "german": "windig",
+      "article": null,
+      "plural": null,
+      "english": "windy",
+      "synonyms": ["stürmisch"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Am Meer ist es oft windig.",
+        "english": "It's often windy by the sea."
+      }
+    },
+    {
+      "id": "bewoelkt",
+      "german": "bewölkt",
+      "article": null,
+      "plural": null,
+      "english": "cloudy",
+      "synonyms": ["wolkig", "bedeckt"],
+      "englishSynonyms": ["overcast"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Himmel ist bewölkt.",
+        "english": "The sky is cloudy."
+      }
+    },
+    {
+      "id": "nass",
+      "german": "nass",
+      "article": null,
+      "plural": null,
+      "english": "wet",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Meine Haare sind nass.",
+        "english": "My hair is wet."
+      }
+    },
+    {
+      "id": "trocken",
+      "german": "trocken",
+      "article": null,
+      "plural": null,
+      "english": "dry",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Sommer war sehr trocken.",
+        "english": "The summer was very dry."
+      }
+    },
+    {
+      "id": "regnen",
+      "german": "regnen",
+      "article": null,
+      "plural": null,
+      "english": "to rain",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Es regnet seit zwei Stunden.",
+        "english": "It's been raining for two hours."
+      }
+    },
+    {
+      "id": "schneien",
+      "german": "schneien",
+      "article": null,
+      "plural": null,
+      "english": "to snow",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Im Januar schneit es oft.",
+        "english": "It often snows in January."
+      }
+    },
+    {
+      "id": "scheinen",
+      "german": "scheinen",
+      "article": null,
+      "plural": null,
+      "english": "to shine",
+      "synonyms": ["leuchten"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Heute scheint die Sonne.",
+        "english": "The sun is shining today."
+      }
+    },
+    {
+      "id": "frieren",
+      "german": "frieren",
+      "article": null,
+      "plural": null,
+      "english": "to freeze / to be cold",
+      "synonyms": ["kalt sein"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich friere. Mach bitte das Fenster zu.",
+        "english": "I'm freezing. Please close the window."
+      }
+    }
+  ]
+}

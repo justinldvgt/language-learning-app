@@ -11,6 +11,8 @@
       "plural": null,
       "english": "Christmas",
       "synonyms": ["das Weihnachtsfest", "das Christfest"],
+      "englishSynonyms": ["Xmas"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -25,6 +27,7 @@
       "plural": "Weihnachtsbäume",
       "english": "Christmas tree",
       "synonyms": ["der Christbaum", "der Tannenbaum"],
+      "englishSynonyms": ["Xmas tree"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -39,6 +42,7 @@
       "plural": "Tannenbäume",
       "english": "fir tree",
       "synonyms": ["die Tanne"],
+      "englishSynonyms": ["fir", "pine tree"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -92,6 +96,7 @@
       "article": "der",
       "plural": null,
       "english": "snow",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -105,6 +110,7 @@
       "article": "der",
       "plural": "Schneemänner",
       "english": "snowman",
+      "englishPlural": "snowmen",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -118,6 +124,8 @@
       "article": "der",
       "plural": "Weihnachtsmänner",
       "english": "Santa Claus",
+      "englishSynonyms": ["Santa", "Father Christmas"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -132,6 +140,7 @@
       "plural": null,
       "english": "Christ Child (brings presents in southern Germany)",
       "synonyms": ["das Christuskind"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A2",
       "example": {
@@ -186,6 +195,8 @@
       "article": "der",
       "plural": "Glühweine",
       "english": "mulled wine",
+      "englishSynonyms": ["hot spiced wine"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -200,6 +211,7 @@
       "plural": "Plätzchen",
       "english": "Christmas cookie",
       "synonyms": ["das Weihnachtsplätzchen", "der Weihnachtskeks", "der Keks"],
+      "englishSynonyms": ["Christmas biscuit"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -214,6 +226,7 @@
       "plural": "Lebkuchen",
       "english": "gingerbread",
       "synonyms": ["der Pfefferkuchen"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A2",
       "example": {
@@ -255,6 +268,7 @@
       "plural": "Heiligabende",
       "english": "Christmas Eve",
       "synonyms": ["der Heilige Abend", "der Weihnachtsabend"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -269,6 +283,7 @@
       "plural": null,
       "english": "New Year's Eve",
       "synonyms": ["der Silvester", "der Silvesterabend"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -282,6 +297,7 @@
       "article": "das",
       "plural": "Feuerwerke",
       "english": "fireworks",
+      "englishPlural": "fireworks",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -296,6 +312,7 @@
       "plural": "Rentiere",
       "english": "reindeer",
       "synonyms": ["das Ren"],
+      "englishPlural": "reindeer",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -310,6 +327,7 @@
       "plural": "Schlitten",
       "english": "sleigh / sled",
       "synonyms": ["der Rodelschlitten", "der Rodel"],
+      "englishSynonyms": ["sledge"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -324,6 +342,7 @@
       "plural": "Krippen",
       "english": "nativity scene / manger",
       "synonyms": ["die Weihnachtskrippe"],
+      "englishSynonyms": ["crib", "crèche"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -365,6 +384,7 @@
       "plural": null,
       "english": "Merry Christmas",
       "synonyms": ["Fröhliche Weihnachten", "Schöne Weihnachten", "Gesegnete Weihnachten", "Frohes Fest"],
+      "englishSynonyms": ["Happy Christmas"],
       "type": "phrase",
       "level": "A1",
       "example": {
@@ -407,6 +427,7 @@
       "plural": null,
       "english": "to give (as a present)",
       "synonyms": ["verschenken"],
+      "englishSynonyms": ["to gift"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -447,6 +468,7 @@
       "plural": null,
       "english": "to decorate",
       "synonyms": ["dekorieren", "verzieren"],
+      "englishSynonyms": ["to trim"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -474,6 +496,7 @@
       "plural": null,
       "english": "snowy / snow-covered",
       "synonyms": ["schneebedeckt", "eingeschneit"],
+      "englishSynonyms": ["covered in snow"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -493,6 +516,127 @@
       "example": {
         "german": "Der Tisch ist festlich gedeckt.",
         "english": "The table is festively laid."
+      }
+    },
+    {
+      "id": "weihnachtskugel",
+      "german": "Weihnachtskugel",
+      "article": "die",
+      "plural": "Weihnachtskugeln",
+      "english": "Christmas ornament",
+      "synonyms": ["die Christbaumkugel", "der Weihnachtsschmuck"],
+      "englishSynonyms": ["bauble", "ornament"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Am Baum hängen rote Weihnachtskugeln.",
+        "english": "There are red Christmas ornaments on the tree."
+      }
+    },
+    {
+      "id": "lichterkette",
+      "german": "Lichterkette",
+      "article": "die",
+      "plural": "Lichterketten",
+      "english": "string lights",
+      "synonyms": ["die Weihnachtsbeleuchtung"],
+      "englishSynonyms": ["fairy lights", "Christmas lights", "string of lights"],
+      "englishPlural": "string lights",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Lichterkette leuchtet am Fenster.",
+        "english": "The string lights are shining in the window."
+      }
+    },
+    {
+      "id": "wunschzettel",
+      "german": "Wunschzettel",
+      "article": "der",
+      "plural": "Wunschzettel",
+      "english": "wish list",
+      "synonyms": ["die Wunschliste"],
+      "englishSynonyms": ["Christmas list"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Kind schreibt einen Wunschzettel.",
+        "english": "The child is writing a wish list."
+      }
+    },
+    {
+      "id": "nikolaus",
+      "german": "Nikolaus",
+      "article": "der",
+      "plural": "Nikoläuse",
+      "english": "Saint Nicholas",
+      "synonyms": ["der Sankt Nikolaus"],
+      "englishSynonyms": ["St. Nicholas", "Saint Nick"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Nikolaus kommt am 6. Dezember.",
+        "english": "Saint Nicholas comes on December 6th."
+      }
+    },
+    {
+      "id": "gans",
+      "german": "Gans",
+      "article": "die",
+      "plural": "Gänse",
+      "english": "goose",
+      "englishPlural": "geese",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "An Weihnachten essen wir Gans.",
+        "english": "We eat goose at Christmas."
+      }
+    },
+    {
+      "id": "geschenkpapier",
+      "german": "Geschenkpapier",
+      "article": "das",
+      "plural": "Geschenkpapiere",
+      "english": "wrapping paper",
+      "englishSynonyms": ["gift wrap", "giftwrap"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Geschenkpapier ist blau.",
+        "english": "The wrapping paper is blue."
+      }
+    },
+    {
+      "id": "auspacken",
+      "german": "auspacken",
+      "article": null,
+      "plural": null,
+      "english": "to unwrap / to unpack",
+      "synonyms": ["aufmachen", "öffnen"],
+      "englishSynonyms": ["to open"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder packen die Geschenke aus.",
+        "english": "The children are unwrapping the presents."
+      }
+    },
+    {
+      "id": "einpacken",
+      "german": "einpacken",
+      "article": null,
+      "plural": null,
+      "english": "to wrap / to pack (up)",
+      "synonyms": ["verpacken", "packen"],
+      "englishSynonyms": ["to wrap up"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich packe die Geschenke ein.",
+        "english": "I'm wrapping the presents."
       }
     }
   ]

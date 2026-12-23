@@ -1,0 +1,602 @@
+{
+  "id": "feelings",
+  "title": "Feelings & people",
+  "icon": "😊",
+  "description": "How people feel, look and behave.",
+  "words": [
+    {
+      "id": "gefuehl",
+      "german": "Gefühl",
+      "article": "das",
+      "plural": "Gefühle",
+      "english": "feeling",
+      "synonyms": ["die Emotion"],
+      "englishSynonyms": ["emotion"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe ein gutes Gefühl.",
+        "english": "I have a good feeling."
+      }
+    },
+    {
+      "id": "angst",
+      "german": "Angst",
+      "article": "die",
+      "plural": "Ängste",
+      "english": "fear",
+      "synonyms": ["die Furcht"],
+      "englishSynonyms": ["anxiety"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie hat Angst vor Spinnen.",
+        "english": "She's afraid of spiders."
+      }
+    },
+    {
+      "id": "freude",
+      "german": "Freude",
+      "article": "die",
+      "plural": "Freuden",
+      "english": "joy",
+      "synonyms": ["der Spaß", "das Vergnügen"],
+      "englishSynonyms": ["pleasure", "delight"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Kinder bringen viel Freude.",
+        "english": "Children bring a lot of joy."
+      }
+    },
+    {
+      "id": "glueck",
+      "german": "Glück",
+      "article": "das",
+      "plural": null,
+      "english": "luck / happiness",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Du hast wirklich Glück!",
+        "english": "You're really lucky!"
+      }
+    },
+    {
+      "id": "problem",
+      "german": "Problem",
+      "article": "das",
+      "plural": "Probleme",
+      "english": "problem",
+      "synonyms": ["die Schwierigkeit"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir haben ein kleines Problem.",
+        "english": "We have a small problem."
+      }
+    },
+    {
+      "id": "idee",
+      "german": "Idee",
+      "article": "die",
+      "plural": "Ideen",
+      "english": "idea",
+      "synonyms": ["der Einfall", "der Gedanke"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das ist eine gute Idee!",
+        "english": "That's a good idea!"
+      }
+    },
+    {
+      "id": "meinung",
+      "german": "Meinung",
+      "article": "die",
+      "plural": "Meinungen",
+      "english": "opinion",
+      "synonyms": ["die Ansicht"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Was ist deine Meinung?",
+        "english": "What's your opinion?"
+      }
+    },
+    {
+      "id": "traum",
+      "german": "Traum",
+      "article": "der",
+      "plural": "Träume",
+      "english": "dream",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das war nur ein Traum.",
+        "english": "It was just a dream."
+      }
+    },
+    {
+      "id": "spass",
+      "german": "Spaß",
+      "article": "der",
+      "plural": "Späße",
+      "english": "fun",
+      "synonyms": ["die Freude"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Kurs macht viel Spaß.",
+        "english": "The class is a lot of fun."
+      }
+    },
+    {
+      "id": "gluecklich",
+      "german": "glücklich",
+      "article": null,
+      "plural": null,
+      "english": "happy",
+      "synonyms": ["froh", "fröhlich", "zufrieden"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Sie ist sehr glücklich.",
+        "english": "She's very happy."
+      }
+    },
+    {
+      "id": "traurig",
+      "german": "traurig",
+      "article": null,
+      "plural": null,
+      "english": "sad",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Warum bist du traurig?",
+        "english": "Why are you sad?"
+      }
+    },
+    {
+      "id": "muede",
+      "german": "müde",
+      "article": null,
+      "plural": null,
+      "english": "tired",
+      "synonyms": ["schläfrig"],
+      "englishSynonyms": ["sleepy"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin heute sehr müde.",
+        "english": "I'm very tired today."
+      }
+    },
+    {
+      "id": "wuetend",
+      "german": "wütend",
+      "article": null,
+      "plural": null,
+      "english": "angry",
+      "synonyms": ["böse", "sauer", "verärgert"],
+      "englishSynonyms": ["mad", "furious"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Er ist wütend auf seinen Bruder.",
+        "english": "He's angry with his brother."
+      }
+    },
+    {
+      "id": "nervoes",
+      "german": "nervös",
+      "article": null,
+      "plural": null,
+      "english": "nervous",
+      "synonyms": ["aufgeregt"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Vor der Prüfung bin ich nervös.",
+        "english": "I'm nervous before the exam."
+      }
+    },
+    {
+      "id": "aufgeregt",
+      "german": "aufgeregt",
+      "article": null,
+      "plural": null,
+      "english": "excited",
+      "synonyms": ["gespannt"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Kinder sind schon ganz aufgeregt.",
+        "english": "The children are already very excited."
+      }
+    },
+    {
+      "id": "ueberrascht",
+      "german": "überrascht",
+      "article": null,
+      "plural": null,
+      "english": "surprised",
+      "synonyms": ["erstaunt"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Ich bin wirklich überrascht.",
+        "english": "I'm really surprised."
+      }
+    },
+    {
+      "id": "zufrieden",
+      "german": "zufrieden",
+      "article": null,
+      "plural": null,
+      "english": "satisfied / content",
+      "synonyms": ["glücklich"],
+      "englishSynonyms": ["pleased", "happy"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Chef ist mit uns zufrieden.",
+        "english": "The boss is satisfied with us."
+      }
+    },
+    {
+      "id": "stolz",
+      "german": "stolz",
+      "article": null,
+      "plural": null,
+      "english": "proud",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Wir sind stolz auf dich.",
+        "english": "We're proud of you."
+      }
+    },
+    {
+      "id": "einsam",
+      "german": "einsam",
+      "article": null,
+      "plural": null,
+      "english": "lonely",
+      "synonyms": ["allein"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Ohne Freunde ist man einsam.",
+        "english": "You're lonely without friends."
+      }
+    },
+    {
+      "id": "langweilig",
+      "german": "langweilig",
+      "article": null,
+      "plural": null,
+      "english": "boring",
+      "synonyms": ["öde"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Film war langweilig.",
+        "english": "The movie was boring."
+      }
+    },
+    {
+      "id": "interessant",
+      "german": "interessant",
+      "article": null,
+      "plural": null,
+      "english": "interesting",
+      "synonyms": ["spannend"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Buch ist sehr interessant.",
+        "english": "The book is very interesting."
+      }
+    },
+    {
+      "id": "nett",
+      "german": "nett",
+      "article": null,
+      "plural": null,
+      "english": "nice (friendly)",
+      "synonyms": ["freundlich", "sympathisch"],
+      "englishSynonyms": ["kind"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Deine Freunde sind nett.",
+        "english": "Your friends are nice."
+      }
+    },
+    {
+      "id": "freundlich",
+      "german": "freundlich",
+      "article": null,
+      "plural": null,
+      "english": "friendly",
+      "synonyms": ["nett"],
+      "englishSynonyms": ["kind"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Verkäuferin ist sehr freundlich.",
+        "english": "The salesperson is very friendly."
+      }
+    },
+    {
+      "id": "lustig",
+      "german": "lustig",
+      "article": null,
+      "plural": null,
+      "english": "funny",
+      "synonyms": ["witzig", "komisch"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Dein Bruder ist lustig.",
+        "english": "Your brother is funny."
+      }
+    },
+    {
+      "id": "schoen",
+      "german": "schön",
+      "article": null,
+      "plural": null,
+      "english": "beautiful / nice",
+      "synonyms": ["hübsch"],
+      "englishSynonyms": ["lovely", "pretty"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das ist ein schönes Bild.",
+        "english": "That's a beautiful picture."
+      }
+    },
+    {
+      "id": "huebsch",
+      "german": "hübsch",
+      "article": null,
+      "plural": null,
+      "english": "pretty",
+      "synonyms": ["schön"],
+      "englishSynonyms": ["good-looking"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Kleid ist sehr hübsch.",
+        "english": "The dress is very pretty."
+      }
+    },
+    {
+      "id": "haesslich",
+      "german": "hässlich",
+      "article": null,
+      "plural": null,
+      "english": "ugly",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Haus ist alt und hässlich.",
+        "english": "The house is old and ugly."
+      }
+    },
+    {
+      "id": "klug",
+      "german": "klug",
+      "article": null,
+      "plural": null,
+      "english": "smart / clever",
+      "synonyms": ["intelligent", "schlau", "gescheit"],
+      "englishSynonyms": ["intelligent"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Sie ist ein kluges Mädchen.",
+        "english": "She's a smart girl."
+      }
+    },
+    {
+      "id": "dumm",
+      "german": "dumm",
+      "article": null,
+      "plural": null,
+      "english": "stupid",
+      "synonyms": ["blöd", "doof"],
+      "englishSynonyms": ["dumb", "silly"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das war ein dummer Fehler.",
+        "english": "That was a stupid mistake."
+      }
+    },
+    {
+      "id": "faul",
+      "german": "faul",
+      "article": null,
+      "plural": null,
+      "english": "lazy",
+      "synonyms": ["träge"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Am Sonntag bin ich gern faul.",
+        "english": "I like to be lazy on Sunday."
+      }
+    },
+    {
+      "id": "hoeflich",
+      "german": "höflich",
+      "article": null,
+      "plural": null,
+      "english": "polite",
+      "synonyms": ["freundlich"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Er ist immer höflich.",
+        "english": "He's always polite."
+      }
+    },
+    {
+      "id": "stark",
+      "german": "stark",
+      "article": null,
+      "plural": null,
+      "english": "strong",
+      "synonyms": ["kräftig"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Mein Vater ist sehr stark.",
+        "english": "My father is very strong."
+      }
+    },
+    {
+      "id": "schwach",
+      "german": "schwach",
+      "article": null,
+      "plural": null,
+      "english": "weak",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Nach der Krankheit ist er noch schwach.",
+        "english": "He's still weak after his illness."
+      }
+    },
+    {
+      "id": "ehrlich",
+      "german": "ehrlich",
+      "article": null,
+      "plural": null,
+      "english": "honest",
+      "synonyms": ["aufrichtig"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Sei bitte ehrlich zu mir.",
+        "english": "Please be honest with me."
+      }
+    },
+    {
+      "id": "schuechtern",
+      "german": "schüchtern",
+      "article": null,
+      "plural": null,
+      "english": "shy",
+      "synonyms": ["scheu"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Als Kind war ich schüchtern.",
+        "english": "I was shy as a child."
+      }
+    },
+    {
+      "id": "lachen",
+      "german": "lachen",
+      "article": null,
+      "plural": null,
+      "english": "to laugh",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir lachen viel zusammen.",
+        "english": "We laugh a lot together."
+      }
+    },
+    {
+      "id": "weinen",
+      "german": "weinen",
+      "article": null,
+      "plural": null,
+      "english": "to cry",
+      "synonyms": ["heulen"],
+      "englishSynonyms": ["to weep"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Das Baby weint.",
+        "english": "The baby is crying."
+      }
+    },
+    {
+      "id": "laecheln",
+      "german": "lächeln",
+      "article": null,
+      "plural": null,
+      "english": "to smile",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Sie lächelt immer.",
+        "english": "She always smiles."
+      }
+    },
+    {
+      "id": "sich-freuen",
+      "german": "sich freuen",
+      "article": null,
+      "plural": null,
+      "english": "to be happy / to be glad",
+      "synonyms": ["froh sein"],
+      "englishSynonyms": ["to be pleased"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich freue mich über das Geschenk.",
+        "english": "I'm happy about the present."
+      }
+    },
+    {
+      "id": "hoffen",
+      "german": "hoffen",
+      "article": null,
+      "plural": null,
+      "english": "to hope",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich hoffe, du kommst.",
+        "english": "I hope you're coming."
+      }
+    },
+    {
+      "id": "vermissen",
+      "german": "vermissen",
+      "article": null,
+      "plural": null,
+      "english": "to miss (a person)",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich vermisse meine Familie.",
+        "english": "I miss my family."
+      }
+    },
+    {
+      "id": "hassen",
+      "german": "hassen",
+      "article": null,
+      "plural": null,
+      "english": "to hate",
+      "synonyms": ["nicht leiden können"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich hasse Montage.",
+        "english": "I hate Mondays."
+      }
+    }
+  ]
+}

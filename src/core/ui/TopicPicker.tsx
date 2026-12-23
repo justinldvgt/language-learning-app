@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { Topic } from "../content/index.ts";
 import { ALL_LEVELS, getLevelFilter } from "../settings.ts";
@@ -10,6 +10,9 @@ type TopicPickerProps = {
   value: string | null;
   onChange: (topicId: string | null) => void;
 };
+
+/** Topics shown before "More topics" is tapped, so the Start button stays close on phones. */
+const SHORT_LIST = 8;
 
 function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -28,9 +31,13 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-/** A card with one button per topic, plus "All topics". Mentions the level setting if it limits words. */
+/** A card with one button per topic, plus "All topics". Long lists start short. Mentions the level setting if it limits words. */
 export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
   const levels = getLevelFilter();
+  const [showAll, setShowAll] = useState(false);
+  // The selected topic is always visible, even in the short list.
+  const visible = showAll ? topics : topics.filter((topic, index) => index < SHORT_LIST || topic.id === value);
+  const canToggle = topics.length > SHORT_LIST;
   return (
     <Card>
       <div className="mb-3 flex items-baseline justify-between gap-2">
@@ -45,11 +52,21 @@ export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
         <Pill active={value === null} onClick={() => onChange(null)}>
           All topics
         </Pill>
-        {topics.map((topic) => (
+        {visible.map((topic) => (
           <Pill key={topic.id} active={value === topic.id} onClick={() => onChange(topic.id)}>
             <span aria-hidden="true">{topic.icon}</span> {topic.title}
           </Pill>
         ))}
+        {canToggle && (
+          <button
+            type="button"
+            onClick={() => setShowAll(!showAll)}
+            aria-expanded={showAll}
+            className="rounded-full px-3 py-1.5 text-sm font-medium text-(--accent-text) underline underline-offset-2"
+          >
+            {showAll ? "Fewer topics" : `More topics (${topics.length - visible.length})`}
+          </button>
+        )}
       </div>
     </Card>
   );

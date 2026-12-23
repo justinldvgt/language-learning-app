@@ -1,0 +1,615 @@
+{
+  "id": "nature",
+  "title": "Nature & animals",
+  "icon": "🌳",
+  "description": "Animals, plants and landscapes.",
+  "words": [
+    {
+      "id": "natur",
+      "german": "Natur",
+      "article": "die",
+      "plural": null,
+      "english": "nature",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin gern in der Natur.",
+        "english": "I like being in nature."
+      }
+    },
+    {
+      "id": "baum",
+      "german": "Baum",
+      "article": "der",
+      "plural": "Bäume",
+      "english": "tree",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Baum ist hundert Jahre alt.",
+        "english": "The tree is a hundred years old."
+      }
+    },
+    {
+      "id": "blume",
+      "german": "Blume",
+      "article": "die",
+      "plural": "Blumen",
+      "english": "flower",
+      "synonyms": ["die Blüte"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Er schenkt ihr Blumen.",
+        "english": "He gives her flowers."
+      }
+    },
+    {
+      "id": "pflanze",
+      "german": "Pflanze",
+      "article": "die",
+      "plural": "Pflanzen",
+      "english": "plant",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Pflanze braucht Wasser.",
+        "english": "The plant needs water."
+      }
+    },
+    {
+      "id": "blatt",
+      "german": "Blatt",
+      "article": "das",
+      "plural": "Blätter",
+      "english": "leaf / sheet (of paper)",
+      "englishPlural": "leaves",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ein Blatt fällt vom Baum.",
+        "english": "A leaf is falling from the tree."
+      }
+    },
+    {
+      "id": "gras",
+      "german": "Gras",
+      "article": "das",
+      "plural": "Gräser",
+      "english": "grass",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Gras ist nass.",
+        "english": "The grass is wet."
+      }
+    },
+    {
+      "id": "wald",
+      "german": "Wald",
+      "article": "der",
+      "plural": "Wälder",
+      "english": "forest / woods",
+      "englishSynonyms": ["wood"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Wald ist es ruhig.",
+        "english": "It's quiet in the forest."
+      }
+    },
+    {
+      "id": "see",
+      "german": "See",
+      "article": "der",
+      "plural": "Seen",
+      "english": "lake",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir schwimmen im See.",
+        "english": "We're swimming in the lake."
+      }
+    },
+    {
+      "id": "fluss",
+      "german": "Fluss",
+      "article": "der",
+      "plural": "Flüsse",
+      "english": "river",
+      "synonyms": ["der Strom"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Fluss ist sehr breit.",
+        "english": "The river is very wide."
+      }
+    },
+    {
+      "id": "feld",
+      "german": "Feld",
+      "article": "das",
+      "plural": "Felder",
+      "english": "field",
+      "synonyms": ["der Acker"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Auf dem Feld stehen Kühe.",
+        "english": "There are cows in the field."
+      }
+    },
+    {
+      "id": "wiese",
+      "german": "Wiese",
+      "article": "die",
+      "plural": "Wiesen",
+      "english": "meadow",
+      "synonyms": ["die Weide"],
+      "englishSynonyms": ["field"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Kinder spielen auf der Wiese.",
+        "english": "The children are playing in the meadow."
+      }
+    },
+    {
+      "id": "tal",
+      "german": "Tal",
+      "article": "das",
+      "plural": "Täler",
+      "english": "valley",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Dorf liegt im Tal.",
+        "english": "The village is in the valley."
+      }
+    },
+    {
+      "id": "stein",
+      "german": "Stein",
+      "article": "der",
+      "plural": "Steine",
+      "english": "stone / rock",
+      "synonyms": ["der Fels"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Stein ist zu schwer.",
+        "english": "The stone is too heavy."
+      }
+    },
+    {
+      "id": "sand",
+      "german": "Sand",
+      "article": "der",
+      "plural": null,
+      "english": "sand",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Sand am Strand ist heiß.",
+        "english": "The sand on the beach is hot."
+      }
+    },
+    {
+      "id": "erde",
+      "german": "Erde",
+      "article": "die",
+      "plural": null,
+      "english": "earth / soil",
+      "synonyms": ["die Welt"],
+      "englishSynonyms": ["ground"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Erde ist rund.",
+        "english": "The earth is round."
+      }
+    },
+    {
+      "id": "welt",
+      "german": "Welt",
+      "article": "die",
+      "plural": "Welten",
+      "english": "world",
+      "synonyms": ["die Erde"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sie reist um die ganze Welt.",
+        "english": "She's traveling all around the world."
+      }
+    },
+    {
+      "id": "mond",
+      "german": "Mond",
+      "article": "der",
+      "plural": "Monde",
+      "english": "moon",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Heute Nacht ist der Mond voll.",
+        "english": "The moon is full tonight."
+      }
+    },
+    {
+      "id": "luft",
+      "german": "Luft",
+      "article": "die",
+      "plural": null,
+      "english": "air",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Luft in den Bergen ist sauber.",
+        "english": "The air in the mountains is clean."
+      }
+    },
+    {
+      "id": "feuer",
+      "german": "Feuer",
+      "article": "das",
+      "plural": "Feuer",
+      "english": "fire",
+      "synonyms": ["der Brand"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir machen ein Feuer.",
+        "english": "We're making a fire."
+      }
+    },
+    {
+      "id": "umwelt",
+      "german": "Umwelt",
+      "article": "die",
+      "plural": null,
+      "english": "environment",
+      "synonyms": ["die Umgebung"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir müssen die Umwelt schützen.",
+        "english": "We have to protect the environment."
+      }
+    },
+    {
+      "id": "tier",
+      "german": "Tier",
+      "article": "das",
+      "plural": "Tiere",
+      "english": "animal",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Welches Tier magst du am liebsten?",
+        "english": "Which animal do you like best?"
+      }
+    },
+    {
+      "id": "vogel",
+      "german": "Vogel",
+      "article": "der",
+      "plural": "Vögel",
+      "english": "bird",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Vogel singt schön.",
+        "english": "The bird is singing beautifully."
+      }
+    },
+    {
+      "id": "pferd",
+      "german": "Pferd",
+      "article": "das",
+      "plural": "Pferde",
+      "english": "horse",
+      "synonyms": ["der Gaul"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Pferd läuft über die Wiese.",
+        "english": "The horse is running across the meadow."
+      }
+    },
+    {
+      "id": "kuh",
+      "german": "Kuh",
+      "article": "die",
+      "plural": "Kühe",
+      "english": "cow",
+      "synonyms": ["das Rind"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kuh gibt Milch.",
+        "english": "The cow gives milk."
+      }
+    },
+    {
+      "id": "schwein",
+      "german": "Schwein",
+      "article": "das",
+      "plural": "Schweine",
+      "english": "pig",
+      "synonyms": ["die Sau"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Schwein ist rosa.",
+        "english": "The pig is pink."
+      }
+    },
+    {
+      "id": "schaf",
+      "german": "Schaf",
+      "article": "das",
+      "plural": "Schafe",
+      "english": "sheep",
+      "englishPlural": "sheep",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Schaf hat weiße Wolle.",
+        "english": "The sheep has white wool."
+      }
+    },
+    {
+      "id": "ziege",
+      "german": "Ziege",
+      "article": "die",
+      "plural": "Ziegen",
+      "english": "goat",
+      "synonyms": ["die Geiß"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Ziege frisst alles.",
+        "english": "The goat eats everything."
+      }
+    },
+    {
+      "id": "huhn",
+      "german": "Huhn",
+      "article": "das",
+      "plural": "Hühner",
+      "english": "chicken / hen",
+      "synonyms": ["die Henne", "das Hähnchen"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Huhn legt ein Ei.",
+        "english": "The chicken is laying an egg."
+      }
+    },
+    {
+      "id": "ente",
+      "german": "Ente",
+      "article": "die",
+      "plural": "Enten",
+      "english": "duck",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Auf dem See schwimmt eine Ente.",
+        "english": "A duck is swimming on the lake."
+      }
+    },
+    {
+      "id": "maus",
+      "german": "Maus",
+      "article": "die",
+      "plural": "Mäuse",
+      "english": "mouse",
+      "englishPlural": "mice",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Katze fängt eine Maus.",
+        "english": "The cat is catching a mouse."
+      }
+    },
+    {
+      "id": "hase",
+      "german": "Hase",
+      "article": "der",
+      "plural": "Hasen",
+      "english": "rabbit / hare",
+      "synonyms": ["das Kaninchen"],
+      "englishSynonyms": ["bunny"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Garten sitzt ein Hase.",
+        "english": "There's a rabbit sitting in the garden."
+      }
+    },
+    {
+      "id": "kaninchen",
+      "german": "Kaninchen",
+      "article": "das",
+      "plural": "Kaninchen",
+      "english": "rabbit",
+      "synonyms": ["der Hase", "das Karnickel"],
+      "englishSynonyms": ["bunny"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Kaninchen frisst Salat.",
+        "english": "The rabbit is eating lettuce."
+      }
+    },
+    {
+      "id": "baer",
+      "german": "Bär",
+      "article": "der",
+      "plural": "Bären",
+      "english": "bear",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "In Kanada leben viele Bären.",
+        "english": "Many bears live in Canada."
+      }
+    },
+    {
+      "id": "wolf",
+      "german": "Wolf",
+      "article": "der",
+      "plural": "Wölfe",
+      "english": "wolf",
+      "englishPlural": "wolves",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Wolf lebt im Wald.",
+        "english": "The wolf lives in the forest."
+      }
+    },
+    {
+      "id": "fuchs",
+      "german": "Fuchs",
+      "article": "der",
+      "plural": "Füchse",
+      "english": "fox",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Fuchs ist sehr schlau.",
+        "english": "The fox is very clever."
+      }
+    },
+    {
+      "id": "loewe",
+      "german": "Löwe",
+      "article": "der",
+      "plural": "Löwen",
+      "english": "lion",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Löwe schläft fast den ganzen Tag.",
+        "english": "The lion sleeps almost all day."
+      }
+    },
+    {
+      "id": "elefant",
+      "german": "Elefant",
+      "article": "der",
+      "plural": "Elefanten",
+      "english": "elephant",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Elefant ist sehr groß.",
+        "english": "The elephant is very big."
+      }
+    },
+    {
+      "id": "affe",
+      "german": "Affe",
+      "article": "der",
+      "plural": "Affen",
+      "english": "monkey",
+      "englishSynonyms": ["ape"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Affe isst eine Banane.",
+        "english": "The monkey is eating a banana."
+      }
+    },
+    {
+      "id": "schlange",
+      "german": "Schlange",
+      "article": "die",
+      "plural": "Schlangen",
+      "english": "snake / line (of people)",
+      "englishSynonyms": ["queue", "serpent"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hast du Angst vor Schlangen?",
+        "english": "Are you afraid of snakes?"
+      }
+    },
+    {
+      "id": "spinne",
+      "german": "Spinne",
+      "article": "die",
+      "plural": "Spinnen",
+      "english": "spider",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Bad sitzt eine Spinne.",
+        "english": "There's a spider in the bathroom."
+      }
+    },
+    {
+      "id": "biene",
+      "german": "Biene",
+      "article": "die",
+      "plural": "Bienen",
+      "english": "bee",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Biene sitzt auf der Blume.",
+        "english": "The bee is sitting on the flower."
+      }
+    },
+    {
+      "id": "schmetterling",
+      "german": "Schmetterling",
+      "article": "der",
+      "plural": "Schmetterlinge",
+      "english": "butterfly",
+      "synonyms": ["der Falter"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Schmetterling ist gelb.",
+        "english": "The butterfly is yellow."
+      }
+    },
+    {
+      "id": "insekt",
+      "german": "Insekt",
+      "article": "das",
+      "plural": "Insekten",
+      "english": "insect / bug",
+      "synonyms": ["der Käfer"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Bienen sind Insekten.",
+        "english": "Bees are insects."
+      }
+    },
+    {
+      "id": "wachsen",
+      "german": "wachsen",
+      "article": null,
+      "plural": null,
+      "english": "to grow",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Im Garten wachsen Tomaten.",
+        "english": "Tomatoes are growing in the garden."
+      }
+    }
+  ]
+}

@@ -20,8 +20,9 @@ function overlaps(a: Word, b: Word): boolean {
   const all = (w: Word) => [w.german, ...(w.synonyms ?? [])].map((text) => text.toLowerCase().replace(/^(der|die|das) /, ""));
   const germanB = all(b);
   if (all(a).some((text) => germanB.includes(text))) return true;
-  const other = meanings(b.english);
-  return meanings(a.english).some((meaning) => other.includes(meaning));
+  const english = (w: Word) => meanings([w.english, ...(w.englishSynonyms ?? [])].join("/"));
+  const other = english(b);
+  return english(a).some((meaning) => other.includes(meaning));
 }
 
 export function pickDistractors(word: Word, pool: Word[], count = 3): Word[] {

@@ -1,0 +1,507 @@
+{
+  "id": "shopping",
+  "title": "Shopping",
+  "icon": "🛒",
+  "description": "Shops, prices and paying.",
+  "words": [
+    {
+      "id": "geschaeft",
+      "german": "Geschäft",
+      "article": "das",
+      "plural": "Geschäfte",
+      "english": "store / shop",
+      "synonyms": ["der Laden"],
+      "englishSynonyms": ["business"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Geschäft öffnet um zehn.",
+        "english": "The store opens at ten."
+      }
+    },
+    {
+      "id": "supermarkt",
+      "german": "Supermarkt",
+      "article": "der",
+      "plural": "Supermärkte",
+      "english": "supermarket",
+      "synonyms": ["der Markt"],
+      "englishSynonyms": ["grocery store"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich gehe noch schnell in den Supermarkt.",
+        "english": "I'm just going to the supermarket."
+      }
+    },
+    {
+      "id": "markt",
+      "german": "Markt",
+      "article": "der",
+      "plural": "Märkte",
+      "english": "market",
+      "synonyms": ["der Wochenmarkt"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Auf dem Markt gibt es frisches Obst.",
+        "english": "There's fresh fruit at the market."
+      }
+    },
+    {
+      "id": "baeckerei",
+      "german": "Bäckerei",
+      "article": "die",
+      "plural": "Bäckereien",
+      "english": "bakery",
+      "synonyms": ["der Bäcker"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Bäckerei ist an der Ecke.",
+        "english": "The bakery is on the corner."
+      }
+    },
+    {
+      "id": "kaufhaus",
+      "german": "Kaufhaus",
+      "article": "das",
+      "plural": "Kaufhäuser",
+      "english": "department store",
+      "synonyms": ["das Warenhaus"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Kaufhaus hat fünf Etagen.",
+        "english": "The department store has five floors."
+      }
+    },
+    {
+      "id": "einkaufszentrum",
+      "german": "Einkaufszentrum",
+      "article": "das",
+      "plural": "Einkaufszentren",
+      "english": "mall / shopping center",
+      "synonyms": ["die Mall", "die Shoppingmall"],
+      "englishSynonyms": ["shopping mall", "shopping centre"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir treffen uns im Einkaufszentrum.",
+        "english": "We're meeting at the mall."
+      }
+    },
+    {
+      "id": "buchhandlung",
+      "german": "Buchhandlung",
+      "article": "die",
+      "plural": "Buchhandlungen",
+      "english": "bookstore",
+      "synonyms": ["der Buchladen"],
+      "englishSynonyms": ["bookshop"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "In der Buchhandlung kaufe ich ein Geschenk.",
+        "english": "I'm buying a present at the bookstore."
+      }
+    },
+    {
+      "id": "preis",
+      "german": "Preis",
+      "article": "der",
+      "plural": "Preise",
+      "english": "price / prize",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Preis ist gut.",
+        "english": "The price is good."
+      }
+    },
+    {
+      "id": "kasse",
+      "german": "Kasse",
+      "article": "die",
+      "plural": "Kassen",
+      "english": "checkout / cash register",
+      "englishSynonyms": ["register", "till", "cash desk"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Bitte zahlen Sie an der Kasse.",
+        "english": "Please pay at the checkout."
+      }
+    },
+    {
+      "id": "angebot",
+      "german": "Angebot",
+      "article": "das",
+      "plural": "Angebote",
+      "english": "offer / special",
+      "synonyms": ["das Sonderangebot"],
+      "englishSynonyms": ["deal", "special offer"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Käse ist heute im Angebot.",
+        "english": "The cheese is on special today."
+      }
+    },
+    {
+      "id": "rabatt",
+      "german": "Rabatt",
+      "article": "der",
+      "plural": "Rabatte",
+      "english": "discount",
+      "synonyms": ["der Nachlass", "die Ermäßigung"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Studenten bekommen zehn Prozent Rabatt.",
+        "english": "Students get a ten percent discount."
+      }
+    },
+    {
+      "id": "quittung",
+      "german": "Quittung",
+      "article": "die",
+      "plural": "Quittungen",
+      "english": "receipt",
+      "synonyms": ["der Kassenbon", "der Bon", "der Kassenzettel", "der Beleg"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Brauchen Sie eine Quittung?",
+        "english": "Do you need a receipt?"
+      }
+    },
+    {
+      "id": "bargeld",
+      "german": "Bargeld",
+      "article": "das",
+      "plural": null,
+      "english": "cash",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe kein Bargeld.",
+        "english": "I don't have any cash."
+      }
+    },
+    {
+      "id": "kreditkarte",
+      "german": "Kreditkarte",
+      "article": "die",
+      "plural": "Kreditkarten",
+      "english": "credit card",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Kann ich mit Kreditkarte zahlen?",
+        "english": "Can I pay by credit card?"
+      }
+    },
+    {
+      "id": "muenze",
+      "german": "Münze",
+      "article": "die",
+      "plural": "Münzen",
+      "english": "coin",
+      "synonyms": ["das Geldstück"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich brauche eine Münze für den Wagen.",
+        "english": "I need a coin for the cart."
+      }
+    },
+    {
+      "id": "geldschein",
+      "german": "Geldschein",
+      "article": "der",
+      "plural": "Geldscheine",
+      "english": "bill / banknote",
+      "synonyms": ["der Schein", "die Banknote"],
+      "englishSynonyms": ["note"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das ist mein letzter Geldschein.",
+        "english": "This is my last bill."
+      }
+    },
+    {
+      "id": "tuete",
+      "german": "Tüte",
+      "article": "die",
+      "plural": "Tüten",
+      "english": "bag (paper, plastic)",
+      "synonyms": ["die Tasche", "der Beutel"],
+      "englishSynonyms": ["carrier bag"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Möchten Sie eine Tüte?",
+        "english": "Would you like a bag?"
+      }
+    },
+    {
+      "id": "liste",
+      "german": "Liste",
+      "article": "die",
+      "plural": "Listen",
+      "english": "list",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Milch steht auf der Liste.",
+        "english": "Milk is on the list."
+      }
+    },
+    {
+      "id": "paket",
+      "german": "Paket",
+      "article": "das",
+      "plural": "Pakete",
+      "english": "package / parcel",
+      "synonyms": ["das Päckchen"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Paket kommt morgen.",
+        "english": "The package is coming tomorrow."
+      }
+    },
+    {
+      "id": "bank",
+      "german": "Bank",
+      "article": "die",
+      "plural": "Banken",
+      "english": "bank",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Bank ist heute geschlossen.",
+        "english": "The bank is closed today."
+      }
+    },
+    {
+      "id": "teuer",
+      "german": "teuer",
+      "article": null,
+      "plural": null,
+      "english": "expensive",
+      "synonyms": ["kostspielig"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Schuhe sind zu teuer.",
+        "english": "The shoes are too expensive."
+      }
+    },
+    {
+      "id": "billig",
+      "german": "billig",
+      "article": null,
+      "plural": null,
+      "english": "cheap",
+      "synonyms": ["günstig", "preiswert"],
+      "englishSynonyms": ["inexpensive"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Obst ist im Sommer billig.",
+        "english": "Fruit is cheap in summer."
+      }
+    },
+    {
+      "id": "guenstig",
+      "german": "günstig",
+      "article": null,
+      "plural": null,
+      "english": "reasonably priced / good value",
+      "synonyms": ["preiswert", "billig"],
+      "englishSynonyms": ["affordable", "cheap", "inexpensive"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Restaurant ist gut und günstig.",
+        "english": "The restaurant is good and reasonably priced."
+      }
+    },
+    {
+      "id": "kostenlos",
+      "german": "kostenlos",
+      "article": null,
+      "plural": null,
+      "english": "free (of charge)",
+      "synonyms": ["gratis", "umsonst", "frei"],
+      "englishSynonyms": ["free of charge"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das WLAN ist kostenlos.",
+        "english": "The Wi-Fi is free."
+      }
+    },
+    {
+      "id": "geoeffnet",
+      "german": "geöffnet",
+      "article": null,
+      "plural": null,
+      "english": "open",
+      "synonyms": ["offen", "auf"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Laden ist bis acht geöffnet.",
+        "english": "The store is open until eight."
+      }
+    },
+    {
+      "id": "geschlossen",
+      "german": "geschlossen",
+      "article": null,
+      "plural": null,
+      "english": "closed",
+      "synonyms": ["zu"],
+      "englishSynonyms": ["shut"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Am Sonntag sind die Läden geschlossen.",
+        "english": "Stores are closed on Sunday."
+      }
+    },
+    {
+      "id": "kaufen",
+      "german": "kaufen",
+      "article": null,
+      "plural": null,
+      "english": "to buy",
+      "synonyms": ["einkaufen"],
+      "englishSynonyms": ["to purchase"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich kaufe ein neues Handy.",
+        "english": "I'm buying a new cell phone."
+      }
+    },
+    {
+      "id": "einkaufen",
+      "german": "einkaufen",
+      "article": null,
+      "plural": null,
+      "english": "to shop / to go shopping",
+      "synonyms": ["einkaufen gehen", "shoppen"],
+      "englishSynonyms": ["to do the shopping"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir kaufen am Samstag ein.",
+        "english": "We go shopping on Saturday."
+      }
+    },
+    {
+      "id": "verkaufen",
+      "german": "verkaufen",
+      "article": null,
+      "plural": null,
+      "english": "to sell",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Er verkauft sein altes Auto.",
+        "english": "He's selling his old car."
+      }
+    },
+    {
+      "id": "bezahlen",
+      "german": "bezahlen",
+      "article": null,
+      "plural": null,
+      "english": "to pay",
+      "synonyms": ["zahlen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich möchte mit Karte bezahlen.",
+        "english": "I'd like to pay by card."
+      }
+    },
+    {
+      "id": "kosten",
+      "german": "kosten",
+      "article": null,
+      "plural": null,
+      "english": "to cost",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Die Karten kosten zwölf Euro.",
+        "english": "The tickets cost twelve euros."
+      }
+    },
+    {
+      "id": "sparen",
+      "german": "sparen",
+      "article": null,
+      "plural": null,
+      "english": "to save (money)",
+      "synonyms": ["Geld sparen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich spare für ein neues Fahrrad.",
+        "english": "I'm saving for a new bicycle."
+      }
+    },
+    {
+      "id": "umtauschen",
+      "german": "umtauschen",
+      "article": null,
+      "plural": null,
+      "english": "to exchange (a purchase)",
+      "synonyms": ["tauschen", "umwechseln"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Kann ich das Hemd umtauschen?",
+        "english": "Can I exchange the shirt?"
+      }
+    },
+    {
+      "id": "wie-viel-kostet-das",
+      "german": "Wie viel kostet das?",
+      "article": null,
+      "plural": null,
+      "english": "how much is it?",
+      "synonyms": ["Was kostet das?", "Wie teuer ist das?"],
+      "englishSynonyms": ["how much does it cost?", "how much is that?", "how much is this?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Entschuldigung, wie viel kostet das?",
+        "english": "Excuse me, how much is it?"
+      }
+    },
+    {
+      "id": "ich-schaue-nur",
+      "german": "Ich schaue nur",
+      "article": null,
+      "plural": null,
+      "english": "I'm just looking",
+      "synonyms": ["Ich schaue mich nur um", "Ich gucke nur", "Ich sehe mich nur um"],
+      "englishSynonyms": ["I'm just browsing"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Nein danke, ich schaue nur.",
+        "english": "No thanks, I'm just looking."
+      }
+    }
+  ]
+}

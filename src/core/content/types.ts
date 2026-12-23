@@ -26,15 +26,25 @@ export type WordEntry = {
   german: string;
   /** "der", "die" or "das" for nouns; null for everything else. */
   article: Article | null;
-  /** Plural form without the article, e.g. "Äpfel"; null if there is none (or not a noun). */
+  /**
+   * Plural form without the article, e.g. "Äpfel"; null if there is none (or not a noun).
+   * Words that only exist in the plural repeat it: "Eltern" → plural "Eltern", article "die".
+   */
   plural: string | null;
-  /** English meaning. Several meanings are separated by " / ", e.g. "please / you're welcome". */
+  /** English meaning, American English first. Several meanings are separated by " / ", e.g. "please / you're welcome". */
   english: string;
   /**
    * Other German words that are also right for the English meaning, nouns with their article,
    * e.g. ["dekorieren"] or ["der Lift"]. Accepted when translating, but not in a dictation.
    */
   synonyms?: string[];
+  /** For the English course: other right English answers, including British ones, e.g. ["flat"] for "apartment". */
+  englishSynonyms?: string[];
+  /**
+   * For the English course: the plural of the first English meaning, only if it is irregular
+   * ("children") or missing (null, e.g. "advice"). Regular plurals come from getEnglishPlural() in core/english.ts.
+   */
+  englishPlural?: string | null;
   type: WordType;
   level: Level;
   example: Example;

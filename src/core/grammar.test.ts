@@ -39,10 +39,10 @@ test("no hint when the rule would be wrong or none applies", () => {
 });
 
 test("regular verbs get their forms; special verbs get their own note", () => {
-  assert.deepEqual(getGrammarNotes(word("trinken", "verb")), ["Regular verb: ich trinke, du trinkst, er/sie trinkt."]);
+  assert.deepEqual(getGrammarNotes(word("trinken", "verb")), ["Regular in the present tense: ich trinke, du trinkst, er/sie trinkt."]);
   assert.match(getGrammarNotes(word("fahren", "verb"))[0], /du fährst/);
   assert.match(getGrammarNotes(word("anrufen", "verb"))[0], /Separable/);
-  assert.match(getGrammarNotes(word("gehen", "verb"))[0], /infinitive/); // unknown verb → general note
+  assert.match(getGrammarNotes(word("knabbern", "verb"))[0], /infinitive/); // unknown verb → general note
 });
 
 test("numbers, phrases and adverbs", () => {
@@ -60,4 +60,16 @@ test("mistakes add an explanation", () => {
   assert.match(notes[0], /der \(masculine\)/);
   assert.match(notes[1], /Plural: die Tische/);
   assert.match(getGrammarNotes(noun("Küche", "die", "Küchen"), { mistake: "spelling" })[0], /ä, ö, ü/);
+});
+
+test("plural-only nouns explain the article and don't repeat the plural", () => {
+  const notes = getGrammarNotes(noun("Leute", "die", "Leute"), { mistake: "article" });
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /plural article is always die/);
+});
+
+test("time words use a tense that fits; question words get their own note", () => {
+  assert.match(getGrammarNotes(word("gestern", "adverb"))[0], /Gestern habe ich Deutsch gelernt/);
+  assert.match(getGrammarNotes(word("wo", "adverb"))[0], /Question word/);
+  assert.match(getGrammarNotes(word("nächste", "adjective"))[0], /nächstes Jahr/);
 });
