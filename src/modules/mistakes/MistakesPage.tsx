@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
 import { getMistakes } from "../../core/activity.ts";
 import { getWord, type Word } from "../../core/content/index.ts";
 import { SessionSummary } from "../../core/flashcards/SessionSummary.tsx";
@@ -14,6 +13,8 @@ import { useToday } from "../../core/useToday.ts";
 import { getWordProgress, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
 import { learnText, meaningText } from "../../core/words.ts";
 import { CARDS_PER_SESSION, getDeck } from "./deck.ts";
+import { t } from "../../core/i18n/index.ts";
+import { Rich } from "../../core/ui/Rich.tsx";
 
 type Screen = { name: "start" } | { name: "study"; cards: Word[] } | { name: "summary"; result: SessionResult };
 
@@ -35,8 +36,8 @@ export default function MistakesPage() {
     <div>
       <PageHeader
         icon="🔁"
-        title="Mistakes deck"
-        description="Words you got wrong in any mode, **collected as flashcards**. They stay here until you know them again."
+        title={t("Mistakes deck")}
+        description={t("Words you got wrong in any mode, **collected as flashcards**. They stay here until you know them again.")}
       />
 
       {screen.name === "study" && (
@@ -54,13 +55,8 @@ export default function MistakesPage() {
           <p className="text-3xl" aria-hidden="true">
             🎉
           </p>
-          <p className="mt-2 font-semibold">No mistakes to review</p>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            Words you get wrong in any mode appear here automatically.{" "}
-            <Link to="/" className="font-medium text-(--accent-text) underline">
-              Choose an exercise
-            </Link>
-          </p>
+          <p className="mt-2 font-semibold">{t("No mistakes to review")}</p>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400"><Rich text={t("Words you get wrong in any mode appear here automatically. [Choose an exercise](/)")} /></p>
         </Card>
       )}
 
@@ -68,22 +64,20 @@ export default function MistakesPage() {
         <div className="space-y-4">
           {session.length > 0 ? (
             <Button className="w-full" onClick={() => setScreen({ name: "study", cards: shuffle(session.map((card) => card.word)) })}>
-              Start · {session.length} {session.length === 1 ? "card" : "cards"}
+              {session.length === 1 ? t("Start · 1 card") : t("Start · {n} cards", { n: session.length })}
             </Button>
           ) : (
             <Card className="text-center">
-              <p className="font-semibold">🎉 All done for today!</p>
-              <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">These words come back tomorrow.</p>
+              <p className="font-semibold">{t("🎉 All done for today!")}</p>
+              <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("These words come back tomorrow.")}</p>
             </Card>
           )}
 
           <Card>
             <h2 className="font-semibold">
-              {deck.length} {deck.length === 1 ? "word" : "words"} in your deck
+              {deck.length === 1 ? t("1 word in your deck") : t("{n} words in your deck", { n: deck.length })}
             </h2>
-            <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-              A word leaves the deck after right answers on {LEARNED_AFTER_DAYS} different days, in any mode.
-            </p>
+            <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("A word leaves the deck after right answers on {days} different days, in any mode.", { days: LEARNED_AFTER_DAYS })}</p>
             <ul className="mt-3 divide-y divide-stone-200 dark:divide-white/10">
               {deck.map(({ word, count, daysLeft, doneToday }) => (
                 <li key={word.key} className="flex items-center gap-3 py-2">
@@ -92,10 +86,10 @@ export default function MistakesPage() {
                     <p className="text-sm break-words text-stone-600 dark:text-stone-400">{meaningText(word)}</p>
                   </div>
                   <p className="shrink-0 text-right text-sm text-stone-600 dark:text-stone-400">
-                    <span className="block">{count}× wrong</span>
+                    <span className="block">{t("{count}× wrong", { count })}</span>
                     <span className="block">
-                      {doneToday ? "✓ today · " : ""}
-                      {daysLeft} {daysLeft === 1 ? "day" : "days"} to go
+                      {doneToday ? t("✓ today · ") : ""}
+                  {daysLeft === 1 ? t("1 day to go") : t("{n} days to go", { n: daysLeft })}
                     </span>
                   </p>
                   <SpeakButton text={learnText(word)} size="sm" />

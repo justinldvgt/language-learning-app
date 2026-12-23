@@ -12,6 +12,7 @@ import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
 import { Progress } from "./Progress.tsx";
+import { t } from "../../core/i18n/index.ts";
 
 type Props = { words: Word[]; onBack: () => void; onRestart: () => void };
 type Result = { word: Word; given: string; correct: boolean };
@@ -44,7 +45,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
         mistakes={mistakes.map((r) => ({ key: r.word.key, answer: sayText(r.word), given: r.given }))}
         onPlayAgain={onRestart}
         onBack={onBack}
-        backLabel="Back"
+        backLabel={t("Back")}
       />
     );
   }
@@ -71,16 +72,12 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
 
   return (
     <div className="space-y-4">
-      <Progress index={index} total={words.length} label="🎧 Listen & type" />
+      <Progress index={index} total={words.length} label={t("🎧 Listen & type")} />
       <div className="rounded-3xl glass p-6 text-center">
-        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">What do you hear?</p>
+        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{t("What do you hear?")}</p>
         <div className="mt-3 flex justify-center gap-3">
-          <Button onClick={() => speak(sayText(word), { rate: 0.85 })} aria-label="Play again">
-            🔊 Play
-          </Button>
-          <Button variant="secondary" onClick={() => speak(sayText(word), { rate: 0.55 })} aria-label="Play slowly">
-            🐢 Slow
-          </Button>
+          <Button onClick={() => speak(sayText(word), { rate: 0.85 })} aria-label={t("Play again")}>{t("🔊 Play")}</Button>
+          <Button variant="secondary" onClick={() => speak(sayText(word), { rate: 0.55 })} aria-label={t("Play slowly")}>{t("🐢 Slow")}</Button>
         </div>
         {check && (
           <div className="mt-4">
@@ -101,8 +98,8 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          aria-label={`What you heard, in ${courseInfo().language}`}
-          placeholder="Type what you hear…"
+          aria-label={t("What you heard, in {language}")}
+          placeholder={t("Type what you hear…")}
           className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
@@ -124,19 +121,17 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
                 </button>
               ))}
             </div>}
-            <Button type="submit" className="w-full" disabled={typed.trim() === ""}>
-              Check
-            </Button>
+            <Button type="submit" className="w-full" disabled={typed.trim() === ""}>{t("Check")}</Button>
           </>
         ) : (
           <div className="space-y-3" aria-live="polite">
             <p className={`on-backdrop text-center font-semibold ${check.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
-              {check.verdict === "correct" ? courseInfo().right : check.verdict === "typo" ? `Almost! It's spelled ${check.expected}` : `It was: ${check.expected}`}
+              {check.verdict === "correct" ? courseInfo().right : check.verdict === "typo" ? t("Almost! It's spelled {expected}", { expected: check.expected }) : t("It was: {expected}", { expected: check.expected })}
             </p>
             <ExampleSentence word={word} className="on-backdrop" />
             <GrammarNote notes={getGrammarNotes(word, { mistake: check.isCorrect ? undefined : "spelling" })} />
             <Button type="submit" className="w-full" autoFocus>
-              {index + 1 >= words.length ? "See results" : "Next"}
+              {index + 1 >= words.length ? t("See results") : t("Next")}
             </Button>
           </div>
         )}

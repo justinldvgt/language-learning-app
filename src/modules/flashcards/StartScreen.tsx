@@ -4,6 +4,7 @@ import { Card } from "../../core/ui/Card.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
 import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
 import type { DeckStats } from "./session.ts";
+import { t } from "../../core/i18n/index.ts";
 
 type StartScreenProps = {
   topics: Topic[];
@@ -23,30 +24,26 @@ export function StartScreen({ topics, topicId, onTopicChange, stats, sessionSize
 
       <Card>
         <div className="grid grid-cols-4 gap-2">
-          <Stat value={stats.due} label="Due" />
-          <Stat value={stats.new} label="New" />
-          <Stat value={stats.learned} label="Learned" />
-          <Stat value={stats.total} label="Total" />
+          <Stat value={stats.due} label={t("Due")} />
+          <Stat value={stats.new} label={t("New")} />
+          <Stat value={stats.learned} label={t("Learned")} />
+          <Stat value={stats.total} label={t("Total")} />
         </div>
       </Card>
 
       {sessionSize > 0 ? (
         <Button className="w-full" onClick={onStart}>
-          Start · {sessionSize} {sessionSize === 1 ? "card" : "cards"}
+          {sessionSize === 1 ? t("Start · 1 card") : t("Start · {n} cards", { n: sessionSize })}
         </Button>
       ) : (
         <Card className="text-center">
           <p className="text-3xl" aria-hidden="true">🎉</p>
-          <p className="mt-2 font-semibold">All done for today!</p>
-          <p className="text-sm text-stone-600 dark:text-stone-400">
-            Come back tomorrow, or pick another topic.
-          </p>
+          <p className="mt-2 font-semibold">{t("All done for today!")}</p>
+          <p className="text-sm text-stone-600 dark:text-stone-400">{t("Come back tomorrow, or pick another topic.")}</p>
         </Card>
       )}
 
-      <p className="on-backdrop text-center text-xs text-stone-500">
-        Each session: words that are due, plus up to 10 new words.
-      </p>
+      <p className="on-backdrop text-center text-xs text-stone-500">{t("Each session: words that are due, plus up to 10 new words.")}</p>
     </div>
   );
 }

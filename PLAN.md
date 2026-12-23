@@ -3,11 +3,11 @@
 This file tracks progress so any new session can pick up where the last one stopped.
 The full instructions are in the "Project instructions" section of [README.md](README.md).
 
-**Workflow after each phase:** run the app locally → share link + test checklist → update this file → commit and push → stop and wait for "continue".
+**Workflow after each phase:** run the app locally → share link + test checklist → update this file → commit and push to the `develop` branch → stop and wait. When the user approves, merge `develop` into `main`: that publishes the live app.
 
 ## Current status
 
-- **Phase:** 12 – Course switch and vocabulary modules (done). Next: phase 13, app language (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 13 – App language (built on `develop`; publish = merge into `main` after the user has tried it). Next: phase 14, English grammar (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -312,7 +312,7 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - Uploads above 300,000 characters are packed (`src/core/cloud/pack.ts`). A test with both courses completely practised stays below 850 KB.
   - Grammar notes, level test and word notes are hidden in the English course until phase 14. App texts are English until phase 13.
   - Not tested: a real microphone, and packed upload with a real account.
-- [ ] **13. App language.** All texts of the app in English and German, with a switch in the menu.
+- [x] **13. App language.** All texts of the app in English and German, with a switch in the menu. Done on `develop`: texts use `t()` from `src/core/i18n/`, German is in `german.ts` and `germanLessons.ts`, grammar notes in `grammarGerman.ts`; tests fail if a German text is missing. The course switch is now at the top of the start page and in the header.
 - [ ] **14. English grammar.** 12 Grammar topics, Guidebook, Irregular verbs and the English level test. Rules are available in both app languages.
 - [ ] **15. English reading and listening.** 8 texts with questions, 15 sentences.
 - [ ] **16. English chats and pictures.** 5 tutor chats and Describe the picture with English checks; daily plan complete for English; "Beta" removed.

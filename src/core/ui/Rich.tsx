@@ -1,6 +1,7 @@
+import { Link } from "react-router";
 import { parseEmphasis } from "../emphasis.ts";
 
-/** Shows a text with **bold** and *italic* marks as highlighted words. */
+/** Shows a text with **bold**, *italic* and [link](/page) marks as highlighted words and links. */
 export function Rich({ text }: { text: string }) {
   return parseEmphasis(text).map((part, i) =>
     part.kind === "strong" ? (
@@ -9,6 +10,10 @@ export function Rich({ text }: { text: string }) {
       <em key={i} lang="de">
         {part.text}
       </em>
+    ) : part.kind === "link" ? (
+      <Link key={i} to={part.to} className="font-medium underline underline-offset-2">
+        {part.text}
+      </Link>
     ) : (
       part.text
     ),

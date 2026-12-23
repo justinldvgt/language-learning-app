@@ -1,5 +1,7 @@
 import { Link } from "react-router";
 import { ALL_COURSES, COURSES, setCourse, type Course } from "../core/course.ts";
+import { t } from "../core/i18n/index.ts";
+import { LanguageSwitch } from "../core/ui/LanguageSwitch.tsx";
 import { LOGO_URL } from "./brand.ts";
 
 /** Shown to each group in its own language. */
@@ -15,7 +17,7 @@ export function CourseChoice() {
   return (
     <div className="space-y-4">
       <div className="glass rounded-[2rem] p-6 text-center">
-        <img src={LOGO_URL} alt="Canamany logo" className="mx-auto size-20 drop-shadow-lg" />
+        <img src={LOGO_URL} alt={t("Canamany logo")} className="mx-auto size-20 drop-shadow-lg" />
         <h1 className="mt-3 text-3xl font-black tracking-tight">What do you want to learn?</h1>
         <p lang="de" className="mt-1 text-lg text-stone-700 dark:text-stone-300">
           Was möchtest du lernen?
@@ -44,10 +46,14 @@ export function CourseChoice() {
           </span>
         </button>
       ))}
+      <div className="glass rounded-3xl p-4">
+        <p className="mb-2 text-sm font-bold">{t("App language")}</p>
+        <LanguageSwitch />
+      </div>
       <p className="on-backdrop text-center text-sm">
-        You can switch any time in the menu. ·{" "}
+        {t("You can switch any time in the menu.")} ·{" "}
         <Link to="/account" className="font-medium underline underline-offset-2">
-          I already have an account
+          {t("I already have an account")}
         </Link>
       </p>
     </div>

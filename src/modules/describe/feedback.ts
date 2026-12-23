@@ -15,6 +15,7 @@
 import { editDistance, normalizeGerman } from "../../core/answers.ts";
 import type { Thing, Scene } from "./scenes.ts";
 import type { Article } from "./types.ts";
+import { msg, t } from "../../core/i18n/index.ts";
 
 type Gender = "m" | "f" | "n" | "pl";
 type Case = "nom" | "acc" | "dat";
@@ -28,7 +29,7 @@ export type Correction = {
   from: string;
   to: string;
   kind: "article" | "capital" | "spelling";
-  /** One short English explanation. */
+  /** One short explanation, in the app language. */
   why: string;
 };
 
@@ -47,7 +48,12 @@ export type Feedback = {
 };
 
 const GENDER: Record<Article, Gender> = { der: "m", die: "f", das: "n" };
-const GENDER_NAME: Record<Gender, string> = { m: "a der-word (masculine)", f: "a die-word (feminine)", n: "a das-word (neuter)", pl: "plural" };
+const GENDER_NAME: Record<Gender, string> = {
+  m: msg("a der-word (masculine)"),
+  f: msg("a die-word (feminine)"),
+  n: msg("a das-word (neuter)"),
+  pl: msg("plural"),
+};
 
 const FORMS: Record<Family, Record<Case, Record<Gender, string>>> = {
   def: {
@@ -201,7 +207,7 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
     const hit = !capital && nonNouns.has(best) ? undefined : nouns.get(best);
     let to = hit ? (hit.plural ? hit.noun.plural! : hit.noun.de) : denormalise(best, scene, vocabulary.words);
     if (sentenceStart[i] || hit) to = capitalise(to);
-    add({ index: i, from: word, to, kind: "spelling", why: `Spelling: “${to}”.` });
+    add({ index: i, from: word, to, kind: "spelling", why: t("Spelling: “{word}”.", { word: to }) });
     lower[i] = best;
   });
 
@@ -215,7 +221,7 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
     const shown = plural ? noun.plural! : noun.de;
     const current = corrections.find((c) => c.index === i)?.to ?? words[i];
     if (current.charAt(0) !== current.charAt(0).toUpperCase()) {
-      add({ index: i, from: words[i], to: capitalise(current), kind: "capital", why: `Nouns start with a capital letter: “${shown}”.` });
+      add({ index: i, from: words[i], to: capitalise(current), kind: "capital", why: t("Nouns start with a capital letter: “{word}”.", { word: shown }) });
     }
 
     // Find the article: right before the noun, or before one or two adjectives.
@@ -231,17 +237,17 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
     let allowed: Case[] = CASES;
     let reason = "";
     if (a > 0 && sentenceOf[a - 1] === sentenceOf[a]) {
-      if (DATIVE_PREPS.has(prev)) [allowed, reason] = [["dat"], `After “${words[a - 1]}” use the dative`];
+      if (DATIVE_PREPS.has(prev)) [allowed, reason] = [["dat"], t("After “{word}” use the dative", { word: words[a - 1] })];
       else if (TWO_WAY_PREPS.has(prev)) {
         const sentence = lower.filter((_, k) => sentenceOf[k] === sentenceOf[a]);
         const staticOnly = sentence.some((w2) => STATIC_VERBS.has(w2)) && !sentence.some((w2) => MOTION_VERBS.has(w2));
         [allowed, reason] = staticOnly
-          ? [["dat"], `After “${words[a - 1]}” (where? no movement) use the dative`]
-          : [["dat", "acc"], `After “${words[a - 1]}” use the dative for “where?” (or the accusative for “where to?”)`];
+          ? [["dat"], t("After “{word}” (where? no movement) use the dative", { word: words[a - 1] })]
+          : [["dat", "acc"], t("After “{word}” use the dative for “where?” (or the accusative for “where to?”)", { word: words[a - 1] })];
       }
-      else if (ACCUSATIVE_PREPS.has(prev)) [allowed, reason] = [["acc"], `After “${words[a - 1]}” use the accusative`];
-      else if (prev === "gibt" && lower[a - 2] === "es") [allowed, reason] = [["acc"], "After “es gibt” use the accusative"];
-      else if (ACC_VERBS.has(prev) && verbAfterSubject(a - 1)) [allowed, reason] = [["acc"], `“${words[a - 1]}” takes the accusative`];
+      else if (ACCUSATIVE_PREPS.has(prev)) [allowed, reason] = [["acc"], t("After “{word}” use the accusative", { word: words[a - 1] })];
+      else if (prev === "gibt" && lower[a - 2] === "es") [allowed, reason] = [["acc"], t("After “{word}” use the accusative", { word: "es gibt" })];
+      else if (ACC_VERBS.has(prev) && verbAfterSubject(a - 1)) [allowed, reason] = [["acc"], t("“{word}” takes the accusative", { word: words[a - 1] })];
     }
     const right = allowed.map((c) => FORMS[family][c][gender]).filter(Boolean);
     if (right.includes(lower[a])) return;
@@ -252,7 +258,8 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
     if (!to) return;
     if (sentenceStart[a]) to = capitalise(to);
     const article = `${noun.article} ${noun.de}`;
-    const why = `${noun.de} is ${GENDER_NAME[GENDER[noun.article]]}: ${article}.${reason ? ` ${reason}: “${to.toLowerCase()} ${shown}”.` : ""}`;
+    const kind = t("{noun} is {gender}: {article}.", { noun: noun.de, gender: t(GENDER_NAME[GENDER[noun.article]]), article });
+    const why = `${kind}${reason ? ` ${reason}: “${to.toLowerCase()} ${shown}”.` : ""}`;
     add({ index: a, from: words[a], to, kind: "article", why });
   });
 
@@ -260,7 +267,7 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
   words.forEach((word, i) => {
     if (!sentenceStart[i] || fixed.has(i)) return;
     if (word.charAt(0) !== word.charAt(0).toUpperCase()) {
-      add({ index: i, from: word, to: capitalise(word), kind: "capital", why: "Start each sentence with a capital letter." });
+      add({ index: i, from: word, to: capitalise(word), kind: "capital", why: t("Start each sentence with a capital letter.") });
     }
   });
 
@@ -273,19 +280,19 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
   const mentioned = scene.things.filter((thing) => lower.includes(norm(thing.de)) || (thing.plural !== null && lower.includes(norm(thing.plural))));
   const missing = scene.things.filter((thing) => !mentioned.includes(thing));
   const notes: string[] = [];
-  if (sentenceCount === 1) notes.push("Write 2–3 sentences: say what you see, where it is, and what is happening.");
-  if (sentenceCount > 0 && !/[.!?]\s*$/.test(text)) notes.push("End each sentence with a full stop (.).");
+  if (sentenceCount === 1) notes.push(t("Write 2–3 sentences: say what you see, where it is, and what is happening."));
+  if (sentenceCount > 0 && !/[.!?]\s*$/.test(text)) notes.push(t("End each sentence with a full stop (.)."));
   const verbSet = new Set(VERBS);
   for (let s = 0; s < sentenceCount; s++) {
     const inSentence = lower.filter((_, i) => sentenceOf[i] === s);
     const hasVerb = inSentence.some((w) => verbSet.has(w) || (/(t|en)$/.test(w) && !nouns.has(w) && !COMMON.includes(w)));
     if (inSentence.length >= 1 && !hasVerb) {
-      notes.push(`Every sentence needs a verb, e.g. “ist”, “steht”, “liegt”. Check sentence ${s + 1}.`);
+      notes.push(t("Every sentence needs a verb, e.g. “ist”, “steht”, “liegt”. Check sentence {n}.", { n: s + 1 }));
       break;
     }
   }
-  if (mentioned.length === 0) notes.push(`Name things you can see, e.g. ${scene.things.slice(0, 2).map((t) => `${t.article} ${t.de}`).join(", ")}.`);
-  else if (mentioned.length === 1) notes.push("Try to mention 2–3 things in the picture.");
+  if (mentioned.length === 0) notes.push(t("Name things you can see, e.g. {things}.", { things: scene.things.slice(0, 2).map((thing) => `${thing.article} ${thing.de}`).join(", ") }));
+  else if (mentioned.length === 1) notes.push(t("Try to mention 2–3 things in the picture."));
 
   const verdict = corrections.length === 0 && notes.length === 0 ? "great" : corrections.length <= 2 && sentenceCount >= 2 ? "good" : "keep-going";
   return { sentences: sentenceCount, mentioned, missing, corrections, corrected, notes, verdict };

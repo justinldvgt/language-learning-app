@@ -9,6 +9,8 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { HearButton } from "./HearButton.tsx";
 import { minutesFor, type ReadingQuestion, type ReadingText } from "./texts.ts";
+import { t } from "../../core/i18n/index.ts";
+import { Rich } from "../../core/ui/Rich.tsx";
 
 type Props = { text: ReadingText; next: ReadingText | undefined; bestKey: string };
 
@@ -46,15 +48,11 @@ export function TextPage({ text, next, bestKey }: Props) {
 
   return (
     <div className="lg:-mx-36">
-      <Link to="/reading" className="on-backdrop mb-3 inline-block text-sm font-medium underline-offset-2 hover:underline">
-        ← All texts
-      </Link>
+      <Link to="/reading" className="on-backdrop mb-3 inline-block text-sm font-medium underline-offset-2 hover:underline">{t("← All texts")}</Link>
       <div lang="de">
         <PageHeader icon="📰" title={text.title} />
       </div>
-      <p className="on-backdrop -mt-2 mb-4 w-fit text-sm font-bold">
-        Level {text.level} · about {minutesFor(text)} min
-      </p>
+      <p className="on-backdrop -mt-2 mb-4 w-fit text-sm font-bold">{t("Level {level} · about {text} min", { level: text.level, text: minutesFor(text) })}</p>
 
       <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
         <Card className="space-y-6 sm:p-6">
@@ -69,7 +67,7 @@ export function TextPage({ text, next, bestKey }: Props) {
         </Card>
 
         <Card className="sm:p-6">
-          <h2 className="text-xl font-extrabold">Glossary</h2>
+          <h2 className="text-xl font-extrabold">{t("Glossary")}</h2>
           <ul className="mt-2 divide-y divide-stone-300 dark:divide-white/15">
             {text.glossary.map((entry) => (
               <li key={entry.de} className="flex items-center gap-3 py-2">
@@ -84,7 +82,7 @@ export function TextPage({ text, next, bestKey }: Props) {
         </Card>
       </div>
 
-      <h2 className="on-backdrop mt-8 mb-3 w-fit text-2xl font-black">Did you understand it?</h2>
+      <h2 className="on-backdrop mt-8 mb-3 w-fit text-2xl font-black">{t("Did you understand it?")}</h2>
       <div className="space-y-4">
         {questions.map((question, i) => (
           <QuestionCard key={question.question} question={question} chosen={chosen[i]} onChoose={(option) => choose(i, option)} />
@@ -97,26 +95,18 @@ export function TextPage({ text, next, bestKey }: Props) {
             <p className="text-5xl" aria-hidden="true">
               {correct === total ? "🏆" : correct > 0 ? "👍" : "💪"}
             </p>
-            <p className="mt-2 text-xl font-extrabold">
-              {correct} of {total} correct
-            </p>
+            <p className="mt-2 text-xl font-extrabold">{t("{correct} of {total} correct", { correct, total })}</p>
             <p className="mt-1 text-stone-700 dark:text-stone-300">
-              {correct === total ? "You understood everything. Super!" : "Read the text again and look for the quotes."}
+              {correct === total ? t("You understood everything. Super!") : t("Read the text again and look for the quotes.")}
             </p>
             <div className="mx-auto mt-5 grid max-w-md gap-2">
               {next && (
                 <Link to={`/reading/${next.id}`} className="gel flex min-h-12 items-center justify-center rounded-2xl px-5 py-2 font-bold text-stone-950">
-                  <span>
-                    Next text: <span lang="de">{next.title}</span> →
-                  </span>
+                  <span><Rich text={t("Next text: *{title}* →", { title: next.title })} /></span>
                 </Link>
               )}
-              <Button variant={next ? "secondary" : "primary"} onClick={restart}>
-                Read it again
-              </Button>
-              <Link to="/reading" className="flex min-h-11 items-center justify-center text-sm font-medium underline underline-offset-4">
-                All texts
-              </Link>
+              <Button variant={next ? "secondary" : "primary"} onClick={restart}>{t("Read it again")}</Button>
+              <Link to="/reading" className="flex min-h-11 items-center justify-center text-sm font-medium underline underline-offset-4">{t("All texts")}</Link>
             </div>
           </Card>
         )}
@@ -152,8 +142,8 @@ function QuestionCard({ question, chosen, onChoose }: CardProps) {
             className={`flex items-center gap-3 py-2.5 text-left ${optionStyle(option)}`}
           >
             <span className="flex-1">{option}</span>
-            {chosen !== undefined && option === question.answer && <span aria-label="correct">✓</span>}
-            {chosen === option && !isCorrect && <span aria-label="wrong">✕</span>}
+            {chosen !== undefined && option === question.answer && <span aria-label={t("correct")}>✓</span>}
+            {chosen === option && !isCorrect && <span aria-label={t("wrong")}>✕</span>}
           </Button>
         ))}
       </div>
@@ -161,9 +151,8 @@ function QuestionCard({ question, chosen, onChoose }: CardProps) {
         {chosen !== undefined && (
           <p className="glass-inset mt-3 rounded-2xl px-4 py-3">
             <span className={`font-bold ${isCorrect ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
-              {isCorrect ? "Richtig! " : "Not quite. "}
-            </span>
-            The text says: <em lang="de">{question.quote.startsWith("„") ? question.quote : `„${question.quote}“`}</em>
+              {isCorrect ? "Richtig! " : t("Not quite. ")}
+            </span> {t("The text says:")} <em lang="de">{question.quote.startsWith("„") ? question.quote : `„${question.quote}“`}</em>
           </p>
         )}
       </div>

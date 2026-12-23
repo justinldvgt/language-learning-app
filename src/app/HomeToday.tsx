@@ -20,6 +20,7 @@ import { getWordProgress, isWordLearned } from "../core/wordProgress.ts";
 import { dayXp, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
 import { isChristmasSeason } from "../modules/christmas/season.ts";
 import { getModules } from "../modules/registry.ts";
+import { t } from "../core/i18n/index.ts";
 
 function Box(props: { to: string; title: string; value: ReactNode; of?: string; percent: number; note: string; className?: string }) {
   const { to, title, value, of, percent, note, className = "" } = props;
@@ -65,31 +66,31 @@ export function Dashboard() {
   const learned = words.filter((w) => isWordLearned(progress[w.key]) || isLearned(cards[w.key])).length;
 
   return (
-    <section aria-label="Your progress" className={`mb-4 grid grid-cols-2 gap-3 ${showRewards ? "sm:grid-cols-3" : ""}`}>
+    <section aria-label={t("Your progress")} className={`mb-4 grid grid-cols-2 gap-3 ${showRewards ? "sm:grid-cols-3" : ""}`}>
       <Box
         to="/settings"
         className={showRewards ? "col-span-2 sm:col-span-1" : ""}
-        title="🎯 Today's goal"
+        title={t("🎯 Today's goal")}
         value={answers}
-        of={`/ ${goal} answers`}
+        of={t("/ {goal} answers", { goal })}
         percent={share(answers, goal)}
-        note={`${answers >= goal ? "🎉 Goal reached!" : `${goal - answers} to go`}${showRewards ? ` · ${dayXp(log[today])} XP today` : ""}`}
+        note={`${answers >= goal ? t("🎉 Goal reached!") : t("{n} to go", { n: goal - answers })}${showRewards ? t(" · {n} XP today", { n: dayXp(log[today]) }) : ""}`}
       />
       {showRewards && (
       <Box
         to="/progress"
-        title={`${getReward(level)?.icon ?? "🌱"} XP level`}
+        title={t("{icon} XP level", { icon: getReward(level)?.icon ?? "🌱" })}
         value={level}
         percent={share(xpInLevel, XP_PER_LEVEL)}
-        note={`${XP_PER_LEVEL - xpInLevel} XP to level ${level + 1}`}
+        note={t("{n} XP to level {level}", { n: XP_PER_LEVEL - xpInLevel, level: level + 1 })}
       />
       )}
       <Box
         to="/progress"
-        title={`${courseInfo().flag} ${courseInfo().language} course`}
+        title={t("{flag} {language} course", { flag: courseInfo().flag })}
         value={`${share(learned, words.length)}%`}
         percent={share(learned, words.length)}
-        note={`${learned} of ${words.length} words learned`}
+        note={t("{learned} of {words} words learned", { learned, words: words.length })}
       />
     </section>
   );
@@ -111,12 +112,12 @@ export function DailyPlan() {
 
   return (
     <Card className="mb-4">
-      <section aria-label="Today's plan">
+      <section aria-label={t("Today's plan")}>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-lg font-extrabold">🗓️ Today's plan</h2>
+          <h2 className="text-lg font-extrabold">{t("🗓️ Today's plan")}</h2>
           {(showRewards || done) && (
             <span className={`rounded-full px-3 py-1 text-sm font-bold ${done ? "bg-emerald-700 text-white" : "gel text-stone-950"}`}>
-              {!showRewards ? "✓ Done" : done ? `✓ +${PLAN_XP} XP earned` : `+${PLAN_XP} XP`}
+              {!showRewards ? t("✓ Done") : done ? t("✓ +{bonus} XP earned", { bonus: PLAN_XP }) : t("+{bonus} XP", { bonus: PLAN_XP })}
             </span>
           )}
         </div>
@@ -133,13 +134,13 @@ export function DailyPlan() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block leading-tight font-bold">{module.title}</span>
-                  <span className="block text-sm text-stone-700 dark:text-stone-300">{suggestion ? `Today: ${suggestion.title}` : text}</span>
+                  <span className="block text-sm text-stone-700 dark:text-stone-300">{suggestion ? t("Today: {title}", { title: t(suggestion.title) }) : t(text)}</span>
                 </span>
                 <span className="shrink-0 font-bold tabular-nums">
                   {count >= target ? (
                     <>
                       <span aria-hidden="true">✅</span>
-                      <span className="sr-only">Done</span>
+                      <span className="sr-only">{t("Done")}</span>
                     </>
                   ) : (
                     `${count}/${target}`
@@ -151,8 +152,8 @@ export function DailyPlan() {
         </ul>
         {(showRewards || done) && (
           <p className="mt-3 text-sm text-stone-700 dark:text-stone-300">
-            {done ? "All done for today. Super! " : ""}
-            {showRewards && `Every correct answer gives +${XP_PER_CORRECT} XP, in all modes.`}
+            {done ? t("All done for today. Super! ") : ""}
+            {showRewards && t("Every correct answer gives +{perAnswer} XP, in all modes.", { perAnswer: XP_PER_CORRECT })}
           </p>
         )}
       </section>
@@ -172,11 +173,11 @@ export function WordOfDay() {
   const text = learnText(word);
   const example = exampleOf(word);
   return (
-    <section aria-label="Word of the day" className="word-of-day glass-solid mr-2 mb-6 rounded-3xl p-5 sm:p-6">
+    <section aria-label={t("Word of the day")} className="word-of-day glass-solid mr-2 mb-6 rounded-3xl p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xs font-bold tracking-widest text-stone-500 uppercase">
-            {christmas ? "🎄" : "☀️"} {word.type === "phrase" ? "Phrase" : "Word"} of the day
+            {christmas ? "🎄" : "☀️"} {word.type === "phrase" ? t("Phrase of the day") : t("Word of the day")}
           </h2>
           <p lang={getCourse()} className="mt-2 text-3xl leading-tight font-black break-words text-(--accent-text) sm:text-4xl">
             {text}

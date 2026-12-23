@@ -3,6 +3,7 @@ import { getBest, percentOf } from "../../core/bestResults.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { TextPage } from "./TextPage.tsx";
 import { minutesFor, TEXTS } from "./texts.ts";
+import { t } from "../../core/i18n/index.ts";
 
 const BEST_KEY = "reading:best";
 
@@ -31,12 +32,10 @@ function Overview() {
     <div>
       <PageHeader
         icon="📰"
-        title="Reading"
-        description="Short texts that get a little harder each time. Read, then answer **three questions**."
+        title={t("Reading")}
+        description={t("Short texts that get a little harder each time. Read, then answer **three questions**.")}
       />
-      <p className="on-backdrop mb-3 w-fit text-sm font-bold">
-        {read} of {TEXTS.length} texts read
-      </p>
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{read} of {texts} texts read", { read, texts: TEXTS.length })}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {TEXTS.map((text) => {
           const result = best[text.id];
@@ -51,11 +50,11 @@ function Overview() {
                   {result && (
                     <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-white tabular-nums">
                       <span aria-hidden="true">✓ </span>
-                      <span className="sr-only">Read. </span>
-                      Best: {percentOf(result)}%
+                      <span className="sr-only">{t("Read.")}{" "}</span>
+                      {t("Best: {percent}%", { percent: percentOf(result) })}
                     </span>
                   )}
-                  <span className="ml-auto font-medium text-stone-700 dark:text-stone-300">{minutesFor(text)} min</span>
+                  <span className="ml-auto font-medium text-stone-700 dark:text-stone-300">{t("{text} min", { text: minutesFor(text) })}</span>
                 </span>
                 <span lang="de" className="mt-3 block text-lg leading-tight font-extrabold">
                   {text.title}

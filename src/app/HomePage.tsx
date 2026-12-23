@@ -13,11 +13,13 @@ import { LOGO_URL } from "./brand.ts";
 import { CourseChoice } from "./CourseChoice.tsx";
 import { DailyPlan, Dashboard, WordOfDay } from "./HomeToday.tsx";
 import LoginReminder from "./LoginReminder.tsx";
+import { locale, t } from "../core/i18n/index.ts";
+import { CourseSwitch } from "../core/ui/CourseSwitch.tsx";
 
 /** "2026-12-19" → "19 Dec 2026". */
 function formatDay(day: string): string {
   const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(y, m - 1, d).toLocaleDateString(locale(), { day: "numeric", month: "short", year: "numeric" });
 }
 
 /** Sets the colour of a card and everything highlighted in it. */
@@ -64,7 +66,7 @@ export default function HomePage() {
 
   const name = getName();
   const enabledModules = getModules();
-  const { language, beta } = courseInfo();
+  const { beta } = courseInfo();
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
   const started = Object.keys(getActivity()).length > 0;
@@ -75,42 +77,50 @@ export default function HomePage() {
         to="/guide"
         color="gold"
         icon="🚀"
-        title="New here? Get started"
-        text="A 2-minute guide to all features: modes, courses, progress, backup and more."
+        title={t("New here? Get started")}
+        text={t("A 2-minute guide to all features: modes, courses, progress, backup and more.")}
       />
       {beta ? (
         <Card>
-          <h2 className="font-bold">🧪 The {language} course is new (Beta)</h2>
-          <p className="mt-1 text-sm">All vocabulary modes work. Grammar, reading, listening and chats follow step by step.</p>
+          <h2 className="font-bold">{t("🧪 The {language} course is new (Beta)")}</h2>
+          <p className="mt-1 text-sm">{t("All vocabulary modes work. Grammar, reading, listening and chats follow step by step.")}</p>
         </Card>
       ) : placement ? (
         <Banner
           to="/level-test"
           color="blue"
           icon="🧭"
-          title={`Your German level: ${levels}`}
-          text={`Every mode picks words at this level. Tested on ${formatDay(placement.day)}. Retake the level test any time.`}
+          title={t("Your German level: {levels}", { levels })}
+          text={t("Every mode picks words at this level. Tested on {day}. Retake the level test any time.", { day: formatDay(placement.day) })}
         />
       ) : (
         <Banner
           to="/level-test"
           color="blue"
           icon="🧭"
-          title="Find your German level"
-          text="A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard."
+          title={t("Find your German level")}
+          text={t("A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard.")}
         />
       )}
     </div>
   );
   return (
     <div>
-      <div className="glass mb-4 flex items-center gap-5 rounded-[2rem] p-5 sm:p-7 [&>header]:mb-0">
-        <img src={LOGO_URL} alt="Canamany logo" className="size-20 shrink-0 drop-shadow-lg sm:size-24" />
+      <div className="glass mb-4 flex items-center gap-5 rounded-[2rem] p-5 max-[24rem]:gap-3 max-[24rem]:p-4 sm:p-7 [&>header]:mb-0">
+        <img src={LOGO_URL} alt={t("Canamany logo")} className="size-20 shrink-0 max-[24rem]:size-16 drop-shadow-lg sm:size-24" />
         <PageHeader
           title={greeting(name)}
-          description={`Pick a **learning mode** to practise your ${language} (A1–A2).`}
+          description={t("Pick a **learning mode** to practise your {language} (A1–A2).")}
         />
       </div>
+
+      {/* Right under the greeting, so nobody has to look for it. */}
+      <section aria-labelledby="course-heading" className="glass mb-4 rounded-3xl p-4 sm:p-5">
+        <h2 id="course-heading" className="mb-3 font-bold">
+          {t("I'm learning")}
+        </h2>
+        <CourseSwitch large />
+      </section>
 
       <LoginReminder />
 
@@ -121,12 +131,10 @@ export default function HomePage() {
       <WordOfDay />
       {started && banners}
 
-      <h2 className="on-backdrop mb-3 w-fit text-xl font-black">All learning modes</h2>
+      <h2 className="on-backdrop mb-3 w-fit text-xl font-black">{t("All learning modes")}</h2>
       {enabledModules.length === 0 ? (
         <Card>
-          <p className="text-stone-600 dark:text-stone-400">
-            No learning modes yet. They are coming soon!
-          </p>
+          <p className="text-stone-600 dark:text-stone-400">{t("No learning modes yet. They are coming soon!")}</p>
         </Card>
       ) : (
         <ul className="grid gap-3 sm:grid-cols-2">

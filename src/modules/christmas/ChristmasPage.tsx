@@ -8,6 +8,7 @@ import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
+import { t } from "../../core/i18n/index.ts";
 
 const TOPIC_ID = "christmas";
 const ROUND_SIZE = 10;
@@ -22,7 +23,7 @@ export default function ChristmasPage() {
   if (playing) {
     return (
       <div>
-        <PageHeader icon="🎄" title="Christmas special" />
+        <PageHeader icon="🎄" title={t("Christmas special")} />
         <MixedSession words={words} pool={pool} moduleId="christmas" count={ROUND_SIZE} onBack={() => setPlaying(false)} />
       </div>
     );
@@ -37,11 +38,11 @@ export default function ChristmasPage() {
     <div className="space-y-4">
       <PageHeader
         icon="🎄"
-        title="Christmas special"
+        title={t("Christmas special")}
         description={
           german
-            ? "*Frohe Weihnachten!* Learn the words of a German Christmas, from the *Weihnachtsmarkt* to *Silvester*."
-            : "*Merry Christmas!* Learn the English words for Christmas, from the *sleigh* to *New Year's Eve*."
+            ? t("*Frohe Weihnachten!* Learn the words of a German Christmas, from the *Weihnachtsmarkt* to *Silvester*.")
+            : t("*Merry Christmas!* Learn the English words for Christmas, from the *sleigh* to *New Year's Eve*.")
         }
       />
 
@@ -49,24 +50,24 @@ export default function ChristmasPage() {
         <p aria-hidden="true" className="pointer-events-none absolute top-2 right-3 text-2xl opacity-60">
           ❄️ ⭐ ❄️
         </p>
-        <h2 className="font-semibold">A mix of everything</h2>
+        <h2 className="font-semibold">{t("A mix of everything")}</h2>
         <p className="mt-1 text-sm text-stone-700 dark:text-stone-300">
-          Each round has {ROUND_SIZE} exercises in random order: 🃏 flashcards, {german && "🎯 der/die/das, "}✅ multiple choice and ⌨️
-          typing. Every answer counts for your daily goal and progress.
+          {t(
+            german
+              ? "Each round has {n} exercises in random order: 🃏 flashcards, 🎯 der/die/das, ✅ multiple choice and ⌨️ typing. Every answer counts for your daily goal and progress."
+              : "Each round has {n} exercises in random order: 🃏 flashcards, ✅ multiple choice and ⌨️ typing. Every answer counts for your daily goal and progress.",
+            { n: ROUND_SIZE },
+          )}
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2">
-          <Stat value={words.length} label="Christmas words" />
-          <Stat value={practised} label="practised" />
-          <Stat value={learned} label="learned" />
+          <Stat value={words.length} label={t("Christmas words")} />
+          <Stat value={practised} label={t("practised")} />
+          <Stat value={learned} label={t("learned")} />
         </div>
       </Card>
 
-      <Button className="w-full" onClick={() => setPlaying(true)} disabled={words.length === 0}>
-        🎁 Start · {Math.min(ROUND_SIZE, words.length)} exercises
-      </Button>
-      <p className="on-backdrop text-center text-sm text-stone-500">
-        The Christmas words are also in every other mode: pick the 🎄 Christmas topic there.
-      </p>
+      <Button className="w-full" onClick={() => setPlaying(true)} disabled={words.length === 0}>{t("🎁 Start · {n} exercises", { n: Math.min(ROUND_SIZE, words.length) })}</Button>
+      <p className="on-backdrop text-center text-sm text-stone-500">{t("The Christmas words are also in every other mode: pick the 🎄 Christmas topic there.")}</p>
     </div>
   );
 }

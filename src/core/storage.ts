@@ -23,6 +23,7 @@ const SHARED = new Set([
   "profile:name",
   "account:reminder-hidden-until",
   "settings:theme",
+  "settings:app-language",
   "settings:daily-goal",
   "settings:plan",
   "settings:on-device-ai",

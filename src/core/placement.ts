@@ -6,6 +6,7 @@
 import type { Level, Word } from "./content/types.ts";
 import { shuffle } from "./random.ts";
 import { readJSON, writeJSON } from "./storage.ts";
+import { msg } from "./i18n/index.ts";
 
 export const QUESTIONS_PER_LEVEL = 6;
 const KEY = "placement:result";
@@ -30,12 +31,12 @@ export function recommend(answers: PlacementAnswer[]): Recommendation {
   const a1 = share(answers, "A1");
   const a2 = share(answers, "A2");
   if (a1 >= 0.8 && a2 >= 0.65) {
-    return { levels: ["A2"], title: "A2: skip the basics", text: "You know the A1 words well. Focus on A2 to keep it challenging." };
+    return { levels: ["A2"], title: msg("A2: skip the basics"), text: msg("You know the A1 words well. Focus on A2 to keep it challenging.") };
   }
   if (a1 >= 0.5) {
-    return { levels: ["A1", "A2"], title: "A1 + A2", text: "You know some basics. Practise both levels: A1 to fill the gaps, A2 to grow." };
+    return { levels: ["A1", "A2"], title: msg("A1 + A2"), text: msg("You know some basics. Practise both levels: A1 to fill the gaps, A2 to grow.") };
   }
-  return { levels: ["A1"], title: "A1: start with the basics", text: "Start with the A1 words. Once they feel easy, add A2 in Settings." };
+  return { levels: ["A1"], title: msg("A1: start with the basics"), text: msg("Start with the A1 words. Once they feel easy, add A2 in Settings.") };
 }
 
 export type PlacementResult = { day: string; levels: Level[]; a1: number; a2: number };

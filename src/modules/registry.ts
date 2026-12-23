@@ -1,5 +1,5 @@
 import { getCourse, type Course } from "../core/course.ts";
-import { forCourse, type LearningModule } from "./types.ts";
+import { forCourse, inAppLanguage, type LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
 import { christmasModule } from "./christmas/index.ts";
 import { flashcardsModule } from "./flashcards/index.ts";
@@ -46,14 +46,14 @@ export const modules: LearningModule[] = [
 
 const isInCourse = (module: LearningModule, course: Course) => module.enabled && (module.courses ?? [course]).includes(course);
 
-/** The modules of the current course that are switched on (enabled: true), with that course's texts. */
+/** The modules of the current course that are switched on (enabled: true), with that course's texts in the app language. */
 export function getModules(course: Course = getCourse()): LearningModule[] {
-  return modules.filter((module) => isInCourse(module, course)).map((module) => forCourse(module, course));
+  return modules.filter((module) => isInCourse(module, course)).map((module) => inAppLanguage(forCourse(module, course)));
 }
 
 /** Modules that only the other course has so far. */
 export function getMissingModules(course: Course = getCourse()): LearningModule[] {
-  return modules.filter((module) => module.enabled && !isInCourse(module, course));
+  return modules.filter((module) => module.enabled && !isInCourse(module, course)).map(inAppLanguage);
 }
 
 // Development safety check: warn if two modules share an id or a route.

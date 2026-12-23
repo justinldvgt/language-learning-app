@@ -8,6 +8,7 @@ import { Button } from "../../core/ui/Button.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { ARTICLES, STATS_KEY } from "./questions.ts";
+import { t } from "../../core/i18n/index.ts";
 
 /** One answered question. */
 export type QuizAnswer = { word: Word; chosen: Article; correct: boolean };
@@ -82,14 +83,12 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
   // (The plural is already shown on the card, so its note is left out here.)
   const notes =
     chosen !== null
-      ? getGrammarNotes(word, { mistake: isCorrect ? undefined : "article" }).filter((n) => !n.startsWith("Plural"))
+      ? getGrammarNotes(word, { mistake: isCorrect ? undefined : "article" }).filter((n) => !n.startsWith(t("Plural")))
       : [];
 
   return (
     <div className="space-y-5">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">
-        Question {index + 1} of {questions.length}
-      </p>
+      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
 
       {/* The noun */}
       <div
@@ -122,11 +121,11 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
               <p className="font-semibold text-emerald-600 dark:text-emerald-400">Richtig! ✓</p>
             ) : (
               <p className="font-semibold text-rose-600 dark:text-rose-400">
-                Not quite: it's <span className="underline">{word.article}</span> {word.german}.
+                {t("Not quite: it's")} <span className="underline">{word.article}</span> {word.german}.
               </p>
             ))}
           {chosen !== null && word.plural && (
-            <p className="text-sm text-stone-500">Plural: die {word.plural}</p>
+            <p className="text-sm text-stone-500">{t("Plural: die {plural}", { plural: word.plural })}</p>
           )}
         </div>
       </div>
@@ -152,15 +151,13 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
 
       {chosen !== null && (
         <Button variant="secondary" className="w-full" onClick={next} autoFocus>
-          {index + 1 >= questions.length ? "See results" : "Next"}
+          {index + 1 >= questions.length ? t("See results") : t("Next")}
         </Button>
       )}
 
       <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
-        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
-          End round
-        </button>
-        <span className="hidden sm:inline">Keys: 1 der · 2 die · 3 das · Enter next</span>
+        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">{t("End round")}</button>
+        <span className="hidden sm:inline">{t("Keys: 1 der · 2 die · 3 das · Enter next")}</span>
       </div>
     </div>
   );

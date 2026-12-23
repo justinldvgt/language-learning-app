@@ -5,11 +5,13 @@ import { toDayKey } from "../../core/dates.ts";
 import { getLevelFilter } from "../../core/settings.ts";
 import { getDone, markDone } from "../../core/suggestion.ts";
 import { Card } from "../../core/ui/Card.tsx";
+import { Rich } from "../../core/ui/Rich.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { ChatScene } from "./ChatScene.tsx";
 import { getScenario, SCENARIOS, type Scenario } from "./scenarios.ts";
 import { DONE_KEY, getScenarioOfDay } from "./suggestion.ts";
+import { t } from "../../core/i18n/index.ts";
 
 /** Tutor chat: pick a micro-scenario, then talk through it. "/tutor?scene=coffee" starts one directly. */
 export default function TutorPage() {
@@ -27,7 +29,7 @@ export default function TutorPage() {
 
   const scenarioOfDay = getScenarioOfDay();
 
-  const header = <PageHeader icon="💬" title="Tutor chat" description="Short, guided conversations for **real situations**. No open chat: the tutor leads, you answer." />;
+  const header = <PageHeader icon="💬" title={t("Tutor chat")} description={t("Short, guided conversations for **real situations**. No open chat: the tutor leads, you answer.")} />;
 
   if (playing) {
     return (
@@ -58,15 +60,13 @@ export default function TutorPage() {
       {header}
       <Card className="mb-4 !p-4 text-sm text-stone-600 dark:text-stone-400">
         <p>
-          <strong className="text-stone-800 dark:text-stone-200">How it works:</strong> the tutor says something in German. Answer by typing, by voice 🎙️,
-          or tap a reply idea and fill the blank. Tap any German word to see what it means. Stuck? 🛟 <strong>Rescue me</strong> translates and suggests an
-          answer. Small mistakes are fine: the chat goes on and you get a 💡 tip.
+          <Rich text={t("**How it works:** the tutor says something in German. Answer by typing, by voice 🎙️, or tap a reply idea and fill the blank. Tap any German word to see what it means. Stuck? 🛟 **Rescue me** translates and suggests an answer. Small mistakes are fine: the chat goes on and you get a 💡 tip.")} />
         </p>
       </Card>
       <OnDeviceAiCard
         ai={ai}
-        uses="When the tutor doesn't recognise your answer, the AI built into your browser understands it, replies naturally and gives a tip."
-        fallback="Tutor chat works fully without it."
+        uses={t("When the tutor doesn't recognise your answer, the AI built into your browser understands it, replies naturally and gives a tip.")}
+        fallback={t("Tutor chat works fully without it.")}
       />
       <div className="grid gap-3 sm:grid-cols-2">
         {scenarios.map((scenario) => {
@@ -84,7 +84,7 @@ export default function TutorPage() {
               </span>
               <span className="flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold">{scenario.title}</span>
+                  <span className="font-semibold">{t(scenario.title)}</span>
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                       fits ? "bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200" : "glass-inset text-stone-600 dark:text-stone-400"
@@ -92,10 +92,10 @@ export default function TutorPage() {
                   >
                     {scenario.level}
                   </span>
-                  {scenario.id === scenarioOfDay?.id && <span className="text-xs font-bold text-(--accent-text)">⭐ Today</span>}
-                  {count > 0 && <span className="text-xs text-green-700 dark:text-green-400">✓ done {count}×</span>}
+                  {scenario.id === scenarioOfDay?.id && <span className="text-xs font-bold text-(--accent-text)">{t("⭐ Today")}</span>}
+                  {count > 0 && <span className="text-xs text-green-700 dark:text-green-400">{t("✓ done {count}×", { count })}</span>}
                 </span>
-                <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">{scenario.goal}</span>
+                <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">{t(scenario.goal)}</span>
               </span>
             </button>
           );

@@ -13,6 +13,7 @@
  */
 import { editDistance, normalizeGerman } from "../../core/answers.ts";
 import { BLANK, type Phrase, type Reply, type Scenario, type Step } from "./scenarios.ts";
+import { t } from "../../core/i18n/index.ts";
 
 /** Up to this share of wrong letters, a reply still counts as understood. */
 export const MAX_ERROR_RATIO = 0.35;
@@ -155,9 +156,9 @@ export function matchReply(step: Step, input: string): Match {
 function makeTip(input: string, found: Candidate): string | null {
   const { expected, distance, missingBitte } = found;
   if (distance === 0 && !missingBitte) return null;
-  if (distance === 0 && missingBitte) return `Add “bitte” to sound polite: “${expected}”`;
+  if (distance === 0 && missingBitte) return t("Add “bitte” to sound polite: “{expected}”", { expected });
 
-  const polite = missingBitte ? " Add “bitte” to sound polite." : "";
+  const polite = missingBitte ? ` ${t("Add “bitte” to sound polite.")}` : "";
   const givenRaw = rawWords(input);
   const expectedRaw = rawWords(expected).filter((word) => !(missingBitte && normalizeGerman(word) === "bitte"));
   const given = givenRaw.map(normalizeGerman);
@@ -169,15 +170,15 @@ function makeTip(input: string, found: Candidate): string | null {
     if (diff.length === 1) {
       const i = diff[0];
       if (ARTICLE_FORMS.includes(want[i]) && ARTICLE_FORMS.includes(given[i])) {
-        const why = want[i] === "einen" && given[i] === "ein" ? " Masculine words (der Kaffee) become “einen” when you order them." : "";
-        return `Watch the article: “${expectedRaw[i]}”, not “${givenRaw[i]}”.${why} → “${expected}”${polite}`;
+        const why = want[i] === "einen" && given[i] === "ein" ? ` ${t("Masculine words (der Kaffee) become “einen” when you order them.")}` : "";
+        return `${t("Watch the article: “{right}”, not “{wrong}”.", { right: expectedRaw[i], wrong: givenRaw[i] })}${why} → “${expected}”${polite}`;
       }
       const isSlip = editDistance(given[i], want[i]) <= 2 && Math.abs(given[i].length - want[i].length) <= 1;
-      if (isSlip) return `Spelling: “${expectedRaw[i]}” (you wrote “${givenRaw[i]}”). → “${expected}”${polite}`;
+      if (isSlip) return `${t("Spelling: “{right}” (you wrote “{wrong}”).", { right: expectedRaw[i], wrong: givenRaw[i] })} → “${expected}”${polite}`;
     }
   }
-  if (given.length === 1 && want.length > 1) return `Try a full sentence: “${expected}”`;
-  return `A more natural way to say it: “${expected}”`;
+  if (given.length === 1 && want.length > 1) return t("Try a full sentence: “{expected}”", { expected });
+  return t("A more natural way to say it: “{expected}”", { expected });
 }
 
 const capitalise = (text: string) => (text ? text[0].toUpperCase() + text.slice(1) : text);

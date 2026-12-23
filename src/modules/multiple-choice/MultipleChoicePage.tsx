@@ -11,12 +11,13 @@ import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { multipleChoiceModule } from "./index.ts";
 import { McRound, type Direction, type McAnswer } from "./McRound.tsx";
+import { msg, t } from "../../core/i18n/index.ts";
 
 const STATS_KEY = "multiple-choice:stats";
 
 const DIRECTIONS: { id: Direction; label: string }[] = [
-  { id: "de-en", label: "German → English" },
-  { id: "en-de", label: "English → German" },
+  { id: "de-en", label: msg("German → English") },
+  { id: "en-de", label: msg("English → German") },
 ];
 
 type Screen =
@@ -47,8 +48,8 @@ export default function MultipleChoicePage() {
     <div>
       <PageHeader
         icon={multipleChoiceModule.icon}
-        title={multipleChoiceModule.title}
-        description={multipleChoiceModule.description}
+        title={t(multipleChoiceModule.title)}
+        description={t(multipleChoiceModule.description)}
       />
 
       {screen.name === "start" && (
@@ -57,17 +58,17 @@ export default function MultipleChoicePage() {
           topicId={topicId}
           onTopicChange={setTopicId}
           stats={[
-            { label: "Words", value: words.length },
-            { label: "Accuracy", value: score ? `${score.percent}%` : "–" },
-            { label: "Answers", value: score?.answers ?? 0 },
+            { label: t("Words"), value: words.length },
+            { label: t("Accuracy"), value: score ? `${score.percent}%` : "–" },
+            { label: t("Answers"), value: score?.answers ?? 0 },
           ]}
-          startLabel={`Start · ${Math.min(ROUND_SIZE, words.length)} questions`}
+          startLabel={t("Start · {n} questions", { n: Math.min(ROUND_SIZE, words.length) })}
           onStart={startRound}
           startDisabled={words.length === 0}
-          note="Words you get wrong come back more often."
+          note={t("Words you get wrong come back more often.")}
         >
           <Card>
-            <h2 className="mb-3 font-semibold">Direction</h2>
+            <h2 className="mb-3 font-semibold">{t("Direction")}</h2>
             <div className="grid grid-cols-2 gap-2">
               {directions.map(({ id: value, label }) => (
                 <button
@@ -81,7 +82,7 @@ export default function MultipleChoicePage() {
                       : "border-stone-300 glass-field dark:border-white/20"
                   }`}
                 >
-                  {label}
+                   {t(label)}
                 </button>
               ))}
             </div>

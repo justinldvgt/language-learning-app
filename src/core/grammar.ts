@@ -9,6 +9,7 @@
  * Notes are hand-written for the words in src/content; new words get a general note.
  */
 import type { Word } from "./content/index.ts";
+import { noteInAppLanguage } from "./grammarGerman.ts";
 
 type HintRule = {
   article: "der" | "die" | "das";
@@ -291,5 +292,5 @@ export function getGrammarNotes(word: Word, options: { mistake?: Mistake } = {})
       notes.push(adverbNote(word.german));
       break;
   }
-  return notes.slice(0, 2);
+  return notes.slice(0, 2).map(noteInAppLanguage);
 }

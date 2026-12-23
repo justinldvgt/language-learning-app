@@ -6,12 +6,13 @@ import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { useToday } from "../core/useToday.ts";
 import { modules } from "../modules/registry.ts";
+import { locale, t } from "../core/i18n/index.ts";
 
 /** "Today", "Yesterday" or "Saturday, 19 December". */
 function dayTitle(day: string, start: number, today: string): string {
-  if (day === today) return "Today";
-  if (day === addDays(today, -1)) return "Yesterday";
-  return new Date(start).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  if (day === today) return t("Today");
+  if (day === addDays(today, -1)) return t("Yesterday");
+  return new Date(start).toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
 }
 
 /** The last practice sessions with every question and answer (Progress → Practice history). */
@@ -26,15 +27,13 @@ export default function HistoryPage() {
 
   return (
     <div>
-      <Link to="/progress" className="on-backdrop mb-3 inline-block text-sm font-medium underline-offset-2 hover:underline">
-        ← Progress
-      </Link>
-      <PageHeader icon="🕘" title="Practice history" description="Your **last 30 sessions** with every question and your answer. Tap one to open it." />
+      <Link to="/progress" className="on-backdrop mb-3 inline-block text-sm font-medium underline-offset-2 hover:underline">{t("← Progress")}</Link>
+      <PageHeader icon="🕘" title={t("Practice history")} description={t("Your **last 30 sessions** with every question and your answer. Tap one to open it.")} />
 
       {history.length === 0 ? (
         <Card className="text-center">
-          <p className="font-semibold">Nothing here yet</p>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">From now on, every exercise you do is saved here.</p>
+          <p className="font-semibold">{t("Nothing here yet")}</p>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("From now on, every exercise you do is saved here.")}</p>
         </Card>
       ) : (
         <>
@@ -44,15 +43,11 @@ export default function HistoryPage() {
                 type="checkbox"
                 checked={mistakesOnly}
                 onChange={(event) => setMistakesOnly(event.target.checked)}
-                className="size-5 accent-amber-500"
-              />
-              Mistakes only
+                className="size-5 accent-amber-500" /> {t("Mistakes only")}
             </label>
-            <Link to="/mistakes" className="on-backdrop font-medium underline underline-offset-2">
-              🔁 Practise your mistakes
-            </Link>
+            <Link to="/mistakes" className="on-backdrop font-medium underline underline-offset-2">{t("🔁 Practise your mistakes")}</Link>
           </div>
-          {visible.length === 0 && <Card className="text-center font-semibold">🎉 No mistakes in these sessions.</Card>}
+          {visible.length === 0 && <Card className="text-center font-semibold">{t("🎉 No mistakes in these sessions.")}</Card>}
           <div className="space-y-3">
             {visible.map(({ session, answers }, i) => {
               const day = toDayKey(new Date(session.start));
@@ -74,7 +69,7 @@ export default function HistoryPage() {
 function SessionCard({ session, answers }: { session: HistorySession; answers: HistoryAnswer[] }) {
   const module = modules.find((m) => m.id === session.moduleId);
   const correct = session.answers.filter((a) => a.correct).length;
-  const time = new Date(session.start).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const time = new Date(session.start).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
   return (
     <Card>
       <details className="group">
@@ -83,12 +78,10 @@ function SessionCard({ session, answers }: { session: HistorySession; answers: H
             {module?.icon ?? "📝"}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-semibold">{module?.title ?? session.moduleId}</span>
+            <span className="block font-semibold">{module ? t(module.title) : session.moduleId}</span>
             <span className="block text-sm text-stone-600 dark:text-stone-400">{time}</span>
           </span>
-          <span className="shrink-0 font-semibold tabular-nums">
-            {correct} / {session.answers.length} right
-          </span>
+          <span className="shrink-0 font-semibold tabular-nums">{t("{correct} / {answers} right", { correct, answers: session.answers.length })}</span>
           <span aria-hidden="true" className="transition-transform group-open:rotate-90">
             ›
           </span>
@@ -109,7 +102,7 @@ function AnswerRow({ answer: { question, given, answer, note, correct } }: { ans
       <span
         className={`font-bold ${correct ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}
         role="img"
-        aria-label={correct ? "Right" : "Wrong"}
+        aria-label={correct ? t("Right") : t("Wrong")}
       >
         {correct ? "✓" : "✗"}
       </span>
@@ -117,9 +110,7 @@ function AnswerRow({ answer: { question, given, answer, note, correct } }: { ans
         <p className="text-sm text-stone-600 dark:text-stone-400">{question}</p>
         {answer && <p className="font-semibold">{answer}</p>}
         {given !== answer && (
-          <p className={answer ? "text-sm" : "font-semibold"}>
-            You: {given}
-          </p>
+          <p className={answer ? "text-sm" : "font-semibold"}>{t("You: {given}", { given })}</p>
         )}
         {note && <p className="mt-1 text-sm">💡 {note}</p>}
       </div>

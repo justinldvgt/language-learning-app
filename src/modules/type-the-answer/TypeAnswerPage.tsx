@@ -11,6 +11,7 @@ import { useStoredState } from "../../core/useStoredState.ts";
 import { forCourse } from "../types.ts";
 import { typeTheAnswerModule } from "./index.ts";
 import { TypeRound, type TypeAnswer } from "./TypeRound.tsx";
+import { t } from "../../core/i18n/index.ts";
 
 const STATS_KEY = "type-the-answer:stats";
 
@@ -37,8 +38,8 @@ export default function TypeAnswerPage() {
     <div>
       <PageHeader
         icon={typeTheAnswerModule.icon}
-        title={forCourse(typeTheAnswerModule).title}
-        description={forCourse(typeTheAnswerModule).description}
+        title={t(forCourse(typeTheAnswerModule).title)}
+        description={t(forCourse(typeTheAnswerModule).description)}
       />
 
       {screen.name === "start" && (
@@ -47,17 +48,17 @@ export default function TypeAnswerPage() {
           topicId={topicId}
           onTopicChange={setTopicId}
           stats={[
-            { label: "Words", value: words.length },
-            { label: "Accuracy", value: score ? `${score.percent}%` : "–" },
-            { label: "Answers", value: score?.answers ?? 0 },
+            { label: t("Words"), value: words.length },
+            { label: t("Accuracy"), value: score ? `${score.percent}%` : "–" },
+            { label: t("Answers"), value: score?.answers ?? 0 },
           ]}
-          startLabel={`Start · ${Math.min(ROUND_SIZE, words.length)} questions`}
+          startLabel={t("Start · {n} questions", { n: Math.min(ROUND_SIZE, words.length) })}
           onStart={startRound}
           startDisabled={words.length === 0}
           note={
             getCourse() === "de"
-              ? "Small typos are forgiven. ae, oe, ue and ss work for ä, ö, ü and ß."
-              : "Small typos are forgiven. American and British English are both right."
+              ? t("Small typos are forgiven. ae, oe, ue and ss work for ä, ö, ü and ß.")
+              : t("Small typos are forgiven. American and British English are both right.")
           }
         />
       )}

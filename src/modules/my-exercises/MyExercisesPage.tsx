@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { getWords, type Article } from "../../core/content/index.ts";
-import { courseInfo, getCourse } from "../../core/course.ts";
+import { getCourse } from "../../core/course.ts";
 import { learnText, meaningText } from "../../core/words.ts";
 import { MixedSession } from "../../core/exercises/MixedSession.tsx";
 import { Button } from "../../core/ui/Button.tsx";
@@ -8,14 +8,15 @@ import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { loadSets, makeItem, newId, saveSets, setToWords, type ItemType, type MySet } from "../../core/ownWords.ts";
+import { msg, t } from "../../core/i18n/index.ts";
 
 type View = { screen: "list" } | { screen: "edit"; setId: string } | { screen: "practise"; setId: string };
 
 const TYPES: { id: ItemType; label: string }[] = [
-  { id: "noun", label: "Noun" },
-  { id: "verb", label: "Verb" },
-  { id: "adjective", label: "Adjective" },
-  { id: "phrase", label: "Phrase / other" },
+  { id: "noun", label: msg("Noun") },
+  { id: "verb", label: msg("Verb") },
+  { id: "adjective", label: msg("Adjective") },
+  { id: "phrase", label: msg("Phrase / other") },
 ];
 const ARTICLES: Article[] = ["der", "die", "das"];
 
@@ -61,13 +62,13 @@ export default function MyExercisesPage() {
   }
 
   function createSet() {
-    const set: MySet = { id: newId(), name: `My words ${sets.length + 1}`, items: [] };
+    const set: MySet = { id: newId(), name: t("My words {sets}", { sets: sets.length + 1 }), items: [] };
     update([...sets, set]);
     setView({ screen: "edit", setId: set.id });
   }
 
   function deleteSet(set: MySet) {
-    if (!window.confirm(`Delete "${set.name}" with ${set.items.length} words? This can't be undone.`)) return;
+    if (!window.confirm(t("Delete \"{name}\" with {items} words? This can't be undone.", { name: set.name, items: set.items.length }))) return;
     update(sets.filter((s) => s.id !== set.id));
   }
 
@@ -75,16 +76,14 @@ export default function MyExercisesPage() {
     <div className="space-y-4">
       <PageHeader
         icon="✏️"
-        title="My exercises"
-        description={`Make **your own word lists**, e.g. words from your ${courseInfo().language} class, and practise them with all exercise types.`}
+        title={t("My exercises")}
+        description={t("Make **your own word lists**, e.g. words from your {language} class, and practise them with all exercise types.")}
       />
 
       {sets.length === 0 && (
         <Card className="text-center">
-          <p className="font-medium">No exercises yet.</p>
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            Create a list, add a few {courseInfo().language} words with their meaning, then press Practise.
-          </p>
+          <p className="font-medium">{t("No exercises yet.")}</p>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Create a list, add a few {language} words with their meaning, then press Practise.")}</p>
         </Card>
       )}
 
@@ -101,29 +100,19 @@ export default function MyExercisesPage() {
               onClick={() => setView({ screen: "practise", setId: set.id })}
               disabled={set.items.length === 0}
               className="flex-1"
-            >
-              ▶ Practise
-            </Button>
-            <Button variant="secondary" onClick={() => setView({ screen: "edit", setId: set.id })} className="flex-1">
-              ✏️ Edit
-            </Button>
+            >{t("▶ Practise")}</Button>
+            <Button variant="secondary" onClick={() => setView({ screen: "edit", setId: set.id })} className="flex-1">{t("✏️ Edit")}</Button>
             <button
               type="button"
               onClick={() => deleteSet(set)}
               className="rounded-xl px-3 text-sm text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950"
-            >
-              Delete
-            </button>
+            >{t("Delete")}</button>
           </div>
         </Card>
       ))}
 
-      <Button variant="secondary" className="w-full" onClick={createSet}>
-        ＋ New exercise
-      </Button>
-      <p className="on-backdrop text-center text-xs text-stone-500">
-        Saved in this browser only. Use Settings → Save backup to keep them safe.
-      </p>
+      <Button variant="secondary" className="w-full" onClick={createSet}>{t("＋ New exercise")}</Button>
+      <p className="on-backdrop text-center text-xs text-stone-500">{t("Saved in this browser only. Use Settings → Save backup to keep them safe.")}</p>
     </div>
   );
 }
@@ -166,41 +155,39 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
 
   return (
     <div className="space-y-4">
-      <button type="button" onClick={onBack} className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline">
-        ← All exercises
-      </button>
+      <button type="button" onClick={onBack} className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline">{t("← All exercises")}</button>
 
       <label className="on-backdrop block">
-        <span className="text-sm text-stone-500">Name</span>
+        <span className="text-sm text-stone-500">{t("Name")}</span>
         <input
           value={set.name}
           onChange={(event) => onChange({ ...set, name: event.target.value })}
-          onBlur={() => !set.name.trim() && onChange({ ...set, name: "My words" })}
+          onBlur={() => !set.name.trim() && onChange({ ...set, name: t("My words") })}
           className={`${inputClass} mt-1 text-lg font-semibold`}
         />
       </label>
 
       <Card>
-        <h2 className="font-semibold">Add a word</h2>
+        <h2 className="font-semibold">{t("Add a word")}</h2>
         <form onSubmit={add} className="mt-3 space-y-3">
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Word type">
-            {TYPES.map((t) => (
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Word type")}>
+            {TYPES.map(({ id, label }) => (
               <button
-                key={t.id}
+                key={id}
                 type="button"
-                aria-pressed={type === t.id}
-                onClick={() => setType(t.id)}
+                aria-pressed={type === id}
+                onClick={() => setType(id)}
                 className={`rounded-full border px-3 py-1 text-sm ${
-                  type === t.id ? "gel border-transparent text-stone-950" : "border-stone-300 dark:border-stone-700"
+                  type === id ? "gel border-transparent text-stone-950" : "border-stone-300 dark:border-stone-700"
                 }`}
               >
-                {t.label}
+                {t(label)}
               </button>
             ))}
           </div>
 
           {course === "de" && type === "noun" && (
-            <div className="grid grid-cols-3 gap-2" role="group" aria-label="Article">
+            <div className="grid grid-cols-3 gap-2" role="group" aria-label={t("Article")}>
               {ARTICLES.map((a) => (
                 <button
                   key={a}
@@ -223,41 +210,41 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
               ref={course === "de" ? firstInput : undefined}
               value={german}
               onChange={(event) => setGerman(event.target.value)}
-              placeholder={`German, e.g. ${{ noun: "Apfel", verb: "laufen", adjective: "müde", phrase: "Wie geht's?" }[type]}`}
+              placeholder={t("German, e.g. {example}", { example: { noun: "Apfel", verb: "laufen", adjective: "müde", phrase: "Wie geht's?" }[type] })}
               lang="de"
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
               className={inputClass}
-              aria-label="German"
+              aria-label={t("German")}
             />
             <input
               ref={course === "en" ? firstInput : undefined}
               value={english}
               onChange={(event) => setEnglish(event.target.value)}
-              placeholder={`English, e.g. ${{ noun: "apple", verb: "to run", adjective: "tired", phrase: "How are you?" }[type]}`}
+              placeholder={t("English, e.g. {example}", { example: { noun: "apple", verb: "to run", adjective: "tired", phrase: "How are you?" }[type] })}
               autoCapitalize="off"
               className={inputClass}
-              aria-label="English"
+              aria-label={t("English")}
             />
           </div>
           <details>
-            <summary className="cursor-pointer text-sm text-stone-500">Example sentence (optional)</summary>
+            <summary className="cursor-pointer text-sm text-stone-500">{t("Example sentence (optional)")}</summary>
             <div className="mt-2 space-y-2">
               <input
                 value={exampleGerman}
                 onChange={(event) => setExampleGerman(event.target.value)}
-                placeholder="German sentence"
+                placeholder={t("German sentence")}
                 lang="de"
                 className={inputClass}
-                aria-label="Example sentence in German"
+                aria-label={t("Example sentence in German")}
               />
               <input
                 value={exampleEnglish}
                 onChange={(event) => setExampleEnglish(event.target.value)}
-                placeholder="English translation"
+                placeholder={t("English translation")}
                 className={inputClass}
-                aria-label="Example sentence in English"
+                aria-label={t("Example sentence in English")}
               />
             </div>
           </details>
@@ -266,18 +253,16 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
               {error}
             </p>
           )}
-          <Button type="submit" className="w-full">
-            ＋ Add word
-          </Button>
+          <Button type="submit" className="w-full">{t("＋ Add word")}</Button>
         </form>
       </Card>
 
       <Card>
         <h2 className="font-semibold">
-          Words <span className="font-normal text-stone-500">({set.items.length})</span>
+          {t("Words")} <span className="font-normal text-stone-500">({set.items.length})</span>
         </h2>
         {set.items.length === 0 ? (
-          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">No words yet. Add your first one above.</p>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("No words yet. Add your first one above.")}</p>
         ) : (
           <ul className="mt-2 divide-y divide-stone-100 dark:divide-stone-800">
             {set.items.map((item) => {
@@ -292,7 +277,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
                   <button
                     type="button"
                     onClick={() => onChange({ ...set, items: set.items.filter((i) => i.id !== item.id) })}
-                    aria-label={`Remove ${shown}`}
+                    aria-label={t("Remove {shown}", { shown })}
                     className="size-8 rounded-full text-stone-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950"
                   >
                     ✕
@@ -305,12 +290,10 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
       </Card>
 
       <Button className="w-full" onClick={onPractise} disabled={set.items.length === 0}>
-        ▶ Practise {set.items.length > 0 && `· ${Math.min(10, set.items.length)} exercises`}
+        {set.items.length === 0 ? t("▶ Practise") : t("▶ Practise · {n} exercises", { n: Math.min(10, set.items.length) })}
       </Button>
       {set.items.length > 0 && set.items.length < 4 && (
-        <p className="on-backdrop text-center text-xs text-stone-500">
-          Tip: with 4 or more words, multiple choice uses your own words as options.
-        </p>
+        <p className="on-backdrop text-center text-xs text-stone-500">{t("Tip: with 4 or more words, multiple choice uses your own words as options.")}</p>
       )}
     </div>
   );

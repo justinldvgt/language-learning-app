@@ -4,6 +4,7 @@ import { readJSON } from "../storage.ts";
 import { useStoredState } from "../useStoredState.ts";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
+import { t } from "../i18n/index.ts";
 
 /** One switch for all modules. (Earlier builds saved it as "tutor:ai"; that value is used as the start value.) */
 const SETTING_KEY = "settings:on-device-ai";
@@ -58,8 +59,7 @@ export function OnDeviceAiCard({ ai, uses, fallback }: { ai: OnDeviceAI; uses: s
   if (status === "unavailable") {
     return (
       <Card className={box}>
-        <strong className={strong}>✨ Free on-device AI: not available in this browser.</strong> {fallback} On a computer, Chrome 148 or newer has free
-        AI built in. It never costs anything.
+        <strong className={strong}>{t("✨ Free on-device AI: not available in this browser.")}</strong> {fallback} {t("On a computer, Chrome 148 or newer has free AI built in. It never costs anything.")}
       </Card>
     );
   }
@@ -69,10 +69,8 @@ export function OnDeviceAiCard({ ai, uses, fallback }: { ai: OnDeviceAI; uses: s
         <label className="flex items-start gap-3">
           <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-amber-500" />
           <span>
-            <strong className={strong}>✨ Use free on-device AI</strong>
-            <span className="block">
-              {uses} It runs on your computer: free, private, nothing is sent anywhere. Parts marked ✨ AI were written by it.
-            </span>
+            <strong className={strong}>{t("✨ Use free on-device AI")}</strong>
+            <span className="block">{t("{uses} It runs on your computer: free, private, nothing is sent anywhere. Parts marked ✨ AI were written by it.", { uses })}</span>
           </span>
         </label>
       </Card>
@@ -82,20 +80,17 @@ export function OnDeviceAiCard({ ai, uses, fallback }: { ai: OnDeviceAI; uses: s
   return (
     <Card className={box}>
       <p>
-        <strong className={strong}>✨ Free on-device AI is available in this browser.</strong> {uses} It needs a one-time download by your browser (a few
-        GB, best on Wi-Fi), then it runs on your computer: free, private, nothing is sent anywhere. Optional: {fallback}
+        <strong className={strong}>{t("✨ Free on-device AI is available in this browser.")}</strong> {uses} {t("It needs a one-time download by your browser (a few GB, best on Wi-Fi), then it runs on your computer: free, private, nothing is sent anywhere. Optional: {fallback}", { fallback })}
       </p>
       {progress !== null || status === "downloading" ? (
         <div className="mt-3">
           <div className="h-2 overflow-hidden rounded-full glass-inset" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
             <div className="h-full bar-fill transition-all" style={{ width: `${percent}%` }} />
           </div>
-          <p className="mt-1">Downloading… {percent}%. You can keep practising meanwhile.</p>
+          <p className="mt-1">{t("Downloading… {percent}%. You can keep practising meanwhile.", { percent })}</p>
         </div>
       ) : (
-        <Button variant="secondary" className="mt-3 !min-h-10 text-sm" onClick={download}>
-          Download free AI
-        </Button>
+        <Button variant="secondary" className="mt-3 !min-h-10 text-sm" onClick={download}>{t("Download free AI")}</Button>
       )}
     </Card>
   );

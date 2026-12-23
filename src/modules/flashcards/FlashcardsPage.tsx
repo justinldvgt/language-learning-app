@@ -10,6 +10,7 @@ import { buildSession, getDeckStats } from "./session.ts";
 import { SessionSummary } from "../../core/flashcards/SessionSummary.tsx";
 import { StartScreen } from "./StartScreen.tsx";
 import { StudySession, type SessionResult } from "../../core/flashcards/StudySession.tsx";
+import { t } from "../../core/i18n/index.ts";
 
 type Screen =
   | { name: "start" }
@@ -36,8 +37,8 @@ export default function FlashcardsPage() {
     <div>
       <PageHeader
         icon={flashcardsModule.icon}
-        title={flashcardsModule.title}
-        description={flashcardsModule.description}
+        title={t(flashcardsModule.title)}
+        description={t(flashcardsModule.description)}
       />
 
       {screen.name === "start" && (

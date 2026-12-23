@@ -7,15 +7,17 @@ import { toDayKey } from "../core/dates.ts";
 import { useActivity } from "../core/useActivity.ts";
 import { getLevel, totalXp } from "../core/xp.ts";
 import { getStreaks } from "../modules/progress/stats.ts";
-import { courseInfo } from "../core/course.ts";
+import { courseInfo, getCourse } from "../core/course.ts";
 import { getModules } from "../modules/registry.ts";
 import { CourseSwitch } from "../core/ui/CourseSwitch.tsx";
+import { LanguageSwitch } from "../core/ui/LanguageSwitch.tsx";
 import { ModuleSearch } from "./ModuleSearch.tsx";
 import { RewardToast } from "./RewardToast.tsx";
+import { languageName, t } from "../core/i18n/index.ts";
 
 /** Home plus every module of the current course, in registry order. */
 const getNavItems = () => [
-  { to: "/", label: "Home", icon: "🏠", color: undefined as string | undefined, end: true },
+  { to: "/", label: t("Home"), icon: "🏠", color: undefined as string | undefined, end: true },
   ...getModules().map((m) => ({ to: m.route, label: m.navTitle ?? m.title, icon: m.icon, color: m.color, end: false })),
 ];
 
@@ -39,17 +41,19 @@ function rowClass({ isActive }: { isActive: boolean }) {
  * The frame around every screen: header, navigation and page content.
  * - If all tabs fit next to the logo: one row of tabs.
  * - Otherwise (phones, narrow windows): a "Menu" button that opens a list of all modes.
- * The course switch is at the top of the menu; next to a row of tabs it has its own button.
+ * The course has its own button (with the app language), and is also at the top of the menu.
  * Whether they fit is measured, so this keeps working when modules are added.
  */
 export default function Layout() {
   const { pathname } = useLocation();
   const [navItems] = useState(getNavItems); // the app starts fresh when the course changes
-  const { flag, language } = courseInfo();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { flag } = courseInfo();
+  const [open, setOpen] = useState<"menu" | "course" | null>(null);
+  const menuOpen = open === "menu";
   const menu = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLAnchorElement>(null);
   const measure = useRef<HTMLDivElement>(null);
+  const courseButton = useRef<HTMLButtonElement>(null);
   const accountButton = useRef<HTMLAnchorElement>(null);
   const statsButton = useRef<HTMLAnchorElement>(null);
   const [fits, setFits] = useState(false);
@@ -70,8 +74,8 @@ export default function Layout() {
       const account = accountButton.current ? accountButton.current.offsetWidth + GAP : 0;
       const stats = statsButton.current ? statsButton.current.offsetWidth + GAP : 0;
       const SEARCH = 40 + GAP;
-      const COURSE = 72 + GAP;
-      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats + SEARCH + COURSE <= free);
+      const course = courseButton.current ? courseButton.current.offsetWidth + GAP : 0;
+      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats + SEARCH + course <= free);
     }
     check();
     const observer = new ResizeObserver(check);
@@ -86,12 +90,12 @@ export default function Layout() {
     navItems[0];
 
   // Close the menu when the page changes, on Escape, or on a click outside it.
-  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => setOpen(null), [pathname]);
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setMenuOpen(false);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(null);
     const onClick = (event: MouseEvent) => {
-      if (!menu.current?.contains(event.target as Node)) setMenuOpen(false);
+      if (!menu.current?.contains(event.target as Node)) setOpen(null);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("mousedown", onClick);
@@ -99,7 +103,7 @@ export default function Layout() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("mousedown", onClick);
     };
-  }, [menuOpen]);
+  }, [open]);
 
   return (
     <div
@@ -108,9 +112,9 @@ export default function Layout() {
     >
       <Backdrop />
       <header className="sticky top-2 z-10 mx-2 mt-2">
-        <div ref={menu} className="glass relative flex items-center gap-2 rounded-full px-4 py-2 max-[24rem]:gap-1 max-[24rem]:px-2 sm:gap-4">
+        <div ref={menu} className="glass relative flex items-center gap-2 rounded-full px-4 py-2 max-[24rem]:gap-1 max-[24rem]:px-2 md:gap-4">
           <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-black tracking-tight">
-            <img src={LOGO_URL} alt="" className="size-8" /> <span className="max-[30rem]:sr-only">{APP_NAME}</span>
+            <img src={LOGO_URL} alt="" className="size-8" /> <span className="max-md:sr-only">{APP_NAME}</span>
           </Link>
 
           {/* Invisible copy of the tab row, only used to measure its width.
@@ -127,7 +131,7 @@ export default function Layout() {
 
           {/* Enough room: one row of tabs. */}
           {fits && (
-            <nav aria-label="Modules" className="flex flex-1 items-center gap-1">
+            <nav aria-label={t("Modules")} className="flex flex-1 items-center gap-1">
               {navItems.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={pillClass}>
                   <span aria-hidden="true">{item.icon}</span> {item.label}
@@ -141,12 +145,12 @@ export default function Layout() {
           <Link
             ref={statsButton}
             to="/progress"
-            aria-label={`${streak}-day streak, ${xp} XP, level ${getLevel(xp).level}. Open progress`}
-            title={`${streak}-day streak · ${xp} XP · Level ${getLevel(xp).level}`}
-            className={`${fits ? "" : "ml-auto"} flex shrink-0 items-center gap-2 text-sm font-extrabold tabular-nums`}
+            aria-label={t("{streak}-day streak, {xp} XP, level {level}. Open progress", { streak, xp, level: getLevel(xp).level })}
+            title={t("{streak}-day streak · {xp} XP · Level {level}", { streak, xp, level: getLevel(xp).level })}
+            className={`${fits ? "" : "ml-auto"} flex shrink-0 items-center gap-2 text-sm font-extrabold tabular-nums max-[24rem]:gap-1`}
           >
-            <span className="gel flex min-h-9 items-center gap-1 rounded-full px-3 text-stone-950">🔥 {streak}</span>
-            <span>{xp} XP</span>
+            <span className="gel flex min-h-9 items-center gap-1 rounded-full px-3 text-stone-950 max-[24rem]:px-2">🔥 {streak}</span>
+            <span>{t("{xp} XP", { xp })}</span>
           </Link>
           )}
 
@@ -156,33 +160,37 @@ export default function Layout() {
               ref={accountButton}
               to="/account"
               className={`${fits || showRewards ? "" : "ml-auto"} flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20`}
-              title={session ? "Your account" : "Log in to save your progress in an account"}
+              title={session ? t("Your account") : t("Log in to save your progress in an account")}
             >
               <span aria-hidden="true">{status.state === "choose" || status.state === "offline" ? "⚠️" : "👤"}</span>
-              <span className="hidden max-w-24 truncate sm:inline">{session ? session.user.name || "Account" : "Log in"}</span>
-              <span className="sr-only sm:hidden">{session ? "Your account" : "Log in"}</span>
+              <span className="hidden max-w-24 truncate lg:inline">{session ? session.user.name || t("Account") : t("Log in")}</span>
+              <span className="sr-only lg:hidden">{session ? t("Your account") : t("Log in")}</span>
             </Link>
           )}
 
-          {/* Enough room: a button with the flag opens only the course switch. */}
-          {fits && (
-            <button
-              type="button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-expanded={menuOpen}
-              aria-controls="course-menu"
-              aria-label={`Course: ${language}. Change course`}
-              title={`Course: ${language}`}
-              className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 dark:border-white/20"
-            >
-              <span aria-hidden="true">{flag}</span>
-              <span aria-hidden="true" className="text-xs text-stone-500">▾</span>
-            </button>
-          )}
-          {fits && menuOpen && (
-            <div id="course-menu" className="absolute top-full right-0 mt-2 w-80 rounded-3xl glass-solid p-4">
-              <p className="mb-2 text-sm font-bold">I'm learning</p>
-              <CourseSwitch onSwitch={() => setMenuOpen(false)} />
+          {/* The course has a button of its own. On small phones it makes room for streak and XP (the start page and the menu have the switch, too). */}
+          <button
+            ref={courseButton}
+            type="button"
+            onClick={() => setOpen(open === "course" ? null : "course")}
+            aria-expanded={open === "course"}
+            aria-controls="course-menu"
+            aria-label={t("Course: {language}. Change course or app language")}
+            title={t("Course: {language}")}
+            className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 text-sm font-medium max-[24rem]:gap-1 max-[24rem]:px-2 dark:border-white/20 ${
+              showRewards ? "max-[30rem]:hidden" : ""
+            } ${fits || showRewards || configured ? "" : "ml-auto"}`}
+          >
+            <span aria-hidden="true">{flag}</span>
+            <span className="max-lg:hidden">{languageName(getCourse())}</span>
+            <span aria-hidden="true" className="text-xs text-stone-500 dark:text-stone-300">▾</span>
+          </button>
+          {open === "course" && (
+            <div id="course-menu" className="absolute top-full right-0 mt-2 w-80 max-w-full rounded-3xl glass-solid p-4">
+              <p className="mb-2 text-sm font-bold">{t("I'm learning")}</p>
+              <CourseSwitch onSwitch={() => setOpen(null)} />
+              <p className="mt-3 mb-2 text-sm font-bold">{t("App language")}</p>
+              <LanguageSwitch onSwitch={() => setOpen(null)} />
             </div>
           )}
 
@@ -190,32 +198,34 @@ export default function Layout() {
           {!fits && (
           <button
             type="button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setOpen(menuOpen ? null : "menu")}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             className="flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20"
           >
             <span aria-hidden="true" className="max-[24rem]:hidden">{current.icon}</span>
-            <span className="max-w-36 truncate max-[30rem]:sr-only">{current.label}</span>
+            <span className="max-w-36 truncate max-md:sr-only">{current.label}</span>
             <span aria-hidden="true" className="text-stone-400">
               {menuOpen ? "✕" : "☰"}
             </span>
-            <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+            <span className="sr-only">{menuOpen ? t("Close menu") : t("Open menu")}</span>
           </button>
           )}
 
           {/* Search: a round button that expands to the left. */}
-          <ModuleSearch onOpen={() => setMenuOpen(false)} />
+          <ModuleSearch onOpen={() => setOpen(null)} />
 
           {!fits && menuOpen && (
             <nav
               id="mobile-menu"
-              aria-label="Modules"
+              aria-label={t("Modules")}
               className="absolute inset-x-0 top-full mt-2 grid max-h-[80dvh] gap-1 overflow-y-auto rounded-3xl glass-solid p-2"
             >
               <div className="px-2 pt-2 pb-3">
-                <p className="mb-2 text-sm font-bold">I'm learning</p>
-                <CourseSwitch onSwitch={() => setMenuOpen(false)} />
+                <p className="mb-2 text-sm font-bold">{t("I'm learning")}</p>
+                <CourseSwitch onSwitch={() => setOpen(null)} />
+                <p className="mt-3 mb-2 text-sm font-bold">{t("App language")}</p>
+                <LanguageSwitch onSwitch={() => setOpen(null)} />
               </div>
               {navItems.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={rowClass}>
@@ -238,7 +248,7 @@ export default function Layout() {
 
       <footer className="mx-auto w-full max-w-2xl px-4 pb-6 text-center text-xs text-stone-500">
         <p className="on-backdrop mx-auto w-fit">
-          {APP_NAME} · Free and open source · {session ? "Your progress is saved in your account." : "Your progress stays in this browser."}
+          {APP_NAME} · {t("Free and open source")} · {session ? t("Your progress is saved in your account.") : t("Your progress stays in this browser.")}
         </p>
       </footer>
     </div>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import type { Word } from "../../core/content/index.ts";
-import { COURSES, courseInfo, getCourse, type Course } from "../../core/course.ts";
+import { courseInfo, getCourse, type Course } from "../../core/course.ts";
 import { askedFor } from "../../core/history.ts";
 import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
@@ -12,6 +12,7 @@ import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { pickDistractors } from "../../core/distractors.ts";
+import { languageName, t } from "../../core/i18n/index.ts";
 
 /** "de-en": see German, pick English. "en-de": see English, pick German. */
 export type Direction = "de-en" | "en-de";
@@ -90,13 +91,11 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
 
   return (
     <div className="space-y-5">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">
-        Question {index + 1} of {questions.length}
-      </p>
+      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
 
       <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-          {isLearnedShown ? "What does this mean?" : `How do you say this in ${COURSES[answerIn].language}?`}
+          {isLearnedShown ? t("What does this mean?") : t("How do you say this in {language}?", { language: languageName(answerIn) })}
         </p>
         <p className="mt-2 flex items-center justify-center gap-3 text-3xl font-bold">
           <span>{textIn(askIn, word)}</span>
@@ -109,7 +108,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
           {chosen !== null && (
             <>
               <p className={`font-semibold ${isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
-                {isCorrect ? courseInfo().right : `Not quite: ${learnText(word)} = ${meaningText(word)}`}
+                {isCorrect ? courseInfo().right : t("Not quite: {word} = {word2}", { word: learnText(word), word2: meaningText(word) })}
               </p>
               <ExampleSentence word={word} className="mt-2" />
             </>
@@ -136,15 +135,13 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
 
       {chosen !== null && (
         <Button className="w-full" onClick={next} autoFocus>
-          {index + 1 >= questions.length ? "See results" : "Next"}
+          {index + 1 >= questions.length ? t("See results") : t("Next")}
         </Button>
       )}
 
       <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
-        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
-          End round
-        </button>
-        <span className="hidden sm:inline">Keys: 1–4 choose · Enter next</span>
+        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">{t("End round")}</button>
+        <span className="hidden sm:inline">{t("Keys: 1–4 choose · Enter next")}</span>
       </div>
     </div>
   );

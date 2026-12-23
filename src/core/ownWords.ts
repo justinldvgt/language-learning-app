@@ -5,6 +5,7 @@
 import type { Article, Word, WordType } from "./content/index.ts";
 import { getCourse, type Course } from "./course.ts";
 import { readJSON, writeJSON } from "./storage.ts";
+import { t } from "./i18n/index.ts";
 
 const KEY = "my-exercises:sets";
 
@@ -72,9 +73,9 @@ export function makeItem(input: ItemInput, id: string = newId(), course: Course 
     german = german.charAt(0).toUpperCase() + german.slice(1);
   }
 
-  if (!german) return { error: "Please enter the German word." };
-  if (!english) return { error: "Please enter what it means in English." };
-  if (course === "de" && input.type === "noun" && !article) return { error: "Please choose der, die or das for this noun." };
+  if (!german) return { error: t("Please enter the German word.") };
+  if (!english) return { error: t("Please enter what it means in English.") };
+  if (course === "de" && input.type === "noun" && !article) return { error: t("Please choose der, die or das for this noun.") };
 
   return {
     item: {

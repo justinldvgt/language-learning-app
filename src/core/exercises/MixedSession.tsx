@@ -8,6 +8,7 @@ import { RoundSummary } from "../ui/RoundSummary.tsx";
 import { ArticleExercise, ChoiceExercise, FlipExercise, TypeExercise, type ExerciseProps } from "./ExerciseViews.tsx";
 import { learnText } from "../words.ts";
 import { EXERCISE_LABELS, planMixedRound, type Exercise, type ExerciseKind } from "./plan.ts";
+import { t } from "../i18n/index.ts";
 
 const VIEWS: Record<ExerciseKind, (props: ExerciseProps) => React.JSX.Element> = {
   flip: FlipExercise,
@@ -58,7 +59,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
           setFinished(false);
         }}
         onBack={onBack}
-        backLabel="Back"
+        backLabel={t("Back")}
       />
     );
   }
@@ -73,12 +74,12 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         <span className="tabular-nums">
           {index + 1} / {round.length}
         </span>
-        <span>{EXERCISE_LABELS[exercise.kind]}</span>
+        <span>{t(EXERCISE_LABELS[exercise.kind])}</span>
       </div>
       <div
         className="h-2 overflow-hidden rounded-full glass-inset"
         role="progressbar"
-        aria-label="Exercises done"
+        aria-label={t("Exercises done")}
         aria-valuemin={0}
         aria-valuemax={round.length}
         aria-valuenow={index}
@@ -104,9 +105,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         onNext={() => (isLast ? setFinished(true) : setIndex(index + 1))}
       />
 
-      <button type="button" onClick={onBack} className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline">
-        End round
-      </button>
+      <button type="button" onClick={onBack} className="on-backdrop text-sm text-stone-500 underline-offset-2 hover:underline">{t("End round")}</button>
     </div>
   );
 }

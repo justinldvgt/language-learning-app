@@ -5,6 +5,7 @@
  * Anything odd is thrown away; the scripted checks in feedback.ts always work on their own.
  */
 import type { Scene } from "./scenes.ts";
+import { tipLanguage } from "../../core/i18n/index.ts";
 
 export type AiFeedback = { corrected: string; tips: string[]; praise: string };
 
@@ -23,7 +24,7 @@ export const SYSTEM_PROMPT = [
   "You are a kind German teacher for absolute beginners (A1–A2) whose native language is English.",
   "Learners describe a picture in 2–3 simple German sentences. You correct their German.",
   "Rules: keep their ideas and words where possible, only fix mistakes (grammar, articles, word order, spelling).",
-  "Write tips and praise in simple English, at most 20 words each. Never discuss other topics.",
+  "Write tips and praise in very simple words, at most 20 words each. Never discuss other topics.",
 ].join("\n");
 
 export function feedbackPrompt(scene: Scene, text: string): string {
@@ -36,8 +37,8 @@ export function feedbackPrompt(scene: Scene, text: string): string {
     "",
     "Fill in the JSON:",
     '- "corrected": the learner\'s text with every German mistake fixed. If it is already correct, repeat it unchanged.',
-    '- "tips": 0 to 3 short English tips about their mistakes, each with the correct German. Empty if there were none. Also mention if something they wrote is not in the picture.',
-    '- "praise": one short encouraging English sentence about what they did well.',
+    '- "tips": 0 to 3 short tips in ' + tipLanguage() + ' about their mistakes, each with the correct German. Empty if there were none. Also mention if something they wrote is not in the picture.',
+    '- "praise": one short encouraging sentence in ' + tipLanguage() + ' about what they did well.',
   ].join("\n");
 }
 

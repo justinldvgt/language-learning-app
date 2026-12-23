@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
-import { courseInfo } from "../../core/course.ts";
 import { fitWords } from "../../core/difficulty.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { isListeningSupported } from "../../core/listening.ts";
@@ -15,13 +14,14 @@ import { AudioLesson } from "./AudioLesson.tsx";
 import { DictationRound } from "./DictationRound.tsx";
 import { wordsForMinutes } from "./lesson.ts";
 import { SpeakingRound } from "./SpeakingRound.tsx";
+import { msg, t } from "../../core/i18n/index.ts";
 
 type Mode = "dictation" | "speaking" | "lesson";
 
 const MODES: { id: Mode; icon: string; title: string; text: string }[] = [
-  { id: "dictation", icon: "🎧", title: "Listen & type", text: "Hear a word and write what you hear." },
-  { id: "speaking", icon: "🎙️", title: "Speak", text: "Say the word. Get an instant pronunciation score, or practise without scores." },
-  { id: "lesson", icon: "🚶", title: "5-minute audio lesson", text: "Hands-free: listen, repeat out loud, hear the meaning. Good for walks and commutes." },
+  { id: "dictation", icon: "🎧", title: msg("Listen & type"), text: msg("Hear a word and write what you hear.") },
+  { id: "speaking", icon: "🎙️", title: msg("Speak"), text: msg("Say the word. Get an instant pronunciation score, or practise without scores.") },
+  { id: "lesson", icon: "🚶", title: msg("5-minute audio lesson"), text: msg("Hands-free: listen, repeat out loud, hear the meaning. Good for walks and commutes.") },
 ];
 
 const ROUND_SIZE = 10;
@@ -46,7 +46,7 @@ export default function ListenSpeakPage() {
 
   const back = () => setPlaying(null);
   const restart = () => start();
-  const header = <PageHeader icon="🎧" title="Listen & speak" />;
+  const header = <PageHeader icon="🎧" title={t("Listen & speak")} />;
 
   if (playing) {
     return (
@@ -63,11 +63,11 @@ export default function ListenSpeakPage() {
     <div className="space-y-4">
       <PageHeader
         icon="🎧"
-        title="Listen & speak"
-        description="Train your **ears** and your **pronunciation**, with your browser's voice and microphone."
+        title={t("Listen & speak")}
+        description={t("Train your **ears** and your **pronunciation**, with your browser's voice and microphone.")}
       />
 
-      <div className="grid gap-2" role="radiogroup" aria-label="Mode">
+      <div className="grid gap-2" role="radiogroup" aria-label={t("Mode")}>
         {MODES.map((m) => (
           <button
             key={m.id}
@@ -85,8 +85,8 @@ export default function ListenSpeakPage() {
               {m.icon}
             </span>
             <span>
-              <span className="block font-semibold">{m.title}</span>
-              <span className="block text-sm text-stone-600 dark:text-stone-400">{m.text}</span>
+              <span className="block font-semibold">{t(m.title)}</span>
+              <span className="block text-sm text-stone-600 dark:text-stone-400">{t(m.text)}</span>
             </span>
           </button>
         ))}
@@ -96,10 +96,8 @@ export default function ListenSpeakPage() {
         <Card>
           <label className="flex items-center justify-between gap-3">
             <span>
-              <span className="block font-semibold">Show scores</span>
-              <span className="block text-sm text-stone-600 dark:text-stone-400">
-                Turn off for relaxed practice: no scores, nothing counted.
-              </span>
+              <span className="block font-semibold">{t("Show scores")}</span>
+              <span className="block text-sm text-stone-600 dark:text-stone-400">{t("Turn off for relaxed practice: no scores, nothing counted.")}</span>
             </span>
             <input type="checkbox" checked={graded} onChange={(e) => setGraded(e.target.checked)} className="size-6 accent-amber-500" />
           </label>
@@ -109,24 +107,20 @@ export default function ListenSpeakPage() {
       <TopicPicker topics={topics} value={topicId} onChange={setTopicId} />
 
       {!canSpeak && (
-        <Card className="text-sm">This browser can't speak {courseInfo().language} aloud. Try Chrome, Edge or Safari.</Card>
+        <Card className="text-sm">{t("This browser can't speak {language} aloud. Try Chrome, Edge or Safari.")}</Card>
       )}
       {canSpeak && mode === "speaking" && !canListen && (
-        <Card className="text-sm">
-          This browser can't listen to your voice. Speaking works in Chrome, Edge and Safari (not Firefox).
-        </Card>
+        <Card className="text-sm">{t("This browser can't listen to your voice. Speaking works in Chrome, Edge and Safari (not Firefox).")}</Card>
       )}
       {mode === "lesson" && (
-        <p className="on-backdrop text-center text-sm text-stone-500">
-          About {wordsForMinutes(5)} words. Keep the screen on: some phones stop the voice when the screen locks.
-        </p>
+        <p className="on-backdrop text-center text-sm text-stone-500">{t("About {n} words. Keep the screen on: some phones stop the voice when the screen locks.", { n: wordsForMinutes(5) })}</p>
       )}
       {mode === "speaking" && canListen && (
-        <p className="on-backdrop text-center text-sm text-stone-500">Your browser will ask to use the microphone. Allow it to start.</p>
+        <p className="on-backdrop text-center text-sm text-stone-500">{t("Your browser will ask to use the microphone. Allow it to start.")}</p>
       )}
 
       <Button className="w-full" onClick={start} disabled={blocked || words.length === 0}>
-        {mode === "lesson" ? "▶ Play lesson" : `Start · ${Math.min(ROUND_SIZE, words.length)} words`}
+        {mode === "lesson" ? t("▶ Play lesson") : t("Start · {n} words", { n: Math.min(ROUND_SIZE, words.length) })}
       </Button>
     </div>
   );

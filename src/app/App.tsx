@@ -1,4 +1,6 @@
 import { HashRouter, Route, Routes } from "react-router";
+import { t } from "../core/i18n/index.ts";
+import { useAppLanguage } from "../core/i18n/useAppLanguage.ts";
 import { useCourse } from "../core/useCourse.ts";
 import { getMissingModules, getModules } from "../modules/registry.ts";
 import AccountPage from "./AccountPage.tsx";
@@ -16,15 +18,16 @@ import PlacementPage from "./PlacementPage.tsx";
  * which works on GitHub Pages without any server configuration.
  */
 export default function App() {
-  // `key`: switching the course starts every screen fresh, with that course's progress.
+  // `key`: switching the course or the app language starts every screen fresh.
   const course = useCourse();
+  const language = useAppLanguage();
   return (
-    <HashRouter key={course}>
+    <HashRouter key={`${course}-${language}`}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="guide" element={<GuidePage />} />
-          <Route path="level-test" element={course === "de" ? <PlacementPage /> : <NotInCoursePage title="Level test" />} />
+          <Route path="level-test" element={course === "de" ? <PlacementPage /> : <NotInCoursePage title={t("Level test")} />} />
           <Route path="progress/history" element={<HistoryPage />} />
           <Route path="account" element={<AccountPage />} />
 

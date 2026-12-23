@@ -6,6 +6,7 @@ import { BEST_KEY, isPassed } from "./progress.ts";
 import { getTopicOfDay } from "./suggestion.ts";
 import { TopicPage } from "./TopicPage.tsx";
 import { TOPICS } from "./topics.ts";
+import { t } from "../../core/i18n/index.ts";
 
 /** "/grammar" = all topics, "/grammar/verb-second" = one topic. */
 export default function GrammarPage() {
@@ -34,12 +35,10 @@ function Overview() {
     <div>
       <PageHeader
         icon="🧩"
-        title="Grammar"
-        description={`${TOPICS.length} topics that build your foundation. Score **80% or more** to pass a topic.`}
+        title={t("Grammar")}
+        description={t("{topics} topics that build your foundation. Score **80% or more** to pass a topic.", { topics: TOPICS.length })}
       />
-      <p className="on-backdrop mb-3 w-fit text-sm font-bold">
-        {passed} of {TOPICS.length} topics passed
-      </p>
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{passed} of {topics} topics passed", { passed, topics: TOPICS.length })}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {TOPICS.map((topic, i) => {
           const result = best[topic.id];
@@ -52,7 +51,7 @@ function Overview() {
                 <span className="flex items-center justify-between gap-2 text-sm font-bold">
                   <span className="text-(--accent-text) tabular-nums">
                     {String(i + 1).padStart(2, "0")} · {topic.level}
-                    {topic.id === topicOfDay?.id && " · ⭐ Today"}
+                    {topic.id === topicOfDay?.id && t(" · ⭐ Today")}
                   </span>
                   {result && (
                     <span
@@ -61,16 +60,16 @@ function Overview() {
                       {isPassed(result) && (
                         <>
                           <span aria-hidden="true">✓ </span>
-                          <span className="sr-only">Passed. </span>
+                          <span className="sr-only">{t("Passed.")}{" "}</span>
                         </>
                       )}
-                      Best: {percentOf(result)}%
+                      {t("Best: {percent}%", { percent: percentOf(result) })}
                     </span>
                   )}
                 </span>
-                <span className="mt-2 block text-lg leading-tight font-extrabold">{topic.title}</span>
+                <span className="mt-2 block text-lg leading-tight font-extrabold">{t(topic.title)}</span>
                 <span className="mt-1 block text-sm text-stone-700 dark:text-stone-300">
-                  <Rich text={topic.summary} />
+                  <Rich text={t(topic.summary)} />
                 </span>
               </Link>
             </li>

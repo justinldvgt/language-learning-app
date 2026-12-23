@@ -3,6 +3,7 @@
  * (e.g. on another device or browser). Everything the app stores is under "lla:" keys.
  */
 import { listStoredKeys, readStored, removeStored, writeStored } from "./storage.ts";
+import { t } from "./i18n/index.ts";
 
 const APP = "language-learning-app";
 const VERSION = 1;
@@ -36,14 +37,14 @@ export function parseBackup(text: string): { backup: Backup } | { error: string 
   try {
     parsed = JSON.parse(text);
   } catch {
-    return { error: "This file isn't valid JSON. Please choose a backup file made by this app." };
+    return { error: t("This file isn't valid JSON. Please choose a backup file made by this app.") };
   }
   const value = parsed as Partial<Backup> | null;
   if (!value || typeof value !== "object" || value.app !== APP || typeof value.data !== "object" || value.data === null) {
-    return { error: "This file isn't a backup from this app." };
+    return { error: t("This file isn't a backup from this app.") };
   }
   if (typeof value.version !== "number" || value.version > VERSION) {
-    return { error: "This backup was made by a newer version of the app." };
+    return { error: t("This backup was made by a newer version of the app.") };
   }
   return { backup: value as Backup };
 }

@@ -9,6 +9,8 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `srs/` | Spaced repetition (Leitner, 5 boxes): `review()` engine + `rateCard()` / `getAllCardStates()` storage | Phase 3 |
 | `storage.ts` | `readJSON` / `writeJSON` for localStorage; all keys start with `lla:`. Keeps progress per course by itself: keys not listed in `SHARED` get `en:` in the English course | Phase 3, 12 |
 | `course.ts`, `useCourse.ts` | The course: `getCourse()` ("de" or "en" = the language you learn), `setCourse()`, `courseInfo()` (name, flag, cheers) | Phase 12 |
+| `i18n/` | App language: `t("English text", { gaps })` shows a text in English or German, `msg()` marks texts in constants, `getAppLanguage()`, `setAppLanguage()`, `languageName()`, `locale()`. German texts: `german.ts` (screens), `germanLessons.ts` (lessons) | Phase 13 |
+| `grammarGerman.ts` | The grammar notes of `grammar.ts` in German | Phase 13 |
 | `words.ts` | A word as the course shows it: `learnText()`, `meaningText()`, `sayText()`, `exampleOf()`, `checkTyped()`, `checkDictation()` | Phase 12 |
 | `answersEnglish.ts` | Checks typed English: each meaning, synonyms, British spellings, short forms, small typos | Phase 12 |
 | `dates.ts` | Calendar-day helpers (`toDayKey`, `addDays`, `daysBetween`) | Phase 3 |
