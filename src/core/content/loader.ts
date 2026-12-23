@@ -89,7 +89,4 @@ export function getWords(filter: WordFilter = {}): Word[] {
   );
 }
 
-/** "der Apfel" for nouns, "essen" for everything else. */
-export function withArticle(word: Pick<Word, "article" | "german">): string {
-  return word.article ? `${word.article} ${word.german}` : word.german;
-}
+export { withArticle } from "../words.ts";

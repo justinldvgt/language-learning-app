@@ -1,10 +1,11 @@
 /**
- * The daily plan: four short exercises, chosen by the date (the same all day, different tomorrow).
+ * The daily plan: four short exercises (three in the English course), chosen by the date (the same all day, different tomorrow).
  * activity.ts checks it after every answer and marks the day as done, which earns the plan XP.
  *
  * Every exercise here must always be available. Flashcards are left out on purpose:
  * they can run out of due cards, and then the plan could not be finished.
  */
+import { getCourse, type Course } from "./course.ts";
 import { type DayKey } from "./dates.ts";
 
 export type PlanTask = {
@@ -35,12 +36,27 @@ export function dayNumber(day: DayKey): number {
   return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
-export function getDailyPlan(day: DayKey): PlanTask[] {
+/** English course: only modes that exist there already. Alternates between choosing and typing more. */
+const ENGLISH_PLANS: PlanTask[][] = [
+  [
+    { moduleId: "multiple-choice", target: 10, text: "Choose 10 translations" },
+    { moduleId: "type-the-answer", target: 5, text: "Type 5 answers" },
+    { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
+  ],
+  [
+    { moduleId: "type-the-answer", target: 10, text: "Type 10 answers" },
+    { moduleId: "multiple-choice", target: 5, text: "Choose 5 translations" },
+    { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
+  ],
+];
+
+export function getDailyPlan(day: DayKey, course: Course = getCourse()): PlanTask[] {
   const n = dayNumber(day);
+  if (course === "en") return ENGLISH_PLANS[n % ENGLISH_PLANS.length];
   return [VOCABULARY[n % VOCABULARY.length], ARTICLES, GRAMMAR, LANGUAGE_USE[n % LANGUAGE_USE.length]];
 }
 
-/** `counts`: answers per module on that day. */
-export function isPlanDone(day: DayKey, counts: Record<string, number>): boolean {
-  return getDailyPlan(day).every((task) => (counts[task.moduleId] ?? 0) >= task.target);
+/** `counts`: answers per module on that day, in that course. */
+export function isPlanDone(day: DayKey, counts: Record<string, number>, course: Course = getCourse()): boolean {
+  return getDailyPlan(day, course).every((task) => (counts[task.moduleId] ?? 0) >= task.target);
 }

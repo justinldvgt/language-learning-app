@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 11 – Vocabulary to about 1,000 (done). Next: phase 12, course switch (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 12 – Course switch and vocabulary modules (done). Next: phase 13, app language (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -304,7 +304,14 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - `npm run check-content` also reports words that are in two topics; tests check all real topic files.
   - Topic picker shows 8 topics first, then "More topics", so Start stays on the first screen on phones.
   - Existing word ids are unchanged, so saved progress is kept.
-- [ ] **12. Course switch and vocabulary modules.** Course setting in the menu, progress per course, English voice and speech recognition. Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas work in both directions. The English course is marked "Beta" until phase 16.
+- [x] **12. Course switch and vocabulary modules.** Done. Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas work in both directions. The English course is marked "Beta" until phase 16.
+  - Switch in the menu and in Settings; new visitors choose first (`app/CourseChoice.tsx`). Existing learners stay in the German course.
+  - Progress per course happens in `src/core/storage.ts`: in the English course `words` is stored as `en:words`. German keys keep their old names, so old progress and old backups work unchanged. Shared keys are listed there.
+  - Modules use `src/core/words.ts` (`learnText`, `meaningText`, `checkTyped`, …) instead of `word.german`. A module can say `courses: ["de"]` and give other texts in `inEnglishCourse`.
+  - Each course has its own daily plan; finishing it gives 50 XP each. English plan: 3 exercises until phase 16.
+  - Uploads above 300,000 characters are packed (`src/core/cloud/pack.ts`). A test with both courses completely practised stays below 850 KB.
+  - Grammar notes, level test and word notes are hidden in the English course until phase 14. App texts are English until phase 13.
+  - Not tested: a real microphone, and packed upload with a real account.
 - [ ] **13. App language.** All texts of the app in English and German, with a switch in the menu.
 - [ ] **14. English grammar.** 12 Grammar topics, Guidebook, Irregular verbs and the English level test. Rules are available in both app languages.
 - [ ] **15. English reading and listening.** 8 texts with questions, 15 sentences.
@@ -312,7 +319,7 @@ Goal: German natives can learn English in the same app. The learner picks the co
 - [ ] **17. More content for both courses.** More Grammar questions, Reading texts, Listening sentences, chats and pictures ("more words and phrases for every module").
 
 **Risks to handle**
-- The account table allows at most 1 MB per user. With 1,000 words in two courses, per-word progress must be stored more compactly (phase 12, before the English course goes live).
+- The account table allows at most 1 MB per user. With 1,000 words in two courses, big progress is packed before the upload (done in phase 12). Check the size test again when content grows (phase 17).
 - Moving progress to per-course storage must never lose data: tested with a copy of old data, and old backups must still import.
 - The content is written by the developer (AI). The user should spot-check it, best together with native speakers.
 

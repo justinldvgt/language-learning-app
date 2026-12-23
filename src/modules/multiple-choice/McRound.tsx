@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { askedForEnglish, askedForGerman } from "../../core/history.ts";
-import { withArticle, type Word } from "../../core/content/index.ts";
+import type { Word } from "../../core/content/index.ts";
+import { COURSES, courseInfo, getCourse, type Course } from "../../core/course.ts";
+import { askedFor } from "../../core/history.ts";
+import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -42,8 +44,8 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
   const isCorrect = chosen !== null && chosen.key === word.key;
 
   // What to show for a word on the question and on the buttons.
-  const promptText = direction === "de-en" ? withArticle(word) : word.english;
-  const optionText = (w: Word) => (direction === "de-en" ? w.english : withArticle(w));
+  const [askIn, answerIn] = direction.split("-") as [Course, Course];
+  const isLearnedShown = askIn === getCourse();
 
   const answer = useCallback(
     (option: Word) => {
@@ -52,10 +54,10 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
       setChosen(option);
       setAnswers((list) => [...list, { word, chosen: option, correct }]);
       stats.current = recordQuizResult(statsKey, stats.current, word.key, correct);
-      const detail = direction === "de-en" ? askedForEnglish(word, option.english) : askedForGerman(word, withArticle(option));
+      const detail = askedFor(answerIn, word, textIn(answerIn, option));
       recordAnswer({ moduleId: "multiple-choice", correct, wordKey: word.key, detail });
     },
-    [chosen, direction, word, statsKey],
+    [answerIn, chosen, word, statsKey],
   );
 
   const next = useCallback(() => {
@@ -94,22 +96,22 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
 
       <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-          {direction === "de-en" ? "What does this mean?" : "How do you say this in German?"}
+          {isLearnedShown ? "What does this mean?" : `How do you say this in ${COURSES[answerIn].language}?`}
         </p>
         <p className="mt-2 flex items-center justify-center gap-3 text-3xl font-bold">
-          <span>{promptText}</span>
-          {/* German → English: the German is the question, so it can always be heard.
-              English → German: hearing it would give the answer away, so only after answering. */}
-          {(direction === "de-en" || chosen !== null) && <SpeakButton text={withArticle(word)} />}
+          <span>{textIn(askIn, word)}</span>
+          {/* If the learned word is the question, it can always be heard.
+              Otherwise hearing it would give the answer away, so only after answering. */}
+          {(isLearnedShown || chosen !== null) && <SpeakButton text={learnText(word)} />}
         </p>
 
         <div aria-live="polite" className="mt-3 min-h-6">
           {chosen !== null && (
             <>
               <p className={`font-semibold ${isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
-                {isCorrect ? "Richtig! ✓" : `Not quite: ${withArticle(word)} = ${word.english}`}
+                {isCorrect ? courseInfo().right : `Not quite: ${learnText(word)} = ${meaningText(word)}`}
               </p>
-              <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
+              <ExampleSentence word={word} className="mt-2" />
             </>
           )}
         </div>
@@ -125,7 +127,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
             className={`flex items-center gap-3 text-left ${optionStyle(option)}`}
           >
             <span className="text-sm text-stone-400 tabular-nums">{i + 1}</span>
-            <span>{optionText(option)}</span>
+            <span>{textIn(answerIn, option)}</span>
           </Button>
         ))}
       </div>

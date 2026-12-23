@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { withArticle, type Word } from "../../core/content/index.ts";
+import type { Word } from "../../core/content/index.ts";
+import { exampleOf, learnText, meaningText } from "../../core/words.ts";
 import { speak, stopSpeaking } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { buildLesson, maxSpeechMs } from "./lesson.ts";
@@ -91,9 +92,9 @@ export function AudioLesson({ words, onBack }: Props) {
       <div className="rounded-3xl glass p-8 text-center">
         {showText ? (
           <>
-            <p className="text-3xl font-bold">{withArticle(word)}</p>
-            <p className="mt-2 text-stone-500">{word.english}</p>
-            {word.example.german && <p className="mt-3 text-sm italic text-stone-500">{word.example.german}</p>}
+            <p className="text-3xl font-bold">{learnText(word)}</p>
+            <p className="mt-2 text-stone-500">{meaningText(word)}</p>
+            {exampleOf(word).text && <p className="mt-3 text-sm italic text-stone-500">{exampleOf(word).text}</p>}
           </>
         ) : (
           <p className="text-5xl" aria-label="Listening">

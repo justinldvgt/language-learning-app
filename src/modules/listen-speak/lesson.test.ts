@@ -15,7 +15,7 @@ test("a 5-minute lesson has about 25 words", () => {
 
 test("each word: German, pause, English, German, example", () => {
   const says = buildLesson([apfel]).filter((s) => s.kind === "say").map((s) => (s.kind === "say" ? `${s.language}:${s.text}` : ""));
-  assert.deepEqual(says, ["de:der Apfel", "en:apple, apples", "de:der Apfel", "de:Der Apfel ist rot."]);
+  assert.deepEqual(says, ["de:der Apfel", "en:apple / apples", "de:der Apfel", "de:Der Apfel ist rot."]);
 });
 
 test("the safety time grows with length and slower speed", () => {

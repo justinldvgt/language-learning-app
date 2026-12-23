@@ -7,7 +7,10 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `ui/` | Shared UI components (`Card`, `Button`, `PageHeader`, `Stat`, `TopicPicker`, `QuizStart`, `RoundSummary`, `SpeakButton`, `ExampleSentence`, `GrammarNote`) | Phase 1, 4, 5, 6 |
 | `content/` | Content schema (`types.ts`), loader (`getTopics`, `getWords`, …) and validator for `src/content/*.json`. `getWords()` respects the learner's level setting unless you pass `levels` | Phase 2, 8 |
 | `srs/` | Spaced repetition (Leitner, 5 boxes): `review()` engine + `rateCard()` / `getAllCardStates()` storage | Phase 3 |
-| `storage.ts` | `readJSON` / `writeJSON` for localStorage; all keys start with `lla:` | Phase 3 |
+| `storage.ts` | `readJSON` / `writeJSON` for localStorage; all keys start with `lla:`. Keeps progress per course by itself: keys not listed in `SHARED` get `en:` in the English course | Phase 3, 12 |
+| `course.ts`, `useCourse.ts` | The course: `getCourse()` ("de" or "en" = the language you learn), `setCourse()`, `courseInfo()` (name, flag, cheers) | Phase 12 |
+| `words.ts` | A word as the course shows it: `learnText()`, `meaningText()`, `sayText()`, `exampleOf()`, `checkTyped()`, `checkDictation()` | Phase 12 |
+| `answersEnglish.ts` | Checks typed English: each meaning, synonyms, British spellings, short forms, small typos | Phase 12 |
 | `dates.ts` | Calendar-day helpers (`toDayKey`, `addDays`, `daysBetween`) | Phase 3 |
 | `random.ts` | `shuffle()` and `pickRandom()` | Phase 4 |
 | `useStoredState.ts` | `useState` that is remembered between visits (e.g. chosen topic) | Phase 4 |
@@ -17,17 +20,17 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `wordProgress.ts` | Per-word progress from all modes; a word is learned after correct answers on 2 different days (`recordAnswer` updates it) | after Phase 9 |
 | `settings.ts` | Level filter (`getLevelFilter`; used by `getWords` automatically) and colour theme (`initTheme`, `setTheme`) | Phase 8 |
 | `backup.ts` | Save/restore all `lla:` data as a JSON file, delete all data | Phase 8 |
-| `english.ts` | English helpers for the English course: `getEnglishPlural()` | Phase 11 |
+| `english.ts` | English helpers for the English course: `getEnglishPlural()`, `firstMeaning()`, `meaningsOf()`, `withoutNotes()` | Phase 11, 12 |
 | `answers.ts` | `checkTranslation()` (English → German, also accepts `synonyms`) and `checkGermanAnswer()` (exactly this word, for dictation): accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |
 | `exercises/` | Mixed rounds of all exercise types: `planMixedRound(words)` and `<MixedSession words pool moduleId onBack />` (used by Christmas and My exercises) | Christmas update |
 | `distractors.ts` | `pickDistractors(word, pool)`: wrong options for multiple choice | Phase 5 (moved to core later) |
 | `listening.ts` | Speech to text: `listenOnce()`, `pronunciationScore(heard, target)`, `isListeningSupported()` | Feature list v2 |
 | `onDeviceAI.ts` | Free AI built into the browser (Chrome): `languageModelAvailability()`, `createChatSession()`, `promptJSON()`, `translateToEnglish()`. No key, no server, no cost; fails softly | AI tutor step 2 |
-| `cloud/` | Optional accounts and progress sync with the Supabase free plan: `auth.ts`, `sync.ts`, `useAccount.ts`, `config.ts` (empty = off). See docs/ACCOUNTS.md | Login |
+| `cloud/` | Optional accounts and progress sync with the Supabase free plan: `auth.ts`, `sync.ts`, `useAccount.ts`, `pack.ts` (makes big uploads smaller), `config.ts` (empty = off). See docs/ACCOUNTS.md | Login |
 | `suggestion.ts` | `pickForToday(items, done, …)`: one new grammar topic or chat per day; `markDone()` | Daily learning |
 | `useToday.ts` | `useToday()`: the current day, updates by itself at midnight | Daily learning |
-| `dailyPlan.ts` | `getDailyPlan(day)`: today's four exercises; `isPlanDone()` (checked by `activity.ts`) | Daily learning |
+| `dailyPlan.ts` | `getDailyPlan(day)`: today's exercises (German 4, English 3); `isPlanDone()` (checked by `activity.ts`) | Daily learning |
 | `xp.ts` | XP and levels from the activity log: `dayXp()`, `totalXp()`, `getLevel()`, `getReward()` | Daily learning |
 | `wordOfDay.ts`, `useActivity.ts` | `pickOfDay(items, day)`; the activity log as a live React hook | Daily learning |
 | `ui/OnDeviceAiCard.tsx` | `useOnDeviceAI()` (availability, shared on/off switch, download) and the status card shown in modules that use the free AI | Describe the picture |
@@ -35,7 +38,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `difficulty.ts`, `levelFit.ts` | Words that fit the learner: `fitWords(ordered, count, getLevelFit())` (few learned words, A2 step by step) | Level fit |
 | `pacing.ts` | Practice days and time (`getPracticePlan`), weekly streak (`getWeekStats`), calendar reminder (`buildReminderIcs`) | Feature list v2 |
 | `profile.ts` | The learner's optional name (`getName`, `setName`) | Feature list v2 |
-| `speech.ts` | German pronunciation via the Web Speech API: `speak(text, { language, rate })`, best German voice, tap twice = slower; `speakLong()` for whole paragraphs | Phase 6 |
+| `speech.ts` | Pronunciation in the language of the course via the Web Speech API: `speak(text, { language, rate })`, best voice, tap twice = slower; `speakLong()` for whole paragraphs | Phase 6 |
 | `search.ts` | `search(items, query)`: finds modules by title, keywords and description | Module search |
 | `history.ts` | Practice history: the last sessions with every answer: `getHistory()`, filled by `recordAnswer({ …, detail })` | Ideas backlog |
 | `flashcards/` | `<StudySession>`, `<SessionSummary>`: a flashcard session for any list of words | Flashcards, Mistakes deck |
@@ -45,6 +48,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 ## Rules
 
 - Every answer a learner gives should be counted with `recordAnswer({ moduleId, correct, wordKey, detail })` (`rateCard()` already does this). The progress dashboard is built from it.
+- Show words with `words.ts`, not `word.german` / `word.english`, so the module works in both courses. Otherwise set `courses: ["de"]` in its `index.ts`.
 - Save data only through `storage.ts`, so export/import (Phase 8) picks it up automatically.
-- Only offer 🔊 for German the learner may already see; never for an answer they still have to give.
+- Only offer 🔊 for words the learner may already see; never for an answer they still have to give.
 - Pure logic gets a `*.test.ts` file next to it; run all tests with `npm test`.

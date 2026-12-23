@@ -1,8 +1,9 @@
 /**
- * The learner's own exercise sets: lists of German words with their meaning.
+ * The learner's own exercise sets: lists of words with their meaning, kept per course.
  * Saved in this browser (key "lla:my-exercises:sets") and included in backups.
  */
 import type { Article, Word, WordType } from "./content/index.ts";
+import { getCourse, type Course } from "./course.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 
 const KEY = "my-exercises:sets";
@@ -54,8 +55,9 @@ export type ItemInput = {
 /**
  * Checks and tidies a new word. Returns the item, or an error in plain English.
  * "der Apfel" typed as a noun is understood as article "der" + "Apfel".
+ * German speakers know their articles, so the English course doesn't ask for one.
  */
-export function makeItem(input: ItemInput, id: string = newId()): { item: MyItem } | { error: string } {
+export function makeItem(input: ItemInput, id: string = newId(), course: Course = getCourse()): { item: MyItem } | { error: string } {
   let german = input.german.trim().replace(/\s+/g, " ");
   let article = input.type === "noun" ? input.article : null;
   const english = input.english.trim().replace(/\s+/g, " ");
@@ -72,7 +74,7 @@ export function makeItem(input: ItemInput, id: string = newId()): { item: MyItem
 
   if (!german) return { error: "Please enter the German word." };
   if (!english) return { error: "Please enter what it means in English." };
-  if (input.type === "noun" && !article) return { error: "Please choose der, die or das for this noun." };
+  if (course === "de" && input.type === "noun" && !article) return { error: "Please choose der, die or das for this noun." };
 
   return {
     item: {

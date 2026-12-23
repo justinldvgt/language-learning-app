@@ -1,11 +1,13 @@
 import { HashRouter, Route, Routes } from "react-router";
-import { enabledModules } from "../modules/registry.ts";
+import { useCourse } from "../core/useCourse.ts";
+import { getMissingModules, getModules } from "../modules/registry.ts";
 import AccountPage from "./AccountPage.tsx";
 import GuidePage from "./GuidePage.tsx";
 import HistoryPage from "./HistoryPage.tsx";
 import HomePage from "./HomePage.tsx";
 import Layout from "./Layout.tsx";
 import NotFoundPage from "./NotFoundPage.tsx";
+import { NotInCoursePage } from "./NotInCoursePage.tsx";
 import PlacementPage from "./PlacementPage.tsx";
 
 /**
@@ -14,20 +16,25 @@ import PlacementPage from "./PlacementPage.tsx";
  * which works on GitHub Pages without any server configuration.
  */
 export default function App() {
+  // `key`: switching the course starts every screen fresh, with that course's progress.
+  const course = useCourse();
   return (
-    <HashRouter>
+    <HashRouter key={course}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="guide" element={<GuidePage />} />
-          <Route path="level-test" element={<PlacementPage />} />
+          <Route path="level-test" element={course === "de" ? <PlacementPage /> : <NotInCoursePage title="Level test" />} />
           <Route path="progress/history" element={<HistoryPage />} />
           <Route path="account" element={<AccountPage />} />
 
           {/* One route per enabled module, generated from the registry.
               The "/*" lets a module define its own sub-pages. */}
-          {enabledModules.map(({ id, route, component: ModuleComponent }) => (
+          {getModules(course).map(({ id, route, component: ModuleComponent }) => (
             <Route key={id} path={`${route}/*`} element={<ModuleComponent />} />
+          ))}
+          {getMissingModules(course).map(({ id, route, title }) => (
+            <Route key={id} path={`${route}/*`} element={<NotInCoursePage title={title} />} />
           ))}
 
           <Route path="*" element={<NotFoundPage />} />

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useShowsRewards } from "../core/cloud/useAccount.ts";
+import { getDayPlan } from "../core/activity.ts";
+import { courseInfo, getCourse } from "../core/course.ts";
 import { toDayKey } from "../core/dates.ts";
 import { readJSON, writeJSON } from "../core/storage.ts";
 import { useActivity } from "../core/useActivity.ts";
@@ -19,7 +21,7 @@ export function RewardToast() {
   const log = useActivity();
   const [toast, setToast] = useState<Toast | null>(null);
   const { level } = getLevel(totalXp(log));
-  const planDone = log[toDayKey()]?.planDone === true;
+  const planDone = getDayPlan(log[toDayKey()]).planDone === true;
   const planWasDone = useRef(planDone);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function RewardToast() {
     planWasDone.current = planDone;
     if (!showRewards) {
       // Also after logging out: no old message with XP stays on screen.
-      setToast(justFinished ? { icon: "🎉", title: "Plan done!", text: "You finished today's plan. Bis morgen!" } : null);
+      setToast(justFinished ? { icon: "🎉", title: "Plan done!", text: `You finished today's plan. ${courseInfo().seeYouTomorrow}` } : null);
       return;
     }
     const reward = getReward(level);
@@ -38,11 +40,11 @@ export function RewardToast() {
       writeJSON(SEEN_KEY, level);
       setToast({
         icon: reward.icon,
-        title: `Level ${level}! Super gemacht!`,
-        text: `${justFinished ? `Plan done, +${PLAN_XP} XP. ` : ""}Your new badge: ${reward.german} (${reward.english}).`,
+        title: `Level ${level}! ${courseInfo().wellDone}`,
+        text: `${justFinished ? `Plan done, +${PLAN_XP} XP. ` : ""}Your new badge: ${getCourse() === "de" ? `${reward.german} (${reward.english})` : `${reward.english} (${reward.german})`}.`,
       });
     } else if (justFinished) {
-      setToast({ icon: "🎉", title: `Plan done: +${PLAN_XP} XP!`, text: "You finished today's plan. Bis morgen!" });
+      setToast({ icon: "🎉", title: `Plan done: +${PLAN_XP} XP!`, text: `You finished today's plan. ${courseInfo().seeYouTomorrow}` });
     }
   }, [level, planDone, showRewards]);
 

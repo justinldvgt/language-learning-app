@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { courseInfo } from "../course.ts";
 import { Button } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 
@@ -27,7 +28,7 @@ export function RoundSummary({ score, total, mistakes, onPlayAgain, onBack, back
           {score} / {total} correct
         </h2>
         <p className="text-stone-600 dark:text-stone-400">
-          {perfect ? "Perfekt! Everything right." : "Words you missed come back sooner."}
+          {perfect ? `${courseInfo().perfect} Everything right.` : "Words you missed come back sooner."}
         </p>
       </Card>
 

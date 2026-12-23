@@ -16,5 +16,6 @@ export const grammarModule: LearningModule = {
     const topic = getTopicOfDay();
     return topic && { title: topic.title, route: `/grammar/${topic.id}` };
   },
+  courses: ["de"],
   enabled: true,
 };

@@ -65,7 +65,7 @@ export function editDistance(a: string, b: string): number {
 }
 
 /** How many typos we forgive for an answer of this length. */
-function allowedTypos(length: number): number {
+export function allowedTypos(length: number): number {
   if (length < 4) return 0;
   if (length < 10) return 1;
   return 2;

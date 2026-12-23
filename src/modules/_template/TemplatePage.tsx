@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { getAllWords, getTopics, withArticle } from "../../core/content/index.ts";
+import { getAllWords, getTopics } from "../../core/content/index.ts";
+import { learnText, meaningText, pluralText } from "../../core/words.ts";
 import { pickRandom } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -34,14 +35,14 @@ export default function TemplatePage() {
           Random word · {word.level} · {word.type}
         </p>
         <p className="flex items-center gap-3 text-3xl font-bold">
-          {withArticle(word)}
-          <SpeakButton text={withArticle(word)} />
+          {learnText(word)}
+          <SpeakButton text={learnText(word)} />
         </p>
-        {word.plural && (
-          <p className="text-stone-600 dark:text-stone-400">Plural: die {word.plural}</p>
+        {pluralText(word) && (
+          <p className="text-stone-600 dark:text-stone-400">{pluralText(word)}</p>
         )}
-        <p className="text-lg">{word.english}</p>
-        <ExampleSentence example={word.example} highlight={word.german} className="justify-start" />
+        <p className="text-lg">{meaningText(word)}</p>
+        <ExampleSentence word={word} className="justify-start" />
         <Button onClick={() => setWord(pickRandom(allWords))}>Next word</Button>
       </Card>
 

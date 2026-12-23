@@ -2,7 +2,7 @@
  * XP and levels. Nothing extra is stored: XP is calculated from the activity log,
  * so practice from before XP existed counts too.
  * - every correct answer = 5 XP
- * - finishing the daily plan = 50 XP
+ * - finishing the daily plan = 50 XP (each course has its own plan)
  * - every 500 XP = next level (everyone starts at level 1)
  */
 import type { ActivityLog, DayActivity } from "./activity.ts";
@@ -13,7 +13,7 @@ export const XP_PER_LEVEL = 500;
 
 export function dayXp(day: DayActivity | undefined): number {
   if (!day) return 0;
-  return day.correct * XP_PER_CORRECT + (day.planDone ? PLAN_XP : 0);
+  return day.correct * XP_PER_CORRECT + (day.planDone ? PLAN_XP : 0) + (day.en?.planDone ? PLAN_XP : 0);
 }
 
 export function totalXp(log: ActivityLog): number {

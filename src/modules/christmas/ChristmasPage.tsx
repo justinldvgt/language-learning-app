@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { getCourse } from "../../core/course.ts";
 import { getWords } from "../../core/content/index.ts";
 import { MixedSession } from "../../core/exercises/MixedSession.tsx";
 import { getWordProgress, isWordLearned } from "../../core/wordProgress.ts";
@@ -27,6 +28,7 @@ export default function ChristmasPage() {
     );
   }
 
+  const german = getCourse() === "de";
   const progress = getWordProgress(toDayKey());
   const learned = words.filter((w) => isWordLearned(progress[w.key])).length;
   const practised = words.filter((w) => progress[w.key] !== undefined).length;
@@ -36,7 +38,11 @@ export default function ChristmasPage() {
       <PageHeader
         icon="🎄"
         title="Christmas special"
-        description="*Frohe Weihnachten!* Learn the words of a German Christmas, from the *Weihnachtsmarkt* to *Silvester*."
+        description={
+          german
+            ? "*Frohe Weihnachten!* Learn the words of a German Christmas, from the *Weihnachtsmarkt* to *Silvester*."
+            : "*Merry Christmas!* Learn the English words for Christmas, from the *sleigh* to *New Year's Eve*."
+        }
       />
 
       <Card className="relative overflow-hidden bg-gradient-to-br from-rose-50 to-emerald-50 dark:from-rose-950 dark:to-emerald-950">
@@ -45,7 +51,7 @@ export default function ChristmasPage() {
         </p>
         <h2 className="font-semibold">A mix of everything</h2>
         <p className="mt-1 text-sm text-stone-700 dark:text-stone-300">
-          Each round has {ROUND_SIZE} exercises in random order: 🃏 flashcards, 🎯 der/die/das, ✅ multiple choice and ⌨️
+          Each round has {ROUND_SIZE} exercises in random order: 🃏 flashcards, {german && "🎯 der/die/das, "}✅ multiple choice and ⌨️
           typing. Every answer counts for your daily goal and progress.
         </p>
         <div className="mt-4 grid grid-cols-3 gap-2">

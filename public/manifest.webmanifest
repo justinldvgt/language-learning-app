@@ -1,7 +1,7 @@
 {
-  "name": "Canamany – Learn German",
+  "name": "Canamany – Learn German and English",
   "short_name": "Canamany",
-  "description": "A free web app for learning German (A1–A2).",
+  "description": "A free web app for learning German or English (A1–A2).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

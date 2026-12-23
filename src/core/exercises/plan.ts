@@ -4,6 +4,7 @@
  * Pure logic (no React, no storage), so it can be tested.
  */
 import type { Word } from "../content/index.ts";
+import { getCourse, type Course } from "../course.ts";
 import { fitWords, type LevelFit } from "../difficulty.ts";
 import { shuffle } from "../random.ts";
 
@@ -23,10 +24,10 @@ export const EXERCISE_LABELS: Record<ExerciseKind, string> = {
   type: "⌨️ Type the answer",
 };
 
-/** Which exercise types work for a word (der/die/das only for nouns). */
-export function allowedKinds(word: Word): ExerciseKind[] {
+/** Which exercise types work for a word (der/die/das only for nouns, and only when learning German). */
+export function allowedKinds(word: Word, course: Course = getCourse()): ExerciseKind[] {
   const kinds: ExerciseKind[] = ["flip", "choice", "type"];
-  if (word.type === "noun" && word.article) kinds.push("article");
+  if (course === "de" && word.type === "noun" && word.article) kinds.push("article");
   return kinds;
 }
 

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { recordAnswer } from "../activity.ts";
-import { withArticle, type Word } from "../content/index.ts";
-import { askedForEnglish, askedForGerman } from "../history.ts";
+import type { Word } from "../content/index.ts";
+import { getCourse, otherLanguage, type Course } from "../course.ts";
+import { askedFor } from "../history.ts";
 import { getLevelFit } from "../levelFit.ts";
 import { RoundSummary } from "../ui/RoundSummary.tsx";
 import { ArticleExercise, ChoiceExercise, FlipExercise, TypeExercise, type ExerciseProps } from "./ExerciseViews.tsx";
+import { learnText } from "../words.ts";
 import { EXERCISE_LABELS, planMixedRound, type Exercise, type ExerciseKind } from "./plan.ts";
 
 const VIEWS: Record<ExerciseKind, (props: ExerciseProps) => React.JSX.Element> = {
@@ -48,7 +50,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
       <RoundSummary
         score={results.length - mistakes.length}
         total={results.length}
-        mistakes={mistakes.map((r) => ({ key: r.word.key, answer: withArticle(r.word), given: r.given }))}
+        mistakes={mistakes.map((r) => ({ key: r.word.key, answer: learnText(r.word), given: r.given }))}
         onPlayAgain={() => {
           setRound(planMixedRound(words, count, Math.random, getLevelFit()));
           setIndex(0);
@@ -94,8 +96,10 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         onAnswer={(correct, given) => {
           setResults((list) => [...list, { word: exercise.word, correct, given }]);
           const { kind, word, direction } = exercise;
-          const inEnglish = kind === "flip" || (kind === "choice" && direction === "de-en");
-          recordAnswer({ moduleId, correct, wordKey: word.key, detail: (inEnglish ? askedForEnglish : askedForGerman)(word, given) });
+          const course = getCourse();
+          // The language of the answer.
+          const language = kind === "flip" ? otherLanguage(course) : kind === "choice" ? (direction.split("-")[1] as Course) : course;
+          recordAnswer({ moduleId, correct, wordKey: word.key, detail: askedFor(language, word, given) });
         }}
         onNext={() => (isLast ? setFinished(true) : setIndex(index + 1))}
       />

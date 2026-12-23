@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { getCourse, type Course } from "../core/course.ts";
 
 /**
  * The contract every learning module fulfils.
@@ -26,6 +27,15 @@ export type LearningModule = {
   component: ComponentType;
   /** Optional: today's suggested item. The daily plan names it and links to it. */
   getSuggestion?: () => { title: string; route: string } | undefined;
+  /** Optional: the courses that have this module, e.g. ["de"] for der/die/das. Leave out for both. */
+  courses?: Course[];
+  /** Optional: other texts for the English course. */
+  inEnglishCourse?: Partial<Pick<LearningModule, "title" | "navTitle" | "description" | "keywords">>;
   /** Set to false to hide the module without deleting it. */
   enabled: boolean;
 };
+
+/** The module with the texts of the current course. */
+export function forCourse(module: LearningModule, course: Course = getCourse()): LearningModule {
+  return course === "en" ? { ...module, ...module.inEnglishCourse } : module;
+}

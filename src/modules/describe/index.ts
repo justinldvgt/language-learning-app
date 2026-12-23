@@ -12,5 +12,6 @@ export const describeModule: LearningModule = {
   color: "#ff5a2b",
   route: "/describe",
   component: DescribePage,
+  courses: ["de"],
   enabled: true,
 };

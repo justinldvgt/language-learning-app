@@ -4,8 +4,9 @@
  * (🔊, example, 💡 grammar note) and waits for "Next". Used by MixedRound.
  */
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { checkTranslation, type AnswerCheck } from "../answers.ts";
-import { getAllWords, withArticle, type Article, type Word } from "../content/index.ts";
+import type { AnswerCheck } from "../answers.ts";
+import { getAllWords, type Article, type Word } from "../content/index.ts";
+import { COURSES, courseInfo, getCourse, type Course } from "../course.ts";
 import { pickDistractors } from "../distractors.ts";
 import { getGrammarNotes, type Mistake } from "../grammar.ts";
 import { shuffle } from "../random.ts";
@@ -13,6 +14,7 @@ import { Button } from "../ui/Button.tsx";
 import { ExampleSentence } from "../ui/ExampleSentence.tsx";
 import { GrammarNote } from "../ui/GrammarNote.tsx";
 import { SpeakButton } from "../ui/SpeakButton.tsx";
+import { checkTyped, learnText, meaningText, textIn } from "../words.ts";
 
 export type ExerciseProps = {
   word: Word;
@@ -62,9 +64,9 @@ function Feedback(props: { correct: boolean; message: string; word: Word; notes:
       <div className="on-backdrop py-3 text-center">
         <p className={`flex items-center justify-center gap-2 font-semibold ${correct ? OK : BAD}`}>
           <span>{message}</span>
-          <SpeakButton text={withArticle(word)} size="sm" />
+          <SpeakButton text={learnText(word)} size="sm" />
         </p>
-        <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
+        <ExampleSentence word={word} className="mt-2" />
       </div>
       <GrammarNote notes={notes} />
       <Button className="w-full" onClick={onNext} autoFocus>
@@ -74,19 +76,19 @@ function Feedback(props: { correct: boolean; message: string; word: Word; notes:
   );
 }
 
-/** Flashcard: see the German, think, show the answer, rate yourself. */
+/** Flashcard: see the word, think, show the answer, rate yourself. */
 export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) {
   const [shown, setShown] = useState(false);
   return (
     <div className="space-y-4">
       <Prompt label="Do you know it?">
         <p className="flex items-center justify-center gap-3 text-3xl font-bold">
-          {withArticle(word)} <SpeakButton text={withArticle(word)} />
+          {learnText(word)} <SpeakButton text={learnText(word)} />
         </p>
         {shown && (
           <>
-            <p className="mt-3 text-xl">{word.english}</p>
-            <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
+            <p className="mt-3 text-xl">{meaningText(word)}</p>
+            <ExampleSentence word={word} className="mt-2" />
           </>
         )}
       </Prompt>
@@ -109,7 +111,7 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
           <Button
             className="bg-emerald-700 text-white"
             onClick={() => {
-              onAnswer(true, word.english);
+              onAnswer(true, meaningText(word));
               onNext();
             }}
           >
@@ -164,7 +166,7 @@ export function ArticleExercise({ word, isLast, onAnswer, onNext }: ExerciseProp
       {chosen && (
         <Feedback
           correct={correct}
-          message={correct ? "Richtig! ✓" : `Not quite: it's ${withArticle(word)}.`}
+          message={correct ? courseInfo().right : `Not quite: it's ${learnText(word)}.`}
           word={word}
           notes={getGrammarNotes(word, { mistake: correct ? undefined : "article" })}
           isLast={isLast}
@@ -179,7 +181,9 @@ export function ArticleExercise({ word, isLast, onAnswer, onNext }: ExerciseProp
 export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext }: ExerciseProps) {
   const [chosen, setChosen] = useState<Word | null>(null);
   const options = useMemo(() => shuffle([word, ...pickDistractors(word, pool)]), [word, pool]);
-  const text = (w: Word) => (direction === "de-en" ? w.english : withArticle(w));
+  const [askIn, answerIn] = direction.split("-") as [Course, Course];
+  const isLearnedShown = askIn === getCourse();
+  const text = (w: Word) => textIn(answerIn, w);
   const correct = chosen?.key === word.key;
 
   function choose(option: Word) {
@@ -191,10 +195,10 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
 
   return (
     <div className="space-y-4">
-      <Prompt label={direction === "de-en" ? "What does this mean?" : "How do you say this in German?"}>
+      <Prompt label={isLearnedShown ? "What does this mean?" : `How do you say this in ${COURSES[answerIn].language}?`}>
         <p className="flex items-center justify-center gap-3 text-3xl font-bold">
-          {direction === "de-en" ? withArticle(word) : word.english}
-          {direction === "de-en" && <SpeakButton text={withArticle(word)} />}
+          {textIn(askIn, word)}
+          {isLearnedShown && <SpeakButton text={learnText(word)} />}
         </p>
       </Prompt>
       <div className="grid gap-2">
@@ -221,7 +225,7 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
       {chosen && (
         <Feedback
           correct={correct}
-          message={correct ? "Richtig! ✓" : `Not quite: ${withArticle(word)} = ${word.english}`}
+          message={correct ? courseInfo().right : `Not quite: ${learnText(word)} = ${meaningText(word)}`}
           word={word}
           notes={getGrammarNotes(word, { mistake: correct ? undefined : "other" })}
           isLast={isLast}
@@ -240,17 +244,19 @@ const MISTAKE_FOR: Record<AnswerCheck["verdict"], Mistake | undefined> = {
   wrong: "other",
 };
 
-/** See the English, type the German. */
+/** See the meaning, type the word. */
 export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) {
   const [typed, setTyped] = useState("");
   const [check, setCheck] = useState<AnswerCheck | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const course = getCourse();
+  const { language } = courseInfo();
   useEffect(() => input.current?.focus(), []);
 
   function submit(event: FormEvent) {
     event.preventDefault();
     if (check || typed.trim() === "") return;
-    const result = checkTranslation(typed, word, getAllWords());
+    const result = checkTyped(typed, word, getAllWords());
     setCheck(result);
     onAnswer(result.isCorrect, typed);
   }
@@ -262,7 +268,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
   }
 
   const messages: Record<AnswerCheck["verdict"], string> = {
-    correct: check?.taughtWord ? `Richtig! ✓ You can also say: ${check.taughtWord}` : "Richtig! ✓",
+    correct: `${courseInfo().right}${check?.taughtWord ? ` You can also say: ${check.taughtWord}` : ""}`,
     typo: `Almost! Check the spelling: ${check?.expected}`,
     "wrong-article": `Right word, wrong article: ${check?.expected}`,
     wrong: `The answer is: ${check?.expected}`,
@@ -270,9 +276,9 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
 
   return (
     <div className="space-y-4">
-      <Prompt label={`Type in German · ${word.type}`}>
-        <p className="text-3xl font-bold">{word.english}</p>
-        {word.type === "noun" && <p className="mt-1 text-sm text-stone-500">Add the article if you know it.</p>}
+      <Prompt label={`Type in ${language} · ${word.type}`}>
+        <p className="text-3xl font-bold">{meaningText(word)}</p>
+        {course === "de" && word.type === "noun" && <p className="mt-1 text-sm text-stone-500">Add the article if you know it.</p>}
       </Prompt>
       <form onSubmit={submit} className="space-y-2">
         <input
@@ -280,20 +286,20 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
           value={typed}
           onChange={(event) => setTyped(event.target.value)}
           readOnly={check !== null}
-          lang="de"
+          lang={course}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          aria-label="Your answer in German"
-          placeholder="Type the German word…"
+          aria-label={`Your answer in ${language}`}
+          placeholder={`Type the ${language} word…`}
           className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
         />
         {!check && (
           <>
-            <div className="flex gap-2">
+            {course === "de" && <div className="flex gap-2">
               {SPECIAL_LETTERS.map((letter) => (
                 <button
                   key={letter}
@@ -304,7 +310,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
                   {letter}
                 </button>
               ))}
-            </div>
+            </div>}
             <Button type="submit" className="w-full" disabled={typed.trim() === ""}>
               Check
             </Button>

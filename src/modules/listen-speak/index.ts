@@ -12,5 +12,8 @@ export const listenSpeakModule: LearningModule = {
   color: "#00b4e0",
   route: "/listen-speak",
   component: ListenSpeakPage,
+  inEnglishCourse: {
+    description: "**Hear English** and type it, say words and get a **pronunciation score**, or play a hands-free 5-minute audio lesson.",
+  },
   enabled: true,
 };

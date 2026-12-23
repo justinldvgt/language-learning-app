@@ -1,13 +1,15 @@
 import { Link } from "react-router";
 import { getActivity, getMistakes } from "../../core/activity.ts";
 import { useShowsRewards } from "../../core/cloud/useAccount.ts";
-import { getAllWords, getTopics, getWord, withArticle } from "../../core/content/index.ts";
+import { getAllWords, getTopics, getWord } from "../../core/content/index.ts";
+import { courseInfo, getCourse } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
 import { getPracticePlan, getWeekStats } from "../../core/pacing.ts";
 import { ALL_LEVELS } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
 import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
+import { learnText, meaningText } from "../../core/words.ts";
 import { getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../../core/xp.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
@@ -148,8 +150,8 @@ export default function ProgressPage() {
           <ul className="mt-3 flex flex-wrap gap-2">
             {Array.from({ length: Math.min(level - 1, 11) }, (_, i) => getReward(i + 2)!).map((badge) => (
               <li key={badge.german} className="glass-inset rounded-2xl px-3 py-2 text-sm">
-                <span aria-hidden="true">{badge.icon}</span> <span lang="de">{badge.german}</span>
-                <span className="text-stone-500"> · {badge.english}</span>
+                <span aria-hidden="true">{badge.icon}</span> <span>{getCourse() === "de" ? badge.german : badge.english}</span>
+                <span className="text-stone-500"> · {getCourse() === "de" ? badge.english : badge.german}</span>
               </li>
             ))}
           </ul>
@@ -200,7 +202,7 @@ export default function ProgressPage() {
           {improvement.change === null
             ? "Share of correct answers, compared week by week. Practise at least 10 answers in each week to see your improvement score."
             : improvement.change > 0
-              ? "You're getting more answers right than last week. Gut gemacht!"
+              ? `You're getting more answers right than last week. ${courseInfo().wellDone}`
               : improvement.change < 0
                 ? "A bit fewer right answers than last week. That's normal when you meet new words."
                 : "Same accuracy as last week."}
@@ -215,7 +217,7 @@ export default function ProgressPage() {
 
       {/* Words learned per topic */}
       <Card>
-        <h2 className="font-semibold">Words learned</h2>
+        <h2 className="font-semibold">Words learned ({courseInfo().language})</h2>
         <div className="mt-3 grid grid-cols-3 gap-2">
           <Stat value={`${overall.learned} / ${overall.total}`} label="total" />
           {byLevel.map(({ level, learned, total }) => (
@@ -278,11 +280,11 @@ export default function ProgressPage() {
             {mistakes.map(({ word, count }) => (
               <li key={word!.key} className="flex items-center gap-3 py-2">
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium">{withArticle(word!)}</p>
-                  <p className="truncate text-sm text-stone-500">{word!.english}</p>
+                  <p className="font-medium">{learnText(word!)}</p>
+                  <p className="truncate text-sm text-stone-500">{meaningText(word!)}</p>
                 </div>
                 <span className="text-sm text-stone-500 tabular-nums">{count}×</span>
-                <SpeakButton text={withArticle(word!)} size="sm" />
+                <SpeakButton text={learnText(word!)} size="sm" />
               </li>
             ))}
           </ul>

@@ -2,7 +2,7 @@
  * Backup: save all progress and settings to a JSON file, and restore it later
  * (e.g. on another device or browser). Everything the app stores is under "lla:" keys.
  */
-import { listKeys, readJSON, removeKey, writeJSON } from "./storage.ts";
+import { listStoredKeys, readStored, removeStored, writeStored } from "./storage.ts";
 
 const APP = "language-learning-app";
 const VERSION = 1;
@@ -11,14 +11,14 @@ export type Backup = {
   app: typeof APP;
   version: number;
   exportedAt: string;
-  /** Every stored key (without the "lla:" prefix) and its value. */
+  /** Every stored key (without the "lla:" prefix) and its value: both courses. */
   data: Record<string, unknown>;
 };
 
 /** Collects everything the app has stored. */
 export function createBackup(now: Date = new Date()): Backup {
   const data: Record<string, unknown> = {};
-  for (const key of listKeys()) data[key] = readJSON<unknown>(key, null);
+  for (const key of listStoredKeys()) data[key] = readStored<unknown>(key, null);
   return { app: APP, version: VERSION, exportedAt: now.toISOString(), data };
 }
 
@@ -51,10 +51,10 @@ export function parseBackup(text: string): { backup: Backup } | { error: string 
 /** Replaces all stored data with the backup's data. */
 export function restoreBackup(backup: Backup): void {
   deleteAllData();
-  for (const [key, value] of Object.entries(backup.data)) writeJSON(key, value);
+  for (const [key, value] of Object.entries(backup.data)) writeStored(key, value);
 }
 
 /** Deletes all progress and settings of this app (only "lla:" keys, nothing else). */
 export function deleteAllData(): void {
-  for (const key of listKeys()) removeKey(key);
+  for (const key of listStoredKeys()) removeStored(key);
 }

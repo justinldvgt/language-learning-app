@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Word } from "../content/index.ts";
-import { askedForEnglish } from "../history.ts";
+import { getCourse, otherLanguage } from "../course.ts";
+import { askedFor } from "../history.ts";
 import { rateCard, type Rating } from "../srs/index.ts";
 import { Button } from "../ui/Button.tsx";
 import { getGrammarNotes } from "../grammar.ts";
@@ -46,7 +47,7 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
     (rating: Rating) => {
       if (!current || !flipped) return;
       const label = RATING_BUTTONS.find((b) => b.rating === rating)!.label;
-      rateCard(current.key, rating, moduleId, askedForEnglish(current, label));
+      rateCard(current.key, rating, moduleId, askedFor(otherLanguage(getCourse()), current, label));
 
       const rest = queue.slice(1);
       // A card the learner didn't know comes back a little later in this session.
