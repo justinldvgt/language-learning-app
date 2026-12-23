@@ -11,5 +11,6 @@ export const readingModule: LearningModule = {
   color: "#b0651d",
   route: "/reading",
   component: ReadingPage,
+  courses: ["de"],
   enabled: true,
 };

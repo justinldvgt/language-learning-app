@@ -1,7 +1,8 @@
 import { useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { askedForGerman } from "../../core/history.ts";
-import { checkTranslation, type AnswerCheck } from "../../core/answers.ts";
+import { askedFor } from "../../core/history.ts";
+import { courseInfo, getCourse } from "../../core/course.ts";
+import type { AnswerCheck } from "../../core/answers.ts";
 import { getAllWords, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -9,6 +10,7 @@ import { getGrammarNotes, type Mistake } from "../../core/grammar.ts";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
+import { checkTyped, meaningText } from "../../core/words.ts";
 
 export type TypeAnswer = { word: Word; typed: string; check: AnswerCheck };
 
@@ -26,7 +28,7 @@ function feedback(check: AnswerCheck): { text: string; className: string } {
   switch (check.verdict) {
     case "correct":
       return {
-        text: check.taughtWord ? `Richtig! ✓ You can also say: ${check.taughtWord}` : "Richtig! ✓",
+        text: `${courseInfo().right}${check.taughtWord ? ` You can also say: ${check.taughtWord}` : ""}`,
         className: "text-emerald-600 dark:text-emerald-400",
       };
     case "typo":
@@ -39,7 +41,7 @@ function feedback(check: AnswerCheck): { text: string; className: string } {
 }
 
 /**
- * One type-the-answer round: English shown, learner types German.
+ * One type-the-answer round: the meaning is shown, the learner types the word in the language they learn.
  * Enter checks the answer; Enter again goes to the next question.
  */
 export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundProps) {
@@ -51,6 +53,8 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
   const input = useRef<HTMLInputElement>(null);
 
   const word = questions[index];
+  const course = getCourse();
+  const { language } = courseInfo();
   const isLast = index + 1 >= questions.length;
 
   function next() {
@@ -68,11 +72,11 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     event.preventDefault();
     if (check) return next(); // second Enter = next question
     if (typed.trim() === "") return;
-    const result = checkTranslation(typed, word, getAllWords());
+    const result = checkTyped(typed, word, getAllWords());
     setCheck(result);
     setAnswers([...answers, { word, typed, check: result }]);
     stats.current = recordQuizResult(statsKey, stats.current, word.key, result.isCorrect);
-    recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key, detail: askedForGerman(word, typed.trim()) });
+    recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key, detail: askedFor(course, word, typed.trim()) });
   }
 
   /** Inserts ä/ö/ü/ß at the cursor position. */
@@ -108,10 +112,10 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
 
       <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-          Type in German · {word.type}
+          Type in {language} · {word.type}
         </p>
-        <p className="mt-2 text-3xl font-bold">{word.english}</p>
-        {word.type === "noun" && (
+        <p className="mt-2 text-3xl font-bold">{meaningText(word)}</p>
+        {course === "de" && word.type === "noun" && (
           <p className="mt-1 text-sm text-stone-500">Add the article if you know it (der/die/das).</p>
         )}
 
@@ -122,7 +126,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
                 <span>{shownFeedback.text}</span>
                 <SpeakButton text={check.verdict === "correct" ? (check.taughtWord ?? check.expected) : check.expected} size="sm" />
               </p>
-              <ExampleSentence example={word.example} highlight={word.german} className="mt-2" />
+              <ExampleSentence word={word} className="mt-2" />
             </>
           )}
         </div>
@@ -137,13 +141,13 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
           onChange={(event) => setTyped(event.target.value)}
           readOnly={check !== null}
           autoFocus
-          lang="de"
+          lang={course}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          aria-label="Your answer in German"
-          placeholder="Type the German word…"
+          aria-label={`Your answer in ${language}`}
+          placeholder={`Type the ${language} word…`}
           className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             check === null
               ? "border-stone-300 focus:border-amber-500 dark:border-stone-700"
@@ -154,7 +158,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
         />
 
         {/* Buttons for letters that English keyboards don't have */}
-        <div className="flex gap-2">
+        {course === "de" && <div className="flex gap-2">
           {SPECIAL_LETTERS.map((letter) => (
             <button
               key={letter}
@@ -167,7 +171,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
               {letter}
             </button>
           ))}
-        </div>
+        </div>}
 
         <Button type="submit" className="w-full" disabled={check === null && typed.trim() === ""}>
           {check === null ? "Check" : isLast ? "See results" : "Next"}
@@ -178,7 +182,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
         <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
           End round
         </button>
-        <span>ae / oe / ue / ss work too</span>
+        {course === "de" && <span>ae / oe / ue / ss work too</span>}
       </div>
     </div>
   );

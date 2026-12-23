@@ -4,9 +4,34 @@
  *   find for export/import and never clashes with other sites' data.
  * - Values are stored as JSON.
  * - Errors (private browsing, storage full, broken data) never crash the app.
+ *
+ * Progress is kept per course, without the modules having to know about it:
+ * in the English course, readJSON("words") reads "lla:en:words". The German course keeps the
+ * plain names it always had, so progress and backups from before still work.
+ * Keys in SHARED are the same in both courses.
  */
 
 const PREFIX = "lla:";
+const ENGLISH = "en:";
+
+/** Settings and totals that belong to the learner, not to a course. */
+const SHARED = new Set([
+  "course",
+  "activity", // XP, level, streak, practice time
+  "activity:last",
+  "xp:level-seen",
+  "profile:name",
+  "account:reminder-hidden-until",
+  "settings:theme",
+  "settings:daily-goal",
+  "settings:plan",
+  "settings:on-device-ai",
+]);
+
+/** The name a key is really stored under, for the current course. */
+function storedKey(key: string): string {
+  return !SHARED.has(key) && readStored<unknown>("course", "de") === "en" ? ENGLISH + key : key;
+}
 
 /** Functions to call whenever something is saved or deleted (used by account sync). */
 const listeners = new Set<(key: string) => void>();
@@ -21,8 +46,28 @@ function notify(key: string) {
   for (const listener of listeners) listener(key);
 }
 
+// ---------- For the current course (use these in modules) ----------
+
 /** Reads a value. Returns `fallback` if nothing is stored or the data is unreadable. */
 export function readJSON<T>(key: string, fallback: T): T {
+  return readStored(storedKey(key), fallback);
+}
+
+/** Saves a value. Returns false if the browser refused (e.g. storage is full). */
+export function writeJSON(key: string, value: unknown): boolean {
+  return writeStored(storedKey(key), value);
+}
+
+/** The keys of the current course, plus the shared ones, by the names used with readJSON. */
+export function listKeys(): string[] {
+  return listStoredKeys()
+    .map((stored) => (stored.startsWith(ENGLISH) ? stored.slice(ENGLISH.length) : stored))
+    .filter((key, i, keys) => keys.indexOf(key) === i && readStored(storedKey(key), null) !== null);
+}
+
+// ---------- Exactly as stored, both courses (for backup and account sync) ----------
+
+export function readStored<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(PREFIX + key);
     return raw === null ? fallback : (JSON.parse(raw) as T);
@@ -31,8 +76,7 @@ export function readJSON<T>(key: string, fallback: T): T {
   }
 }
 
-/** Saves a value. Returns false if the browser refused (e.g. storage is full). */
-export function writeJSON(key: string, value: unknown): boolean {
+export function writeStored(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
     notify(key);
@@ -42,8 +86,7 @@ export function writeJSON(key: string, value: unknown): boolean {
   }
 }
 
-/** Deletes a value. */
-export function removeKey(key: string): void {
+export function removeStored(key: string): void {
   try {
     localStorage.removeItem(PREFIX + key);
     notify(key);
@@ -52,8 +95,8 @@ export function removeKey(key: string): void {
   }
 }
 
-/** All of this app's keys (without the prefix). Used for export/import. */
-export function listKeys(): string[] {
+/** All of this app's keys (without "lla:"), e.g. "words" and "en:words". */
+export function listStoredKeys(): string[] {
   try {
     return Object.keys(localStorage)
       .filter((key) => key.startsWith(PREFIX))

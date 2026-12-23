@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { search } from "../core/search.ts";
-import { enabledModules } from "../modules/registry.ts";
+import { courseInfo, getCourse } from "../core/course.ts";
+import { getModules } from "../modules/registry.ts";
 
-/** Everything that can be found: all modules, plus a few pages that aren't modules. */
-const ITEMS: { title: string; description: string; keywords?: string; icon: string; color?: string; route: string }[] = [
-  ...enabledModules,
+type Item = { title: string; description: string; keywords?: string; icon: string; color?: string; route: string };
+
+/** Pages that aren't modules. */
+const PAGES: Item[] = [
   { title: "Get started", description: "A short guide to all features.", keywords: "guide help how tutorial anleitung hilfe", icon: "🚀", route: "/guide" },
-  { title: "Level test", description: "12 quick questions to find your German level.", keywords: "placement a1 a2 einstufungstest", icon: "🧭", route: "/level-test" },
+  { title: "Level test", description: "12 quick questions to find your level.", keywords: "placement a1 a2 einstufungstest", icon: "🧭", route: "/level-test" },
   { title: "Practice history", description: "Your last sessions with every answer.", keywords: "sessions review answers verlauf", icon: "🕘", route: "/progress/history" },
 ];
 
@@ -32,7 +34,12 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
   const button = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const results = search(ITEMS, query);
+  // Everything that can be found in this course.
+  const items = useMemo<Item[]>(
+    () => [...getModules(), ...PAGES.filter((page) => page.route !== "/level-test" || getCourse() === "de")],
+    [],
+  );
+  const results = search(items, query);
   const typed = query.trim() !== "";
 
   function close(returnFocus = false) {
@@ -129,7 +136,7 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
             <div className="glass-solid absolute inset-x-0 top-full mt-2 max-h-[70dvh] overflow-y-auto rounded-3xl p-2">
               {results.length === 0 && (
                 <p role="status" className="p-3 text-sm">
-                  Nothing found. Try “words”, “grammar” or “listening”.
+                  Nothing found. Try “words”, “typing” or “{courseInfo().language === "German" ? "grammar" : "progress"}”.
                 </p>
               )}
               <ul id="search-results" role="listbox" aria-label="Search results">

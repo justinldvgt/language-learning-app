@@ -11,5 +11,6 @@ export const articlesQuizModule: LearningModule = {
   color: "#1f6bff",
   route: "/articles-quiz",
   component: ArticlesQuizPage,
+  courses: ["de"],
   enabled: true,
 };

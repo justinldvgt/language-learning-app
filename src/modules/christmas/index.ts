@@ -16,5 +16,8 @@ export const christmasModule: LearningModule = {
   color: "#e5152f",
   route: "/christmas",
   component: ChristmasPage,
+  inEnglishCourse: {
+    description: "*Merry Christmas!* Christmas words in a **random mix** of flashcards, multiple choice and typing.",
+  },
   enabled: isChristmasSeason() || import.meta.env.DEV,
 };

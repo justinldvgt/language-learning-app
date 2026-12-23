@@ -11,5 +11,8 @@ export const myExercisesModule: LearningModule = {
   color: "#c02bff",
   route: "/my-exercises",
   component: MyExercisesPage,
+  inEnglishCourse: {
+    description: "Make **your own word lists**, e.g. from your English class, and practise them with every exercise type.",
+  },
   enabled: true,
 };

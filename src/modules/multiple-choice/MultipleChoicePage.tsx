@@ -1,16 +1,23 @@
 import { useMemo, useState } from "react";
-import { getTopics, getWords, withArticle, type Word } from "../../core/content/index.ts";
+import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { getCourse, type Course } from "../../core/course.ts";
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
+import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { multipleChoiceModule } from "./index.ts";
 import { McRound, type Direction, type McAnswer } from "./McRound.tsx";
 
 const STATS_KEY = "multiple-choice:stats";
+
+const DIRECTIONS: { id: Direction; label: string }[] = [
+  { id: "de-en", label: "German → English" },
+  { id: "en-de", label: "English → German" },
+];
 
 type Screen =
   | { name: "start" }
@@ -20,8 +27,10 @@ type Screen =
 /** Multiple choice: start screen (topic + direction) → round → result. */
 export default function MultipleChoicePage() {
   const topics = getTopics();
+  // The easier direction first: the learned word is shown.
+  const directions = getCourse() === "de" ? DIRECTIONS : [...DIRECTIONS].reverse();
   const [topicId, setTopicId] = useStoredState<string | null>("multiple-choice:topic", null);
-  const [direction, setDirection] = useStoredState<Direction>("multiple-choice:direction", "de-en");
+  const [direction, setDirection] = useStoredState<Direction>("multiple-choice:direction", directions[0].id);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
 
   const words = useMemo(() => getWords(topicId ? { topicIds: [topicId] } : {}), [topicId]);
@@ -32,7 +41,7 @@ export default function MultipleChoicePage() {
     setScreen({ name: "quiz", questions: pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit()), round: Date.now() });
   }
 
-  const shown = (word: Word) => (direction === "de-en" ? word.english : withArticle(word));
+  const shown = (word: Word) => textIn(direction.split("-")[1] as Course, word);
 
   return (
     <div>
@@ -60,12 +69,7 @@ export default function MultipleChoicePage() {
           <Card>
             <h2 className="mb-3 font-semibold">Direction</h2>
             <div className="grid grid-cols-2 gap-2">
-              {(
-                [
-                  ["de-en", "German → English"],
-                  ["en-de", "English → German"],
-                ] as const
-              ).map(([value, label]) => (
+              {directions.map(({ id: value, label }) => (
                 <button
                   key={value}
                   type="button"
@@ -106,7 +110,7 @@ export default function MultipleChoicePage() {
             .filter((a) => !a.correct)
             .map(({ word, chosen }) => ({
               key: word.key,
-              answer: `${withArticle(word)} = ${word.english}`,
+              answer: `${learnText(word)} = ${meaningText(word)}`,
               given: shown(chosen),
             }))}
           onPlayAgain={startRound}

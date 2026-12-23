@@ -1,11 +1,14 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { getCourse } from "../../core/course.ts";
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
+import { meaningText } from "../../core/words.ts";
 import { useStoredState } from "../../core/useStoredState.ts";
+import { forCourse } from "../types.ts";
 import { typeTheAnswerModule } from "./index.ts";
 import { TypeRound, type TypeAnswer } from "./TypeRound.tsx";
 
@@ -34,8 +37,8 @@ export default function TypeAnswerPage() {
     <div>
       <PageHeader
         icon={typeTheAnswerModule.icon}
-        title={typeTheAnswerModule.title}
-        description={typeTheAnswerModule.description}
+        title={forCourse(typeTheAnswerModule).title}
+        description={forCourse(typeTheAnswerModule).description}
       />
 
       {screen.name === "start" && (
@@ -51,7 +54,11 @@ export default function TypeAnswerPage() {
           startLabel={`Start · ${Math.min(ROUND_SIZE, words.length)} questions`}
           onStart={startRound}
           startDisabled={words.length === 0}
-          note="Small typos are forgiven. ae, oe, ue and ss work for ä, ö, ü and ß."
+          note={
+            getCourse() === "de"
+              ? "Small typos are forgiven. ae, oe, ue and ss work for ä, ö, ü and ß."
+              : "Small typos are forgiven. American and British English are both right."
+          }
         />
       )}
 
@@ -73,7 +80,7 @@ export default function TypeAnswerPage() {
             .filter((a) => !a.check.isCorrect)
             .map(({ word, typed, check }) => ({
               key: word.key,
-              answer: `${check.expected} = ${word.english}`,
+              answer: `${check.expected} = ${meaningText(word)}`,
               given: typed,
             }))}
           onPlayAgain={startRound}

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { askedForGerman } from "../../core/history.ts";
-import { withArticle, type Word } from "../../core/content/index.ts";
+import { courseInfo, getCourse } from "../../core/course.ts";
+import { askedFor } from "../../core/history.ts";
+import type { Word } from "../../core/content/index.ts";
+import { meaningText, sayText } from "../../core/words.ts";
 import { listenOnce, pronunciationScore, scoreLabel, stopListening } from "../../core/listening.ts";
 import { speak } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -31,7 +33,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
   // Best score per word (graded mode).
   const [best, setBest] = useState<number[]>([]);
   const word = words[index];
-  const target = word ? withArticle(word) : "";
+  const target = word ? sayText(word) : "";
 
   if (index >= words.length) {
     const passed = best.filter((s) => s >= PASS).length;
@@ -69,7 +71,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
         setBest((list) => Object.assign([...list], { [index]: Math.max(list[index] ?? 0, score) }));
         // The first try counts for progress, like an answer in the other modes.
         if (isFirst) {
-          const detail = askedForGerman(word, `${heard[0] || "(nothing heard)"} (${score}%)`);
+          const detail = askedFor(getCourse(), word, `${heard[0] || "(nothing heard)"} (${score}%)`);
           recordAnswer({ moduleId: "listen-speak", correct: score >= PASS, wordKey: word.key, detail });
         }
       }
@@ -94,11 +96,11 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
       <Progress index={index} total={words.length} label={graded ? "🎙️ Speak" : "🎙️ Speak · practice"} />
 
       <div className="rounded-3xl glass p-6 text-center">
-        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">Say it in German</p>
+        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">Say it in {courseInfo().language}</p>
         <p className="mt-2 flex items-center justify-center gap-3 text-3xl font-bold">
           {target} <SpeakButton text={target} />
         </p>
-        <p className="mt-1 text-stone-500">{word.english}</p>
+        <p className="mt-1 text-stone-500">{meaningText(word)}</p>
       </div>
 
       <Button className="w-full min-h-16 text-lg" onClick={listening ? stopListening : listen}>
@@ -127,7 +129,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
                   🐢 Hear it slowly
                 </button>
               )}
-              <ExampleSentence example={word.example} highlight={word.german} />
+              <ExampleSentence word={word} />
             </>
           )}
         </Card>

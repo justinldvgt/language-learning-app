@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { askedForGerman } from "../../core/history.ts";
-import { checkGermanAnswer, type AnswerCheck } from "../../core/answers.ts";
-import { withArticle, type Word } from "../../core/content/index.ts";
+import type { AnswerCheck } from "../../core/answers.ts";
+import type { Word } from "../../core/content/index.ts";
+import { courseInfo, getCourse } from "../../core/course.ts";
+import { askedFor } from "../../core/history.ts";
+import { checkDictation, meaningText, sayText } from "../../core/words.ts";
 import { getGrammarNotes } from "../../core/grammar.ts";
 import { speak } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -25,10 +27,11 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const word = words[index];
   const done = index >= words.length;
+  const course = getCourse();
 
   // Say each new word once, automatically.
   useEffect(() => {
-    if (!done) speak(withArticle(word), { rate: 0.85 });
+    if (!done) speak(sayText(word), { rate: 0.85 });
     input.current?.focus();
   }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -38,7 +41,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
       <RoundSummary
         score={results.length - mistakes.length}
         total={results.length}
-        mistakes={mistakes.map((r) => ({ key: r.word.key, answer: withArticle(r.word), given: r.given }))}
+        mistakes={mistakes.map((r) => ({ key: r.word.key, answer: sayText(r.word), given: r.given }))}
         onPlayAgain={onRestart}
         onBack={onBack}
         backLabel="Back"
@@ -54,10 +57,10 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
     }
     if (typed.trim() === "") return;
     // The article is optional, so a noun is accepted with or without it.
-    const result = checkGermanAnswer(typed, word);
+    const result = checkDictation(typed, word);
     setCheck(result);
     setResults([...results, { word, given: typed, correct: result.isCorrect }]);
-    recordAnswer({ moduleId: "listen-speak", correct: result.isCorrect, wordKey: word.key, detail: askedForGerman(word, typed.trim()) });
+    recordAnswer({ moduleId: "listen-speak", correct: result.isCorrect, wordKey: word.key, detail: askedFor(course, word, typed.trim()) });
   }
 
   function next() {
@@ -72,17 +75,17 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
       <div className="rounded-3xl glass p-6 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">What do you hear?</p>
         <div className="mt-3 flex justify-center gap-3">
-          <Button onClick={() => speak(withArticle(word), { rate: 0.85 })} aria-label="Play again">
+          <Button onClick={() => speak(sayText(word), { rate: 0.85 })} aria-label="Play again">
             🔊 Play
           </Button>
-          <Button variant="secondary" onClick={() => speak(withArticle(word), { rate: 0.55 })} aria-label="Play slowly">
+          <Button variant="secondary" onClick={() => speak(sayText(word), { rate: 0.55 })} aria-label="Play slowly">
             🐢 Slow
           </Button>
         </div>
         {check && (
           <div className="mt-4">
-            <p className="text-2xl font-bold">{withArticle(word)}</p>
-            <p className="text-stone-500">{word.english}</p>
+            <p className="text-2xl font-bold">{sayText(word)}</p>
+            <p className="text-stone-500">{meaningText(word)}</p>
           </div>
         )}
       </div>
@@ -93,12 +96,12 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           readOnly={check !== null}
-          lang="de"
+          lang={course}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          aria-label="What you heard, in German"
+          aria-label={`What you heard, in ${courseInfo().language}`}
           placeholder="Type what you hear…"
           className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
@@ -106,7 +109,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
         />
         {!check ? (
           <>
-            <div className="flex gap-2">
+            {course === "de" && <div className="flex gap-2">
               {SPECIAL_LETTERS.map((letter) => (
                 <button
                   key={letter}
@@ -120,7 +123,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
                   {letter}
                 </button>
               ))}
-            </div>
+            </div>}
             <Button type="submit" className="w-full" disabled={typed.trim() === ""}>
               Check
             </Button>
@@ -128,9 +131,9 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
         ) : (
           <div className="space-y-3" aria-live="polite">
             <p className={`on-backdrop text-center font-semibold ${check.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
-              {check.verdict === "correct" ? "Richtig! ✓" : check.verdict === "typo" ? `Almost! It's spelled ${check.expected}` : `It was: ${check.expected}`}
+              {check.verdict === "correct" ? courseInfo().right : check.verdict === "typo" ? `Almost! It's spelled ${check.expected}` : `It was: ${check.expected}`}
             </p>
-            <ExampleSentence example={word.example} highlight={word.german} className="on-backdrop" />
+            <ExampleSentence word={word} className="on-backdrop" />
             <GrammarNote notes={getGrammarNotes(word, { mistake: check.isCorrect ? undefined : "spelling" })} />
             <Button type="submit" className="w-full" autoFocus>
               {index + 1 >= words.length ? "See results" : "Next"}

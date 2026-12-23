@@ -32,9 +32,9 @@ export function markNote(note: string): string {
   return (lead && `**${lead}**`) + rest;
 }
 
-/** Marks `word` in a German sentence, also with a short ending (Apfel → Apfels). */
+/** Marks `word` in a sentence, also with a short ending (Apfel → Apfels, walk → walking). */
 export function markWord(sentence: string, word: string): string {
   const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const ending = word.length >= 4 ? "\\p{L}{0,2}" : "";
+  const ending = word.length >= 4 ? "(\\p{L}{0,2}|ing)" : "";
   return sentence.replace(new RegExp(`(?<!\\p{L})${escaped}${ending}(?!\\p{L})`, "giu"), "**$&**");
 }

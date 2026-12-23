@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { getMistakes } from "../../core/activity.ts";
-import { getWord, withArticle, type Word } from "../../core/content/index.ts";
+import { getWord, type Word } from "../../core/content/index.ts";
 import { SessionSummary } from "../../core/flashcards/SessionSummary.tsx";
 import { StudySession, type SessionResult } from "../../core/flashcards/StudySession.tsx";
 import { loadSets, setToWords } from "../../core/ownWords.ts";
@@ -12,6 +12,7 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { useToday } from "../../core/useToday.ts";
 import { getWordProgress, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
+import { learnText, meaningText } from "../../core/words.ts";
 import { CARDS_PER_SESSION, getDeck } from "./deck.ts";
 
 type Screen = { name: "start" } | { name: "study"; cards: Word[] } | { name: "summary"; result: SessionResult };
@@ -87,8 +88,8 @@ export default function MistakesPage() {
               {deck.map(({ word, count, daysLeft, doneToday }) => (
                 <li key={word.key} className="flex items-center gap-3 py-2">
                   <div className="min-w-0 flex-1">
-                    <p className="font-medium break-words">{withArticle(word)}</p>
-                    <p className="text-sm break-words text-stone-600 dark:text-stone-400">{word.english}</p>
+                    <p className="font-medium break-words">{learnText(word)}</p>
+                    <p className="text-sm break-words text-stone-600 dark:text-stone-400">{meaningText(word)}</p>
                   </div>
                   <p className="shrink-0 text-right text-sm text-stone-600 dark:text-stone-400">
                     <span className="block">{count}× wrong</span>
@@ -97,7 +98,7 @@ export default function MistakesPage() {
                       {daysLeft} {daysLeft === 1 ? "day" : "days"} to go
                     </span>
                   </p>
-                  <SpeakButton text={withArticle(word)} size="sm" />
+                  <SpeakButton text={learnText(word)} size="sm" />
                 </li>
               ))}
             </ul>

@@ -2,7 +2,7 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { isSpeechSupported, speak } from "../speech.ts";
 
 type SpeakButtonProps = {
-  /** The German text to say. */
+  /** The text to say, in the language of the course. */
   text: string;
   /** "sm" for inline use next to text, "md" for a standalone button. */
   size?: "sm" | "md";
@@ -10,7 +10,7 @@ type SpeakButtonProps = {
 };
 
 /**
- * A 🔊 button that pronounces German text. Tap twice to hear it slower.
+ * A 🔊 button that pronounces a text. Tap twice to hear it slower.
  * Renders nothing if the browser can't speak.
  */
 export function SpeakButton({ text, size = "md", className = "" }: SpeakButtonProps) {

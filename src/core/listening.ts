@@ -7,6 +7,7 @@
  *   const score = pronunciationScore(heard, "der Apfel");   // 0–100
  */
 import { editDistance, normalizeGerman } from "./answers.ts";
+import { COURSES, getCourse, type Course } from "./course.ts";
 
 type Recognition = {
   lang: string;
@@ -40,7 +41,7 @@ export function stopListening(): void {
 }
 
 /**
- * Listens to one German phrase. Resolves with what was heard (best guess first),
+ * Listens to one phrase in the language you learn. Resolves with what was heard (best guess first),
  * or an empty list if nothing was heard. Rejects with a plain-English message on errors.
  */
 export function listenOnce(): Promise<string[]> {
@@ -51,7 +52,7 @@ export function listenOnce(): Promise<string[]> {
   return new Promise((resolve, reject) => {
     const recognition = new Recognition();
     current = recognition;
-    recognition.lang = "de-DE";
+    recognition.lang = COURSES[getCourse()].speechLang;
     recognition.interimResults = false;
     recognition.continuous = false;
     recognition.maxAlternatives = 5;
@@ -91,14 +92,14 @@ function similarity(heard: string, target: string): number {
 
 /** The best score among everything the browser thought it heard. */
 export function pronunciationScore(heard: string[], target: string): number {
-  const withoutArticle = target.replace(/^(der|die|das)\s+/i, "");
+  const withoutArticle = target.replace(/^(der|die|das|to)\s+/i, "");
   return Math.max(0, ...heard.flatMap((h) => [similarity(h, target), similarity(h, withoutArticle)]));
 }
 
 /** A short verdict for a score. */
-export function scoreLabel(score: number): { text: string; good: boolean } {
-  if (score >= 90) return { text: "Ausgezeichnet! Excellent.", good: true };
-  if (score >= 70) return { text: "Gut! Very close.", good: true };
+export function scoreLabel(score: number, course: Course = getCourse()): { text: string; good: boolean } {
+  if (score >= 90) return { text: course === "de" ? "Ausgezeichnet! Excellent." : "Excellent!", good: true };
+  if (score >= 70) return { text: course === "de" ? "Gut! Very close." : "Good! Very close.", good: true };
   if (score >= 40) return { text: "Almost. Listen again and try once more.", good: false };
   return { text: "Not recognised yet. Listen and try again, slowly.", good: false };
 }

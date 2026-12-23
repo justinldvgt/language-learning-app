@@ -1,0 +1,54 @@
+/**
+ * Makes big progress smaller before it is uploaded: the account table allows at most 1 MB per person,
+ * and two courses with 1,000 words each would come close to that.
+ *
+ * Per-word lists repeat their field names for every word. Packed, the names are written once:
+ *   { "food:apfel": { correct: 3, wrong: 1 } }  →  { fields: ["correct", "wrong"], rows: { "food:apfel": [3, 1] } }
+ * Only the upload is packed. On the device and in backup files everything stays as it is.
+ */
+type Data = Record<string, unknown>;
+type Table = { fields: string[]; rows: Record<string, unknown[]> };
+
+/** Smaller progress is uploaded unpacked (in characters). */
+export const PACK_FROM = 300_000;
+const MARK = "packed-v1";
+
+const isObject = (value: unknown): value is Data => typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Turns a list of objects that all have the same fields into a table, or returns null if it isn't one. */
+function toTable(value: unknown): Table | null {
+  if (!isObject(value)) return null;
+  const entries = Object.entries(value);
+  const first = entries[0]?.[1];
+  if (!isObject(first)) return null;
+  const fields = Object.keys(first);
+  const same = entries.every(
+    ([, entry]) => isObject(entry) && Object.keys(entry).length === fields.length && fields.every((field) => field in entry),
+  );
+  if (!same) return null;
+  return { fields, rows: Object.fromEntries(entries.map(([key, entry]) => [key, fields.map((field) => (entry as Data)[field])])) };
+}
+
+const fromTable = ({ fields, rows }: Table): Data =>
+  Object.fromEntries(Object.entries(rows).map(([key, row]) => [key, Object.fromEntries(fields.map((field, i) => [field, row[i]]))]));
+
+export function pack(data: Data, from = PACK_FROM): Data {
+  if (JSON.stringify(data).length < from) return data;
+  const tables: Record<string, Table> = {};
+  const rest: Data = {};
+  for (const [key, value] of Object.entries(data)) {
+    const table = toTable(value);
+    if (table) tables[key] = table;
+    else rest[key] = value;
+  }
+  // One long text takes less space in the database than thousands of small values.
+  return { [MARK]: JSON.stringify({ tables, rest }) };
+}
+
+/** The original data; data that isn't packed is returned as it is. */
+export function unpack(data: Data): Data {
+  const text = data[MARK];
+  if (typeof text !== "string") return data;
+  const { tables, rest } = JSON.parse(text) as { tables: Record<string, Table>; rest: Data };
+  return { ...rest, ...Object.fromEntries(Object.entries(tables).map(([key, table]) => [key, fromTable(table)])) };
+}

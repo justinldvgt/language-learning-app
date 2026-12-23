@@ -49,6 +49,8 @@ export const wordMatchModule: LearningModule = {
   color: "#ff3d8b",                 // optional: the module's own vivid colour
   route: "/word-match",             // unique, starts with "/"
   component: WordMatchPage,
+  courses: ["de"],                  // optional: only in the German course; leave out for both
+  inEnglishCourse: { description: "…" }, // optional: other texts for the English course
   enabled: true,                    // false hides the module
 };
 ```
@@ -81,13 +83,14 @@ Replace the example content in your page component with your learning mode. Use 
 | Topic buttons ("All topics", "Food", …) | `TopicPicker` from `src/core/ui/TopicPicker.tsx` |
 | Big number with a label | `Stat` from `src/core/ui/Stat.tsx` |
 | Quiz start screen / end-of-round screen | `QuizStart`, `RoundSummary` from `src/core/ui/` |
-| Pronunciation | `<SpeakButton text="der Apfel" />`, `<ExampleSentence example={word.example} />` from `src/core/ui/`, or `speak(text)` from `src/core/speech.ts` |
+| Pronunciation | `<SpeakButton text="der Apfel" />`, `<ExampleSentence word={word} />` from `src/core/ui/`, or `speak(text)` from `src/core/speech.ts` |
 | Short grammar explanation | `<GrammarNote notes={getGrammarNotes(word, { mistake })} />` (`src/core/grammar.ts`, `src/core/ui/GrammarNote.tsx`). Show it after answering, especially after a mistake. Don't jump to the next question automatically: always a "Next" button. |
 | A whole round mixing all exercise types | `<MixedSession words={words} pool={[...words, ...getAllWords()]} moduleId="my-module" onBack={…} />` from `src/core/exercises/MixedSession.tsx`. It counts answers, shows notes and the results. |
 | Shorter name in the navigation | `navTitle: "Short"` in the module's `index.ts` |
 | Listen to the learner (speech to text) | `listenOnce()` and `pronunciationScore(heard, "der Apfel")` from `src/core/listening.ts`; check `isListeningSupported()` first |
 | Pick words at the learner's level (not too easy, not too hard) | `fitWords(candidates, count, getLevelFit())` from `src/core/difficulty.ts` / `src/core/levelFit.ts`. Every mode should use it (or `pickQuizWords(…, getLevelFit())`). |
-| Check a typed German answer | `checkGermanAnswer(input, word)` from `src/core/answers.ts` |
+| Show a word in both courses | `learnText(word)`, `meaningText(word)`, `exampleOf(word)` from `src/core/words.ts` |
+| Check a typed answer | `checkTyped(input, word, getAllWords())` from `src/core/words.ts` |
 | Quiz rounds that repeat mistakes | `pickQuizWords()`, `recordQuizResult()` from `src/core/quizStats.ts` |
 | Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts`. Use `getWords` (not `getAllWords`) for practice words, so the learner's level setting applies. Anything saved via `storage.ts` is included in backups automatically. |
 | Spaced repetition | `rateCard(word.key, "good")`, `getAllCardStates()` from `src/core/srs/index.ts` |

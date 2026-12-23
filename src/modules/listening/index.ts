@@ -11,5 +11,6 @@ export const listeningModule: LearningModule = {
   color: "#7a9a00",
   route: "/listening",
   component: ListeningPage,
+  courses: ["de"],
   enabled: true,
 };

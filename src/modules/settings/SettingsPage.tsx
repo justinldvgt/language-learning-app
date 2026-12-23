@@ -2,6 +2,8 @@ import { useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import { Link } from "react-router";
 import { backupFileName, createBackup, deleteAllData, parseBackup, restoreBackup } from "../../core/backup.ts";
 import type { Level } from "../../core/content/index.ts";
+import { CourseSwitch } from "../../core/ui/CourseSwitch.tsx";
+import { courseInfo, getCourse } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal, setDailyGoal } from "../../core/goal.ts";
 import { buildReminderIcs, getPracticePlan, setPracticePlan, WEEKDAYS, type PracticePlan, type Weekday } from "../../core/pacing.ts";
@@ -133,7 +135,7 @@ export default function SettingsPage() {
   }
 
   function resetAll() {
-    if (!window.confirm("Delete all progress and settings in this browser? This can't be undone. Tip: save a backup first.")) return;
+    if (!window.confirm("Delete all progress and settings in this browser, in both courses? This can't be undone. Tip: save a backup first.")) return;
     deleteAllData();
     reload();
     setMessage({ kind: "ok", text: "All progress and settings were deleted." });
@@ -162,6 +164,14 @@ export default function SettingsPage() {
             className="mt-2 w-full rounded-xl border border-stone-300 glass-field px-3 py-2 outline-none focus:border-amber-500 dark:border-white/20"
           />
         </label>
+      </Card>
+
+      <Card>
+        <h2 className="font-semibold">Course</h2>
+        <p className="mt-1 mb-3 text-sm text-stone-600 dark:text-stone-400">
+          Which language you learn. Each course keeps its own words, levels, history and best scores. XP, streak and daily goal are shared.
+        </p>
+        <CourseSwitch />
       </Card>
 
       <Card>
@@ -237,7 +247,7 @@ export default function SettingsPage() {
       <Card>
         <h2 className="font-semibold">Levels</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-          Which words to practise in all modes. At least one level stays on.
+          Which words to practise in the {courseInfo().language} course. At least one level stays on.
         </p>
         <div className="mt-3 flex gap-2">
           {ALL_LEVELS.map((level) => (
@@ -246,9 +256,11 @@ export default function SettingsPage() {
             </Choice>
           ))}
         </div>
-        <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">
-          Not sure? Take the 2-minute level test
-        </Link>
+        {getCourse() === "de" && (
+          <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">
+            Not sure? Take the 2-minute level test
+          </Link>
+        )}
       </Card>
 
       <Card>
@@ -292,7 +304,7 @@ export default function SettingsPage() {
       <Card>
         <h2 className="font-semibold">Start over</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-          Deletes all progress and settings stored by this app in this browser.
+          Deletes all progress (both courses) and settings stored by this app in this browser.
         </p>
         <button
           type="button"

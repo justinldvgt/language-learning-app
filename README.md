@@ -1,14 +1,23 @@
 <p align="center"><img src="public/logo.svg" alt="Canamany logo" width="110" /></p>
 
-# Canamany – learn German
+# Canamany – learn German and English
 
-**Canamany** (Canada + Germany) is a free, simple web app for learning German, made for English speakers at levels **A1–A2**.
+**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers) or English (for German speakers, **Beta**) at levels **A1–A2**.
 
 **👉 Open the app: https://justinldvgt.github.io/language-learning-app/** (works on phones and computers)
 
 - **Free and private:** no ads, no paid services. Your progress is stored in your own browser; an optional free account (Supabase free plan) saves it across devices. Learning without an account always works.
 - **Works on your phone:** open the link and use "Add to Home Screen" to start it like an app.
 - **Built to grow:** every learning mode is a self-contained module, so new modes can be added without touching the others.
+
+## Two courses
+
+Choose on your first visit, and switch any time in the menu:
+
+- 🇩🇪 **German** for English speakers: everything in the table below.
+- 🇺🇸 **English** for German speakers (**Beta**): Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round. It teaches American English; British words and spellings are right too. Grammar, Reading, Listening, chats and pictures follow (see [PLAN.md](PLAN.md)).
+
+Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
 ## What you can do
 

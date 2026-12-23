@@ -1,14 +1,16 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { getActivity } from "../core/activity.ts";
+import { courseInfo, needsCourseChoice, onCourseChange } from "../core/course.ts";
 import { getPlacementResult } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
 import { getLevelFilter } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
-import { enabledModules } from "../modules/registry.ts";
+import { getModules } from "../modules/registry.ts";
 import { LOGO_URL } from "./brand.ts";
+import { CourseChoice } from "./CourseChoice.tsx";
 import { DailyPlan, Dashboard, WordOfDay } from "./HomeToday.tsx";
 import LoginReminder from "./LoginReminder.tsx";
 
@@ -50,7 +52,19 @@ function Banner(props: { to: string; icon: string; title: string; text: string; 
 
 /** Home screen: one card per enabled module, generated from the registry. */
 export default function HomePage() {
+  const [choosing, setChoosing] = useState(needsCourseChoice);
+  // Choosing the German course doesn't remount the app (it is the default), so listen for it here.
+  useEffect(() => {
+    const stop = onCourseChange(() => setChoosing(needsCourseChoice()));
+    return () => {
+      stop();
+    };
+  }, []);
+  if (choosing) return <CourseChoice />;
+
   const name = getName();
+  const enabledModules = getModules();
+  const { language, beta } = courseInfo();
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
   const started = Object.keys(getActivity()).length > 0;
@@ -62,9 +76,14 @@ export default function HomePage() {
         color="gold"
         icon="🚀"
         title="New here? Get started"
-        text="A 2-minute guide to all features: modes, grammar notes, progress, backup and more."
+        text="A 2-minute guide to all features: modes, courses, progress, backup and more."
       />
-      {placement ? (
+      {beta ? (
+        <Card>
+          <h2 className="font-bold">🧪 The {language} course is new (Beta)</h2>
+          <p className="mt-1 text-sm">All vocabulary modes work. Grammar, reading, listening and chats follow step by step.</p>
+        </Card>
+      ) : placement ? (
         <Banner
           to="/level-test"
           color="blue"
@@ -89,7 +108,7 @@ export default function HomePage() {
         <img src={LOGO_URL} alt="Canamany logo" className="size-20 shrink-0 drop-shadow-lg sm:size-24" />
         <PageHeader
           title={greeting(name)}
-          description="Pick a **learning mode** to practise your German (A1–A2)."
+          description={`Pick a **learning mode** to practise your ${language} (A1–A2).`}
         />
       </div>
 

@@ -1,5 +1,7 @@
-import { useState, type FormEvent } from "react";
-import { getWords, withArticle, type Article } from "../../core/content/index.ts";
+import { useRef, useState, type FormEvent } from "react";
+import { getWords, type Article } from "../../core/content/index.ts";
+import { courseInfo, getCourse } from "../../core/course.ts";
+import { learnText, meaningText } from "../../core/words.ts";
 import { MixedSession } from "../../core/exercises/MixedSession.tsx";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -74,14 +76,14 @@ export default function MyExercisesPage() {
       <PageHeader
         icon="✏️"
         title="My exercises"
-        description="Make **your own word lists**, e.g. words from your German class, and practise them with all exercise types."
+        description={`Make **your own word lists**, e.g. words from your ${courseInfo().language} class, and practise them with all exercise types.`}
       />
 
       {sets.length === 0 && (
         <Card className="text-center">
           <p className="font-medium">No exercises yet.</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-            Create a list, add a few German words with their meaning, then press Practise.
+            Create a list, add a few {courseInfo().language} words with their meaning, then press Practise.
           </p>
         </Card>
       )}
@@ -142,6 +144,8 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
   const [exampleGerman, setExampleGerman] = useState("");
   const [exampleEnglish, setExampleEnglish] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const firstInput = useRef<HTMLInputElement>(null);
+  const course = getCourse();
 
   function add(event: FormEvent) {
     event.preventDefault();
@@ -157,7 +161,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
     setExampleGerman("");
     setExampleEnglish("");
     setError(null);
-    document.getElementById("new-german")?.focus();
+    firstInput.current?.focus();
   }
 
   return (
@@ -195,7 +199,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
             ))}
           </div>
 
-          {type === "noun" && (
+          {course === "de" && type === "noun" && (
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Article">
               {ARTICLES.map((a) => (
                 <button
@@ -213,25 +217,30 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
             </div>
           )}
 
-          <input
-            id="new-german"
-            value={german}
-            onChange={(event) => setGerman(event.target.value)}
-            placeholder={`German, e.g. ${{ noun: "Apfel", verb: "laufen", adjective: "müde", phrase: "Wie geht's?" }[type]}`}
-            lang="de"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            className={inputClass}
-            aria-label="German"
-          />
-          <input
-            value={english}
-            onChange={(event) => setEnglish(event.target.value)}
-            placeholder="English, e.g. apple"
-            className={inputClass}
-            aria-label="English"
-          />
+          {/* The language you learn comes first. */}
+          <div className={`flex gap-3 ${course === "de" ? "flex-col" : "flex-col-reverse"}`}>
+            <input
+              ref={course === "de" ? firstInput : undefined}
+              value={german}
+              onChange={(event) => setGerman(event.target.value)}
+              placeholder={`German, e.g. ${{ noun: "Apfel", verb: "laufen", adjective: "müde", phrase: "Wie geht's?" }[type]}`}
+              lang="de"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              className={inputClass}
+              aria-label="German"
+            />
+            <input
+              ref={course === "en" ? firstInput : undefined}
+              value={english}
+              onChange={(event) => setEnglish(event.target.value)}
+              placeholder={`English, e.g. ${{ noun: "apple", verb: "to run", adjective: "tired", phrase: "How are you?" }[type]}`}
+              autoCapitalize="off"
+              className={inputClass}
+              aria-label="English"
+            />
+          </div>
           <details>
             <summary className="cursor-pointer text-sm text-stone-500">Example sentence (optional)</summary>
             <div className="mt-2 space-y-2">
@@ -272,12 +281,12 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
         ) : (
           <ul className="mt-2 divide-y divide-stone-100 dark:divide-stone-800">
             {set.items.map((item) => {
-              const shown = withArticle(item);
+              const shown = learnText(item);
               return (
                 <li key={item.id} className="flex items-center gap-2 py-2">
                   <div className="min-w-0 flex-1">
                     <p className="font-medium">{shown}</p>
-                    <p className="truncate text-sm text-stone-500">{item.english}</p>
+                    <p className="truncate text-sm text-stone-500">{meaningText(item)}</p>
                   </div>
                   <SpeakButton text={shown} size="sm" />
                   <button

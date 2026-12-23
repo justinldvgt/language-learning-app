@@ -1,4 +1,5 @@
-import type { LearningModule } from "./types.ts";
+import { getCourse, type Course } from "../core/course.ts";
+import { forCourse, type LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
 import { christmasModule } from "./christmas/index.ts";
 import { flashcardsModule } from "./flashcards/index.ts";
@@ -43,8 +44,17 @@ export const modules: LearningModule[] = [
   templateModule,
 ];
 
-/** Modules that are switched on (enabled: true). */
-export const enabledModules = modules.filter((module) => module.enabled);
+const isInCourse = (module: LearningModule, course: Course) => module.enabled && (module.courses ?? [course]).includes(course);
+
+/** The modules of the current course that are switched on (enabled: true), with that course's texts. */
+export function getModules(course: Course = getCourse()): LearningModule[] {
+  return modules.filter((module) => isInCourse(module, course)).map((module) => forCourse(module, course));
+}
+
+/** Modules that only the other course has so far. */
+export function getMissingModules(course: Course = getCourse()): LearningModule[] {
+  return modules.filter((module) => module.enabled && !isInCourse(module, course));
+}
 
 // Development safety check: warn if two modules share an id or a route.
 if (import.meta.env.DEV) {

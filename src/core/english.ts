@@ -8,9 +8,19 @@ export function regularPlural(noun: string): string {
   return `${noun}s`;
 }
 
-/** The first English meaning without notes: "friend (male) / boyfriend" → "friend". */
+/** Without the notes in brackets: "friend (male) / boyfriend" → "friend / boyfriend". */
+export function withoutNotes(english: string): string {
+  return english.replace(/\s*\(.*?\)/g, "").trim();
+}
+
+/** The single meanings without notes: "friend (male) / boyfriend" → ["friend", "boyfriend"]. */
+export function meaningsOf(english: string): string[] {
+  return withoutNotes(english).split("/").map((meaning) => meaning.trim()).filter(Boolean);
+}
+
+/** The first meaning without notes: "friend (male) / boyfriend" → "friend". */
 export function firstMeaning(english: string): string {
-  return english.split(" / ")[0].replace(/\s*\(.*?\)/g, "").trim();
+  return meaningsOf(english)[0] ?? "";
 }
 
 /** The English plural of a noun, or null if it has none ("advice"). */

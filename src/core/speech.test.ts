@@ -1,8 +1,9 @@
 // Tests for German voice selection. Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { chooseGermanVoice, isSpeechSupported, speak, toSentences } from "./speech.ts";
+import { chooseVoice, isSpeechSupported, speak, toSentences, toSpoken } from "./speech.ts";
 
+const chooseGermanVoice = (voices: ReturnType<typeof voice>[]) => chooseVoice(voices, "de-DE");
 const voice = (name: string, lang: string) => ({ name, lang, localService: true });
 
 test("returns null when there is no German voice", () => {
@@ -40,4 +41,21 @@ test("toSentences splits a paragraph, but not dates", () => {
   assert.deepEqual(toSentences("Er ist da! „Hallo“, sagt sie. „Komm rein!“ Es ist der 6. Dezember. Gut?"), [
     "Er ist da!", "„Hallo“, sagt sie.", "„Komm rein!“", "Es ist der 6. Dezember.", "Gut?",
   ]);
+});
+
+test("English: prefers an American voice", () => {
+  const voices = [voice("Anna", "de-DE"), voice("Daniel", "en-GB"), voice("Samantha", "en-US")];
+  assert.equal(chooseVoice(voices, "en-US")?.name, "Samantha");
+  assert.equal(chooseVoice(voices.slice(0, 2), "en-US")?.name, "Daniel");
+});
+
+test("English: no joke voices, also with their names on a German device", () => {
+  const voices = ["Albert", "Flüstern", "Fred", "Monster", "Zellen", "Samantha"].map((name) => voice(name, "en-US"));
+  assert.equal(chooseVoice(voices, "en-US")?.name, "Samantha");
+  assert.equal(chooseVoice([voice("Flüstern", "en-US"), voice("Eddy (Englisch)", "en-US"), voice("Daniel", "en-GB")], "en-US")?.name, "Daniel");
+});
+
+test("notes and slashes aren't read out", () => {
+  assert.equal(toSpoken("friend (male) / boyfriend"), "friend, boyfriend");
+  assert.equal(toSpoken("Ich heiße …"), "Ich heiße ");
 });

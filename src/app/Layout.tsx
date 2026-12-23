@@ -7,14 +7,16 @@ import { toDayKey } from "../core/dates.ts";
 import { useActivity } from "../core/useActivity.ts";
 import { getLevel, totalXp } from "../core/xp.ts";
 import { getStreaks } from "../modules/progress/stats.ts";
-import { enabledModules } from "../modules/registry.ts";
+import { courseInfo } from "../core/course.ts";
+import { getModules } from "../modules/registry.ts";
+import { CourseSwitch } from "../core/ui/CourseSwitch.tsx";
 import { ModuleSearch } from "./ModuleSearch.tsx";
 import { RewardToast } from "./RewardToast.tsx";
 
-/** Home plus every enabled module, in registry order. */
-const NAV_ITEMS = [
+/** Home plus every module of the current course, in registry order. */
+const getNavItems = () => [
   { to: "/", label: "Home", icon: "🏠", color: undefined as string | undefined, end: true },
-  ...enabledModules.map((m) => ({ to: m.route, label: m.navTitle ?? m.title, icon: m.icon, color: m.color, end: false })),
+  ...getModules().map((m) => ({ to: m.route, label: m.navTitle ?? m.title, icon: m.icon, color: m.color, end: false })),
 ];
 
 /** Style for a navigation pill in the desktop row; highlighted when its page is open. */
@@ -37,10 +39,13 @@ function rowClass({ isActive }: { isActive: boolean }) {
  * The frame around every screen: header, navigation and page content.
  * - If all tabs fit next to the logo: one row of tabs.
  * - Otherwise (phones, narrow windows): a "Menu" button that opens a list of all modes.
+ * The course switch is at the top of the menu; next to a row of tabs it has its own button.
  * Whether they fit is measured, so this keeps working when modules are added.
  */
 export default function Layout() {
   const { pathname } = useLocation();
+  const [navItems] = useState(getNavItems); // the app starts fresh when the course changes
+  const { flag, language } = courseInfo();
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLAnchorElement>(null);
@@ -65,7 +70,8 @@ export default function Layout() {
       const account = accountButton.current ? accountButton.current.offsetWidth + GAP : 0;
       const stats = statsButton.current ? statsButton.current.offsetWidth + GAP : 0;
       const SEARCH = 40 + GAP;
-      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats + SEARCH <= free);
+      const COURSE = 72 + GAP;
+      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats + SEARCH + COURSE <= free);
     }
     check();
     const observer = new ResizeObserver(check);
@@ -76,8 +82,8 @@ export default function Layout() {
 
   // The page shown on the menu button, e.g. "📈 Progress".
   const current =
-    [...NAV_ITEMS].reverse().find((item) => (item.end ? pathname === item.to : pathname.startsWith(item.to))) ??
-    NAV_ITEMS[0];
+    [...navItems].reverse().find((item) => (item.end ? pathname === item.to : pathname.startsWith(item.to))) ??
+    navItems[0];
 
   // Close the menu when the page changes, on Escape, or on a click outside it.
   useEffect(() => setMenuOpen(false), [pathname]);
@@ -111,7 +117,7 @@ export default function Layout() {
               The zero-size box keeps it from making the page wider (no sideways scrolling on phones). */}
           <div aria-hidden="true" className="pointer-events-none invisible absolute size-0 overflow-hidden">
             <div ref={measure} className="flex w-max gap-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <span key={item.to} className={pillClass({ isActive: false })}>
                   {item.icon} {item.label}
                 </span>
@@ -122,7 +128,7 @@ export default function Layout() {
           {/* Enough room: one row of tabs. */}
           {fits && (
             <nav aria-label="Modules" className="flex flex-1 items-center gap-1">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={pillClass}>
                   <span aria-hidden="true">{item.icon}</span> {item.label}
                 </NavLink>
@@ -158,6 +164,28 @@ export default function Layout() {
             </Link>
           )}
 
+          {/* Enough room: a button with the flag opens only the course switch. */}
+          {fits && (
+            <button
+              type="button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-expanded={menuOpen}
+              aria-controls="course-menu"
+              aria-label={`Course: ${language}. Change course`}
+              title={`Course: ${language}`}
+              className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-stone-300 px-3 dark:border-white/20"
+            >
+              <span aria-hidden="true">{flag}</span>
+              <span aria-hidden="true" className="text-xs text-stone-500">▾</span>
+            </button>
+          )}
+          {fits && menuOpen && (
+            <div id="course-menu" className="absolute top-full right-0 mt-2 w-80 rounded-3xl glass-solid p-4">
+              <p className="mb-2 text-sm font-bold">I'm learning</p>
+              <CourseSwitch onSwitch={() => setMenuOpen(false)} />
+            </div>
+          )}
+
           {/* Not enough room: menu button showing the current page. */}
           {!fits && (
           <button
@@ -185,7 +213,11 @@ export default function Layout() {
               aria-label="Modules"
               className="absolute inset-x-0 top-full mt-2 grid max-h-[80dvh] gap-1 overflow-y-auto rounded-3xl glass-solid p-2"
             >
-              {NAV_ITEMS.map((item) => (
+              <div className="px-2 pt-2 pb-3">
+                <p className="mb-2 text-sm font-bold">I'm learning</p>
+                <CourseSwitch onSwitch={() => setMenuOpen(false)} />
+              </div>
+              {navItems.map((item) => (
                 <NavLink key={item.to} to={item.to} end={item.end} className={rowClass}>
                   <span aria-hidden="true" className="w-6 text-center">
                     {item.icon}

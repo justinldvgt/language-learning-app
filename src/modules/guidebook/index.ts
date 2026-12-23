@@ -11,5 +11,6 @@ export const guidebookModule: LearningModule = {
   color: "#00a896",
   route: "/guidebook",
   component: GuidebookPage,
+  courses: ["de"],
   enabled: true,
 };

@@ -1,28 +1,29 @@
-import type { Example } from "../content/index.ts";
+import type { Word } from "../content/index.ts";
+import { getCourse } from "../course.ts";
 import { markWord } from "../emphasis.ts";
+import { exampleOf } from "../words.ts";
 import { Rich } from "./Rich.tsx";
 import { SpeakButton } from "./SpeakButton.tsx";
 
 type ExampleSentenceProps = {
-  example: Example;
-  /** The practised word, shown in bold in the sentence. */
-  highlight?: string;
+  word: Word;
   className?: string;
 };
 
-/** A German example sentence with its translation and a 🔊 button. Renders nothing if empty. */
-export function ExampleSentence({ example, highlight, className = "" }: ExampleSentenceProps) {
+/** The word's example sentence in the language you learn (the word in bold), its translation and a 🔊 button. */
+export function ExampleSentence({ word, className = "" }: ExampleSentenceProps) {
+  const { text, translation, highlight } = exampleOf(word);
   // Own exercises may have no example sentence.
-  if (!example.german.trim()) return null;
+  if (!text.trim()) return null;
   return (
     <div className={`flex items-center justify-center gap-2 ${className}`}>
       <div className="text-sm">
-        <p className="italic" lang="de">
-          <Rich text={highlight ? markWord(example.german, highlight) : example.german} />
+        <p className="italic" lang={getCourse()}>
+          <Rich text={markWord(text, highlight)} />
         </p>
-        <p className="text-stone-500">{example.english}</p>
+        <p className="text-stone-500">{translation}</p>
       </div>
-      <SpeakButton text={example.german} size="sm" />
+      <SpeakButton text={text} size="sm" />
     </div>
   );
 }

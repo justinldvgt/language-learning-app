@@ -3,6 +3,7 @@
  *
  * - The whole progress is the same data a backup file contains (all "lla:" keys), saved as
  *   one row per user in the table "progress" (see docs/ACCOUNTS.md).
+ *   Big progress is packed first (pack.ts), so it stays below the 1 MB limit of that table.
  * - After every change it uploads a few seconds later (and right away when the tab is hidden).
  * - On app start it downloads the account's progress if it is newer than this device's.
  * - Logging out uploads once more and then clears this device, so the next person starts fresh.
@@ -12,6 +13,7 @@ import { createBackup, deleteAllData, restoreBackup } from "../backup.ts";
 import { onStorageChange } from "../storage.ts";
 import { cloudRequest, getSession, logOut, type Session } from "./auth.ts";
 import { isCloudConfigured } from "./config.ts";
+import { pack, unpack } from "./pack.ts";
 
 export type Progress = Record<string, unknown>;
 export type Remote = { data: Progress; updatedAt: number } | null;
@@ -95,11 +97,11 @@ export async function download(session: Session): Promise<Remote> {
     token: session.accessToken,
   });
   const row = rows[0];
-  return row ? { data: row.data ?? {}, updatedAt: Date.parse(row.updated_at) } : null;
+  return row ? { data: unpack(row.data ?? {}), updatedAt: Date.parse(row.updated_at) } : null;
 }
 
 async function upload(session: Session, keepalive = false): Promise<void> {
-  const body = JSON.stringify([{ user_id: session.user.id, data: createBackup().data, updated_at: new Date().toISOString() }]);
+  const body = JSON.stringify([{ user_id: session.user.id, data: pack(createBackup().data), updated_at: new Date().toISOString() }]);
   const rows = await cloudRequest<Row[]>("/rest/v1/progress?on_conflict=user_id", {
     method: "POST",
     token: session.accessToken,

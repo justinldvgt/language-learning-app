@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { courseInfo } from "../../core/course.ts";
 import { fitWords } from "../../core/difficulty.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { isListeningSupported } from "../../core/listening.ts";
@@ -18,7 +19,7 @@ import { SpeakingRound } from "./SpeakingRound.tsx";
 type Mode = "dictation" | "speaking" | "lesson";
 
 const MODES: { id: Mode; icon: string; title: string; text: string }[] = [
-  { id: "dictation", icon: "🎧", title: "Listen & type", text: "Hear a German word and write what you hear." },
+  { id: "dictation", icon: "🎧", title: "Listen & type", text: "Hear a word and write what you hear." },
   { id: "speaking", icon: "🎙️", title: "Speak", text: "Say the word. Get an instant pronunciation score, or practise without scores." },
   { id: "lesson", icon: "🚶", title: "5-minute audio lesson", text: "Hands-free: listen, repeat out loud, hear the meaning. Good for walks and commutes." },
 ];
@@ -108,7 +109,7 @@ export default function ListenSpeakPage() {
       <TopicPicker topics={topics} value={topicId} onChange={setTopicId} />
 
       {!canSpeak && (
-        <Card className="text-sm">This browser can't speak German aloud. Try Chrome, Edge or Safari.</Card>
+        <Card className="text-sm">This browser can't speak {courseInfo().language} aloud. Try Chrome, Edge or Safari.</Card>
       )}
       {canSpeak && mode === "speaking" && !canListen && (
         <Card className="text-sm">

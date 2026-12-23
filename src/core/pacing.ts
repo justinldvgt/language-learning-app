@@ -3,6 +3,7 @@
  * - Fewer than 7 days: Progress shows a weekly goal and a weekly streak instead of a daily streak.
  * - A calendar file (.ics) with a repeating reminder can be downloaded: free, no backend.
  */
+import { courseInfo } from "./course.ts";
 import type { DayKey } from "./dates.ts";
 import { addDays } from "./dates.ts";
 import { readJSON, writeJSON } from "./storage.ts";
@@ -91,6 +92,7 @@ export function buildReminderIcs(plan: PracticePlan, appUrl: string, today: DayK
   const date = first.replace(/-/g, "");
   const time = plan.time.replace(":", "") + "00";
   const byDay = plan.days.map((d) => WEEKDAYS[d].ics).join(",");
+  const { flag, language } = courseInfo();
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -101,12 +103,12 @@ export function buildReminderIcs(plan: PracticePlan, appUrl: string, today: DayK
     `DTSTART:${date}T${time}`,
     "DURATION:PT10M",
     `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
-    "SUMMARY:🇩🇪 German practice (Canamany)",
-    `DESCRIPTION:A few minutes of German. Open ${appUrl}`,
+    `SUMMARY:${flag} ${language} practice (Canamany)`,
+    `DESCRIPTION:A few minutes of ${language}. Open ${appUrl}`,
     `URL:${appUrl}`,
     "BEGIN:VALARM",
     "ACTION:DISPLAY",
-    "DESCRIPTION:Time for German!",
+    `DESCRIPTION:Time for ${language}!`,
     "TRIGGER:PT0M",
     "END:VALARM",
     "END:VEVENT",

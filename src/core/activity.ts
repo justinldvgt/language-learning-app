@@ -7,6 +7,7 @@
  * so leaving the app open doesn't count as practice. A gap of more than 10 minutes,
  * or switching to another module, starts a new practice session.
  */
+import { getCourse, type Course } from "./course.ts";
 import { isPlanDone } from "./dailyPlan.ts";
 import { toDayKey, type DayKey } from "./dates.ts";
 import { recordHistory, type AnswerDetail } from "./history.ts";
@@ -20,17 +21,23 @@ export const MAX_ANSWER_MS = 60 * 1000;
 /** Time credited for the first answer of a session (we don't know when it started). */
 export const FIRST_ANSWER_MS = 10 * 1000;
 
-/** Totals for one day. */
-export type DayActivity = {
+/** The daily plan on one day, kept per course. */
+export type DayPlan = {
+  /** Answers per module (since December 2026), for the daily plan. */
+  modules?: Record<string, number>;
+  /** True once the daily plan was finished on this day. Earns XP (see xp.ts). */
+  planDone?: boolean;
+};
+
+/** Totals for one day, both courses together. `modules` and `planDone` belong to the German course. */
+export type DayActivity = DayPlan & {
   answers: number;
   correct: number;
   /** Practice time in milliseconds. */
   ms: number;
   sessions: number;
-  /** Answers per module (since December 2026), for the daily plan. */
-  modules?: Record<string, number>;
-  /** True once the daily plan was finished on this day. Earns XP (see xp.ts). */
-  planDone?: boolean;
+  /** The plan of the English course. */
+  en?: DayPlan;
 };
 
 /** Activity per day, e.g. { "2026-12-19": { answers: 25, correct: 20, ms: 540000, sessions: 2 } }. */
@@ -73,6 +80,11 @@ export function getMistakes(): MistakeLog {
   return readJSON<MistakeLog>(KEYS.mistakes, {});
 }
 
+/** The daily plan of one course on one day. */
+export function getDayPlan(day: DayActivity | undefined, course: Course = getCourse()): DayPlan {
+  return (course === "en" ? day?.en : day) ?? {};
+}
+
 /**
  * Pure version of recordAnswer: returns the updated data without saving.
  * Kept separate so it can be tested without a browser.
@@ -83,6 +95,7 @@ export function applyAnswer(
   last: LastAnswer | null,
   answer: Answer,
   now: number,
+  course: Course = getCourse(),
 ): { log: ActivityLog; mistakes: MistakeLog; last: LastAnswer } {
   const day = toDayKey(new Date(now));
   const gap = last ? now - last.at : Infinity;
@@ -93,8 +106,11 @@ export function applyAnswer(
   today.correct += answer.correct ? 1 : 0;
   today.ms += isNewSession ? FIRST_ANSWER_MS : Math.min(gap, MAX_ANSWER_MS);
   today.sessions += isNewSession ? 1 : 0;
-  today.modules = { ...today.modules, [answer.moduleId]: (today.modules?.[answer.moduleId] ?? 0) + 1 };
-  if (isPlanDone(day, today.modules)) today.planDone = true;
+  const plan = getDayPlan(today, course);
+  const modules = { ...plan.modules, [answer.moduleId]: (plan.modules?.[answer.moduleId] ?? 0) + 1 };
+  const nextPlan: DayPlan = { modules, ...((plan.planDone || isPlanDone(day, modules, course)) && { planDone: true }) };
+  if (course === "en") today.en = nextPlan;
+  else Object.assign(today, nextPlan);
 
   const nextMistakes = { ...mistakes };
   if (!answer.correct && answer.wordKey) {
