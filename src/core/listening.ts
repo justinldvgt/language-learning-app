@@ -8,6 +8,7 @@
  */
 import { editDistance, normalizeGerman } from "./answers.ts";
 import { COURSES, getCourse, type Course } from "./course.ts";
+import { t } from "./i18n/index.ts";
 
 type Recognition = {
   lang: string;
@@ -46,7 +47,7 @@ export function stopListening(): void {
  */
 export function listenOnce(): Promise<string[]> {
   const Recognition = getRecognitionClass();
-  if (!Recognition) return Promise.reject(new Error("Your browser can't listen. Try Chrome, Edge or Safari."));
+  if (!Recognition) return Promise.reject(new Error(t("Your browser can't listen. Try Chrome, Edge or Safari.")));
   current?.abort();
 
   return new Promise((resolve, reject) => {
@@ -64,13 +65,13 @@ export function listenOnce(): Promise<string[]> {
     };
     recognition.onerror = (event) => {
       const messages: Record<string, string> = {
-        "not-allowed": "Microphone access was blocked. Allow the microphone for this site and try again.",
-        "service-not-allowed": "Speech recognition is turned off in this browser.",
-        "audio-capture": "No microphone found.",
-        network: "Speech recognition needs an internet connection.",
+        "not-allowed": t("Microphone access was blocked. Allow the microphone for this site and try again."),
+        "service-not-allowed": t("Speech recognition is turned off in this browser."),
+        "audio-capture": t("No microphone found."),
+        network: t("Speech recognition needs an internet connection."),
       };
       if (event.error === "no-speech" || event.error === "aborted") return; // ends with an empty result
-      reject(new Error(messages[event.error] ?? `Speech recognition failed (${event.error}).`));
+      reject(new Error(messages[event.error] ?? t("Speech recognition failed ({error}).", { error: event.error })));
     };
     recognition.onend = () => {
       if (current === recognition) current = null;
@@ -98,8 +99,8 @@ export function pronunciationScore(heard: string[], target: string): number {
 
 /** A short verdict for a score. */
 export function scoreLabel(score: number, course: Course = getCourse()): { text: string; good: boolean } {
-  if (score >= 90) return { text: course === "de" ? "Ausgezeichnet! Excellent." : "Excellent!", good: true };
-  if (score >= 70) return { text: course === "de" ? "Gut! Very close." : "Good! Very close.", good: true };
-  if (score >= 40) return { text: "Almost. Listen again and try once more.", good: false };
-  return { text: "Not recognised yet. Listen and try again, slowly.", good: false };
+  if (score >= 90) return { text: course === "de" ? "Ausgezeichnet!" : "Excellent!", good: true };
+  if (score >= 70) return { text: `${course === "de" ? "Gut!" : "Good!"} ${t("Very close.")}`, good: true };
+  if (score >= 40) return { text: t("Almost. Listen again and try once more."), good: false };
+  return { text: t("Not recognised yet. Listen and try again, slowly."), good: false };
 }

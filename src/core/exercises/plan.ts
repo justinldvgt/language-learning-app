@@ -7,6 +7,7 @@ import type { Word } from "../content/index.ts";
 import { getCourse, type Course } from "../course.ts";
 import { fitWords, type LevelFit } from "../difficulty.ts";
 import { shuffle } from "../random.ts";
+import { msg } from "../i18n/index.ts";
 
 export type ExerciseKind = "flip" | "article" | "choice" | "type";
 
@@ -18,10 +19,10 @@ export type Exercise = {
 };
 
 export const EXERCISE_LABELS: Record<ExerciseKind, string> = {
-  flip: "🃏 Flashcard",
-  article: "🎯 der, die, das",
-  choice: "✅ Multiple choice",
-  type: "⌨️ Type the answer",
+  flip: msg("🃏 Flashcard"),
+  article: msg("🎯 der, die, das"),
+  choice: msg("✅ Multiple choice"),
+  type: msg("⌨️ Type the answer"),
 };
 
 /** Which exercise types work for a word (der/die/das only for nouns, and only when learning German). */

@@ -12,6 +12,8 @@ import { AI_TURN_SCHEMA, parseAiTurn, systemPrompt, turnPrompt } from "./aiTutor
 import { fillBlank, fillReaction, matchReply, nextStepIndex, suggestReply } from "./dialogue.ts";
 import { lookupGlossary, splitWords } from "./glossary.ts";
 import { BLANK, type Phrase, type Scenario } from "./scenarios.ts";
+import { t } from "../../core/i18n/index.ts";
+import { Rich } from "../../core/ui/Rich.tsx";
 
 type Message =
   | { id: number; from: "tutor"; phrase: Phrase; confused?: boolean; ai?: boolean }
@@ -40,7 +42,7 @@ function useWordLookup() {
   const words = useMemo(() => getAllWords(), []);
   return (word: string): { title: string; en: string; note?: string } | null => {
     const entry = lookupGlossary(word);
-    if (entry) return { title: word, en: entry.en, note: entry.note };
+    if (entry) return { title: word, en: entry.en, note: entry.note && t(entry.note) };
     const found = words.find((w) => w.german.toLowerCase() === word.toLowerCase());
     if (found) return { title: withArticle(found), en: found.english };
     return null;
@@ -114,13 +116,13 @@ function TutorBubble({
               <span lang="de" className="font-semibold">
                 {tappedWord}
               </span>{" "}
-              = {machineText} <span className="text-stone-500">(✨ on-device translation)</span>
+              = {machineText} <span className="text-stone-500">{t("(✨ on-device translation)")}</span>
             </>
           ) : machineText === "" ? (
-            <span className="text-stone-500">Translating…</span>
+            <span className="text-stone-500">{t("Translating…")}</span>
           ) : (
             <>
-              <span className="font-semibold">{tappedWord}</span>: not in the word list yet. Tap “Translate” for the whole sentence.
+              <span className="font-semibold">{tappedWord}</span>{t(": not in the word list yet. Tap “Translate” for the whole sentence.")}
             </>
           )}
         </div>
@@ -128,9 +130,9 @@ function TutorBubble({
 
       <span className="on-backdrop flex gap-2 text-xs text-stone-500">
         <button type="button" onClick={() => setShowEnglish(!showEnglish)} className="hover:underline">
-          {showEnglish ? "Hide translation" : "Translate"}
+          {showEnglish ? t("Hide translation") : t("Translate")}
         </button>
-        {message.ai && <span title="Written by the free AI on your device">✨ AI</span>}
+        {message.ai && <span title={t("Written by the free AI on your device")}>{t("✨ AI")}</span>}
       </span>
     </div>
   );
@@ -145,7 +147,7 @@ function MyBubble({ message }: { message: Extract<Message, { from: "me" }> }) {
       </p>
       {message.tip && (
         <details className="max-w-full rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5 text-sm dark:border-sky-800 dark:bg-sky-950">
-          <summary className="cursor-pointer text-sky-800 dark:text-sky-300">💡 Tip</summary>
+          <summary className="cursor-pointer text-sky-800 dark:text-sky-300">{t("💡 Tip")}</summary>
           <p className="mt-1">{message.tip}</p>
         </details>
       )}
@@ -342,9 +344,9 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
       // Pick what the browser heard that fits this step best.
       const best = heard.find((text) => matchReply(step, text).ok) ?? heard[0] ?? "";
       if (best) setInput(best);
-      else setMicError("I didn't hear anything. Try again, a bit closer to the microphone.");
+      else setMicError(t("I didn't hear anything. Try again, a bit closer to the microphone."));
     } catch (error) {
-      setMicError(error instanceof Error ? error.message : "The microphone didn't work.");
+      setMicError(error instanceof Error ? error.message : t("The microphone didn't work."));
     } finally {
       setListening(false);
     }
@@ -359,14 +361,14 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-stone-600 dark:text-stone-400">
             <span className="font-semibold text-stone-800 dark:text-stone-200">
-              {scenario.icon} {scenario.title}
+              {scenario.icon} {t(scenario.title)}
             </span>{" "}
-            · The tutor is {scenario.role}. Tap any German word to see what it means.{ai && " ✨ Free on-device AI is on."}
+            · {t("The tutor is {role}. Tap any German word to see what it means.", { role: t(scenario.role) })}{ai && t(" ✨ Free on-device AI is on.")}
           </p>
           {isSpeechSupported() && (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={readAloud} onChange={(e) => onReadAloudChange(e.target.checked)} className="size-4 accent-amber-500" />
-              Read aloud
+              {t("Read aloud")}
             </label>
           )}
         </div>
@@ -377,13 +379,13 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           message.from === "tutor" ? <TutorBubble key={message.id} message={message} lookup={lookup} canTranslate={canTranslate} /> : <MyBubble key={message.id} message={message} />,
         )}
         {thinking && (
-          <p className="w-fit animate-pulse rounded-2xl rounded-tl-sm glass-solid px-4 py-2.5 text-stone-500" aria-label="The tutor is thinking">
+          <p className="w-fit animate-pulse rounded-2xl rounded-tl-sm glass-solid px-4 py-2.5 text-stone-500" aria-label={t("The tutor is thinking")}>
             ✨ …
           </p>
         )}
         {lastTutor?.confused && messages.at(-1) === lastTutor && (
           <p className="on-backdrop text-sm text-stone-500">
-            {lastTutor.ai ? "Not quite yet. Try again, use a reply chip below, or tap 🛟 Rescue me." : "I couldn't match that to this scene. Try a reply chip below, or tap 🛟 Rescue me."}
+            {lastTutor.ai ? t("Not quite yet. Try again, use a reply chip below, or tap 🛟 Rescue me.") : t("I couldn't match that to this scene. Try a reply chip below, or tap 🛟 Rescue me.")}
           </p>
         )}
         <div ref={endRef} />
@@ -394,16 +396,14 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           <p className="text-3xl" aria-hidden="true">
             🎉
           </p>
-          <h2 className="text-xl font-bold">Scene complete!</h2>
-          <p className="text-stone-600 dark:text-stone-400">{scenario.goal}</p>
+          <h2 className="text-xl font-bold">{t("Scene complete!")}</h2>
+          <p className="text-stone-600 dark:text-stone-400">{t(scenario.goal)}</p>
           <p className="text-sm text-stone-600 dark:text-stone-400">
-            {stats.replies} replies · {stats.tips} {stats.tips === 1 ? "tip" : "tips"} · {stats.unclear} not understood · {stats.rescues} {stats.rescues === 1 ? "rescue" : "rescues"}
+            {t("Replies: {replies} · Tips: {tips} · Not understood: {unclear} · Rescues: {rescues}", stats)}
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button onClick={onRestart}>Play again</Button>
-            <Button variant="secondary" onClick={onBack}>
-              Choose another scene
-            </Button>
+            <Button onClick={onRestart}>{t("Play again")}</Button>
+            <Button variant="secondary" onClick={onBack}>{t("Choose another scene")}</Button>
           </div>
         </Card>
       ) : (
@@ -411,30 +411,26 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           {rescue && (
             <Card className="!border-sky-300 !bg-sky-50 space-y-2 !p-4 dark:!border-sky-800 dark:!bg-sky-950/40">
               <p className="text-sm">
-                <span className="font-semibold">🛟 The tutor said:</span> <span lang="de">“{lastTutor?.phrase.de}”</span> = {lastTutor?.phrase.en}
+                <span className="font-semibold">{t("🛟 The tutor said:")}</span> <span lang="de">“{lastTutor?.phrase.de}”</span> = {lastTutor?.phrase.en}
               </p>
               {lastTutor?.confused && (
-                <p className="text-sm">
-                  The question was: <span lang="de">“{step.tutor.de}”</span> = {step.tutor.en}
-                </p>
+                <p className="text-sm"><Rich text={t("The question was: *“{de}”* = {en}", { de: step.tutor.de, en: step.tutor.en })} /></p>
               )}
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm">
-                  <span className="font-semibold">You could say:</span>{" "}
+                  <span className="font-semibold">{t("You could say:")}</span>{" "}
                   <span lang="de" className="font-medium">
                     {suggestion.de}
                   </span>{" "}
                   <span className="text-stone-500">({suggestion.en})</span>
                 </p>
                 <SpeakButton text={suggestion.de} size="sm" />
-                <Button variant="secondary" className="!min-h-9 !px-3 text-sm" onClick={() => putInField(suggestion.de)}>
-                  Use this
-                </Button>
+                <Button variant="secondary" className="!min-h-9 !px-3 text-sm" onClick={() => putInField(suggestion.de)}>{t("Use this")}</Button>
               </div>
             </Card>
           )}
 
-          <div className="flex flex-wrap gap-2" aria-label="Reply ideas">
+          <div className="flex flex-wrap gap-2" aria-label={t("Reply ideas")}>
             {step.replies.slice(0, 3).map((reply, index) => (
               <button
                 key={reply.de}
@@ -457,7 +453,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
 
           {openChip !== null && step.replies[openChip].de.includes(BLANK) && (
             <div className="on-backdrop flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-stone-500">Fill the blank:</span>
+              <span className="text-stone-500">{t("Fill the blank:")}</span>
               {(step.replies[openChip].fill?.length ? step.replies[openChip].fill! : name ? [{ de: name, en: name }] : []).map((fill) => (
                 <button
                   key={fill.de}
@@ -472,7 +468,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
                   <span lang="de">{fill.de}</span> <span className="text-xs text-stone-500">{fill.en}</span>
                 </button>
               ))}
-              <span className="text-stone-500">or type your own word.</span>
+              <span className="text-stone-500">{t("or type your own word.")}</span>
             </div>
           )}
 
@@ -485,35 +481,29 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               autoComplete="off"
               autoCapitalize="sentences"
               spellCheck={false}
-              placeholder="Type your answer in German…"
-              aria-label="Your answer in German"
+              placeholder={t("Type your answer in German…")}
+              aria-label={t("Your answer in German")}
               className="min-h-12 min-w-0 flex-1 rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
             />
             {isListeningSupported() && (
               <Button
                 variant="secondary"
                 onClick={listen}
-                aria-label={listening ? "Stop listening" : "Answer by voice"}
-                title="Answer by voice"
+                aria-label={listening ? t("Stop listening") : t("Answer by voice")}
+                title={t("Answer by voice")}
                 className={`!px-4 ${listening ? "animate-pulse !border-amber-500" : ""}`}
               >
                 🎙️
               </Button>
             )}
-            <Button type="submit" disabled={!input.trim() || hasBlankInInput || thinking}>
-              Send
-            </Button>
+            <Button type="submit" disabled={!input.trim() || hasBlankInInput || thinking}>{t("Send")}</Button>
           </form>
-          {hasBlankInInput && <p className="on-backdrop text-sm text-stone-500">Replace ___ with a word first.</p>}
+          {hasBlankInInput && <p className="on-backdrop text-sm text-stone-500">{t("Replace ___ with a word first.")}</p>}
           {micError && <p className="on-backdrop text-sm text-red-700 dark:text-red-400">{micError}</p>}
 
           <div className="flex flex-wrap gap-2">
-            <Button variant="secondary" onClick={openRescue} className="!min-h-10 text-sm">
-              🛟 Rescue me
-            </Button>
-            <Button variant="secondary" onClick={onBack} className="!min-h-10 text-sm">
-              Leave scene
-            </Button>
+            <Button variant="secondary" onClick={openRescue} className="!min-h-10 text-sm">{t("🛟 Rescue me")}</Button>
+            <Button variant="secondary" onClick={onBack} className="!min-h-10 text-sm">{t("Leave scene")}</Button>
           </div>
         </div>
       )}

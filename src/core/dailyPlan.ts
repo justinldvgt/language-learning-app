@@ -7,27 +7,28 @@
  */
 import { getCourse, type Course } from "./course.ts";
 import { type DayKey } from "./dates.ts";
+import { msg } from "./i18n/index.ts";
 
 export type PlanTask = {
   /** Module id from the registry. */
   moduleId: string;
   /** Answers needed today in this module. */
   target: number;
-  /** What the learner does, e.g. "Answer 10 questions". */
+  /** What the learner does, e.g. "Answer 10 questions". Show it with t(). */
   text: string;
 };
 
 const VOCABULARY: PlanTask[] = [
-  { moduleId: "multiple-choice", target: 10, text: "Choose 10 translations" },
-  { moduleId: "type-the-answer", target: 10, text: "Type 10 answers" },
+  { moduleId: "multiple-choice", target: 10, text: msg("Choose 10 translations") },
+  { moduleId: "type-the-answer", target: 10, text: msg("Type 10 answers") },
 ];
-const ARTICLES: PlanTask = { moduleId: "articles-quiz", target: 10, text: "Pick 10 articles: der, die or das" };
+const ARTICLES: PlanTask = { moduleId: "articles-quiz", target: 10, text: msg("Pick 10 articles: der, die or das") };
 /** One round of a grammar topic (QUESTIONS_PER_ROUND in the grammar module; a test compares them). */
-const GRAMMAR: PlanTask = { moduleId: "grammar", target: 6, text: "Do 1 exercise with 6 questions" };
+const GRAMMAR: PlanTask = { moduleId: "grammar", target: 6, text: msg("Do 1 exercise with 6 questions") };
 const LANGUAGE_USE: PlanTask[] = [
-  { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
-  { moduleId: "describe", target: 1, text: "Describe 1 picture" },
-  { moduleId: "tutor", target: 3, text: "Send 3 chat replies" },
+  { moduleId: "listen-speak", target: 5, text: msg("Listen or speak 5 times") },
+  { moduleId: "describe", target: 1, text: msg("Describe 1 picture") },
+  { moduleId: "tutor", target: 3, text: msg("Send 3 chat replies") },
 ];
 
 /** Whole days since 1970, so consecutive days get consecutive numbers. */
@@ -39,14 +40,14 @@ export function dayNumber(day: DayKey): number {
 /** English course: only modes that exist there already. Alternates between choosing and typing more. */
 const ENGLISH_PLANS: PlanTask[][] = [
   [
-    { moduleId: "multiple-choice", target: 10, text: "Choose 10 translations" },
-    { moduleId: "type-the-answer", target: 5, text: "Type 5 answers" },
-    { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
+    { moduleId: "multiple-choice", target: 10, text: msg("Choose 10 translations") },
+    { moduleId: "type-the-answer", target: 5, text: msg("Type 5 answers") },
+    { moduleId: "listen-speak", target: 5, text: msg("Listen or speak 5 times") },
   ],
   [
-    { moduleId: "type-the-answer", target: 10, text: "Type 10 answers" },
-    { moduleId: "multiple-choice", target: 5, text: "Choose 5 translations" },
-    { moduleId: "listen-speak", target: 5, text: "Listen or speak 5 times" },
+    { moduleId: "type-the-answer", target: 10, text: msg("Type 10 answers") },
+    { moduleId: "multiple-choice", target: 5, text: msg("Choose 5 translations") },
+    { moduleId: "listen-speak", target: 5, text: msg("Listen or speak 5 times") },
   ],
 ];
 

@@ -7,6 +7,7 @@
  * of backups or synced progress.
  */
 import { CLOUD, isCloudConfigured } from "./config.ts";
+import { t } from "../i18n/index.ts";
 
 export type User = { id: string; email: string; name: string };
 export type Session = { accessToken: string; refreshToken: string; expiresAt: number; user: User };
@@ -16,7 +17,14 @@ const SESSION_KEY = "lla-auth:session";
 const REFRESH_MARGIN_MS = 60_000;
 
 /** A plain-English error the screens can show. */
-export class CloudError extends Error {}
+export class CloudError extends Error {
+  /** True if the server is asleep or offline, so trying again later can work. */
+  readonly temporary: boolean;
+  constructor(message: string, temporary = false) {
+    super(message);
+    this.temporary = temporary;
+  }
+}
 
 type GoTrueSession = {
   access_token: string;
@@ -40,19 +48,19 @@ export function toSession(data: GoTrueSession, now = Date.now()): Session {
 export function errorMessage(status: number, body: { error_code?: string; code?: string; msg?: string; message?: string; error_description?: string }): string {
   const code = body.error_code ?? body.code ?? "";
   const text = (body.msg ?? body.message ?? body.error_description ?? "").toLowerCase();
-  if (code === "invalid_credentials" || text.includes("invalid login")) return "Wrong email or password.";
-  if (code === "user_already_exists" || code === "email_exists" || text.includes("already registered")) return "There is already an account with this email. Log in instead.";
-  if (code === "weak_password" || text.includes("password should be")) return "Please choose a longer password (at least 8 characters).";
-  if (code === "email_address_invalid" || text.includes("invalid format") || (text.includes("email address") && text.includes("invalid"))) return "Please check the email address.";
-  if (code === "over_request_rate_limit" || status === 429) return "Too many tries. Please wait a few minutes and try again.";
-  if (code === "email_not_confirmed") return "This account still needs an email confirmation. (Owner: switch off “Confirm email” in Supabase.)";
-  if (code === "signup_disabled") return "New accounts are switched off right now.";
-  if (status >= 500 || status === 0) return "The account server isn't answering. If nobody used the app for a week, it is asleep. Your progress stays saved on this device.";
-  return "Something went wrong. Please try again.";
+  if (code === "invalid_credentials" || text.includes("invalid login")) return t("Wrong email or password.");
+  if (code === "user_already_exists" || code === "email_exists" || text.includes("already registered")) return t("There is already an account with this email. Log in instead.");
+  if (code === "weak_password" || text.includes("password should be")) return t("Please choose a longer password (at least 8 characters).");
+  if (code === "email_address_invalid" || text.includes("invalid format") || (text.includes("email address") && text.includes("invalid"))) return t("Please check the email address.");
+  if (code === "over_request_rate_limit" || status === 429) return t("Too many tries. Please wait a few minutes and try again.");
+  if (code === "email_not_confirmed") return t("This account still needs an email confirmation. (Owner: switch off “Confirm email” in Supabase.)");
+  if (code === "signup_disabled") return t("New accounts are switched off right now.");
+  if (status >= 500 || status === 0) return t("The account server isn't answering. If nobody used the app for a week, it is asleep. Your progress stays saved on this device.");
+  return t("Something went wrong. Please try again.");
 }
 
 async function request<T>(path: string, init: RequestInit & { token?: string } = {}): Promise<T> {
-  if (!isCloudConfigured()) throw new CloudError("Accounts aren't set up yet.");
+  if (!isCloudConfigured()) throw new CloudError(t("Accounts aren't set up yet."));
   const { token, ...rest } = init;
   let response: Response;
   try {
@@ -66,11 +74,11 @@ async function request<T>(path: string, init: RequestInit & { token?: string } =
       },
     });
   } catch {
-    throw new CloudError(errorMessage(0, {}));
+    throw new CloudError(errorMessage(0, {}), true);
   }
   const text = await response.text();
   const body = text ? (JSON.parse(text) as unknown) : null;
-  if (!response.ok) throw new CloudError(errorMessage(response.status, (body ?? {}) as Record<string, string>));
+  if (!response.ok) throw new CloudError(errorMessage(response.status, (body ?? {}) as Record<string, string>), response.status >= 500);
   return body as T;
 }
 
@@ -99,7 +107,7 @@ export async function signUp(email: string, password: string, name: string): Pro
     body: JSON.stringify({ email: email.trim(), password, data: { name: name.trim() } }),
   });
   if (!("access_token" in data)) {
-    throw new CloudError("The account was created but needs an email confirmation. (Owner: switch off “Confirm email” in Supabase.)");
+    throw new CloudError(t("The account was created but needs an email confirmation. (Owner: switch off “Confirm email” in Supabase.)"));
   }
   const session = toSession(data);
   storeSession(session);
@@ -127,7 +135,7 @@ export async function getSession(): Promise<Session | null> {
     return fresh;
   } catch (error) {
     // Server asleep or offline: keep the session and try again later. A rejected token: log out.
-    if (error instanceof CloudError && error.message.startsWith("The account server")) return session;
+    if (error instanceof CloudError && error.temporary) return session;
     storeSession(null);
     return null;
   }
@@ -151,7 +159,7 @@ export async function logOut(): Promise<void> {
 /** Deletes the account and all its saved progress on the server (see the SQL in docs/ACCOUNTS.md). */
 export async function deleteAccount(): Promise<void> {
   const session = await getSession();
-  if (!session) throw new CloudError("Please log in again first.");
+  if (!session) throw new CloudError(t("Please log in again first."));
   await request("/rest/v1/rpc/delete_own_account", { method: "POST", token: session.accessToken, body: "{}" });
   storeSession(null);
 }

@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { Link } from "react-router";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { CHAPTERS, type Chapter } from "./chapters.ts";
+import { msg, t } from "../../core/i18n/index.ts";
+import { Rich } from "../../core/ui/Rich.tsx";
 
 type Part = Chapter["part"];
 
 const PARTS: { id: Part; label: string }[] = [
-  { id: "grammar", label: "📐 Grammar" },
-  { id: "pronunciation", label: "🗣️ Pronunciation" },
+  { id: "grammar", label: msg("📐 Grammar") },
+  { id: "pronunciation", label: msg("🗣️ Pronunciation") },
 ];
 
 /** One chapter, opened and closed like an accordion. */
@@ -21,8 +22,8 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
           {chapter.icon}
         </span>
         <span className="flex-1">
-          <span className="block font-semibold">{chapter.title}</span>
-          <span className="block text-sm text-stone-600 dark:text-stone-400">{chapter.summary}</span>
+          <span className="block font-semibold">{t(chapter.title)}</span>
+          <span className="block text-sm text-stone-600 dark:text-stone-400">{t(chapter.summary)}</span>
         </span>
         <span aria-hidden="true" className="text-stone-400 transition-transform group-open:rotate-90">
           ›
@@ -32,7 +33,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
       <div className="space-y-4 px-4 pb-4">
         <ul className="list-disc space-y-1 pl-5 text-stone-700 dark:text-stone-300">
           {chapter.rules.map((rule) => (
-            <li key={rule}>{rule}</li>
+            <li key={rule}>{t(rule)}</li>
           ))}
         </ul>
 
@@ -43,7 +44,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
                 <tr className="border-b border-stone-200 dark:border-stone-700">
                   {chapter.table.head.map((cell, i) => (
                     <th key={i} className="py-1.5 pr-3 font-semibold">
-                      {cell}
+                      {t(cell)}
                     </th>
                   ))}
                 </tr>
@@ -53,7 +54,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
                   <tr key={row[0]} className="border-b border-stone-100 last:border-0 dark:border-stone-800">
                     {row.map((cell, i) => (
                       <td key={i} className={`py-1.5 pr-3 ${i === 0 ? "text-stone-500" : "font-medium"}`} lang={i === 0 ? undefined : "de"}>
-                        {cell}
+                        {i === 0 ? t(cell) : cell}
                       </td>
                     ))}
                   </tr>
@@ -64,7 +65,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
         )}
 
         <div>
-          <h3 className="mb-1 text-sm font-semibold text-stone-500">Examples</h3>
+          <h3 className="mb-1 text-sm font-semibold text-stone-500">{t("Examples")}</h3>
           <ul className="space-y-2">
             {chapter.examples.map((example) => (
               <li key={example.de} className="flex items-center gap-2 rounded-xl glass-inset px-3 py-2">
@@ -82,7 +83,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
 
         {chapter.tip && (
           <p className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm dark:border-amber-800 dark:bg-amber-950">
-            ⚠️ {chapter.tip}
+            ⚠️ {t(chapter.tip)}
           </p>
         )}
       </div>
@@ -99,8 +100,8 @@ export default function GuidebookPage() {
     <div className="space-y-4">
       <PageHeader
         icon="📖"
-        title="Guidebook"
-        description="Bite-sized notes on **sentence structure, verbs and sounds**. Tap a chapter to open it, 🔊 to hear examples."
+        title={t("Guidebook")}
+        description={t("Bite-sized notes on **sentence structure, verbs and sounds**. Tap a chapter to open it, 🔊 to hear examples.")}
       />
       <div className="grid grid-cols-2 gap-2" role="tablist">
         {PARTS.map((p) => (
@@ -116,7 +117,7 @@ export default function GuidebookPage() {
                 : "border-stone-300 glass-field dark:border-white/20"
             }`}
           >
-            {p.label}
+            {t(p.label)}
           </button>
         ))}
       </div>
@@ -126,18 +127,10 @@ export default function GuidebookPage() {
         ))}
       </div>
       {part === "grammar" && (
-        <Card className="text-sm text-stone-600 dark:text-stone-400">
-          Want to practise the rules?{" "}
-          <Link to="/grammar" className="font-medium text-amber-700 underline dark:text-amber-400">
-            Go to 🧩 Grammar
-          </Link>{" "}
-          for topics with exercises.
-        </Card>
+        <Card className="text-sm text-stone-600 dark:text-stone-400"><Rich text={t("Want to practise the rules? [Go to 🧩 Grammar](/grammar) for topics with exercises.")} /></Card>
       )}
       {part === "pronunciation" && (
-        <Card className="text-sm text-stone-600 dark:text-stone-400">
-          Want feedback on your own pronunciation? Try 🎧 Listen & speak → 🎙️ Speak.
-        </Card>
+        <Card className="text-sm text-stone-600 dark:text-stone-400">{t("Want feedback on your own pronunciation? Try 🎧 Listen & speak → 🎙️ Speak.")}</Card>
       )}
     </div>
   );

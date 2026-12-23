@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { courseInfo, getCourse } from "../../core/course.ts";
+import { getCourse } from "../../core/course.ts";
 import { askedFor } from "../../core/history.ts";
 import type { Word } from "../../core/content/index.ts";
 import { meaningText, sayText } from "../../core/words.ts";
@@ -11,6 +11,7 @@ import { Card } from "../../core/ui/Card.tsx";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { Progress } from "./Progress.tsx";
+import { t } from "../../core/i18n/index.ts";
 
 type Props = {
   words: Word[];
@@ -44,16 +45,14 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
           <p className="text-4xl" aria-hidden="true">
             🎙️
           </p>
-          <h2 className="mt-2 text-xl font-bold">{graded ? `${passed} / ${words.length} said well` : "Nice practice!"}</h2>
+          <h2 className="mt-2 text-xl font-bold">{graded ? t("{passed} / {words} said well", { passed, words: words.length }) : t("Nice practice!")}</h2>
           <p className="text-stone-600 dark:text-stone-400">
-            {graded ? `Average score: ${average}` : `You practised ${words.length} words.`}
+            {graded ? t("Average score: {average}", { average }) : t("You practised {words} words.", { words: words.length })}
           </p>
         </Card>
         <div className="grid grid-cols-2 gap-3">
-          <Button variant="secondary" onClick={onBack}>
-            Back
-          </Button>
-          <Button onClick={onRestart}>Play again</Button>
+          <Button variant="secondary" onClick={onBack}>{t("Back")}</Button>
+          <Button onClick={onRestart}>{t("Play again")}</Button>
         </div>
       </div>
     );
@@ -71,7 +70,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
         setBest((list) => Object.assign([...list], { [index]: Math.max(list[index] ?? 0, score) }));
         // The first try counts for progress, like an answer in the other modes.
         if (isFirst) {
-          const detail = askedFor(getCourse(), word, `${heard[0] || "(nothing heard)"} (${score}%)`);
+          const detail = askedFor(getCourse(), word, `${heard[0] || t("(nothing heard)")} (${score}%)`);
           recordAnswer({ moduleId: "listen-speak", correct: score >= PASS, wordKey: word.key, detail });
         }
       }
@@ -93,10 +92,10 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
 
   return (
     <div className="space-y-4">
-      <Progress index={index} total={words.length} label={graded ? "🎙️ Speak" : "🎙️ Speak · practice"} />
+      <Progress index={index} total={words.length} label={graded ? t("🎙️ Speak") : t("🎙️ Speak · practice")} />
 
       <div className="rounded-3xl glass p-6 text-center">
-        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">Say it in {courseInfo().language}</p>
+        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{t("Say it in {language}")}</p>
         <p className="mt-2 flex items-center justify-center gap-3 text-3xl font-bold">
           {target} <SpeakButton text={target} />
         </p>
@@ -104,7 +103,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
       </div>
 
       <Button className="w-full min-h-16 text-lg" onClick={listening ? stopListening : listen}>
-        {listening ? "⏹ Listening… tap when done" : attempt ? "🎙️ Try again" : "🎙️ Tap and speak"}
+        {listening ? t("⏹ Listening… tap when done") : attempt ? t("🎙️ Try again") : t("🎙️ Tap and speak")}
       </Button>
 
       {attempt && (
@@ -113,8 +112,8 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
             <p className="text-rose-700 dark:text-rose-400">{attempt.error}</p>
           ) : (
             <>
-              <p className="text-sm text-stone-500">I heard</p>
-              <p className="text-xl font-semibold">{attempt.heard || "… nothing. Try speaking a little louder."}</p>
+              <p className="text-sm text-stone-500">{t("I heard")}</p>
+              <p className="text-xl font-semibold">{attempt.heard || t("… nothing. Try speaking a little louder.")}</p>
               {graded && attempt.heard && verdict && (
                 <>
                   <p className={`text-4xl font-bold tabular-nums ${verdict.good ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600"}`}>
@@ -125,9 +124,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
                 </>
               )}
               {!verdict?.good && attempt.heard && (
-                <button type="button" onClick={() => speak(target, { rate: 0.6 })} className="text-sm text-amber-700 underline dark:text-amber-400">
-                  🐢 Hear it slowly
-                </button>
+                <button type="button" onClick={() => speak(target, { rate: 0.6 })} className="text-sm text-amber-700 underline dark:text-amber-400">{t("🐢 Hear it slowly")}</button>
               )}
               <ExampleSentence word={word} />
             </>
@@ -136,11 +133,9 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
       )}
 
       <Button variant="secondary" className="w-full" onClick={next}>
-        {index + 1 >= words.length ? "See results" : attempt ? "Next" : "Skip"}
+        {index + 1 >= words.length ? t("See results") : attempt ? t("Next") : t("Skip")}
       </Button>
-      <p className="on-backdrop text-center text-xs text-stone-500">
-        Scores come from your browser's speech recognition. It isn't perfect: if it keeps mishearing you, that's okay.
-      </p>
+      <p className="on-backdrop text-center text-xs text-stone-500">{t("Scores come from your browser's speech recognition. It isn't perfect: if it keeps mishearing you, that's okay.")}</p>
     </div>
   );
 }

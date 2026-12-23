@@ -1,12 +1,13 @@
 import { useState } from "react";
 import type { ChartDay } from "./stats.ts";
+import { locale, msg, t } from "../../core/i18n/index.ts";
 
 type Metric = "answers" | "accuracy" | "minutes";
 
 const METRICS: { id: Metric; label: string; unit: string }[] = [
-  { id: "answers", label: "Answers", unit: "answers" },
-  { id: "minutes", label: "Minutes", unit: "min" },
-  { id: "accuracy", label: "Accuracy", unit: "%" },
+  { id: "answers", label: msg("Answers"), unit: msg("answers") },
+  { id: "minutes", label: msg("Minutes"), unit: "min" },
+  { id: "accuracy", label: msg("Accuracy"), unit: "%" },
 ];
 
 type DayChartProps = {
@@ -16,9 +17,9 @@ type DayChartProps = {
 };
 
 const weekday = (day: string) =>
-  new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "short" }).slice(0, 2);
+  new Date(`${day}T12:00:00`).toLocaleDateString(locale(), { weekday: "short" }).slice(0, 2);
 const longDate = (day: string) =>
-  new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "short" });
+  new Date(`${day}T12:00:00`).toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "short" });
 
 /**
  * A bar chart of the last days: one bar per day, one metric at a time.
@@ -35,14 +36,14 @@ export function DayChart({ days, goal }: DayChartProps) {
   const shown = active !== null ? days[active] : null;
   const describe = (d: ChartDay) => {
     const v = value(d);
-    if (d.answers === 0 || v === null) return "no practice";
-    return unit === "%" ? `${v}%` : `${v} ${unit}`;
+    if (d.answers === 0 || v === null) return t("no practice");
+    return unit === "%" ? `${v}%` : `${v} ${t(unit)}`;
   };
 
   return (
     <div>
       {/* Metric switch: one measure at a time, so there is only ever one scale. */}
-      <div className="mb-3 flex gap-1" role="group" aria-label="What to show">
+      <div className="mb-3 flex gap-1" role="group" aria-label={t("What to show")}>
         {METRICS.map((m) => (
           <button
             key={m.id}
@@ -55,7 +56,7 @@ export function DayChart({ days, goal }: DayChartProps) {
                 : "text-stone-600 hover:bg-(--inset-fill) dark:text-stone-400"
             }`}
           >
-            {m.label}
+            {t(m.label)}
           </button>
         ))}
       </div>
@@ -68,7 +69,7 @@ export function DayChart({ days, goal }: DayChartProps) {
             {describe(shown)}
           </>
         ) : (
-          "Hover or tap a bar for details."
+          t("Hover or tap a bar for details.")
         )}
       </p>
 
@@ -79,7 +80,7 @@ export function DayChart({ days, goal }: DayChartProps) {
             className="pointer-events-none absolute inset-x-0 border-t border-dashed border-stone-400 dark:border-stone-500"
             style={{ bottom: `${(goal / max) * 100}%` }}
           >
-            <span className="absolute -top-4 right-0 text-[10px] text-stone-500">goal {goal}</span>
+            <span className="absolute -top-4 right-0 text-[10px] text-stone-500">{t("goal {goal}", { goal })}</span>
           </div>
         )}
         {/* Baseline */}
@@ -112,21 +113,21 @@ export function DayChart({ days, goal }: DayChartProps) {
       <div className="mt-1 flex gap-0.5 text-center text-[10px] text-stone-500" aria-hidden="true">
         {days.map((d, i) => (
           <span key={d.day} className={`flex-1 ${i === days.length - 1 ? "font-bold text-stone-700 dark:text-stone-300" : ""}`}>
-            {i === days.length - 1 ? "today" : weekday(d.day)}
+            {i === days.length - 1 ? t("today") : weekday(d.day)}
           </span>
         ))}
       </div>
 
       {/* The same numbers as a table, for screen readers and anyone who prefers numbers. */}
       <details className="mt-3 text-sm">
-        <summary className="cursor-pointer text-stone-500">Show as table</summary>
+        <summary className="cursor-pointer text-stone-500">{t("Show as table")}</summary>
         <table className="mt-2 w-full text-left tabular-nums">
           <thead className="text-stone-500">
             <tr>
-              <th className="font-normal">Day</th>
-              <th className="font-normal">Answers</th>
-              <th className="font-normal">Minutes</th>
-              <th className="font-normal">Accuracy</th>
+              <th className="font-normal">{t("Day")}</th>
+              <th className="font-normal">{t("Answers")}</th>
+              <th className="font-normal">{t("Minutes")}</th>
+              <th className="font-normal">{t("Accuracy")}</th>
             </tr>
           </thead>
           <tbody>

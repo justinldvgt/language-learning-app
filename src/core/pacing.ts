@@ -7,17 +7,18 @@ import { courseInfo } from "./course.ts";
 import type { DayKey } from "./dates.ts";
 import { addDays } from "./dates.ts";
 import { readJSON, writeJSON } from "./storage.ts";
+import { msg, t } from "./i18n/index.ts";
 
 /** 0 = Monday … 6 = Sunday. */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export const WEEKDAYS: { day: Weekday; short: string; ics: string }[] = [
-  { day: 0, short: "Mo", ics: "MO" },
-  { day: 1, short: "Tu", ics: "TU" },
-  { day: 2, short: "We", ics: "WE" },
-  { day: 3, short: "Th", ics: "TH" },
-  { day: 4, short: "Fr", ics: "FR" },
-  { day: 5, short: "Sa", ics: "SA" },
-  { day: 6, short: "Su", ics: "SU" },
+  { day: 0, short: msg("Mo"), ics: "MO" },
+  { day: 1, short: msg("Tu"), ics: "TU" },
+  { day: 2, short: msg("We"), ics: "WE" },
+  { day: 3, short: msg("Th"), ics: "TH" },
+  { day: 4, short: msg("Fr"), ics: "FR" },
+  { day: 5, short: msg("Sa"), ics: "SA" },
+  { day: 6, short: msg("Su"), ics: "SU" },
 ];
 
 export type PracticePlan = {
@@ -92,7 +93,7 @@ export function buildReminderIcs(plan: PracticePlan, appUrl: string, today: DayK
   const date = first.replace(/-/g, "");
   const time = plan.time.replace(":", "") + "00";
   const byDay = plan.days.map((d) => WEEKDAYS[d].ics).join(",");
-  const { flag, language } = courseInfo();
+  const { flag } = courseInfo();
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -103,12 +104,12 @@ export function buildReminderIcs(plan: PracticePlan, appUrl: string, today: DayK
     `DTSTART:${date}T${time}`,
     "DURATION:PT10M",
     `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
-    `SUMMARY:${flag} ${language} practice (Canamany)`,
-    `DESCRIPTION:A few minutes of ${language}. Open ${appUrl}`,
+    `SUMMARY:${flag} ${t("{language} practice")} (Canamany)`,
+    `DESCRIPTION:${t("A few minutes of {language}. Open {url}", { url: appUrl })}`,
     `URL:${appUrl}`,
     "BEGIN:VALARM",
     "ACTION:DISPLAY",
-    `DESCRIPTION:Time for ${language}!`,
+    `DESCRIPTION:${t("Time for {language}!")}`,
     "TRIGGER:PT0M",
     "END:VALARM",
     "END:VEVENT",

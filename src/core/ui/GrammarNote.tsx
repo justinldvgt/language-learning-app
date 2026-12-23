@@ -1,5 +1,6 @@
 import { getCourse } from "../course.ts";
 import { markNote } from "../emphasis.ts";
+import { getAppLanguage } from "../i18n/index.ts";
 import { Rich } from "./Rich.tsx";
 
 type GrammarNoteProps = {
@@ -16,7 +17,7 @@ export function GrammarNote({ notes }: GrammarNoteProps) {
         <p key={note} className="flex gap-2">
           <span aria-hidden="true">💡</span>
           <span>
-            <Rich text={markNote(note)} />
+            <Rich text={markNote(note, getAppLanguage() === "en")} />
           </span>
         </p>
       ))}

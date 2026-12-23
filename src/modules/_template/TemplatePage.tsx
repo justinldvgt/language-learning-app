@@ -8,6 +8,7 @@ import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { templateModule } from "./index.ts";
+import { t } from "../../core/i18n/index.ts";
 
 /**
  * Example module screen. Copy this folder to start a new module,
@@ -25,14 +26,14 @@ export default function TemplatePage() {
     <div className="space-y-4">
       <PageHeader
         icon={templateModule.icon}
-        title={templateModule.title}
-        description={templateModule.description}
+        title={t(templateModule.title)}
+        description={t(templateModule.description)}
       />
 
       {/* Example 1: show one word with all its fields. */}
       <Card className="space-y-3">
         <p className="text-sm text-stone-500">
-          Random word · {word.level} · {word.type}
+          {t("Random word")} · {word.level} · {t(word.type)}
         </p>
         <p className="flex items-center gap-3 text-3xl font-bold">
           {learnText(word)}
@@ -43,13 +44,13 @@ export default function TemplatePage() {
         )}
         <p className="text-lg">{meaningText(word)}</p>
         <ExampleSentence word={word} className="justify-start" />
-        <Button onClick={() => setWord(pickRandom(allWords))}>Next word</Button>
+        <Button onClick={() => setWord(pickRandom(allWords))}>{t("Next word")}</Button>
       </Card>
 
       {/* Example 2: list all topics from src/content/. */}
       <Card>
         <h2 className="mb-3 font-semibold">
-          {topics.length} topics · {allWords.length} words
+          {t("{topics} topics · {words} words", { topics: topics.length, words: allWords.length })}
         </h2>
         <ul className="divide-y divide-stone-200 dark:divide-stone-800">
           {topics.map((topic) => (
@@ -57,8 +58,8 @@ export default function TemplatePage() {
               <span className="text-xl" aria-hidden="true">
                 {topic.icon}
               </span>
-              <span className="flex-1">{topic.title}</span>
-              <span className="text-sm text-stone-500">{topic.words.length} words</span>
+              <span className="flex-1">{t(topic.title)}</span>
+              <span className="text-sm text-stone-500">{t("{n} words", { n: topic.words.length })}</span>
             </li>
           ))}
         </ul>

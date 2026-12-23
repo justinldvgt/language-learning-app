@@ -81,6 +81,7 @@ Replace the example content in your page component with your learning mode. Use 
 | Button | `Button` from `src/core/ui/Button.tsx` |
 | Screen title | `PageHeader` from `src/core/ui/PageHeader.tsx` |
 | Topic buttons ("All topics", "Food", …) | `TopicPicker` from `src/core/ui/TopicPicker.tsx` |
+| Any text on the screen | `t("Your score: {n}", { n: score })` from `src/core/i18n/index.ts`; see "German texts" below |
 | Big number with a label | `Stat` from `src/core/ui/Stat.tsx` |
 | Quiz start screen / end-of-round screen | `QuizStart`, `RoundSummary` from `src/core/ui/` |
 | Pronunciation | `<SpeakButton text="der Apfel" />`, `<ExampleSentence word={word} />` from `src/core/ui/`, or `speak(text)` from `src/core/speech.ts` |
@@ -101,7 +102,21 @@ Replace the example content in your page component with your learning mode. Use 
 
 See [src/core/README.md](../src/core/README.md) for everything that exists. For complete real examples, see `flashcards` (spaced repetition) and `type-the-answer` (a quiz built from the shared quiz pieces) in `src/modules/`.
 
-### 6. Check it
+### 6. Add the German texts
+
+The app is available in English and German. Write every text in English inside `t("…")`, then add the German version to `src/core/i18n/german.ts`:
+
+```ts
+"Your score: {n}": "Deine Punkte: {n}",
+```
+
+- Texts in constants outside a function use `msg("…")` there and `t(…)` where they are shown.
+- The title and description in `index.ts` need a German version too, but no `t()`.
+- `{language}` is filled in by itself: the language of the course.
+
+`npm test` lists every text that is missing.
+
+### 7. Check it
 
 ```bash
 npm run dev

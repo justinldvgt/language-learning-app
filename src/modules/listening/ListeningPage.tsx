@@ -8,6 +8,7 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { checkSentence, isUnderstood, pickSentence, type ListeningCheck, type ListeningStats } from "./check.ts";
 import { SENTENCES, type Sentence } from "./sentences.ts";
+import { t } from "../../core/i18n/index.ts";
 
 const SLOWLY = 0.55;
 const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
@@ -61,8 +62,8 @@ export default function ListeningPage() {
   const header = (
     <PageHeader
       icon="👂"
-      title="Listening"
-      description="Play the sentence, then **type exactly what you hear**. Capital letters and punctuation don't count."
+      title={t("Listening")}
+      description={t("Play the sentence, then **type exactly what you hear**. Capital letters and punctuation don't count.")}
     />
   );
 
@@ -70,7 +71,7 @@ export default function ListeningPage() {
     return (
       <div>
         {header}
-        <Card>This browser can't speak German aloud. Try Chrome, Edge or Safari.</Card>
+        <Card>{t("This browser can't speak German aloud. Try Chrome, Edge or Safari.")}</Card>
       </div>
     );
   }
@@ -79,23 +80,20 @@ export default function ListeningPage() {
     <div>
       {header}
       <p className="on-backdrop mb-3 w-fit text-sm font-bold">
-        {understood === SENTENCES.length ? "🏆 All " : `${understood} of `}
-        {SENTENCES.length} sentences understood
+        {understood === SENTENCES.length
+          ? t("🏆 All {total} sentences understood", { total: SENTENCES.length })
+          : t("{n} of {total} sentences understood", { n: understood, total: SENTENCES.length })}
       </p>
 
       <Card className="sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={() => play(NORMAL_RATE)}>🔊 Play sentence</Button>
-          <Button variant="secondary" onClick={() => play(SLOWLY)}>
-            🐢 Play slowly
-          </Button>
+          <Button onClick={() => play(NORMAL_RATE)}>{t("🔊 Play sentence")}</Button>
+          <Button variant="secondary" onClick={() => play(SLOWLY)}>{t("🐢 Play slowly")}</Button>
           <span className="glass-inset ml-auto rounded-full px-2.5 py-0.5 text-sm font-bold">{sentence.level}</span>
         </div>
 
         <form onSubmit={submit} className="mt-6">
-          <label htmlFor="heard" className="font-bold">
-            What did you hear?
-          </label>
+          <label htmlFor="heard" className="font-bold">{t("What did you hear?")}</label>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row">
             <input
               id="heard"
@@ -117,9 +115,7 @@ export default function ListeningPage() {
               }`}
             />
             {!check && (
-              <Button type="submit" disabled={typed.trim() === ""}>
-                Check
-              </Button>
+              <Button type="submit" disabled={typed.trim() === ""}>{t("Check")}</Button>
             )}
           </div>
           {!check && (
@@ -129,7 +125,7 @@ export default function ListeningPage() {
                   key={letter}
                   type="button"
                   onClick={() => insert(letter)}
-                  aria-label={`Insert ${letter}`}
+                  aria-label={t("Insert {letter}", { letter })}
                   className="glass-field min-h-11 flex-1 rounded-lg border border-stone-300 text-lg font-semibold dark:border-white/20"
                 >
                   {letter}
@@ -144,7 +140,7 @@ export default function ListeningPage() {
             <div className="mt-5 border-t border-stone-300 pt-5 dark:border-white/15">
               <p className={`font-bold ${check.passed ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
                 {check.percent === 100 ? "Perfekt! " : check.passed ? "Sehr gut! " : ""}
-                {check.percent}% of the words right
+                {t("{percent}% of the words right", { percent: check.percent })}
               </p>
               <p lang="de" className="mt-2 text-2xl leading-snug font-bold">
                 {check.words.map((word, i) => (
@@ -160,21 +156,17 @@ export default function ListeningPage() {
               </p>
               <p className="mt-1 text-stone-700 dark:text-stone-300">{sentence.en}</p>
               {check.percent < 100 && (
-                <p className="mt-2 text-sm text-stone-700 dark:text-stone-300">Listen again and follow the underlined words.</p>
+                <p className="mt-2 text-sm text-stone-700 dark:text-stone-300">{t("Listen again and follow the underlined words.")}</p>
               )}
             </div>
           )}
         </div>
         {check && (
-          <Button className="mt-4 w-full sm:w-auto" onClick={next} autoFocus>
-            Next sentence
-          </Button>
+          <Button className="mt-4 w-full sm:w-auto" onClick={next} autoFocus>{t("Next sentence")}</Button>
         )}
       </Card>
 
-      <p className="on-backdrop mt-4 text-sm">
-        The voice comes from your device. If you hear nothing or the accent sounds wrong, add a German voice in your device's speech settings.
-      </p>
+      <p className="on-backdrop mt-4 text-sm">{t("The voice comes from your device. If you hear nothing or the accent sounds wrong, add a German voice in your device's speech settings.")}</p>
     </div>
   );
 }

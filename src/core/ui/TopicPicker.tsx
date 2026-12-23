@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { Topic } from "../content/index.ts";
 import { ALL_LEVELS, getLevelFilter } from "../settings.ts";
 import { Card } from "./Card.tsx";
+import { t } from "../i18n/index.ts";
 
 type TopicPickerProps = {
   topics: Topic[];
@@ -41,20 +42,16 @@ export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
   return (
     <Card>
       <div className="mb-3 flex items-baseline justify-between gap-2">
-        <h2 className="font-semibold">Topic</h2>
+        <h2 className="font-semibold">{t("Topic")}</h2>
         {levels.length < ALL_LEVELS.length && (
-          <Link to="/settings" className="text-sm text-stone-500 underline hover:text-stone-700 dark:hover:text-stone-300">
-            Level: {levels.join(", ")} only
-          </Link>
+          <Link to="/settings" className="text-sm text-stone-500 underline hover:text-stone-700 dark:hover:text-stone-300">{t("Level: {n} only", { n: levels.join(", ") })}</Link>
         )}
       </div>
       <div className="flex flex-wrap gap-2">
-        <Pill active={value === null} onClick={() => onChange(null)}>
-          All topics
-        </Pill>
+        <Pill active={value === null} onClick={() => onChange(null)}>{t("All topics")}</Pill>
         {visible.map((topic) => (
           <Pill key={topic.id} active={value === topic.id} onClick={() => onChange(topic.id)}>
-            <span aria-hidden="true">{topic.icon}</span> {topic.title}
+            <span aria-hidden="true">{topic.icon}</span> {t(topic.title)}
           </Pill>
         ))}
         {canToggle && (
@@ -64,7 +61,7 @@ export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
             aria-expanded={showAll}
             className="rounded-full px-3 py-1.5 text-sm font-medium text-(--accent-text) underline underline-offset-2"
           >
-            {showAll ? "Fewer topics" : `More topics (${topics.length - visible.length})`}
+            {showAll ? t("Fewer topics") : t("More topics ({n})", { n: topics.length - visible.length })}
           </button>
         )}
       </div>

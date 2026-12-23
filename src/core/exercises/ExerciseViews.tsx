@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { AnswerCheck } from "../answers.ts";
 import { getAllWords, type Article, type Word } from "../content/index.ts";
-import { COURSES, courseInfo, getCourse, type Course } from "../course.ts";
+import { courseInfo, getCourse, type Course } from "../course.ts";
 import { pickDistractors } from "../distractors.ts";
 import { getGrammarNotes, type Mistake } from "../grammar.ts";
 import { shuffle } from "../random.ts";
@@ -15,6 +15,7 @@ import { ExampleSentence } from "../ui/ExampleSentence.tsx";
 import { GrammarNote } from "../ui/GrammarNote.tsx";
 import { SpeakButton } from "../ui/SpeakButton.tsx";
 import { checkTyped, learnText, meaningText, textIn } from "../words.ts";
+import { languageName, t } from "../i18n/index.ts";
 
 export type ExerciseProps = {
   word: Word;
@@ -70,7 +71,7 @@ function Feedback(props: { correct: boolean; message: string; word: Word; notes:
       </div>
       <GrammarNote notes={notes} />
       <Button className="w-full" onClick={onNext} autoFocus>
-        {isLast ? "See results" : "Next"}
+        {isLast ? t("See results") : t("Next")}
       </Button>
     </div>
   );
@@ -81,7 +82,7 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
   const [shown, setShown] = useState(false);
   return (
     <div className="space-y-4">
-      <Prompt label="Do you know it?">
+      <Prompt label={t("Do you know it?")}>
         <p className="flex items-center justify-center gap-3 text-3xl font-bold">
           {learnText(word)} <SpeakButton text={learnText(word)} />
         </p>
@@ -94,20 +95,16 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
       </Prompt>
       {shown && <GrammarNote notes={getGrammarNotes(word)} />}
       {!shown ? (
-        <Button className="w-full" onClick={() => setShown(true)} autoFocus>
-          Show answer
-        </Button>
+        <Button className="w-full" onClick={() => setShown(true)} autoFocus>{t("Show answer")}</Button>
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <Button
             className="bg-rose-600 text-white"
             onClick={() => {
-              onAnswer(false, "didn't know");
+              onAnswer(false, t("didn't know"));
               onNext();
             }}
-          >
-            Didn't know
-          </Button>
+          >{t("Didn't know")}</Button>
           <Button
             className="bg-emerald-700 text-white"
             onClick={() => {
@@ -115,7 +112,7 @@ export function FlipExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
               onNext();
             }}
           >
-            {isLast ? "Knew it · results" : "Knew it"}
+            {isLast ? t("Knew it · results") : t("Knew it")}
           </Button>
         </div>
       )}
@@ -144,7 +141,7 @@ export function ArticleExercise({ word, isLast, onAnswer, onNext }: ExerciseProp
 
   return (
     <div className="space-y-4">
-      <Prompt label="der, die or das?">
+      <Prompt label={t("der, die or das?")}>
         <p className="text-3xl font-bold">
           {chosen ? word.article : "___"} {word.german}
         </p>
@@ -159,14 +156,14 @@ export function ArticleExercise({ word, isLast, onAnswer, onNext }: ExerciseProp
             className={`min-h-14 text-lg ${ARTICLE_BUTTONS[article]} ${chosen && article === word.article ? "ring-4 ring-amber-300" : ""}`}
           >
             {article}
-            <span className="sr-only"> (key {ARTICLES.indexOf(article) + 1})</span>
+            <span className="sr-only">{" "}{t("(key {article})", { article: ARTICLES.indexOf(article) + 1 })}</span>
           </Button>
         ))}
       </div>
       {chosen && (
         <Feedback
           correct={correct}
-          message={correct ? courseInfo().right : `Not quite: it's ${learnText(word)}.`}
+          message={correct ? courseInfo().right : t("Not quite: it's {word}.", { word: learnText(word) })}
           word={word}
           notes={getGrammarNotes(word, { mistake: correct ? undefined : "article" })}
           isLast={isLast}
@@ -195,7 +192,7 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
 
   return (
     <div className="space-y-4">
-      <Prompt label={isLearnedShown ? "What does this mean?" : `How do you say this in ${COURSES[answerIn].language}?`}>
+      <Prompt label={isLearnedShown ? t("What does this mean?") : t("How do you say this in {language}?", { language: languageName(answerIn) })}>
         <p className="flex items-center justify-center gap-3 text-3xl font-bold">
           {textIn(askIn, word)}
           {isLearnedShown && <SpeakButton text={learnText(word)} />}
@@ -225,7 +222,7 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
       {chosen && (
         <Feedback
           correct={correct}
-          message={correct ? courseInfo().right : `Not quite: ${learnText(word)} = ${meaningText(word)}`}
+          message={correct ? courseInfo().right : t("Not quite: {word} = {word2}", { word: learnText(word), word2: meaningText(word) })}
           word={word}
           notes={getGrammarNotes(word, { mistake: correct ? undefined : "other" })}
           isLast={isLast}
@@ -250,7 +247,6 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
   const [check, setCheck] = useState<AnswerCheck | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const course = getCourse();
-  const { language } = courseInfo();
   useEffect(() => input.current?.focus(), []);
 
   function submit(event: FormEvent) {
@@ -268,17 +264,17 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
   }
 
   const messages: Record<AnswerCheck["verdict"], string> = {
-    correct: `${courseInfo().right}${check?.taughtWord ? ` You can also say: ${check.taughtWord}` : ""}`,
-    typo: `Almost! Check the spelling: ${check?.expected}`,
-    "wrong-article": `Right word, wrong article: ${check?.expected}`,
-    wrong: `The answer is: ${check?.expected}`,
+    correct: `${courseInfo().right}${check?.taughtWord ? t(" You can also say: {taughtWord}", { taughtWord: check.taughtWord }) : ""}`,
+    typo: t("Almost! Check the spelling: {expected}", { expected: check?.expected ?? "" }),
+    "wrong-article": t("Right word, wrong article: {expected}", { expected: check?.expected ?? "" }),
+    wrong: t("The answer is: {expected}", { expected: check?.expected ?? "" }),
   };
 
   return (
     <div className="space-y-4">
-      <Prompt label={`Type in ${language} · ${word.type}`}>
+      <Prompt label={t("Type in {language} · {type}", { type: t(word.type) })}>
         <p className="text-3xl font-bold">{meaningText(word)}</p>
-        {course === "de" && word.type === "noun" && <p className="mt-1 text-sm text-stone-500">Add the article if you know it.</p>}
+        {course === "de" && word.type === "noun" && <p className="mt-1 text-sm text-stone-500">{t("Add the article if you know it.")}</p>}
       </Prompt>
       <form onSubmit={submit} className="space-y-2">
         <input
@@ -291,8 +287,8 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          aria-label={`Your answer in ${language}`}
-          placeholder={`Type the ${language} word…`}
+          aria-label={t("Your answer in {language}")}
+          placeholder={t("Type the {language} word…")}
           className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
@@ -311,9 +307,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
                 </button>
               ))}
             </div>}
-            <Button type="submit" className="w-full" disabled={typed.trim() === ""}>
-              Check
-            </Button>
+            <Button type="submit" className="w-full" disabled={typed.trim() === ""}>{t("Check")}</Button>
           </>
         )}
       </form>

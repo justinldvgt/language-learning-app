@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import { isSpeechSupported, speak } from "../speech.ts";
+import { t } from "../i18n/index.ts";
 
 type SpeakButtonProps = {
   /** The text to say, in the language of the course. */
@@ -40,8 +41,8 @@ export function SpeakButton({ text, size = "md", className = "" }: SpeakButtonPr
       // A mouse click shouldn't move keyboard focus here, so Space/Enter keep working
       // for the page (e.g. flipping a card). Keyboard users can still Tab to it.
       onMouseDown={(event) => event.preventDefault()}
-      aria-label={`Pronounce "${text}"`}
-      title="Listen (tap again for slower)"
+      aria-label={t("Pronounce \"{text}\"", { text })}
+      title={t("Listen (tap again for slower)")}
       className={`inline-flex shrink-0 items-center justify-center rounded-full border border-stone-300 glass-field transition focus-visible:outline-2 focus-visible:outline-amber-500 dark:border-white/20 ${
         speaking ? "animate-pulse border-amber-500" : ""
       } ${sizeClass} ${className}`}

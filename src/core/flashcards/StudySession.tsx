@@ -7,6 +7,7 @@ import { Button } from "../ui/Button.tsx";
 import { getGrammarNotes } from "../grammar.ts";
 import { GrammarNote } from "../ui/GrammarNote.tsx";
 import { Flashcard } from "./Flashcard.tsx";
+import { msg, t } from "../i18n/index.ts";
 
 /** How many answers of each kind were given in a session. */
 export type SessionResult = Record<Rating, number>;
@@ -23,9 +24,9 @@ type StudySessionProps = {
 const REPEAT_AFTER = 3;
 
 const RATING_BUTTONS: { rating: Rating; label: string; shortcut: string; className: string }[] = [
-  { rating: "again", label: "Didn't know", shortcut: "1", className: "bg-rose-600 text-white" },
-  { rating: "hard", label: "Hard", shortcut: "2", className: "bg-amber-400 text-stone-950" },
-  { rating: "good", label: "Knew it", shortcut: "3", className: "bg-emerald-700 text-white" },
+  { rating: "again", label: msg("Didn't know"), shortcut: "1", className: "bg-rose-600 text-white" },
+  { rating: "hard", label: msg("Hard"), shortcut: "2", className: "bg-amber-400 text-stone-950" },
+  { rating: "good", label: msg("Knew it"), shortcut: "3", className: "bg-emerald-700 text-white" },
 ];
 
 /**
@@ -91,7 +92,7 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
           aria-valuemin={0}
           aria-valuemax={cards.length}
           aria-valuenow={done}
-          aria-label="Cards finished"
+          aria-label={t("Cards finished")}
         >
           <div
             className="h-full rounded-full bar-fill transition-all"
@@ -122,16 +123,12 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
           ))}
         </div>
       ) : (
-        <Button className="w-full" onClick={() => setFlipped(true)} aria-keyshortcuts="Space">
-          Show answer
-        </Button>
+        <Button className="w-full" onClick={() => setFlipped(true)} aria-keyshortcuts="Space">{t("Show answer")}</Button>
       )}
 
       <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
-        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
-          End session
-        </button>
-        <span className="hidden sm:inline">Keys: Space = flip · 1 / 2 / 3 = rate</span>
+        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">{t("End session")}</button>
+        <span className="hidden sm:inline">{t("Keys: Space = flip · 1 / 2 / 3 = rate")}</span>
       </div>
     </div>
   );

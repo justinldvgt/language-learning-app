@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { getCourse, type Course } from "../core/course.ts";
+import { t } from "../core/i18n/index.ts";
 
 /**
  * The contract every learning module fulfils.
@@ -38,4 +39,15 @@ export type LearningModule = {
 /** The module with the texts of the current course. */
 export function forCourse(module: LearningModule, course: Course = getCourse()): LearningModule {
   return course === "en" ? { ...module, ...module.inEnglishCourse } : module;
+}
+
+/** The same module (or page) with its texts in the app language. The search still finds the English name. */
+export function inAppLanguage<T extends { title: string; navTitle?: string; description: string; keywords?: string }>(item: T): T {
+  return {
+    ...item,
+    title: t(item.title),
+    ...(item.navTitle ? { navTitle: t(item.navTitle) } : {}),
+    description: t(item.description),
+    keywords: `${item.keywords ?? ""} ${item.title}`.trim(),
+  };
 }

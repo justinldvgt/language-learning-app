@@ -3,6 +3,7 @@ import { exampleOf, learnText, meaningText, pluralText } from "../words.ts";
 import { markWord } from "../emphasis.ts";
 import { Rich } from "../ui/Rich.tsx";
 import { SpeakButton } from "../ui/SpeakButton.tsx";
+import { t } from "../i18n/index.ts";
 
 type FlashcardProps = {
   word: Word;
@@ -44,7 +45,7 @@ export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
               {word.type} · {word.level}
             </span>
             <span className={`${learned.length > 24 ? "text-3xl" : learned.length > 14 ? "text-4xl" : "text-5xl"} font-black tracking-tight break-words`}>{learned}</span>
-            <span className="mt-4 text-sm text-stone-500">Tap to see the answer</span>
+            <span className="mt-4 text-sm text-stone-500">{t("Tap to see the answer")}</span>
           </div>
 
           {/* Back: the meaning and details */}

@@ -10,6 +10,7 @@
  * falls back to the scripted "Entschuldigung, wie bitte?".
  */
 import { BLANK, type Phrase, type Scenario, type Step } from "./scenarios.ts";
+import { tipLanguage } from "../../core/i18n/index.ts";
 
 /** What the app accepts from the AI for one learner reply. */
 export type AiTurn = {
@@ -76,7 +77,7 @@ export function turnPrompt(step: Step, learnerText: string): string {
     '- "understood": true if the answer makes sense as a reply to what you said in this scene (also in other words, with small mistakes, or partly in English). false if it does not fit.',
     '- "reply_de": your short natural reaction in simple German. If understood: react in at most 8 words and do NOT ask the next question. If not understood: kindly ask again in a simpler way, for example offer two choices.',
     '- "reply_en": the English translation of reply_de.',
-    '- "tip": if the learner\'s German had a mistake or was in English, one short English sentence with the correct German; otherwise "".',
+    '- "tip": if the learner\'s German had a mistake or was in English, one short sentence in ' + tipLanguage() + ' with the correct German; otherwise "".',
   ].join("\n");
 }
 

@@ -9,6 +9,7 @@ import { useStoredState } from "../../core/useStoredState.ts";
 import { articlesQuizModule } from "./index.ts";
 import { STATS_KEY } from "./questions.ts";
 import { ARTICLE_TEXT, QuizRound, type QuizAnswer } from "./QuizRound.tsx";
+import { t } from "../../core/i18n/index.ts";
 
 type Screen =
   | { name: "start" }
@@ -39,8 +40,8 @@ export default function ArticlesQuizPage() {
     <div>
       <PageHeader
         icon={articlesQuizModule.icon}
-        title={articlesQuizModule.title}
-        description={articlesQuizModule.description}
+        title={t(articlesQuizModule.title)}
+        description={t(articlesQuizModule.description)}
       />
 
       {screen.name === "start" && (
@@ -49,14 +50,14 @@ export default function ArticlesQuizPage() {
           topicId={topicId}
           onTopicChange={setTopicId}
           stats={[
-            { label: "Nouns", value: nouns.length },
-            { label: "Accuracy", value: score ? `${score.percent}%` : "–" },
-            { label: "Answers", value: score?.answers ?? 0 },
+            { label: t("Nouns"), value: nouns.length },
+            { label: t("Accuracy"), value: score ? `${score.percent}%` : "–" },
+            { label: t("Answers"), value: score?.answers ?? 0 },
           ]}
-          startLabel={`Start · ${Math.min(ROUND_SIZE, nouns.length)} questions`}
+          startLabel={t("Start · {n} questions", { n: Math.min(ROUND_SIZE, nouns.length) })}
           onStart={startRound}
           startDisabled={nouns.length === 0}
-          note="Nouns you get wrong come back more often."
+          note={t("Nouns you get wrong come back more often.")}
         />
       )}
 

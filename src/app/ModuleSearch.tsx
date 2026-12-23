@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { search } from "../core/search.ts";
-import { courseInfo, getCourse } from "../core/course.ts";
+import { getCourse } from "../core/course.ts";
 import { getModules } from "../modules/registry.ts";
+import { inAppLanguage } from "../modules/types.ts";
+import { msg, t } from "../core/i18n/index.ts";
 
 type Item = { title: string; description: string; keywords?: string; icon: string; color?: string; route: string };
 
 /** Pages that aren't modules. */
 const PAGES: Item[] = [
-  { title: "Get started", description: "A short guide to all features.", keywords: "guide help how tutorial anleitung hilfe", icon: "🚀", route: "/guide" },
-  { title: "Level test", description: "12 quick questions to find your level.", keywords: "placement a1 a2 einstufungstest", icon: "🧭", route: "/level-test" },
-  { title: "Practice history", description: "Your last sessions with every answer.", keywords: "sessions review answers verlauf", icon: "🕘", route: "/progress/history" },
+  { title: msg("Get started"), description: msg("A short guide to all features."), keywords: "guide help how tutorial anleitung hilfe", icon: "🚀", route: "/guide" },
+  { title: msg("Level test"), description: msg("12 quick questions to find your level."), keywords: "placement a1 a2 einstufungstest", icon: "🧭", route: "/level-test" },
+  { title: msg("Practice history"), description: msg("Your last sessions with every answer."), keywords: "sessions review answers verlauf", icon: "🕘", route: "/progress/history" },
 ];
 
 function SearchIcon() {
@@ -36,7 +38,7 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
   const { pathname } = useLocation();
   // Everything that can be found in this course.
   const items = useMemo<Item[]>(
-    () => [...getModules(), ...PAGES.filter((page) => page.route !== "/level-test" || getCourse() === "de")],
+    () => [...getModules(), ...PAGES.filter((page) => page.route !== "/level-test" || getCourse() === "de").map(inAppLanguage)],
     [],
   );
   const results = search(items, query);
@@ -86,9 +88,9 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
           onOpen();
           setOpen(true);
         }}
-        aria-label="Search modules"
+        aria-label={t("Search modules")}
         aria-expanded={open}
-        title="Search modules"
+        title={t("Search modules")}
         className="flex size-10 shrink-0 items-center justify-center rounded-full border border-stone-300 dark:border-white/20"
       >
         <SearchIcon />
@@ -115,12 +117,12 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
               setActive(0);
             }}
             role="combobox"
-            aria-label="Search modules"
+            aria-label={t("Search modules")}
             aria-expanded={typed}
             aria-controls="search-results"
             aria-autocomplete="list"
             aria-activedescendant={results.length > 0 ? `search-result-${active}` : undefined}
-            placeholder="Search modules…"
+            placeholder={t("Search modules…")}
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
@@ -128,7 +130,7 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
             enterKeyHint="go"
             className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-stone-500 dark:placeholder:text-stone-400"
           />
-          <button type="button" onClick={() => close(true)} aria-label="Close search" className="size-10 shrink-0 rounded-full font-bold">
+          <button type="button" onClick={() => close(true)} aria-label={t("Close search")} className="size-10 shrink-0 rounded-full font-bold">
             ✕
           </button>
 
@@ -136,10 +138,10 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
             <div className="glass-solid absolute inset-x-0 top-full mt-2 max-h-[70dvh] overflow-y-auto rounded-3xl p-2">
               {results.length === 0 && (
                 <p role="status" className="p-3 text-sm">
-                  Nothing found. Try “words”, “typing” or “{courseInfo().language === "German" ? "grammar" : "progress"}”.
+                  {getCourse() === "de" ? t("Nothing found. Try “words”, “typing” or “grammar”.") : t("Nothing found. Try “words”, “typing” or “progress”.")}
                 </p>
               )}
-              <ul id="search-results" role="listbox" aria-label="Search results">
+              <ul id="search-results" role="listbox" aria-label={t("Search results")}>
                 {results.map((item, i) => (
                   <li key={item.route} id={`search-result-${i}`} role="option" aria-selected={i === active}>
                     <Link

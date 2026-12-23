@@ -11,6 +11,7 @@ import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { checkTyped, meaningText } from "../../core/words.ts";
+import { t } from "../../core/i18n/index.ts";
 
 export type TypeAnswer = { word: Word; typed: string; check: AnswerCheck };
 
@@ -28,15 +29,15 @@ function feedback(check: AnswerCheck): { text: string; className: string } {
   switch (check.verdict) {
     case "correct":
       return {
-        text: `${courseInfo().right}${check.taughtWord ? ` You can also say: ${check.taughtWord}` : ""}`,
+        text: `${courseInfo().right}${check.taughtWord ? t(" You can also say: {taughtWord}", { taughtWord: check.taughtWord }) : ""}`,
         className: "text-emerald-600 dark:text-emerald-400",
       };
     case "typo":
-      return { text: `Almost! Check the spelling: ${check.expected}`, className: "text-amber-600 dark:text-amber-400" };
+      return { text: t("Almost! Check the spelling: {expected}", { expected: check.expected }), className: "text-amber-600 dark:text-amber-400" };
     case "wrong-article":
-      return { text: `Right word, wrong article: ${check.expected}`, className: "text-rose-600 dark:text-rose-400" };
+      return { text: t("Right word, wrong article: {expected}", { expected: check.expected }), className: "text-rose-600 dark:text-rose-400" };
     case "wrong":
-      return { text: `The answer is: ${check.expected}`, className: "text-rose-600 dark:text-rose-400" };
+      return { text: t("The answer is: {expected}", { expected: check.expected }), className: "text-rose-600 dark:text-rose-400" };
   }
 }
 
@@ -54,7 +55,6 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
 
   const word = questions[index];
   const course = getCourse();
-  const { language } = courseInfo();
   const isLast = index + 1 >= questions.length;
 
   function next() {
@@ -106,17 +106,13 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
 
   return (
     <div className="space-y-5">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">
-        Question {index + 1} of {questions.length}
-      </p>
+      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
 
       <div className="rounded-3xl glass p-8 text-center">
-        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-          Type in {language} · {word.type}
-        </p>
+        <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{t("Type in {language} · {type}", { type: t(word.type) })}</p>
         <p className="mt-2 text-3xl font-bold">{meaningText(word)}</p>
         {course === "de" && word.type === "noun" && (
-          <p className="mt-1 text-sm text-stone-500">Add the article if you know it (der/die/das).</p>
+          <p className="mt-1 text-sm text-stone-500">{t("Add the article if you know it (der/die/das).")}</p>
         )}
 
         <div aria-live="polite" className="mt-3 min-h-6">
@@ -146,8 +142,8 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
           autoCorrect="off"
           autoCapitalize="off"
           spellCheck={false}
-          aria-label={`Your answer in ${language}`}
-          placeholder={`Type the ${language} word…`}
+          aria-label={t("Your answer in {language}")}
+          placeholder={t("Type the {language} word…")}
           className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
             check === null
               ? "border-stone-300 focus:border-amber-500 dark:border-stone-700"
@@ -165,7 +161,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
               type="button"
               onClick={() => insertLetter(letter)}
               disabled={check !== null}
-              aria-label={`Insert ${letter}`}
+              aria-label={t("Insert {letter}", { letter })}
               className="min-h-11 flex-1 rounded-lg border border-stone-300 glass-field text-lg font-semibold disabled:opacity-40 dark:border-white/20"
             >
               {letter}
@@ -174,15 +170,13 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
         </div>}
 
         <Button type="submit" className="w-full" disabled={check === null && typed.trim() === ""}>
-          {check === null ? "Check" : isLast ? "See results" : "Next"}
+          {check === null ? t("Check") : isLast ? t("See results") : t("Next")}
         </Button>
       </form>
 
       <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
-        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">
-          End round
-        </button>
-        {course === "de" && <span>ae / oe / ue / ss work too</span>}
+        <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">{t("End round")}</button>
+        {course === "de" && <span>{t("ae / oe / ue / ss work too")}</span>}
       </div>
     </div>
   );

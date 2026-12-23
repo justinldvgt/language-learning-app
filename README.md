@@ -12,12 +12,14 @@
 
 ## Two courses
 
-Choose on your first visit, and switch any time in the menu:
+Choose on your first visit. To switch, use the big **"I'm learning"** buttons at the top of the start page, the flag button in the header, or the menu:
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
 - 🇺🇸 **English** for German speakers (**Beta**): Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round. It teaches American English; British words and spellings are right too. Grammar, Reading, Listening, chats and pictures follow (see [PLAN.md](PLAN.md)).
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
+
+**App language:** menus, buttons, explanations and grammar rules are available in English and German. This is a separate setting (flag button, menu or Settings) and does not change the course. On the first visit it follows the browser's language.
 
 ## What you can do
 
@@ -105,6 +107,15 @@ docs/         Guides for developers
 **Built with** Vite, React, TypeScript, Tailwind CSS and React Router. No other runtime dependencies.
 
 ## Publishing
+
+There are two branches:
+
+- **`develop`**: new features go here first and are tested on the computer (`npm run dev`). Pushing it does not change the live app.
+- **`main`**: the live app. Finished, tested work is merged from `develop`:
+
+```bash
+git switch main && git merge develop && git push && git switch develop
+```
 
 Every push to the `main` branch publishes the app automatically: GitHub Actions checks the content, runs the tests, builds the site and deploys it to GitHub Pages ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). If a check fails, the live site keeps the previous version. You can follow each run in the repository's **Actions** tab.
 
@@ -214,3 +225,5 @@ New instructions and rules given during the project are added here.
 - Vocabulary: grow to about 1,000 words and phrases, and add more content to every module.
 - Wanted later: a German history module (short English texts plus vocabulary for each event), see PLAN.md.
 - The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.
+- The app language is a separate setting, independent of the course. It must be very clear where to switch between learning German and learning English: big buttons at the top of the start page and a flag button in the header.
+- New features are built and tested on the `develop` branch. The live app (`main`) is only updated after the user has tried them and says so.

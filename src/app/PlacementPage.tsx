@@ -8,6 +8,7 @@ import { getLevelFilter, setLevelFilter } from "../core/settings.ts";
 import { Button } from "../core/ui/Button.tsx";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
+import { t } from "../core/i18n/index.ts";
 
 /** Placement test: 12 quick questions → a level recommendation the learner can apply. */
 export default function PlacementPage() {
@@ -18,19 +19,17 @@ export default function PlacementPage() {
   const [answers, setAnswers] = useState<PlacementAnswer[]>([]);
   const [applied, setApplied] = useState(false);
 
-  const header = <PageHeader icon="🧭" title="Level test" description="**12 quick questions** to find the right level for you." />;
+  const header = <PageHeader icon="🧭" title={t("Level test")} description={t("**12 quick questions** to find the right level for you.")} />;
 
   if (!started) {
     return (
       <div className="space-y-4">
         {header}
         <Card className="space-y-2 text-stone-700 dark:text-stone-300">
-          <p>You'll see German words and pick the English meaning. The questions get harder halfway (A1, then A2).</p>
-          <p>Don't guess wildly: if you don't know a word, any answer is fine. The test takes about 2 minutes and doesn't count for your progress.</p>
+          <p>{t("You'll see German words and pick the English meaning. The questions get harder halfway (A1, then A2).")}</p>
+          <p>{t("Don't guess wildly: if you don't know a word, any answer is fine. The test takes about 2 minutes and doesn't count for your progress.")}</p>
         </Card>
-        <Button className="w-full" onClick={() => setStarted(true)}>
-          Start the test
-        </Button>
+        <Button className="w-full" onClick={() => setStarted(true)}>{t("Start the test")}</Button>
       </div>
     );
   }
@@ -50,29 +49,25 @@ export default function PlacementPage() {
       <div className="space-y-4">
         {header}
         <Card className="text-center">
-          <p className="text-sm text-stone-500">Recommended</p>
-          <h2 className="mt-1 text-2xl font-bold">{result.title}</h2>
-          <p className="mt-2 text-stone-700 dark:text-stone-300">{result.text}</p>
+          <p className="text-sm text-stone-500">{t("Recommended")}</p>
+          <h2 className="mt-1 text-2xl font-bold">{t(result.title)}</h2>
+          <p className="mt-2 text-stone-700 dark:text-stone-300">{t(result.text)}</p>
           <p className="mt-3 text-sm text-stone-500">
             A1: {correct("A1")} / {perLevel("A1")} · A2: {correct("A2")} / {perLevel("A2")}
           </p>
         </Card>
         {applied ? (
           <Card className="text-center">
-            <p className="font-medium text-emerald-700 dark:text-emerald-400">✓ Saved. All modes now use {result.levels.join(" + ")}.</p>
+            <p className="font-medium text-emerald-700 dark:text-emerald-400">{t("✓ Saved. All modes now use {n}.", { n: result.levels.join(" + ") })}</p>
             <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
-              Words you already know come back only now and then for review{result.levels.length > 1 ? ", and A2 words are added step by step as you learn the A1 words" : ""}.
+              {result.levels.length > 1 ? t("Words you already know come back only now and then for review, and A2 words are added step by step as you learn the A1 words.") : t("Words you already know come back only now and then for review.")}
             </p>
-            <Link to="/" className="mt-2 inline-block text-amber-700 underline dark:text-amber-400">
-              Start learning →
-            </Link>
+            <Link to="/" className="mt-2 inline-block text-amber-700 underline dark:text-amber-400">{t("Start learning →")}</Link>
           </Card>
         ) : (
           <>
-            <Button className="w-full" onClick={apply}>
-              Use {result.levels.join(" + ")} (now: {current})
-            </Button>
-            <p className="on-backdrop text-center text-sm text-stone-500">You can change it any time in Settings.</p>
+            <Button className="w-full" onClick={apply}>{t("Use {n} (now: {current})", { n: result.levels.join(" + "), current })}</Button>
+            <p className="on-backdrop text-center text-sm text-stone-500">{t("You can change it any time in Settings.")}</p>
           </>
         )}
         <button
@@ -84,9 +79,7 @@ export default function PlacementPage() {
             setApplied(false);
           }}
           className="w-full text-sm text-stone-500 underline-offset-2 hover:underline"
-        >
-          Take the test again
-        </button>
+        >{t("Take the test again")}</button>
       </div>
     );
   }
@@ -99,7 +92,7 @@ export default function PlacementPage() {
         <span className="tabular-nums">
           {index + 1} / {questions.length}
         </span>
-        <span>Level {word.level}</span>
+        <span>{t("Level {level}", { level: word.level })}</span>
       </div>
       <ChoiceExercise
         key={index}
