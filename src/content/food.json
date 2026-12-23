@@ -11,6 +11,7 @@
       "plural": "Essen",
       "english": "food / meal",
       "synonyms": ["die Mahlzeit", "das Gericht", "die Speise", "die Nahrung", "das Lebensmittel", "die Lebensmittel"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -25,6 +26,7 @@
       "plural": "Brote",
       "english": "bread / loaf",
       "synonyms": ["der Laib"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -39,6 +41,7 @@
       "plural": "Brötchen",
       "english": "bread roll",
       "synonyms": ["die Semmel", "die Schrippe"],
+      "englishSynonyms": ["roll", "bun"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -79,6 +82,7 @@
       "plural": "Kartoffeln",
       "english": "potato",
       "synonyms": ["der Erdapfel"],
+      "englishPlural": "potatoes",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -92,6 +96,7 @@
       "article": "die",
       "plural": "Tomaten",
       "english": "tomato",
+      "englishPlural": "tomatoes",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -105,6 +110,8 @@
       "article": "das",
       "plural": null,
       "english": "vegetables",
+      "englishSynonyms": ["veggies", "vegetable"],
+      "englishPlural": "vegetables",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -119,6 +126,7 @@
       "plural": null,
       "english": "fruit",
       "synonyms": ["die Frucht", "die Früchte"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -132,6 +140,7 @@
       "article": "das",
       "plural": null,
       "english": "meat",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -145,6 +154,7 @@
       "article": "der",
       "plural": "Fische",
       "english": "fish",
+      "englishPlural": "fish",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -159,6 +169,7 @@
       "plural": "Hähnchen",
       "english": "chicken (food)",
       "synonyms": ["das Huhn", "das Hühnchen", "das Hendl", "das Hühnerfleisch"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A2",
       "example": {
@@ -212,6 +223,7 @@
       "article": "die",
       "plural": null,
       "english": "milk",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -225,6 +237,7 @@
       "article": "die",
       "plural": null,
       "english": "butter",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -238,6 +251,7 @@
       "article": "der",
       "plural": null,
       "english": "rice",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -252,6 +266,7 @@
       "plural": "Nudeln",
       "english": "noodle / pasta",
       "synonyms": ["die Nudeln", "die Pasta"],
+      "englishSynonyms": ["noodles"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -279,6 +294,7 @@
       "plural": "Salate",
       "english": "salad / lettuce",
       "synonyms": ["der Kopfsalat"],
+      "englishSynonyms": ["green salad"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -306,6 +322,7 @@
       "article": "der",
       "plural": null,
       "english": "sugar",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -319,6 +336,7 @@
       "article": "das",
       "plural": null,
       "english": "salt",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -332,6 +350,7 @@
       "article": "das",
       "plural": null,
       "english": "water",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -437,6 +456,7 @@
       "plural": "Abendessen",
       "english": "dinner / supper",
       "synonyms": ["das Abendbrot"],
+      "englishSynonyms": ["evening meal"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -463,7 +483,8 @@
       "german": "Rechnung",
       "article": "die",
       "plural": "Rechnungen",
-      "english": "bill / invoice",
+      "english": "bill / check",
+      "englishSynonyms": ["invoice"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -517,6 +538,7 @@
       "plural": null,
       "english": "delicious / tasty",
       "synonyms": ["köstlich", "schmackhaft"],
+      "englishSynonyms": ["yummy"],
       "type": "adjective",
       "level": "A1",
       "example": {
@@ -550,6 +572,677 @@
       "example": {
         "german": "Hast du Durst?",
         "english": "Are you thirsty?"
+      }
+    },
+    {
+      "id": "orange",
+      "german": "Orange",
+      "article": "die",
+      "plural": "Orangen",
+      "english": "orange (fruit)",
+      "synonyms": ["die Apfelsine"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Orange ist süß.",
+        "english": "The orange is sweet."
+      }
+    },
+    {
+      "id": "erdbeere",
+      "german": "Erdbeere",
+      "article": "die",
+      "plural": "Erdbeeren",
+      "english": "strawberry",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Juni gibt es Erdbeeren.",
+        "english": "There are strawberries in June."
+      }
+    },
+    {
+      "id": "traube",
+      "german": "Traube",
+      "article": "die",
+      "plural": "Trauben",
+      "english": "grape",
+      "synonyms": ["die Weintraube"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich kaufe ein Kilo Trauben.",
+        "english": "I'm buying a kilo of grapes."
+      }
+    },
+    {
+      "id": "zitrone",
+      "german": "Zitrone",
+      "article": "die",
+      "plural": "Zitronen",
+      "english": "lemon",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke Tee mit Zitrone.",
+        "english": "I drink tea with lemon."
+      }
+    },
+    {
+      "id": "birne",
+      "german": "Birne",
+      "article": "die",
+      "plural": "Birnen",
+      "english": "pear",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Diese Birne ist noch hart.",
+        "english": "This pear is still hard."
+      }
+    },
+    {
+      "id": "gurke",
+      "german": "Gurke",
+      "article": "die",
+      "plural": "Gurken",
+      "english": "cucumber",
+      "synonyms": ["die Salatgurke"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich schneide eine Gurke für den Salat.",
+        "english": "I'm cutting a cucumber for the salad."
+      }
+    },
+    {
+      "id": "zwiebel",
+      "german": "Zwiebel",
+      "article": "die",
+      "plural": "Zwiebeln",
+      "english": "onion",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "In der Suppe sind Zwiebeln.",
+        "english": "There are onions in the soup."
+      }
+    },
+    {
+      "id": "karotte",
+      "german": "Karotte",
+      "article": "die",
+      "plural": "Karotten",
+      "english": "carrot",
+      "synonyms": ["die Möhre", "die Mohrrübe", "die gelbe Rübe"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Pferd frisst eine Karotte.",
+        "english": "The horse is eating a carrot."
+      }
+    },
+    {
+      "id": "pilz",
+      "german": "Pilz",
+      "article": "der",
+      "plural": "Pilze",
+      "english": "mushroom",
+      "synonyms": ["der Champignon", "das Schwammerl"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir sammeln Pilze im Wald.",
+        "english": "We pick mushrooms in the forest."
+      }
+    },
+    {
+      "id": "knoblauch",
+      "german": "Knoblauch",
+      "article": "der",
+      "plural": null,
+      "english": "garlic",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich koche gern mit Knoblauch.",
+        "english": "I like cooking with garlic."
+      }
+    },
+    {
+      "id": "paprika",
+      "german": "Paprika",
+      "article": "die",
+      "plural": "Paprikas",
+      "english": "bell pepper",
+      "synonyms": ["der Paprika", "die Paprikaschote"],
+      "englishSynonyms": ["sweet pepper", "pepper", "capsicum"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die rote Paprika schmeckt süß.",
+        "english": "The red bell pepper tastes sweet."
+      }
+    },
+    {
+      "id": "bohne",
+      "german": "Bohne",
+      "article": "die",
+      "plural": "Bohnen",
+      "english": "bean",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Es gibt Reis mit Bohnen.",
+        "english": "We're having rice with beans."
+      }
+    },
+    {
+      "id": "oel",
+      "german": "Öl",
+      "article": "das",
+      "plural": "Öle",
+      "english": "oil",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Öl ist in der Pfanne.",
+        "english": "The oil is in the pan."
+      }
+    },
+    {
+      "id": "pfeffer",
+      "german": "Pfeffer",
+      "article": "der",
+      "plural": null,
+      "english": "pepper (spice)",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Kannst du mir den Pfeffer geben?",
+        "english": "Can you pass me the pepper?"
+      }
+    },
+    {
+      "id": "marmelade",
+      "german": "Marmelade",
+      "article": "die",
+      "plural": "Marmeladen",
+      "english": "jam",
+      "synonyms": ["die Konfitüre"],
+      "englishSynonyms": ["jelly"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich esse Brot mit Marmelade.",
+        "english": "I eat bread with jam."
+      }
+    },
+    {
+      "id": "honig",
+      "german": "Honig",
+      "article": "der",
+      "plural": null,
+      "english": "honey",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Er trinkt Milch mit Honig.",
+        "english": "He drinks milk with honey."
+      }
+    },
+    {
+      "id": "schokolade",
+      "german": "Schokolade",
+      "article": "die",
+      "plural": "Schokoladen",
+      "english": "chocolate",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Schokolade macht glücklich.",
+        "english": "Chocolate makes you happy."
+      }
+    },
+    {
+      "id": "eis",
+      "german": "Eis",
+      "article": "das",
+      "plural": null,
+      "english": "ice cream / ice",
+      "synonyms": ["die Eiscreme", "das Speiseeis"],
+      "englishSynonyms": ["ice-cream"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Möchtest du ein Eis?",
+        "english": "Would you like an ice cream?"
+      }
+    },
+    {
+      "id": "keks",
+      "german": "Keks",
+      "article": "der",
+      "plural": "Kekse",
+      "english": "cookie",
+      "synonyms": ["das Plätzchen", "das Gebäck"],
+      "englishSynonyms": ["biscuit"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kekse sind für alle.",
+        "english": "The cookies are for everyone."
+      }
+    },
+    {
+      "id": "sahne",
+      "german": "Sahne",
+      "article": "die",
+      "plural": null,
+      "english": "cream",
+      "synonyms": ["der Rahm", "das Obers", "der Schlagrahm"],
+      "englishSynonyms": ["whipped cream"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich nehme den Kuchen mit Sahne.",
+        "english": "I'll have the cake with cream."
+      }
+    },
+    {
+      "id": "joghurt",
+      "german": "Joghurt",
+      "article": "der",
+      "plural": "Joghurts",
+      "english": "yogurt",
+      "synonyms": ["das Joghurt"],
+      "englishSynonyms": ["yoghurt"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Zum Frühstück esse ich Joghurt.",
+        "english": "I eat yogurt for breakfast."
+      }
+    },
+    {
+      "id": "nuss",
+      "german": "Nuss",
+      "article": "die",
+      "plural": "Nüsse",
+      "english": "nut",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sind Nüsse in dem Kuchen?",
+        "english": "Are there nuts in the cake?"
+      }
+    },
+    {
+      "id": "pommes",
+      "german": "Pommes",
+      "article": "die",
+      "plural": "Pommes",
+      "english": "French fries",
+      "synonyms": ["die Pommes frites", "die Fritten"],
+      "englishSynonyms": ["fries", "chips"],
+      "englishPlural": "French fries",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder wollen Pommes.",
+        "english": "The children want French fries."
+      }
+    },
+    {
+      "id": "messer",
+      "german": "Messer",
+      "article": "das",
+      "plural": "Messer",
+      "english": "knife",
+      "englishPlural": "knives",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Messer ist scharf.",
+        "english": "The knife is sharp."
+      }
+    },
+    {
+      "id": "gabel",
+      "german": "Gabel",
+      "article": "die",
+      "plural": "Gabeln",
+      "english": "fork",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Hier fehlt eine Gabel.",
+        "english": "There's a fork missing here."
+      }
+    },
+    {
+      "id": "loeffel",
+      "german": "Löffel",
+      "article": "der",
+      "plural": "Löffel",
+      "english": "spoon",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche einen Löffel für die Suppe.",
+        "english": "I need a spoon for the soup."
+      }
+    },
+    {
+      "id": "teller",
+      "german": "Teller",
+      "article": "der",
+      "plural": "Teller",
+      "english": "plate",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Teller ist leer.",
+        "english": "The plate is empty."
+      }
+    },
+    {
+      "id": "glas",
+      "german": "Glas",
+      "article": "das",
+      "plural": "Gläser",
+      "english": "glass",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ein Glas Wasser, bitte.",
+        "english": "A glass of water, please."
+      }
+    },
+    {
+      "id": "tasse",
+      "german": "Tasse",
+      "article": "die",
+      "plural": "Tassen",
+      "english": "cup",
+      "synonyms": ["der Becher"],
+      "englishSynonyms": ["mug"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke eine Tasse Kaffee.",
+        "english": "I'm drinking a cup of coffee."
+      }
+    },
+    {
+      "id": "flasche",
+      "german": "Flasche",
+      "article": "die",
+      "plural": "Flaschen",
+      "english": "bottle",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Flasche ist voll.",
+        "english": "The bottle is full."
+      }
+    },
+    {
+      "id": "kellner",
+      "german": "Kellner",
+      "article": "der",
+      "plural": "Kellner",
+      "english": "waiter",
+      "synonyms": ["die Bedienung", "der Ober"],
+      "englishSynonyms": ["server"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Kellner bringt die Karte.",
+        "english": "The waiter brings the menu."
+      }
+    },
+    {
+      "id": "speisekarte",
+      "german": "Speisekarte",
+      "article": "die",
+      "plural": "Speisekarten",
+      "english": "menu",
+      "synonyms": ["die Karte", "das Menü"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Kann ich die Speisekarte haben?",
+        "english": "Can I have the menu?"
+      }
+    },
+    {
+      "id": "trinkgeld",
+      "german": "Trinkgeld",
+      "article": "das",
+      "plural": "Trinkgelder",
+      "english": "tip (money)",
+      "englishSynonyms": ["gratuity"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Er gibt zwei Euro Trinkgeld.",
+        "english": "He leaves a two-euro tip."
+      }
+    },
+    {
+      "id": "vorspeise",
+      "german": "Vorspeise",
+      "article": "die",
+      "plural": "Vorspeisen",
+      "english": "appetizer",
+      "synonyms": ["die Vorspeisen"],
+      "englishSynonyms": ["starter"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Als Vorspeise nehme ich die Suppe.",
+        "english": "I'll have the soup as an appetizer."
+      }
+    },
+    {
+      "id": "nachtisch",
+      "german": "Nachtisch",
+      "article": "der",
+      "plural": "Nachtische",
+      "english": "dessert",
+      "synonyms": ["das Dessert", "die Nachspeise"],
+      "englishSynonyms": ["pudding", "sweet"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Zum Nachtisch gibt es Eis.",
+        "english": "There's ice cream for dessert."
+      }
+    },
+    {
+      "id": "suess",
+      "german": "süß",
+      "article": null,
+      "plural": null,
+      "english": "sweet / cute",
+      "synonyms": ["niedlich"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Tee ist zu süß.",
+        "english": "The tea is too sweet."
+      }
+    },
+    {
+      "id": "sauer",
+      "german": "sauer",
+      "article": null,
+      "plural": null,
+      "english": "sour",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Zitrone ist sauer.",
+        "english": "The lemon is sour."
+      }
+    },
+    {
+      "id": "scharf",
+      "german": "scharf",
+      "article": null,
+      "plural": null,
+      "english": "spicy / sharp",
+      "synonyms": ["pikant"],
+      "englishSynonyms": ["hot"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Essen ist sehr scharf.",
+        "english": "The food is very spicy."
+      }
+    },
+    {
+      "id": "frisch",
+      "german": "frisch",
+      "article": null,
+      "plural": null,
+      "english": "fresh",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das Brot ist ganz frisch.",
+        "english": "The bread is very fresh."
+      }
+    },
+    {
+      "id": "satt",
+      "german": "satt",
+      "article": null,
+      "plural": null,
+      "english": "full (after eating)",
+      "synonyms": ["voll"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Danke, ich bin satt.",
+        "english": "Thank you, I'm full."
+      }
+    },
+    {
+      "id": "vegetarisch",
+      "german": "vegetarisch",
+      "article": null,
+      "plural": null,
+      "english": "vegetarian",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Haben Sie auch vegetarisches Essen?",
+        "english": "Do you have vegetarian food, too?"
+      }
+    },
+    {
+      "id": "bestellen",
+      "german": "bestellen",
+      "article": null,
+      "plural": null,
+      "english": "to order",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir bestellen zwei Pizzen.",
+        "english": "We're ordering two pizzas."
+      }
+    },
+    {
+      "id": "schmecken",
+      "german": "schmecken",
+      "article": null,
+      "plural": null,
+      "english": "to taste",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Die Suppe schmeckt gut.",
+        "english": "The soup tastes good."
+      }
+    },
+    {
+      "id": "schneiden",
+      "german": "schneiden",
+      "article": null,
+      "plural": null,
+      "english": "to cut",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Kannst du das Brot schneiden?",
+        "english": "Can you cut the bread?"
+      }
+    },
+    {
+      "id": "probieren",
+      "german": "probieren",
+      "article": null,
+      "plural": null,
+      "english": "to try / to taste (a little)",
+      "synonyms": ["versuchen", "kosten", "ausprobieren"],
+      "englishSynonyms": ["to sample"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Möchtest du den Käse probieren?",
+        "english": "Would you like to try the cheese?"
+      }
+    },
+    {
+      "id": "guten-appetit",
+      "german": "Guten Appetit",
+      "article": null,
+      "plural": null,
+      "english": "enjoy your meal",
+      "synonyms": ["Mahlzeit", "Lass es dir schmecken", "Lasst es euch schmecken"],
+      "englishSynonyms": ["bon appétit"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Das Essen ist fertig. Guten Appetit!",
+        "english": "The food is ready. Enjoy your meal!"
+      }
+    },
+    {
+      "id": "die-rechnung-bitte",
+      "german": "Die Rechnung, bitte",
+      "article": null,
+      "plural": null,
+      "english": "the check, please",
+      "synonyms": ["Zahlen, bitte", "Ich möchte bitte zahlen", "Bitte zahlen"],
+      "englishSynonyms": ["the bill, please", "can I have the check, please?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Entschuldigung! Die Rechnung, bitte.",
+        "english": "Excuse me! The check, please."
+      }
+    },
+    {
+      "id": "zum-mitnehmen-bitte",
+      "german": "Zum Mitnehmen, bitte",
+      "article": null,
+      "plural": null,
+      "english": "to go, please",
+      "synonyms": ["Bitte zum Mitnehmen"],
+      "englishSynonyms": ["takeaway, please", "to take away, please"],
+      "type": "phrase",
+      "level": "A2",
+      "example": {
+        "german": "Einen Kaffee zum Mitnehmen, bitte.",
+        "english": "A coffee to go, please."
       }
     }
   ]

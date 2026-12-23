@@ -68,6 +68,20 @@ export function validateTopic(data: unknown, fileName: string): string[] {
       }
     }
 
+    if (word.englishSynonyms !== undefined) {
+      const list = word.englishSynonyms;
+      if (!Array.isArray(list) || list.length === 0 || !list.every(isText)) {
+        add(`${where}: "englishSynonyms" must be a list of texts (leave it out if there are none)`);
+      } else {
+        const all = [...String(word.english).split(" / "), ...list].map((text) => text.toLowerCase());
+        if (new Set(all).size !== all.length) add(`${where}: duplicate in "english" / "englishSynonyms"`);
+      }
+    }
+    if (word.englishPlural !== undefined) {
+      if (word.type !== "noun") add(`${where}: only nouns have "englishPlural"`);
+      else if (word.englishPlural !== null && !isText(word.englishPlural)) add(`${where}: "englishPlural" must be text or null`);
+    }
+
     // Nouns need an article; other word types must not have one.
     if (word.type === "noun") {
       if (!ARTICLES.includes(word.article as string)) add(`${where}: nouns need "article": der, die or das`);
@@ -82,5 +96,23 @@ export function validateTopic(data: unknown, fileName: string): string[] {
     }
   });
 
+  return problems;
+}
+
+/**
+ * Finds words that appear in more than one place (same German, same word type).
+ * @param topics  all topic files, already checked with validateTopic
+ */
+export function findDuplicates(topics: TopicFile[]): string[] {
+  const seen = new Map<string, string>();
+  const problems: string[] = [];
+  for (const topic of topics) {
+    for (const word of topic.words) {
+      const key = `${word.type}:${word.article ?? ""}:${word.german.toLowerCase()}`;
+      const first = seen.get(key);
+      if (first) problems.push(`${topic.id}.json: "${word.german}" is already in ${first}.json`);
+      else seen.set(key, topic.id);
+    }
+  }
   return problems;
 }

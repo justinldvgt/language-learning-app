@@ -13,7 +13,10 @@ const files = import.meta.glob<TopicFile>("../../content/*.json", {
 });
 
 /** Fixed order for the built-in topics; any new topic is added after them, A–Z. */
-const TOPIC_ORDER = ["greetings", "family", "food", "numbers", "time", "home", "travel", "work"];
+const TOPIC_ORDER = [
+  "greetings", "everyday", "family", "feelings", "food", "numbers", "time", "weather", "home", "city",
+  "travel", "shopping", "clothes", "health", "work", "school", "hobbies", "nature", "technology",
+];
 
 function sortTopics(a: Topic, b: Topic): number {
   const rank = (id: string) => {

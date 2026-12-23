@@ -1,0 +1,561 @@
+{
+  "id": "hobbies",
+  "title": "Hobbies & sports",
+  "icon": "⚽",
+  "description": "Free time, sports, music and going out.",
+  "words": [
+    {
+      "id": "hobby",
+      "german": "Hobby",
+      "article": "das",
+      "plural": "Hobbys",
+      "english": "hobby",
+      "synonyms": ["die Freizeitbeschäftigung"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Hobby ist Kochen.",
+        "english": "My hobby is cooking."
+      }
+    },
+    {
+      "id": "freizeit",
+      "german": "Freizeit",
+      "article": "die",
+      "plural": null,
+      "english": "free time",
+      "synonyms": ["die freie Zeit"],
+      "englishSynonyms": ["spare time", "leisure time"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "In meiner Freizeit lese ich viel.",
+        "english": "I read a lot in my free time."
+      }
+    },
+    {
+      "id": "sport",
+      "german": "Sport",
+      "article": "der",
+      "plural": null,
+      "english": "sports / exercise",
+      "englishSynonyms": ["sport"],
+      "englishPlural": "sports",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich mache dreimal pro Woche Sport.",
+        "english": "I exercise three times a week."
+      }
+    },
+    {
+      "id": "fussball",
+      "german": "Fußball",
+      "article": "der",
+      "plural": "Fußbälle",
+      "english": "soccer",
+      "englishSynonyms": ["football"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir spielen im Park Fußball.",
+        "english": "We play soccer in the park."
+      }
+    },
+    {
+      "id": "ball",
+      "german": "Ball",
+      "article": "der",
+      "plural": "Bälle",
+      "english": "ball",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wirf mir den Ball!",
+        "english": "Throw me the ball!"
+      }
+    },
+    {
+      "id": "spiel",
+      "german": "Spiel",
+      "article": "das",
+      "plural": "Spiele",
+      "english": "game / match",
+      "synonyms": ["die Partie"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Spiel beginnt um drei.",
+        "english": "The game starts at three."
+      }
+    },
+    {
+      "id": "verein",
+      "german": "Verein",
+      "article": "der",
+      "plural": "Vereine",
+      "english": "club",
+      "synonyms": ["der Klub", "der Club"],
+      "englishSynonyms": ["association"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie ist in einem Verein.",
+        "english": "She belongs to a club."
+      }
+    },
+    {
+      "id": "mannschaft",
+      "german": "Mannschaft",
+      "article": "die",
+      "plural": "Mannschaften",
+      "english": "sports team",
+      "synonyms": ["das Team"],
+      "englishSynonyms": ["team", "side"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Unsere Mannschaft hat gewonnen.",
+        "english": "Our team won."
+      }
+    },
+    {
+      "id": "spieler",
+      "german": "Spieler",
+      "article": "der",
+      "plural": "Spieler",
+      "english": "player",
+      "synonyms": ["die Spielerin"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Spieler ist erst achtzehn.",
+        "english": "The player is only eighteen."
+      }
+    },
+    {
+      "id": "schwimmbad",
+      "german": "Schwimmbad",
+      "article": "das",
+      "plural": "Schwimmbäder",
+      "english": "swimming pool",
+      "synonyms": ["das Freibad", "das Hallenbad"],
+      "englishSynonyms": ["pool"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Sommer gehen wir ins Schwimmbad.",
+        "english": "We go to the swimming pool in summer."
+      }
+    },
+    {
+      "id": "fitnessstudio",
+      "german": "Fitnessstudio",
+      "article": "das",
+      "plural": "Fitnessstudios",
+      "english": "gym",
+      "synonyms": ["das Fitnesscenter"],
+      "englishSynonyms": ["fitness center", "fitness centre"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Nach der Arbeit gehe ich ins Fitnessstudio.",
+        "english": "I go to the gym after work."
+      }
+    },
+    {
+      "id": "musik",
+      "german": "Musik",
+      "article": "die",
+      "plural": null,
+      "english": "music",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich höre gern Musik.",
+        "english": "I like listening to music."
+      }
+    },
+    {
+      "id": "lied",
+      "german": "Lied",
+      "article": "das",
+      "plural": "Lieder",
+      "english": "song",
+      "synonyms": ["der Song"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Kennst du dieses Lied?",
+        "english": "Do you know this song?"
+      }
+    },
+    {
+      "id": "konzert",
+      "german": "Konzert",
+      "article": "das",
+      "plural": "Konzerte",
+      "english": "concert",
+      "englishSynonyms": ["gig"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Konzert war super.",
+        "english": "The concert was great."
+      }
+    },
+    {
+      "id": "gitarre",
+      "german": "Gitarre",
+      "article": "die",
+      "plural": "Gitarren",
+      "english": "guitar",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Er spielt Gitarre.",
+        "english": "He plays the guitar."
+      }
+    },
+    {
+      "id": "klavier",
+      "german": "Klavier",
+      "article": "das",
+      "plural": "Klaviere",
+      "english": "piano",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Klavier steht im Wohnzimmer.",
+        "english": "The piano is in the living room."
+      }
+    },
+    {
+      "id": "film",
+      "german": "Film",
+      "article": "der",
+      "plural": "Filme",
+      "english": "movie",
+      "synonyms": ["der Spielfilm"],
+      "englishSynonyms": ["film"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Film war lustig.",
+        "english": "The movie was funny."
+      }
+    },
+    {
+      "id": "kino",
+      "german": "Kino",
+      "article": "das",
+      "plural": "Kinos",
+      "english": "movie theater",
+      "englishSynonyms": ["cinema", "movies", "movie theatre"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Heute Abend gehen wir ins Kino.",
+        "english": "We're going to the movie theater tonight."
+      }
+    },
+    {
+      "id": "theater",
+      "german": "Theater",
+      "article": "das",
+      "plural": "Theater",
+      "english": "theater",
+      "englishSynonyms": ["theatre"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Theater ist ausverkauft.",
+        "english": "The theater is sold out."
+      }
+    },
+    {
+      "id": "buch",
+      "german": "Buch",
+      "article": "das",
+      "plural": "Bücher",
+      "english": "book",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich lese ein gutes Buch.",
+        "english": "I'm reading a good book."
+      }
+    },
+    {
+      "id": "zeitung",
+      "german": "Zeitung",
+      "article": "die",
+      "plural": "Zeitungen",
+      "english": "newspaper",
+      "englishSynonyms": ["paper"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Opa liest jeden Morgen Zeitung.",
+        "english": "Grandpa reads the newspaper every morning."
+      }
+    },
+    {
+      "id": "zeitschrift",
+      "german": "Zeitschrift",
+      "article": "die",
+      "plural": "Zeitschriften",
+      "english": "magazine",
+      "synonyms": ["das Magazin", "die Illustrierte"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Zeitschrift kostet drei Euro.",
+        "english": "The magazine costs three euros."
+      }
+    },
+    {
+      "id": "foto",
+      "german": "Foto",
+      "article": "das",
+      "plural": "Fotos",
+      "english": "photo",
+      "synonyms": ["das Bild", "die Fotografie"],
+      "englishSynonyms": ["photograph", "picture"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich mache ein Foto von euch.",
+        "english": "I'll take a photo of you."
+      }
+    },
+    {
+      "id": "party",
+      "german": "Party",
+      "article": "die",
+      "plural": "Partys",
+      "english": "party",
+      "synonyms": ["die Feier", "die Fete", "das Fest"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Am Samstag gibt es eine Party.",
+        "english": "There's a party on Saturday."
+      }
+    },
+    {
+      "id": "ausflug",
+      "german": "Ausflug",
+      "article": "der",
+      "plural": "Ausflüge",
+      "english": "day trip / outing",
+      "synonyms": ["die Tour"],
+      "englishSynonyms": ["excursion"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir machen einen Ausflug in die Berge.",
+        "english": "We're taking a day trip to the mountains."
+      }
+    },
+    {
+      "id": "spaziergang",
+      "german": "Spaziergang",
+      "article": "der",
+      "plural": "Spaziergänge",
+      "english": "walk",
+      "englishSynonyms": ["stroll"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir machen einen Spaziergang am See.",
+        "english": "We're taking a walk by the lake."
+      }
+    },
+    {
+      "id": "ausstellung",
+      "german": "Ausstellung",
+      "article": "die",
+      "plural": "Ausstellungen",
+      "english": "exhibition",
+      "englishSynonyms": ["exhibit"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Ausstellung ist noch bis Mai geöffnet.",
+        "english": "The exhibition is open until May."
+      }
+    },
+    {
+      "id": "spielen",
+      "german": "spielen",
+      "article": null,
+      "plural": null,
+      "english": "to play",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Die Kinder spielen draußen.",
+        "english": "The children are playing outside."
+      }
+    },
+    {
+      "id": "schwimmen",
+      "german": "schwimmen",
+      "article": null,
+      "plural": null,
+      "english": "to swim",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Kannst du schwimmen?",
+        "english": "Can you swim?"
+      }
+    },
+    {
+      "id": "tanzen",
+      "german": "tanzen",
+      "article": null,
+      "plural": null,
+      "english": "to dance",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Sie tanzt sehr gern.",
+        "english": "She loves to dance."
+      }
+    },
+    {
+      "id": "wandern",
+      "german": "wandern",
+      "article": null,
+      "plural": null,
+      "english": "to hike",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir wandern gern im Wald.",
+        "english": "We like hiking in the forest."
+      }
+    },
+    {
+      "id": "malen",
+      "german": "malen",
+      "article": null,
+      "plural": null,
+      "english": "to paint / to draw",
+      "synonyms": ["zeichnen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Das Kind malt eine Sonne.",
+        "english": "The child is painting a sun."
+      }
+    },
+    {
+      "id": "joggen",
+      "german": "joggen",
+      "article": null,
+      "plural": null,
+      "english": "to jog",
+      "synonyms": ["laufen"],
+      "englishSynonyms": ["to go jogging", "to go running"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich jogge jeden Morgen.",
+        "english": "I jog every morning."
+      }
+    },
+    {
+      "id": "fernsehen",
+      "german": "fernsehen",
+      "article": null,
+      "plural": null,
+      "english": "to watch TV",
+      "synonyms": ["Fernsehen gucken", "Fernsehen schauen"],
+      "englishSynonyms": ["to watch television"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Abends sehen wir oft fern.",
+        "english": "We often watch TV in the evening."
+      }
+    },
+    {
+      "id": "fotografieren",
+      "german": "fotografieren",
+      "article": null,
+      "plural": null,
+      "english": "to take pictures",
+      "synonyms": ["Fotos machen", "ein Foto machen"],
+      "englishSynonyms": ["to photograph", "to take photos"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Er fotografiert gern Tiere.",
+        "english": "He likes taking pictures of animals."
+      }
+    },
+    {
+      "id": "spazieren-gehen",
+      "german": "spazieren gehen",
+      "article": null,
+      "plural": null,
+      "english": "to go for a walk",
+      "synonyms": ["spazieren", "einen Spaziergang machen"],
+      "englishSynonyms": ["to take a walk"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Nach dem Essen gehen wir spazieren.",
+        "english": "After dinner we go for a walk."
+      }
+    },
+    {
+      "id": "gewinnen",
+      "german": "gewinnen",
+      "article": null,
+      "plural": null,
+      "english": "to win",
+      "synonyms": ["siegen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wer hat das Spiel gewonnen?",
+        "english": "Who won the game?"
+      }
+    },
+    {
+      "id": "verlieren",
+      "german": "verlieren",
+      "article": null,
+      "plural": null,
+      "english": "to lose",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich verliere immer meinen Schlüssel.",
+        "english": "I always lose my key."
+      }
+    },
+    {
+      "id": "sammeln",
+      "german": "sammeln",
+      "article": null,
+      "plural": null,
+      "english": "to collect",
+      "synonyms": ["einsammeln"],
+      "englishSynonyms": ["to gather"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Er sammelt alte Münzen.",
+        "english": "He collects old coins."
+      }
+    }
+  ]
+}

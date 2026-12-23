@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 10 – Docs (done). All planned phases are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 11 – Vocabulary to about 1,000 (done). Next: phase 12, course switch (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -298,7 +298,12 @@ Goal: German natives can learn English in the same app. The learner picks the co
 - The app stays one website with one account.
 
 **Phases** (after each one: test, publish, stop and wait for "continue")
-- [ ] **11. Vocabulary to about 1,000.** More words in all 9 topics, plus new topics such as health, clothes, weather, shopping, hobbies, feelings, nature and technology. Each entry gets what both courses need: synonyms in both languages, British variants, English plurals where irregular.
+- [x] **11. Vocabulary to about 1,000.** Done: **1,069 entries** (637 A1, 432 A2) in 20 topics. 11 new topics: everyday, feelings, weather, city, shopping, clothes, health, school, hobbies, nature, technology.
+  - New optional fields for the English course: `englishSynonyms` (also British words) and `englishPlural` (only irregular or missing plurals; regular ones come from `src/core/english.ts`). Not used in the app yet, except to keep quiz options apart. English meanings and examples are now American first.
+  - Every verb has a note about its forms in `src/core/grammar.ts`. Fixed the wrong tense in the note for "gestern".
+  - `npm run check-content` also reports words that are in two topics; tests check all real topic files.
+  - Topic picker shows 8 topics first, then "More topics", so Start stays on the first screen on phones.
+  - Existing word ids are unchanged, so saved progress is kept.
 - [ ] **12. Course switch and vocabulary modules.** Course setting in the menu, progress per course, English voice and speech recognition. Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas work in both directions. The English course is marked "Beta" until phase 16.
 - [ ] **13. App language.** All texts of the app in English and German, with a switch in the menu.
 - [ ] **14. English grammar.** 12 Grammar topics, Guidebook, Irregular verbs and the English level test. Rules are available in both app languages.

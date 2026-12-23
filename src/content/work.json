@@ -11,6 +11,7 @@
       "plural": "Arbeiten",
       "english": "work / job",
       "synonyms": ["der Job", "die Stelle", "die Arbeitsstelle"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -25,6 +26,7 @@
       "plural": "Berufe",
       "english": "profession / occupation",
       "synonyms": ["die Beschäftigung"],
+      "englishSynonyms": ["job"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -52,6 +54,7 @@
       "plural": "Firmen",
       "english": "company / firm",
       "synonyms": ["das Unternehmen", "der Betrieb"],
+      "englishSynonyms": ["business"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -94,6 +97,7 @@
       "plural": "Kollegen",
       "english": "colleague (male)",
       "synonyms": ["der Mitarbeiter", "der Arbeitskollege"],
+      "englishSynonyms": ["coworker", "co-worker"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -108,6 +112,7 @@
       "plural": "Kolleginnen",
       "english": "colleague (female)",
       "synonyms": ["die Mitarbeiterin", "die Arbeitskollegin"],
+      "englishSynonyms": ["coworker", "co-worker"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -148,6 +153,7 @@
       "plural": "Ärzte",
       "english": "doctor (male)",
       "synonyms": ["der Doktor"],
+      "englishSynonyms": ["physician"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -162,6 +168,7 @@
       "plural": "Ärztinnen",
       "english": "doctor (female)",
       "synonyms": ["die Doktorin"],
+      "englishSynonyms": ["physician"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -188,12 +195,14 @@
       "german": "Verkäufer",
       "article": "der",
       "plural": "Verkäufer",
-      "english": "salesperson (male) / shop assistant",
+      "english": "salesperson (male)",
+      "englishSynonyms": ["sales clerk", "shop assistant", "salesman", "salesclerk"],
+      "englishPlural": "salespeople",
       "type": "noun",
       "level": "A2",
       "example": {
         "german": "Der Verkäufer ist sehr freundlich.",
-        "english": "The shop assistant is very friendly."
+        "english": "The salesperson is very friendly."
       }
     },
     {
@@ -229,8 +238,9 @@
       "german": "Handy",
       "article": "das",
       "plural": "Handys",
-      "english": "mobile phone",
+      "english": "cell phone",
       "synonyms": ["das Mobiltelefon", "das Smartphone"],
+      "englishSynonyms": ["mobile phone", "cellphone", "phone", "mobile", "smartphone"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -245,6 +255,7 @@
       "plural": "E-Mails",
       "english": "email",
       "synonyms": ["die Mail", "das E-Mail"],
+      "englishSynonyms": ["e-mail", "mail"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -258,6 +269,7 @@
       "article": "das",
       "plural": "Telefone",
       "english": "telephone",
+      "englishSynonyms": ["phone"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -298,6 +310,7 @@
       "article": "das",
       "plural": null,
       "english": "money",
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -354,6 +367,7 @@
       "plural": "Gehälter",
       "english": "salary",
       "synonyms": ["der Lohn"],
+      "englishSynonyms": ["pay", "wage"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -368,6 +382,8 @@
       "plural": "Feierabende",
       "english": "end of the working day",
       "synonyms": ["der Dienstschluss", "der Arbeitsschluss", "das Arbeitsende"],
+      "englishSynonyms": ["end of the workday", "quitting time"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A2",
       "example": {
@@ -395,6 +411,7 @@
       "article": "der",
       "plural": "Kunden",
       "english": "customer (male)",
+      "englishSynonyms": ["client"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -422,6 +439,7 @@
       "plural": "Prüfungen",
       "english": "exam / test",
       "synonyms": ["der Test", "das Examen", "die Klausur"],
+      "englishSynonyms": ["examination"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -475,6 +493,7 @@
       "plural": null,
       "english": "to call / to phone",
       "synonyms": ["telefonieren"],
+      "englishSynonyms": ["to ring"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -501,6 +520,7 @@
       "article": null,
       "plural": null,
       "english": "to look for / to search",
+      "englishSynonyms": ["to seek"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -529,11 +549,527 @@
       "plural": null,
       "english": "hard-working",
       "synonyms": ["arbeitsam"],
+      "englishSynonyms": ["diligent", "hardworking"],
       "type": "adjective",
       "level": "A2",
       "example": {
         "german": "Meine Kollegin ist sehr fleißig.",
         "english": "My colleague is very hard-working."
+      }
+    },
+    {
+      "id": "mitarbeiter",
+      "german": "Mitarbeiter",
+      "article": "der",
+      "plural": "Mitarbeiter",
+      "english": "employee (male)",
+      "synonyms": ["der Angestellte", "der Arbeitnehmer"],
+      "englishSynonyms": ["worker", "staff member"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Firma hat 50 Mitarbeiter.",
+        "english": "The company has 50 employees."
+      }
+    },
+    {
+      "id": "arbeitsplatz",
+      "german": "Arbeitsplatz",
+      "article": "der",
+      "plural": "Arbeitsplätze",
+      "english": "workplace",
+      "synonyms": ["die Arbeitsstelle"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Arbeitsplatz ist am Fenster.",
+        "english": "My workplace is by the window."
+      }
+    },
+    {
+      "id": "team",
+      "german": "Team",
+      "article": "das",
+      "plural": "Teams",
+      "english": "team",
+      "synonyms": ["die Mannschaft", "die Gruppe"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir sind ein gutes Team.",
+        "english": "We're a good team."
+      }
+    },
+    {
+      "id": "projekt",
+      "german": "Projekt",
+      "article": "das",
+      "plural": "Projekte",
+      "english": "project",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Projekt beginnt im Mai.",
+        "english": "The project starts in May."
+      }
+    },
+    {
+      "id": "erfahrung",
+      "german": "Erfahrung",
+      "article": "die",
+      "plural": "Erfahrungen",
+      "english": "experience",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie hat viel Erfahrung.",
+        "english": "She has a lot of experience."
+      }
+    },
+    {
+      "id": "vorstellungsgespraech",
+      "german": "Vorstellungsgespräch",
+      "article": "das",
+      "plural": "Vorstellungsgespräche",
+      "english": "job interview",
+      "synonyms": ["das Bewerbungsgespräch", "das Interview"],
+      "englishSynonyms": ["interview"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Morgen habe ich ein Vorstellungsgespräch.",
+        "english": "I have a job interview tomorrow."
+      }
+    },
+    {
+      "id": "lebenslauf",
+      "german": "Lebenslauf",
+      "article": "der",
+      "plural": "Lebensläufe",
+      "english": "résumé",
+      "synonyms": ["das Curriculum Vitae"],
+      "englishSynonyms": ["resume", "CV", "curriculum vitae"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Schicken Sie uns bitte Ihren Lebenslauf.",
+        "english": "Please send us your résumé."
+      }
+    },
+    {
+      "id": "ausbildung",
+      "german": "Ausbildung",
+      "article": "die",
+      "plural": "Ausbildungen",
+      "english": "training / apprenticeship",
+      "synonyms": ["die Lehre", "die Berufsausbildung"],
+      "englishSynonyms": ["education"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Er macht eine Ausbildung zum Koch.",
+        "english": "He's training to be a cook."
+      }
+    },
+    {
+      "id": "praktikum",
+      "german": "Praktikum",
+      "article": "das",
+      "plural": "Praktika",
+      "english": "internship",
+      "englishSynonyms": ["work placement", "traineeship"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Sommer mache ich ein Praktikum.",
+        "english": "I'm doing an internship in the summer."
+      }
+    },
+    {
+      "id": "ingenieur",
+      "german": "Ingenieur",
+      "article": "der",
+      "plural": "Ingenieure",
+      "english": "engineer",
+      "synonyms": ["die Ingenieurin", "der Techniker"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Bruder ist Ingenieur.",
+        "english": "My brother is an engineer."
+      }
+    },
+    {
+      "id": "anwalt",
+      "german": "Anwalt",
+      "article": "der",
+      "plural": "Anwälte",
+      "english": "lawyer",
+      "synonyms": ["der Rechtsanwalt", "die Anwältin", "die Rechtsanwältin"],
+      "englishSynonyms": ["attorney", "solicitor"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir brauchen einen Anwalt.",
+        "english": "We need a lawyer."
+      }
+    },
+    {
+      "id": "polizist",
+      "german": "Polizist",
+      "article": "der",
+      "plural": "Polizisten",
+      "english": "police officer",
+      "synonyms": ["die Polizistin", "der Polizeibeamte"],
+      "englishSynonyms": ["policeman", "cop"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Polizist hilft der alten Frau.",
+        "english": "The police officer is helping the old woman."
+      }
+    },
+    {
+      "id": "feuerwehrmann",
+      "german": "Feuerwehrmann",
+      "article": "der",
+      "plural": "Feuerwehrleute",
+      "english": "firefighter",
+      "synonyms": ["die Feuerwehrfrau"],
+      "englishSynonyms": ["fireman"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Feuerwehrmann rettet eine Katze.",
+        "english": "The firefighter is saving a cat."
+      }
+    },
+    {
+      "id": "baecker",
+      "german": "Bäcker",
+      "article": "der",
+      "plural": "Bäcker",
+      "english": "baker",
+      "synonyms": ["die Bäckerin"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Bäcker steht um drei Uhr auf.",
+        "english": "The baker gets up at three o'clock."
+      }
+    },
+    {
+      "id": "friseur",
+      "german": "Friseur",
+      "article": "der",
+      "plural": "Friseure",
+      "english": "hairdresser",
+      "synonyms": ["die Friseurin", "der Frisör", "die Friseuse"],
+      "englishSynonyms": ["barber", "hair stylist"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe einen Termin beim Friseur.",
+        "english": "I have an appointment at the hairdresser's."
+      }
+    },
+    {
+      "id": "bauer",
+      "german": "Bauer",
+      "article": "der",
+      "plural": "Bauern",
+      "english": "farmer",
+      "synonyms": ["der Landwirt", "die Bäuerin"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Bauer hat zwanzig Kühe.",
+        "english": "The farmer has twenty cows."
+      }
+    },
+    {
+      "id": "kuenstler",
+      "german": "Künstler",
+      "article": "der",
+      "plural": "Künstler",
+      "english": "artist",
+      "synonyms": ["die Künstlerin"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Künstler malt ein Bild.",
+        "english": "The artist is painting a picture."
+      }
+    },
+    {
+      "id": "schicht",
+      "german": "Schicht",
+      "article": "die",
+      "plural": "Schichten",
+      "english": "shift",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Meine Schicht beginnt um sechs.",
+        "english": "My shift starts at six."
+      }
+    },
+    {
+      "id": "steuer",
+      "german": "Steuer",
+      "article": "die",
+      "plural": "Steuern",
+      "english": "tax",
+      "synonyms": ["die Abgabe"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Steuern sind hoch.",
+        "english": "Taxes are high."
+      }
+    },
+    {
+      "id": "ziel",
+      "german": "Ziel",
+      "article": "das",
+      "plural": "Ziele",
+      "english": "goal / destination",
+      "synonyms": ["der Zielort"],
+      "englishSynonyms": ["aim", "target"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Unser Ziel ist klar.",
+        "english": "Our goal is clear."
+      }
+    },
+    {
+      "id": "fehler",
+      "german": "Fehler",
+      "article": "der",
+      "plural": "Fehler",
+      "english": "mistake / error",
+      "synonyms": ["der Irrtum"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Aus Fehlern lernt man.",
+        "english": "You learn from mistakes."
+      }
+    },
+    {
+      "id": "erfolg",
+      "german": "Erfolg",
+      "article": "der",
+      "plural": "Erfolge",
+      "english": "success",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Projekt war ein Erfolg.",
+        "english": "The project was a success."
+      }
+    },
+    {
+      "id": "arbeitslos",
+      "german": "arbeitslos",
+      "article": null,
+      "plural": null,
+      "english": "unemployed",
+      "synonyms": ["ohne Arbeit", "erwerbslos"],
+      "englishSynonyms": ["out of work", "jobless"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Er ist seit März arbeitslos.",
+        "english": "He's been unemployed since March."
+      }
+    },
+    {
+      "id": "selbststaendig",
+      "german": "selbstständig",
+      "article": null,
+      "plural": null,
+      "english": "self-employed / independent",
+      "synonyms": ["selbständig", "freiberuflich", "unabhängig"],
+      "englishSynonyms": ["freelance"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Meine Tante ist selbstständig.",
+        "english": "My aunt is self-employed."
+      }
+    },
+    {
+      "id": "beschaeftigt",
+      "german": "beschäftigt",
+      "article": null,
+      "plural": null,
+      "english": "busy",
+      "synonyms": ["viel zu tun haben"],
+      "englishSynonyms": ["occupied"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Ich bin gerade beschäftigt.",
+        "english": "I'm busy right now."
+      }
+    },
+    {
+      "id": "wichtig",
+      "german": "wichtig",
+      "article": null,
+      "plural": null,
+      "english": "important",
+      "synonyms": ["bedeutend"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Diese E-Mail ist wichtig.",
+        "english": "This email is important."
+      }
+    },
+    {
+      "id": "fertig",
+      "german": "fertig",
+      "article": null,
+      "plural": null,
+      "english": "finished / ready",
+      "synonyms": ["bereit", "beendet"],
+      "englishSynonyms": ["done"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Bist du mit der Arbeit fertig?",
+        "english": "Are you finished with work?"
+      }
+    },
+    {
+      "id": "kuendigen",
+      "german": "kündigen",
+      "article": null,
+      "plural": null,
+      "english": "to quit (a job) / to give notice",
+      "synonyms": ["aufhören"],
+      "englishSynonyms": ["to resign", "to hand in one's notice"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Sie will ihren Job kündigen.",
+        "english": "She wants to quit her job."
+      }
+    },
+    {
+      "id": "sich-bewerben",
+      "german": "sich bewerben",
+      "article": null,
+      "plural": null,
+      "english": "to apply (for a job)",
+      "synonyms": ["bewerben"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich bewerbe mich bei der Post.",
+        "english": "I'm applying for a job at the post office."
+      }
+    },
+    {
+      "id": "leiten",
+      "german": "leiten",
+      "article": null,
+      "plural": null,
+      "english": "to lead / to manage",
+      "synonyms": ["führen"],
+      "englishSynonyms": ["to run", "to be in charge of"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Sie leitet ein kleines Team.",
+        "english": "She leads a small team."
+      }
+    },
+    {
+      "id": "planen",
+      "german": "planen",
+      "article": null,
+      "plural": null,
+      "english": "to plan",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir planen eine Reise.",
+        "english": "We're planning a trip."
+      }
+    },
+    {
+      "id": "organisieren",
+      "german": "organisieren",
+      "article": null,
+      "plural": null,
+      "english": "to organize",
+      "englishSynonyms": ["to organise"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Er organisiert die Party.",
+        "english": "He's organizing the party."
+      }
+    },
+    {
+      "id": "unterschreiben",
+      "german": "unterschreiben",
+      "article": null,
+      "plural": null,
+      "english": "to sign",
+      "synonyms": ["unterzeichnen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Bitte unterschreiben Sie hier.",
+        "english": "Please sign here."
+      }
+    },
+    {
+      "id": "helfen",
+      "german": "helfen",
+      "article": null,
+      "plural": null,
+      "english": "to help",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Kann ich dir helfen?",
+        "english": "Can I help you?"
+      }
+    },
+    {
+      "id": "brauchen",
+      "german": "brauchen",
+      "article": null,
+      "plural": null,
+      "english": "to need",
+      "synonyms": ["benötigen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche eine Pause.",
+        "english": "I need a break."
+      }
+    },
+    {
+      "id": "versuchen",
+      "german": "versuchen",
+      "article": null,
+      "plural": null,
+      "english": "to try",
+      "synonyms": ["probieren", "ausprobieren"],
+      "englishSynonyms": ["to attempt"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich versuche es noch einmal.",
+        "english": "I'll try again."
       }
     }
   ]

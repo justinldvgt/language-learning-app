@@ -24,6 +24,7 @@
       "plural": "Mütter",
       "english": "mother",
       "synonyms": ["die Mama"],
+      "englishSynonyms": ["mom", "mum"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -38,6 +39,7 @@
       "plural": "Väter",
       "english": "father",
       "synonyms": ["der Papa"],
+      "englishSynonyms": ["dad"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -50,13 +52,14 @@
       "german": "Mama",
       "article": "die",
       "plural": "Mamas",
-      "english": "mum",
+      "english": "mom",
       "synonyms": ["die Mutti", "die Mami", "die Mutter"],
+      "englishSynonyms": ["mum", "mommy", "mummy", "mama"],
       "type": "noun",
       "level": "A1",
       "example": {
         "german": "Mama, wo ist meine Jacke?",
-        "english": "Mum, where is my jacket?"
+        "english": "Mom, where is my jacket?"
       }
     },
     {
@@ -66,6 +69,7 @@
       "plural": "Papas",
       "english": "dad",
       "synonyms": ["der Vati", "der Papi", "der Vater"],
+      "englishSynonyms": ["daddy", "papa"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -131,6 +135,8 @@
       "article": "das",
       "plural": "Kinder",
       "english": "child",
+      "englishSynonyms": ["kid"],
+      "englishPlural": "children",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -159,6 +165,7 @@
       "plural": "Omas",
       "english": "grandma",
       "synonyms": ["die Omi", "die Großmutter"],
+      "englishSynonyms": ["granny", "grandmother"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -173,6 +180,7 @@
       "plural": "Opas",
       "english": "grandpa",
       "synonyms": ["der Opi", "der Großvater"],
+      "englishSynonyms": ["granddad", "grandfather"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -187,6 +195,7 @@
       "plural": "Großmütter",
       "english": "grandmother",
       "synonyms": ["die Oma"],
+      "englishSynonyms": ["grandma"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -201,6 +210,7 @@
       "plural": "Großväter",
       "english": "grandfather",
       "synonyms": ["der Opa"],
+      "englishSynonyms": ["grandpa", "granddad"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -269,6 +279,7 @@
       "plural": "Männer",
       "english": "man / husband",
       "synonyms": ["der Ehemann"],
+      "englishPlural": "men",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -281,8 +292,9 @@
       "german": "Frau",
       "article": "die",
       "plural": "Frauen",
-      "english": "woman / wife / Mrs",
+      "english": "woman / wife / Mrs.",
       "synonyms": ["die Ehefrau"],
+      "englishPlural": "women",
       "type": "noun",
       "level": "A1",
       "example": {
@@ -301,7 +313,7 @@
       "level": "A1",
       "example": {
         "german": "Der Junge spielt Fußball.",
-        "english": "The boy is playing football."
+        "english": "The boy is playing soccer."
       }
     },
     {
@@ -353,6 +365,7 @@
       "plural": "Ehemänner",
       "english": "husband",
       "synonyms": ["der Mann", "der Gatte", "der Ehegatte"],
+      "englishSynonyms": ["spouse"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -367,6 +380,8 @@
       "plural": "Ehefrauen",
       "english": "wife",
       "synonyms": ["die Frau", "die Gattin", "die Ehegattin"],
+      "englishSynonyms": ["spouse"],
+      "englishPlural": "wives",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -395,6 +410,7 @@
       "plural": "Hochzeiten",
       "english": "wedding",
       "synonyms": ["die Trauung", "die Heirat"],
+      "englishSynonyms": ["marriage"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -448,6 +464,7 @@
       "plural": "Katzen",
       "english": "cat",
       "synonyms": ["der Kater"],
+      "englishSynonyms": ["kitty"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -514,6 +531,7 @@
       "article": null,
       "plural": null,
       "english": "to be called",
+      "englishSynonyms": ["to be named"],
       "type": "verb",
       "level": "A1",
       "example": {
@@ -533,6 +551,401 @@
       "example": {
         "german": "Ich liebe meine Familie.",
         "english": "I love my family."
+      }
+    },
+    {
+      "id": "eltern",
+      "german": "Eltern",
+      "article": "die",
+      "plural": "Eltern",
+      "english": "parents",
+      "englishSynonyms": ["mom and dad"],
+      "englishPlural": "parents",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Eltern wohnen in München.",
+        "english": "My parents live in Munich."
+      }
+    },
+    {
+      "id": "geschwister",
+      "german": "Geschwister",
+      "article": "die",
+      "plural": "Geschwister",
+      "english": "siblings / brothers and sisters",
+      "englishPlural": "siblings",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Hast du Geschwister?",
+        "english": "Do you have any siblings?"
+      }
+    },
+    {
+      "id": "leute",
+      "german": "Leute",
+      "article": "die",
+      "plural": "Leute",
+      "english": "people",
+      "synonyms": ["die Menschen", "die Personen"],
+      "englishSynonyms": ["folks"],
+      "englishPlural": "people",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Leute hier sind nett.",
+        "english": "The people here are nice."
+      }
+    },
+    {
+      "id": "mensch",
+      "german": "Mensch",
+      "article": "der",
+      "plural": "Menschen",
+      "english": "person / human",
+      "synonyms": ["die Person"],
+      "englishSynonyms": ["human being"],
+      "englishPlural": "people",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Jeder Mensch ist anders.",
+        "english": "Every person is different."
+      }
+    },
+    {
+      "id": "person",
+      "german": "Person",
+      "article": "die",
+      "plural": "Personen",
+      "english": "person",
+      "synonyms": ["der Mensch"],
+      "englishPlural": "people",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ein Tisch für vier Personen, bitte.",
+        "english": "A table for four people, please."
+      }
+    },
+    {
+      "id": "neffe",
+      "german": "Neffe",
+      "article": "der",
+      "plural": "Neffen",
+      "english": "nephew",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Neffe ist fünf Jahre alt.",
+        "english": "My nephew is five years old."
+      }
+    },
+    {
+      "id": "nichte",
+      "german": "Nichte",
+      "article": "die",
+      "plural": "Nichten",
+      "english": "niece",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Meine Nichte geht schon zur Schule.",
+        "english": "My niece already goes to school."
+      }
+    },
+    {
+      "id": "schwiegermutter",
+      "german": "Schwiegermutter",
+      "article": "die",
+      "plural": "Schwiegermütter",
+      "english": "mother-in-law",
+      "englishPlural": "mothers-in-law",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Meine Schwiegermutter kocht sehr gut.",
+        "english": "My mother-in-law cooks very well."
+      }
+    },
+    {
+      "id": "schwiegervater",
+      "german": "Schwiegervater",
+      "article": "der",
+      "plural": "Schwiegerväter",
+      "english": "father-in-law",
+      "englishPlural": "fathers-in-law",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mein Schwiegervater arbeitet im Garten.",
+        "english": "My father-in-law is working in the garden."
+      }
+    },
+    {
+      "id": "zwilling",
+      "german": "Zwilling",
+      "article": "der",
+      "plural": "Zwillinge",
+      "english": "twin",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Zwillinge sehen gleich aus.",
+        "english": "The twins look the same."
+      }
+    },
+    {
+      "id": "beziehung",
+      "german": "Beziehung",
+      "article": "die",
+      "plural": "Beziehungen",
+      "english": "relationship",
+      "synonyms": ["das Verhältnis"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie haben eine gute Beziehung.",
+        "english": "They have a good relationship."
+      }
+    },
+    {
+      "id": "kindheit",
+      "german": "Kindheit",
+      "article": "die",
+      "plural": null,
+      "english": "childhood",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich denke gern an meine Kindheit.",
+        "english": "I like to think about my childhood."
+      }
+    },
+    {
+      "id": "liebe",
+      "german": "Liebe",
+      "article": "die",
+      "plural": null,
+      "english": "love",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Liebe ist wichtiger als Geld.",
+        "english": "Love is more important than money."
+      }
+    },
+    {
+      "id": "kuss",
+      "german": "Kuss",
+      "article": "der",
+      "plural": "Küsse",
+      "english": "kiss",
+      "synonyms": ["das Küsschen"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Oma gibt mir einen Kuss.",
+        "english": "Grandma gives me a kiss."
+      }
+    },
+    {
+      "id": "einladung",
+      "german": "Einladung",
+      "article": "die",
+      "plural": "Einladungen",
+      "english": "invitation",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Danke für die Einladung!",
+        "english": "Thank you for the invitation!"
+      }
+    },
+    {
+      "id": "verwandte",
+      "german": "Verwandte",
+      "article": "der",
+      "plural": "Verwandten",
+      "english": "relative",
+      "synonyms": ["der Angehörige"],
+      "englishSynonyms": ["relation", "family member"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ein Verwandter von mir lebt in Wien.",
+        "english": "A relative of mine lives in Vienna."
+      }
+    },
+    {
+      "id": "geschieden",
+      "german": "geschieden",
+      "article": null,
+      "plural": null,
+      "english": "divorced",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Meine Eltern sind geschieden.",
+        "english": "My parents are divorced."
+      }
+    },
+    {
+      "id": "verlobt",
+      "german": "verlobt",
+      "article": null,
+      "plural": null,
+      "english": "engaged",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Anna und Paul sind verlobt.",
+        "english": "Anna and Paul are engaged."
+      }
+    },
+    {
+      "id": "schwanger",
+      "german": "schwanger",
+      "article": null,
+      "plural": null,
+      "english": "pregnant",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Meine Schwester ist schwanger.",
+        "english": "My sister is pregnant."
+      }
+    },
+    {
+      "id": "zusammen",
+      "german": "zusammen",
+      "article": null,
+      "plural": null,
+      "english": "together",
+      "synonyms": ["gemeinsam", "miteinander"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wir essen zusammen.",
+        "english": "We eat together."
+      }
+    },
+    {
+      "id": "heiraten",
+      "german": "heiraten",
+      "article": null,
+      "plural": null,
+      "english": "to marry / to get married",
+      "synonyms": ["sich verheiraten", "sich trauen lassen"],
+      "englishSynonyms": ["to wed"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Sie heiraten im Sommer.",
+        "english": "They are getting married in the summer."
+      }
+    },
+    {
+      "id": "kennenlernen",
+      "german": "kennenlernen",
+      "article": null,
+      "plural": null,
+      "english": "to get to know / to meet (for the first time)",
+      "synonyms": ["kennen lernen"],
+      "englishSynonyms": ["to become acquainted"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich möchte deine Familie kennenlernen.",
+        "english": "I'd like to get to know your family."
+      }
+    },
+    {
+      "id": "besuchen",
+      "german": "besuchen",
+      "article": null,
+      "plural": null,
+      "english": "to visit",
+      "synonyms": ["besichtigen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Am Sonntag besuchen wir Oma.",
+        "english": "On Sunday we're visiting Grandma."
+      }
+    },
+    {
+      "id": "einladen",
+      "german": "einladen",
+      "article": null,
+      "plural": null,
+      "english": "to invite",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich lade dich zum Essen ein.",
+        "english": "I'm inviting you to dinner."
+      }
+    },
+    {
+      "id": "sich-streiten",
+      "german": "sich streiten",
+      "article": null,
+      "plural": null,
+      "english": "to argue / to quarrel",
+      "synonyms": ["streiten", "zanken", "sich zanken"],
+      "englishSynonyms": ["to fight", "to have an argument"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Die Kinder streiten sich oft.",
+        "english": "The children often argue."
+      }
+    },
+    {
+      "id": "aufwachsen",
+      "german": "aufwachsen",
+      "article": null,
+      "plural": null,
+      "english": "to grow up",
+      "synonyms": ["groß werden"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich bin auf dem Land aufgewachsen.",
+        "english": "I grew up in the countryside."
+      }
+    },
+    {
+      "id": "sich-kuemmern-um",
+      "german": "sich kümmern um",
+      "article": null,
+      "plural": null,
+      "english": "to take care of / to look after",
+      "synonyms": ["kümmern um", "sorgen für", "aufpassen auf"],
+      "englishSynonyms": ["to care for"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Er kümmert sich um seinen Opa.",
+        "english": "He takes care of his grandpa."
+      }
+    },
+    {
+      "id": "grosseltern",
+      "german": "Großeltern",
+      "article": "die",
+      "plural": "Großeltern",
+      "english": "grandparents",
+      "englishSynonyms": ["grandma and grandpa"],
+      "englishPlural": "grandparents",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Großeltern leben in Bremen.",
+        "english": "My grandparents live in Bremen."
       }
     }
   ]

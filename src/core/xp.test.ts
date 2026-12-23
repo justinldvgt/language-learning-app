@@ -53,7 +53,7 @@ test("the plan has four different modules every day, always one grammar round, a
 });
 
 test("word of the day: same all day, no repeat until every word was shown", () => {
-  for (const size of [1, 2, 36, 100, 346]) {
+  for (const size of [1, 2, 36, 100, 346, 1069]) {
     const items = Array.from({ length: size }, (_, i) => i);
     const seen = items.map((i) => pickOfDay(items, addDays("2026-12-22", i)));
     assert.equal(new Set(seen).size, size);

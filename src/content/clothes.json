@@ -1,0 +1,571 @@
+{
+  "id": "clothes",
+  "title": "Clothes & colors",
+  "icon": "👕",
+  "description": "What you wear, colors and sizes.",
+  "words": [
+    {
+      "id": "kleidung",
+      "german": "Kleidung",
+      "article": "die",
+      "plural": null,
+      "english": "clothes / clothing",
+      "synonyms": ["die Kleider", "die Klamotten", "die Sachen"],
+      "englishPlural": "clothes",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche warme Kleidung.",
+        "english": "I need warm clothes."
+      }
+    },
+    {
+      "id": "hose",
+      "german": "Hose",
+      "article": "die",
+      "plural": "Hosen",
+      "english": "pants",
+      "englishSynonyms": ["trousers"],
+      "englishPlural": "pants",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Hose ist zu lang.",
+        "english": "The pants are too long."
+      }
+    },
+    {
+      "id": "jeans",
+      "german": "Jeans",
+      "article": "die",
+      "plural": "Jeans",
+      "english": "jeans",
+      "englishPlural": "jeans",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich trage gern Jeans.",
+        "english": "I like wearing jeans."
+      }
+    },
+    {
+      "id": "t-shirt",
+      "german": "T-Shirt",
+      "article": "das",
+      "plural": "T-Shirts",
+      "english": "T-shirt",
+      "englishSynonyms": ["tee"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das T-Shirt kostet zehn Euro.",
+        "english": "The T-shirt costs ten euros."
+      }
+    },
+    {
+      "id": "hemd",
+      "german": "Hemd",
+      "article": "das",
+      "plural": "Hemden",
+      "english": "shirt",
+      "synonyms": ["das Oberhemd"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Er trägt ein weißes Hemd.",
+        "english": "He's wearing a white shirt."
+      }
+    },
+    {
+      "id": "bluse",
+      "german": "Bluse",
+      "article": "die",
+      "plural": "Blusen",
+      "english": "blouse",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Bluse passt zum Rock.",
+        "english": "The blouse goes with the skirt."
+      }
+    },
+    {
+      "id": "kleid",
+      "german": "Kleid",
+      "article": "das",
+      "plural": "Kleider",
+      "english": "dress",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sie kauft ein rotes Kleid.",
+        "english": "She's buying a red dress."
+      }
+    },
+    {
+      "id": "rock",
+      "german": "Rock",
+      "article": "der",
+      "plural": "Röcke",
+      "english": "skirt",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Rock ist sehr kurz.",
+        "english": "The skirt is very short."
+      }
+    },
+    {
+      "id": "pullover",
+      "german": "Pullover",
+      "article": "der",
+      "plural": "Pullover",
+      "english": "sweater",
+      "synonyms": ["der Pulli"],
+      "englishSynonyms": ["jumper", "pullover"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Zieh einen Pullover an, es ist kalt.",
+        "english": "Put on a sweater, it's cold."
+      }
+    },
+    {
+      "id": "jacke",
+      "german": "Jacke",
+      "article": "die",
+      "plural": "Jacken",
+      "english": "jacket",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Jacke hängt im Flur.",
+        "english": "My jacket is hanging in the hallway."
+      }
+    },
+    {
+      "id": "mantel",
+      "german": "Mantel",
+      "article": "der",
+      "plural": "Mäntel",
+      "english": "coat",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Winter trage ich einen Mantel.",
+        "english": "I wear a coat in winter."
+      }
+    },
+    {
+      "id": "anzug",
+      "german": "Anzug",
+      "article": "der",
+      "plural": "Anzüge",
+      "english": "suit",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Zur Hochzeit trägt er einen Anzug.",
+        "english": "He's wearing a suit to the wedding."
+      }
+    },
+    {
+      "id": "schuh",
+      "german": "Schuh",
+      "article": "der",
+      "plural": "Schuhe",
+      "english": "shoe",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Schuhe sind mir zu klein.",
+        "english": "The shoes are too small for me."
+      }
+    },
+    {
+      "id": "stiefel",
+      "german": "Stiefel",
+      "article": "der",
+      "plural": "Stiefel",
+      "english": "boot",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Bei Schnee trage ich Stiefel.",
+        "english": "I wear boots when it snows."
+      }
+    },
+    {
+      "id": "socke",
+      "german": "Socke",
+      "article": "die",
+      "plural": "Socken",
+      "english": "sock",
+      "synonyms": ["der Strumpf"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wo ist die zweite Socke?",
+        "english": "Where's the other sock?"
+      }
+    },
+    {
+      "id": "hut",
+      "german": "Hut",
+      "article": "der",
+      "plural": "Hüte",
+      "english": "hat",
+      "synonyms": ["die Mütze"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Hut steht dir gut.",
+        "english": "The hat looks good on you."
+      }
+    },
+    {
+      "id": "muetze",
+      "german": "Mütze",
+      "article": "die",
+      "plural": "Mützen",
+      "english": "beanie / cap",
+      "synonyms": ["die Kappe", "der Hut"],
+      "englishSynonyms": ["hat", "woolly hat"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Winter brauchst du eine Mütze.",
+        "english": "You need a beanie in winter."
+      }
+    },
+    {
+      "id": "schal",
+      "german": "Schal",
+      "article": "der",
+      "plural": "Schals",
+      "english": "scarf",
+      "synonyms": ["das Halstuch"],
+      "englishPlural": "scarves",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Schal ist aus Wolle.",
+        "english": "The scarf is made of wool."
+      }
+    },
+    {
+      "id": "handschuh",
+      "german": "Handschuh",
+      "article": "der",
+      "plural": "Handschuhe",
+      "english": "glove",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe meine Handschuhe verloren.",
+        "english": "I lost my gloves."
+      }
+    },
+    {
+      "id": "unterwaesche",
+      "german": "Unterwäsche",
+      "article": "die",
+      "plural": null,
+      "english": "underwear",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Unterwäsche ist im Schrank.",
+        "english": "The underwear is in the closet."
+      }
+    },
+    {
+      "id": "brille",
+      "german": "Brille",
+      "article": "die",
+      "plural": "Brillen",
+      "english": "glasses",
+      "englishSynonyms": ["eyeglasses", "spectacles"],
+      "englishPlural": "glasses",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ohne Brille sehe ich nichts.",
+        "english": "I can't see anything without my glasses."
+      }
+    },
+    {
+      "id": "guertel",
+      "german": "Gürtel",
+      "article": "der",
+      "plural": "Gürtel",
+      "english": "belt",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Zu dieser Hose brauche ich einen Gürtel.",
+        "english": "I need a belt with these pants."
+      }
+    },
+    {
+      "id": "ring",
+      "german": "Ring",
+      "article": "der",
+      "plural": "Ringe",
+      "english": "ring",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie trägt einen goldenen Ring.",
+        "english": "She's wearing a gold ring."
+      }
+    },
+    {
+      "id": "groesse",
+      "german": "Größe",
+      "article": "die",
+      "plural": "Größen",
+      "english": "size",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Welche Größe haben Sie?",
+        "english": "What size are you?"
+      }
+    },
+    {
+      "id": "farbe",
+      "german": "Farbe",
+      "article": "die",
+      "plural": "Farben",
+      "english": "color",
+      "synonyms": ["der Farbton"],
+      "englishSynonyms": ["colour"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Blau ist meine liebste Farbe.",
+        "english": "Blue is my favorite color."
+      }
+    },
+    {
+      "id": "rot",
+      "german": "rot",
+      "article": null,
+      "plural": null,
+      "english": "red",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Tomate ist rot.",
+        "english": "The tomato is red."
+      }
+    },
+    {
+      "id": "blau",
+      "german": "blau",
+      "article": null,
+      "plural": null,
+      "english": "blue",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Himmel ist blau.",
+        "english": "The sky is blue."
+      }
+    },
+    {
+      "id": "gruen",
+      "german": "grün",
+      "article": null,
+      "plural": null,
+      "english": "green",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Im Mai ist alles grün.",
+        "english": "Everything is green in May."
+      }
+    },
+    {
+      "id": "gelb",
+      "german": "gelb",
+      "article": null,
+      "plural": null,
+      "english": "yellow",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Banane ist gelb.",
+        "english": "The banana is yellow."
+      }
+    },
+    {
+      "id": "schwarz",
+      "german": "schwarz",
+      "article": null,
+      "plural": null,
+      "english": "black",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke den Kaffee schwarz.",
+        "english": "I drink my coffee black."
+      }
+    },
+    {
+      "id": "weiss",
+      "german": "weiß",
+      "article": null,
+      "plural": null,
+      "english": "white",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Schnee ist weiß.",
+        "english": "The snow is white."
+      }
+    },
+    {
+      "id": "braun",
+      "german": "braun",
+      "article": null,
+      "plural": null,
+      "english": "brown",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Hund ist braun.",
+        "english": "The dog is brown."
+      }
+    },
+    {
+      "id": "grau",
+      "german": "grau",
+      "article": null,
+      "plural": null,
+      "english": "gray",
+      "englishSynonyms": ["grey"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Himmel ist heute grau.",
+        "english": "The sky is gray today."
+      }
+    },
+    {
+      "id": "bunt",
+      "german": "bunt",
+      "article": null,
+      "plural": null,
+      "english": "colorful",
+      "synonyms": ["farbig", "farbenfroh"],
+      "englishSynonyms": ["colourful", "multicolored"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Blätter sind bunt.",
+        "english": "The leaves are colorful."
+      }
+    },
+    {
+      "id": "lang",
+      "german": "lang",
+      "article": null,
+      "plural": null,
+      "english": "long",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Mantel ist sehr lang.",
+        "english": "The coat is very long."
+      }
+    },
+    {
+      "id": "kurz",
+      "german": "kurz",
+      "article": null,
+      "plural": null,
+      "english": "short",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Rock ist zu kurz.",
+        "english": "The skirt is too short."
+      }
+    },
+    {
+      "id": "eng",
+      "german": "eng",
+      "article": null,
+      "plural": null,
+      "english": "tight / narrow",
+      "synonyms": ["schmal"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Jeans ist mir zu eng.",
+        "english": "The jeans are too tight for me."
+      }
+    },
+    {
+      "id": "tragen",
+      "german": "tragen",
+      "article": null,
+      "plural": null,
+      "english": "to wear / to carry",
+      "synonyms": ["anhaben"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Sie trägt heute ein Kleid.",
+        "english": "She's wearing a dress today."
+      }
+    },
+    {
+      "id": "anziehen",
+      "german": "anziehen",
+      "article": null,
+      "plural": null,
+      "english": "to put on (clothes)",
+      "synonyms": ["sich anziehen"],
+      "englishSynonyms": ["to get dressed"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich ziehe eine Jacke an.",
+        "english": "I'm putting on a jacket."
+      }
+    },
+    {
+      "id": "ausziehen",
+      "german": "ausziehen",
+      "article": null,
+      "plural": null,
+      "english": "to take off (clothes)",
+      "synonyms": ["sich ausziehen"],
+      "englishSynonyms": ["to get undressed"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Bitte zieh die Schuhe aus.",
+        "english": "Please take off your shoes."
+      }
+    },
+    {
+      "id": "anprobieren",
+      "german": "anprobieren",
+      "article": null,
+      "plural": null,
+      "english": "to try on",
+      "synonyms": ["probieren"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Kann ich die Hose anprobieren?",
+        "english": "Can I try on the pants?"
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@
       "plural": "Zeiten",
       "english": "time",
       "synonyms": ["die Uhrzeit"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -42,7 +43,7 @@
       "level": "A1",
       "example": {
         "german": "Der Film dauert zwei Stunden.",
-        "english": "The film lasts two hours."
+        "english": "The movie lasts two hours."
       }
     },
     {
@@ -94,7 +95,7 @@
       "level": "A1",
       "example": {
         "german": "Nächste Woche habe ich Urlaub.",
-        "english": "Next week I'm on holiday."
+        "english": "Next week I'm on vacation."
       }
     },
     {
@@ -157,6 +158,8 @@
       "plural": "Mittage",
       "english": "noon / midday",
       "synonyms": ["die Mittagszeit"],
+      "englishSynonyms": ["noontime"],
+      "englishPlural": null,
       "type": "noun",
       "level": "A1",
       "example": {
@@ -239,7 +242,7 @@
       "level": "A1",
       "example": {
         "german": "Gestern war ich im Kino.",
-        "english": "Yesterday I was at the cinema."
+        "english": "Yesterday I was at the movies."
       }
     },
     {
@@ -332,11 +335,12 @@
       "plural": null,
       "english": "often",
       "synonyms": ["häufig", "oftmals"],
+      "englishSynonyms": ["frequently"],
       "type": "adverb",
       "level": "A1",
       "example": {
         "german": "Wir gehen oft ins Kino.",
-        "english": "We often go to the cinema."
+        "english": "We often go to the movies."
       }
     },
     {
@@ -455,7 +459,7 @@
       "level": "A1",
       "example": {
         "german": "Was machst du am Wochenende?",
-        "english": "What are you doing at the weekend?"
+        "english": "What are you doing on the weekend?"
       }
     },
     {
@@ -490,12 +494,13 @@
       "german": "Herbst",
       "article": "der",
       "plural": "Herbste",
-      "english": "autumn / fall",
+      "english": "fall",
+      "englishSynonyms": ["autumn"],
       "type": "noun",
       "level": "A1",
       "example": {
         "german": "Im Herbst fallen die Blätter.",
-        "english": "In autumn the leaves fall."
+        "english": "In fall the leaves come down."
       }
     },
     {
@@ -518,11 +523,522 @@
       "plural": "Termine",
       "english": "appointment",
       "synonyms": ["die Verabredung"],
+      "englishSynonyms": ["meeting"],
       "type": "noun",
       "level": "A2",
       "example": {
         "german": "Ich habe morgen einen Termin beim Arzt.",
         "english": "I have a doctor's appointment tomorrow."
+      }
+    },
+    {
+      "id": "januar",
+      "german": "Januar",
+      "article": "der",
+      "plural": "Januare",
+      "english": "January",
+      "synonyms": ["der Jänner"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Januar ist es kalt.",
+        "english": "It's cold in January."
+      }
+    },
+    {
+      "id": "februar",
+      "german": "Februar",
+      "article": "der",
+      "plural": "Februare",
+      "english": "February",
+      "synonyms": ["der Feber"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Februar ist kurz.",
+        "english": "February is short."
+      }
+    },
+    {
+      "id": "maerz",
+      "german": "März",
+      "article": "der",
+      "plural": "Märze",
+      "english": "March",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im März beginnt der Frühling.",
+        "english": "Spring begins in March."
+      }
+    },
+    {
+      "id": "april",
+      "german": "April",
+      "article": "der",
+      "plural": "Aprile",
+      "english": "April",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im April regnet es oft.",
+        "english": "It often rains in April."
+      }
+    },
+    {
+      "id": "mai",
+      "german": "Mai",
+      "article": "der",
+      "plural": "Maie",
+      "english": "May",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Geburtstag ist im Mai.",
+        "english": "My birthday is in May."
+      }
+    },
+    {
+      "id": "juni",
+      "german": "Juni",
+      "article": "der",
+      "plural": "Junis",
+      "english": "June",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Juni sind die Tage lang.",
+        "english": "The days are long in June."
+      }
+    },
+    {
+      "id": "juli",
+      "german": "Juli",
+      "article": "der",
+      "plural": "Julis",
+      "english": "July",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Juli fahren wir ans Meer.",
+        "english": "We're going to the sea in July."
+      }
+    },
+    {
+      "id": "august",
+      "german": "August",
+      "article": "der",
+      "plural": "Auguste",
+      "english": "August",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im August ist es heiß.",
+        "english": "It's hot in August."
+      }
+    },
+    {
+      "id": "september",
+      "german": "September",
+      "article": "der",
+      "plural": "September",
+      "english": "September",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Schule beginnt im September.",
+        "english": "School starts in September."
+      }
+    },
+    {
+      "id": "oktober",
+      "german": "Oktober",
+      "article": "der",
+      "plural": "Oktober",
+      "english": "October",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Oktober werden die Blätter bunt.",
+        "english": "The leaves change color in October."
+      }
+    },
+    {
+      "id": "november",
+      "german": "November",
+      "article": "der",
+      "plural": "November",
+      "english": "November",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der November ist oft grau.",
+        "english": "November is often gray."
+      }
+    },
+    {
+      "id": "dezember",
+      "german": "Dezember",
+      "article": "der",
+      "plural": "Dezember",
+      "english": "December",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Dezember ist Weihnachten.",
+        "english": "Christmas is in December."
+      }
+    },
+    {
+      "id": "datum",
+      "german": "Datum",
+      "article": "das",
+      "plural": "Daten",
+      "english": "date (day)",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Welches Datum ist heute?",
+        "english": "What's the date today?"
+      }
+    },
+    {
+      "id": "kalender",
+      "german": "Kalender",
+      "article": "der",
+      "plural": "Kalender",
+      "english": "calendar",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Termin steht im Kalender.",
+        "english": "The appointment is in the calendar."
+      }
+    },
+    {
+      "id": "jahreszeit",
+      "german": "Jahreszeit",
+      "article": "die",
+      "plural": "Jahreszeiten",
+      "english": "season",
+      "synonyms": ["die Saison"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Herbst ist meine liebste Jahreszeit.",
+        "english": "Fall is my favorite season."
+      }
+    },
+    {
+      "id": "feiertag",
+      "german": "Feiertag",
+      "article": "der",
+      "plural": "Feiertage",
+      "english": "public holiday",
+      "englishSynonyms": ["holiday", "bank holiday"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Morgen ist ein Feiertag.",
+        "english": "Tomorrow is a public holiday."
+      }
+    },
+    {
+      "id": "zukunft",
+      "german": "Zukunft",
+      "article": "die",
+      "plural": null,
+      "english": "future",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie hat Pläne für die Zukunft.",
+        "english": "She has plans for the future."
+      }
+    },
+    {
+      "id": "vergangenheit",
+      "german": "Vergangenheit",
+      "article": "die",
+      "plural": null,
+      "english": "past",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Er spricht nie über die Vergangenheit.",
+        "english": "He never talks about the past."
+      }
+    },
+    {
+      "id": "jahrhundert",
+      "german": "Jahrhundert",
+      "article": "das",
+      "plural": "Jahrhunderte",
+      "english": "century",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Kirche ist aus dem 12. Jahrhundert.",
+        "english": "The church is from the 12th century."
+      }
+    },
+    {
+      "id": "uebermorgen",
+      "german": "übermorgen",
+      "article": null,
+      "plural": null,
+      "english": "the day after tomorrow",
+      "englishSynonyms": ["in two days"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Übermorgen habe ich frei.",
+        "english": "I have the day after tomorrow off."
+      }
+    },
+    {
+      "id": "vorgestern",
+      "german": "vorgestern",
+      "article": null,
+      "plural": null,
+      "english": "the day before yesterday",
+      "englishSynonyms": ["two days ago"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Vorgestern war ich krank.",
+        "english": "I was sick the day before yesterday."
+      }
+    },
+    {
+      "id": "bald",
+      "german": "bald",
+      "article": null,
+      "plural": null,
+      "english": "soon",
+      "synonyms": ["demnächst", "in Kürze"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wir sehen uns bald.",
+        "english": "We'll see each other soon."
+      }
+    },
+    {
+      "id": "sofort",
+      "german": "sofort",
+      "article": null,
+      "plural": null,
+      "english": "immediately / right away",
+      "synonyms": ["gleich", "umgehend", "unverzüglich"],
+      "englishSynonyms": ["at once", "straight away"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Ich komme sofort.",
+        "english": "I'm coming right away."
+      }
+    },
+    {
+      "id": "schon",
+      "german": "schon",
+      "article": null,
+      "plural": null,
+      "english": "already",
+      "synonyms": ["bereits"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin schon fertig.",
+        "english": "I'm already done."
+      }
+    },
+    {
+      "id": "noch",
+      "german": "noch",
+      "article": null,
+      "plural": null,
+      "english": "still (even now)",
+      "synonyms": ["immer noch", "noch immer"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Er schläft noch.",
+        "english": "He's still asleep."
+      }
+    },
+    {
+      "id": "wieder",
+      "german": "wieder",
+      "article": null,
+      "plural": null,
+      "english": "again",
+      "synonyms": ["nochmal", "noch einmal", "erneut"],
+      "englishSynonyms": ["once more"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Es regnet wieder.",
+        "english": "It's raining again."
+      }
+    },
+    {
+      "id": "dann",
+      "german": "dann",
+      "article": null,
+      "plural": null,
+      "english": "then",
+      "synonyms": ["danach"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Erst arbeiten wir, dann essen wir.",
+        "english": "First we work, then we eat."
+      }
+    },
+    {
+      "id": "danach",
+      "german": "danach",
+      "article": null,
+      "plural": null,
+      "english": "afterwards / after that",
+      "synonyms": ["später", "anschließend", "hinterher", "dann"],
+      "englishSynonyms": ["afterward"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Wir essen und danach gehen wir spazieren.",
+        "english": "We'll eat and afterwards we'll go for a walk."
+      }
+    },
+    {
+      "id": "endlich",
+      "german": "endlich",
+      "article": null,
+      "plural": null,
+      "english": "finally / at last",
+      "synonyms": ["schließlich", "zum Schluss"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Endlich ist Freitag!",
+        "english": "It's finally Friday!"
+      }
+    },
+    {
+      "id": "ploetzlich",
+      "german": "plötzlich",
+      "article": null,
+      "plural": null,
+      "english": "suddenly",
+      "synonyms": ["auf einmal"],
+      "englishSynonyms": ["all of a sudden"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Plötzlich war das Licht aus.",
+        "english": "Suddenly the light was off."
+      }
+    },
+    {
+      "id": "selten",
+      "german": "selten",
+      "article": null,
+      "plural": null,
+      "english": "rarely",
+      "synonyms": ["nicht oft"],
+      "englishSynonyms": ["seldom", "not often"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Ich esse selten Fleisch.",
+        "english": "I rarely eat meat."
+      }
+    },
+    {
+      "id": "meistens",
+      "german": "meistens",
+      "article": null,
+      "plural": null,
+      "english": "usually / mostly",
+      "synonyms": ["normalerweise", "meist", "gewöhnlich"],
+      "englishSynonyms": ["most of the time", "normally"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Meistens fahre ich mit dem Bus.",
+        "english": "I usually take the bus."
+      }
+    },
+    {
+      "id": "taeglich",
+      "german": "täglich",
+      "article": null,
+      "plural": null,
+      "english": "daily",
+      "synonyms": ["jeden Tag"],
+      "englishSynonyms": ["every day"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das ist mein täglicher Kaffee.",
+        "english": "This is my daily coffee."
+      }
+    },
+    {
+      "id": "puenktlich",
+      "german": "pünktlich",
+      "article": null,
+      "plural": null,
+      "english": "on time / punctual",
+      "synonyms": ["rechtzeitig"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Der Zug ist pünktlich.",
+        "english": "The train is on time."
+      }
+    },
+    {
+      "id": "dauern",
+      "german": "dauern",
+      "article": null,
+      "plural": null,
+      "english": "to last / to take (time)",
+      "synonyms": ["brauchen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Der Kurs dauert zwei Stunden.",
+        "english": "The course lasts two hours."
+      }
+    },
+    {
+      "id": "warten",
+      "german": "warten",
+      "article": null,
+      "plural": null,
+      "english": "to wait",
+      "synonyms": ["abwarten"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich warte auf den Bus.",
+        "english": "I'm waiting for the bus."
       }
     }
   ]

@@ -1,0 +1,447 @@
+{
+  "id": "city",
+  "title": "In the city",
+  "icon": "🏙️",
+  "description": "Places in town and finding your way.",
+  "words": [
+    {
+      "id": "dorf",
+      "german": "Dorf",
+      "article": "das",
+      "plural": "Dörfer",
+      "english": "village",
+      "synonyms": ["die Ortschaft"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Meine Oma wohnt in einem Dorf.",
+        "english": "My grandma lives in a village."
+      }
+    },
+    {
+      "id": "park",
+      "german": "Park",
+      "article": "der",
+      "plural": "Parks",
+      "english": "park",
+      "synonyms": ["die Parkanlage"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Park ist direkt am Fluss.",
+        "english": "The park is right by the river."
+      }
+    },
+    {
+      "id": "bruecke",
+      "german": "Brücke",
+      "article": "die",
+      "plural": "Brücken",
+      "english": "bridge",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Gehen Sie über die Brücke.",
+        "english": "Go across the bridge."
+      }
+    },
+    {
+      "id": "kirche",
+      "german": "Kirche",
+      "article": "die",
+      "plural": "Kirchen",
+      "english": "church",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Kirche steht am Marktplatz.",
+        "english": "The church is on the market square."
+      }
+    },
+    {
+      "id": "schloss",
+      "german": "Schloss",
+      "article": "das",
+      "plural": "Schlösser",
+      "english": "castle / palace / lock",
+      "synonyms": ["die Burg", "der Palast", "das Türschloss"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Schloss ist sehr alt.",
+        "english": "The castle is very old."
+      }
+    },
+    {
+      "id": "turm",
+      "german": "Turm",
+      "article": "der",
+      "plural": "Türme",
+      "english": "tower",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Vom Turm sieht man die ganze Stadt.",
+        "english": "You can see the whole city from the tower."
+      }
+    },
+    {
+      "id": "rathaus",
+      "german": "Rathaus",
+      "article": "das",
+      "plural": "Rathäuser",
+      "english": "city hall",
+      "englishSynonyms": ["town hall"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Rathaus ist im Zentrum.",
+        "english": "City hall is downtown."
+      }
+    },
+    {
+      "id": "post",
+      "german": "Post",
+      "article": "die",
+      "plural": null,
+      "english": "post office / mail",
+      "synonyms": ["das Postamt", "die Postfiliale"],
+      "englishSynonyms": ["post"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich gehe zur Post.",
+        "english": "I'm going to the post office."
+      }
+    },
+    {
+      "id": "polizei",
+      "german": "Polizei",
+      "article": "die",
+      "plural": null,
+      "english": "police",
+      "englishPlural": "police",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Rufen Sie bitte die Polizei!",
+        "english": "Please call the police!"
+      }
+    },
+    {
+      "id": "feuerwehr",
+      "german": "Feuerwehr",
+      "article": "die",
+      "plural": "Feuerwehren",
+      "english": "fire department",
+      "englishSynonyms": ["fire brigade", "fire service"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Feuerwehr ist schnell da.",
+        "english": "The fire department gets there quickly."
+      }
+    },
+    {
+      "id": "zentrum",
+      "german": "Zentrum",
+      "article": "das",
+      "plural": "Zentren",
+      "english": "center / downtown",
+      "synonyms": ["die Innenstadt", "die Stadtmitte", "die Mitte"],
+      "englishSynonyms": ["centre", "city center", "city centre", "town centre"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Hotel liegt im Zentrum.",
+        "english": "The hotel is in the center."
+      }
+    },
+    {
+      "id": "cafe",
+      "german": "Café",
+      "article": "das",
+      "plural": "Cafés",
+      "english": "café / coffee shop",
+      "synonyms": ["das Kaffeehaus"],
+      "englishSynonyms": ["cafe"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir treffen uns im Café.",
+        "english": "We're meeting at the café."
+      }
+    },
+    {
+      "id": "kneipe",
+      "german": "Kneipe",
+      "article": "die",
+      "plural": "Kneipen",
+      "english": "bar / pub",
+      "synonyms": ["die Bar", "das Lokal", "die Gaststätte"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Freitags gehen wir in die Kneipe.",
+        "english": "We go to the bar on Fridays."
+      }
+    },
+    {
+      "id": "spielplatz",
+      "german": "Spielplatz",
+      "article": "der",
+      "plural": "Spielplätze",
+      "english": "playground",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Spielplatz ist neu.",
+        "english": "The playground is new."
+      }
+    },
+    {
+      "id": "parkplatz",
+      "german": "Parkplatz",
+      "article": "der",
+      "plural": "Parkplätze",
+      "english": "parking lot / parking space",
+      "englishSynonyms": ["car park", "parking spot"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hier gibt es keinen Parkplatz.",
+        "english": "There's no parking space here."
+      }
+    },
+    {
+      "id": "zoo",
+      "german": "Zoo",
+      "article": "der",
+      "plural": "Zoos",
+      "english": "zoo",
+      "synonyms": ["der Tierpark", "der Tiergarten"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Im Zoo gibt es zwei Löwen.",
+        "english": "There are two lions at the zoo."
+      }
+    },
+    {
+      "id": "gebaeude",
+      "german": "Gebäude",
+      "article": "das",
+      "plural": "Gebäude",
+      "english": "building",
+      "synonyms": ["das Bauwerk"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Gebäude hat zehn Etagen.",
+        "english": "The building has ten floors."
+      }
+    },
+    {
+      "id": "ecke",
+      "german": "Ecke",
+      "article": "die",
+      "plural": "Ecken",
+      "english": "corner",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Apotheke ist um die Ecke.",
+        "english": "The pharmacy is around the corner."
+      }
+    },
+    {
+      "id": "ampel",
+      "german": "Ampel",
+      "article": "die",
+      "plural": "Ampeln",
+      "english": "traffic light",
+      "synonyms": ["die Verkehrsampel"],
+      "englishSynonyms": ["traffic lights", "stoplight"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Ampel ist rot.",
+        "english": "The traffic light is red."
+      }
+    },
+    {
+      "id": "kreuzung",
+      "german": "Kreuzung",
+      "article": "die",
+      "plural": "Kreuzungen",
+      "english": "intersection",
+      "synonyms": ["die Straßenkreuzung"],
+      "englishSynonyms": ["crossroads", "junction"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "An der Kreuzung gehen Sie links.",
+        "english": "Turn left at the intersection."
+      }
+    },
+    {
+      "id": "weg",
+      "german": "Weg",
+      "article": "der",
+      "plural": "Wege",
+      "english": "way / path",
+      "synonyms": ["der Pfad"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich kenne den Weg.",
+        "english": "I know the way."
+      }
+    },
+    {
+      "id": "verkehr",
+      "german": "Verkehr",
+      "article": "der",
+      "plural": null,
+      "english": "traffic",
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Am Morgen ist viel Verkehr.",
+        "english": "There's a lot of traffic in the morning."
+      }
+    },
+    {
+      "id": "adresse",
+      "german": "Adresse",
+      "article": "die",
+      "plural": "Adressen",
+      "english": "address",
+      "synonyms": ["die Anschrift"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wie ist Ihre Adresse?",
+        "english": "What's your address?"
+      }
+    },
+    {
+      "id": "stadtplan",
+      "german": "Stadtplan",
+      "article": "der",
+      "plural": "Stadtpläne",
+      "english": "city map",
+      "synonyms": ["die Karte"],
+      "englishSynonyms": ["map", "town map", "street map"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Haben Sie einen Stadtplan?",
+        "english": "Do you have a city map?"
+      }
+    },
+    {
+      "id": "fussgaenger",
+      "german": "Fußgänger",
+      "article": "der",
+      "plural": "Fußgänger",
+      "english": "pedestrian",
+      "synonyms": ["die Fußgängerin"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hier dürfen nur Fußgänger gehen.",
+        "english": "Only pedestrians are allowed here."
+      }
+    },
+    {
+      "id": "gegenueber",
+      "german": "gegenüber",
+      "article": null,
+      "plural": null,
+      "english": "across (the street) / opposite",
+      "synonyms": ["auf der anderen Seite"],
+      "englishSynonyms": ["across from"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Das Kino ist gegenüber.",
+        "english": "The movie theater is across the street."
+      }
+    },
+    {
+      "id": "in-der-naehe",
+      "german": "in der Nähe",
+      "article": null,
+      "plural": null,
+      "english": "nearby",
+      "synonyms": ["nah", "nahe"],
+      "englishSynonyms": ["near here", "close by"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Ist hier in der Nähe eine Bank?",
+        "english": "Is there a bank nearby?"
+      }
+    },
+    {
+      "id": "oben",
+      "german": "oben",
+      "article": null,
+      "plural": null,
+      "english": "upstairs / at the top",
+      "synonyms": ["nach oben"],
+      "englishSynonyms": ["above", "up"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Das Schlafzimmer ist oben.",
+        "english": "The bedroom is upstairs."
+      }
+    },
+    {
+      "id": "unten",
+      "german": "unten",
+      "article": null,
+      "plural": null,
+      "english": "downstairs / at the bottom",
+      "synonyms": ["nach unten"],
+      "englishSynonyms": ["below", "down"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Die Küche ist unten.",
+        "english": "The kitchen is downstairs."
+      }
+    },
+    {
+      "id": "abbiegen",
+      "german": "abbiegen",
+      "article": null,
+      "plural": null,
+      "english": "to turn (left, right)",
+      "synonyms": ["einbiegen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Biegen Sie an der Ampel rechts ab.",
+        "english": "Turn right at the traffic light."
+      }
+    },
+    {
+      "id": "parken",
+      "german": "parken",
+      "article": null,
+      "plural": null,
+      "english": "to park",
+      "synonyms": ["einparken"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Hier darf man nicht parken.",
+        "english": "You're not allowed to park here."
+      }
+    }
+  ]
+}

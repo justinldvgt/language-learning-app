@@ -1,0 +1,470 @@
+{
+  "id": "technology",
+  "title": "Technology & media",
+  "icon": "💻",
+  "description": "Phones, computers and the internet.",
+  "words": [
+    {
+      "id": "internet",
+      "german": "Internet",
+      "article": "das",
+      "plural": null,
+      "english": "internet",
+      "synonyms": ["das Netz"],
+      "englishSynonyms": ["web"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Internet ist heute langsam.",
+        "english": "The internet is slow today."
+      }
+    },
+    {
+      "id": "webseite",
+      "german": "Webseite",
+      "article": "die",
+      "plural": "Webseiten",
+      "english": "website / web page",
+      "synonyms": ["die Website", "die Internetseite", "die Homepage"],
+      "englishSynonyms": ["site"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Die Adresse steht auf der Webseite.",
+        "english": "The address is on the website."
+      }
+    },
+    {
+      "id": "app",
+      "german": "App",
+      "article": "die",
+      "plural": "Apps",
+      "english": "app",
+      "synonyms": ["die Anwendung"],
+      "englishSynonyms": ["application"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mit dieser App lerne ich Deutsch.",
+        "english": "I'm learning German with this app."
+      }
+    },
+    {
+      "id": "passwort",
+      "german": "Passwort",
+      "article": "das",
+      "plural": "Passwörter",
+      "english": "password",
+      "synonyms": ["das Kennwort"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe mein Passwort vergessen.",
+        "english": "I forgot my password."
+      }
+    },
+    {
+      "id": "laptop",
+      "german": "Laptop",
+      "article": "der",
+      "plural": "Laptops",
+      "english": "laptop",
+      "synonyms": ["das Notebook"],
+      "englishSynonyms": ["notebook"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Laptop ist kaputt.",
+        "english": "My laptop is broken."
+      }
+    },
+    {
+      "id": "bildschirm",
+      "german": "Bildschirm",
+      "article": "der",
+      "plural": "Bildschirme",
+      "english": "screen",
+      "synonyms": ["der Monitor", "das Display"],
+      "englishSynonyms": ["monitor", "display"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Bildschirm ist schwarz.",
+        "english": "The screen is black."
+      }
+    },
+    {
+      "id": "tastatur",
+      "german": "Tastatur",
+      "article": "die",
+      "plural": "Tastaturen",
+      "english": "keyboard",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Auf der Tastatur fehlt das ß.",
+        "english": "The keyboard has no ß."
+      }
+    },
+    {
+      "id": "drucker",
+      "german": "Drucker",
+      "article": "der",
+      "plural": "Drucker",
+      "english": "printer",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Drucker hat kein Papier.",
+        "english": "The printer is out of paper."
+      }
+    },
+    {
+      "id": "datei",
+      "german": "Datei",
+      "article": "die",
+      "plural": "Dateien",
+      "english": "file",
+      "synonyms": ["das File"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich schicke dir die Datei.",
+        "english": "I'll send you the file."
+      }
+    },
+    {
+      "id": "nachricht",
+      "german": "Nachricht",
+      "article": "die",
+      "plural": "Nachrichten",
+      "english": "message",
+      "synonyms": ["die Mitteilung"],
+      "englishSynonyms": ["text"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich schreibe dir eine Nachricht.",
+        "english": "I'll write you a message."
+      }
+    },
+    {
+      "id": "nachrichten",
+      "german": "Nachrichten",
+      "article": "die",
+      "plural": "Nachrichten",
+      "english": "news",
+      "synonyms": ["die Neuigkeiten"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Um acht kommen die Nachrichten.",
+        "english": "The news is on at eight."
+      }
+    },
+    {
+      "id": "batterie",
+      "german": "Batterie",
+      "article": "die",
+      "plural": "Batterien",
+      "english": "battery",
+      "synonyms": ["der Akku"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Batterie ist leer.",
+        "english": "The battery is dead."
+      }
+    },
+    {
+      "id": "ladegeraet",
+      "german": "Ladegerät",
+      "article": "das",
+      "plural": "Ladegeräte",
+      "english": "charger",
+      "synonyms": ["das Ladekabel"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hast du ein Ladegerät für mein Handy?",
+        "english": "Do you have a charger for my phone?"
+      }
+    },
+    {
+      "id": "kabel",
+      "german": "Kabel",
+      "article": "das",
+      "plural": "Kabel",
+      "english": "cable",
+      "synonyms": ["die Leitung"],
+      "englishSynonyms": ["cord", "wire", "lead"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Das Kabel ist zu kurz.",
+        "english": "The cable is too short."
+      }
+    },
+    {
+      "id": "kamera",
+      "german": "Kamera",
+      "article": "die",
+      "plural": "Kameras",
+      "english": "camera",
+      "synonyms": ["der Fotoapparat"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Handy hat eine gute Kamera.",
+        "english": "My phone has a good camera."
+      }
+    },
+    {
+      "id": "radio",
+      "german": "Radio",
+      "article": "das",
+      "plural": "Radios",
+      "english": "radio",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Auto höre ich Radio.",
+        "english": "I listen to the radio in the car."
+      }
+    },
+    {
+      "id": "kopfhoerer",
+      "german": "Kopfhörer",
+      "article": "der",
+      "plural": "Kopfhörer",
+      "english": "headphones",
+      "synonyms": ["die Kopfhörer"],
+      "englishSynonyms": ["earphones", "headset"],
+      "englishPlural": "headphones",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Mit Kopfhörern höre ich dich nicht.",
+        "english": "I can't hear you with headphones on."
+      }
+    },
+    {
+      "id": "maschine",
+      "german": "Maschine",
+      "article": "die",
+      "plural": "Maschinen",
+      "english": "machine",
+      "synonyms": ["der Apparat", "der Automat"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Maschine ist sehr laut.",
+        "english": "The machine is very loud."
+      }
+    },
+    {
+      "id": "strom",
+      "german": "Strom",
+      "article": "der",
+      "plural": null,
+      "english": "electricity / power",
+      "synonyms": ["die Elektrizität"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Heute gibt es keinen Strom.",
+        "english": "There's no electricity today."
+      }
+    },
+    {
+      "id": "video",
+      "german": "Video",
+      "article": "das",
+      "plural": "Videos",
+      "english": "video",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Sie sieht ein kurzes Video.",
+        "english": "She's watching a short video."
+      }
+    },
+    {
+      "id": "anruf",
+      "german": "Anruf",
+      "article": "der",
+      "plural": "Anrufe",
+      "english": "phone call",
+      "synonyms": ["das Telefonat", "das Telefongespräch"],
+      "englishSynonyms": ["call"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich warte auf einen Anruf.",
+        "english": "I'm waiting for a phone call."
+      }
+    },
+    {
+      "id": "netz",
+      "german": "Netz",
+      "article": "das",
+      "plural": "Netze",
+      "english": "network / net / signal",
+      "synonyms": ["das Netzwerk", "der Empfang"],
+      "englishSynonyms": ["reception", "coverage"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hier habe ich kein Netz.",
+        "english": "I have no signal here."
+      }
+    },
+    {
+      "id": "modern",
+      "german": "modern",
+      "article": null,
+      "plural": null,
+      "english": "modern",
+      "synonyms": ["zeitgemäß"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Das Büro ist sehr modern.",
+        "english": "The office is very modern."
+      }
+    },
+    {
+      "id": "digital",
+      "german": "digital",
+      "article": null,
+      "plural": null,
+      "english": "digital",
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Karte gibt es auch digital.",
+        "english": "The ticket is also available in digital form."
+      }
+    },
+    {
+      "id": "anmachen",
+      "german": "anmachen",
+      "article": null,
+      "plural": null,
+      "english": "to turn on / to switch on",
+      "synonyms": ["einschalten", "anschalten"],
+      "englishSynonyms": ["to put on"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Mach bitte das Radio an.",
+        "english": "Please turn on the radio."
+      }
+    },
+    {
+      "id": "ausmachen",
+      "german": "ausmachen",
+      "article": null,
+      "plural": null,
+      "english": "to turn off / to switch off",
+      "synonyms": ["ausschalten", "abschalten"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Kannst du den Fernseher ausmachen?",
+        "english": "Can you turn off the TV?"
+      }
+    },
+    {
+      "id": "schicken",
+      "german": "schicken",
+      "article": null,
+      "plural": null,
+      "english": "to send",
+      "synonyms": ["senden", "abschicken"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Schick mir bitte ein Foto.",
+        "english": "Please send me a photo."
+      }
+    },
+    {
+      "id": "herunterladen",
+      "german": "herunterladen",
+      "article": null,
+      "plural": null,
+      "english": "to download",
+      "synonyms": ["downloaden", "runterladen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich lade die App herunter.",
+        "english": "I'm downloading the app."
+      }
+    },
+    {
+      "id": "speichern",
+      "german": "speichern",
+      "article": null,
+      "plural": null,
+      "english": "to save (a file)",
+      "synonyms": ["sichern", "abspeichern"],
+      "englishSynonyms": ["to store"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Hast du die Datei gespeichert?",
+        "english": "Did you save the file?"
+      }
+    },
+    {
+      "id": "loeschen",
+      "german": "löschen",
+      "article": null,
+      "plural": null,
+      "english": "to delete",
+      "synonyms": ["entfernen"],
+      "englishSynonyms": ["to erase"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich lösche alte Nachrichten.",
+        "english": "I'm deleting old messages."
+      }
+    },
+    {
+      "id": "drucken",
+      "german": "drucken",
+      "article": null,
+      "plural": null,
+      "english": "to print",
+      "synonyms": ["ausdrucken"],
+      "englishSynonyms": ["to print out"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Können Sie das bitte drucken?",
+        "english": "Could you print this, please?"
+      }
+    },
+    {
+      "id": "funktionieren",
+      "german": "funktionieren",
+      "article": null,
+      "plural": null,
+      "english": "to work (function)",
+      "synonyms": ["gehen", "laufen"],
+      "englishSynonyms": ["to function"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Der Aufzug funktioniert nicht.",
+        "english": "The elevator isn't working."
+      }
+    }
+  ]
+}

@@ -10,6 +10,7 @@
       "article": null,
       "plural": null,
       "english": "zero",
+      "englishSynonyms": ["nought", "oh"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -159,7 +160,7 @@
       "level": "A1",
       "example": {
         "german": "Eine Fußballmannschaft hat elf Spieler.",
-        "english": "A football team has eleven players."
+        "english": "A soccer team has eleven players."
       }
     },
     {
@@ -286,6 +287,7 @@
       "plural": null,
       "english": "hundred",
       "synonyms": ["einhundert"],
+      "englishSynonyms": ["one hundred", "a hundred"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -300,6 +302,7 @@
       "plural": null,
       "english": "thousand",
       "synonyms": ["eintausend"],
+      "englishSynonyms": ["one thousand", "a thousand"],
       "type": "number",
       "level": "A1",
       "example": {
@@ -340,6 +343,7 @@
       "article": "die",
       "plural": "Hälften",
       "english": "half",
+      "englishPlural": "halves",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -353,6 +357,7 @@
       "article": "das",
       "plural": "Viertel",
       "english": "quarter",
+      "englishSynonyms": ["fourth"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -392,6 +397,8 @@
       "article": "das",
       "plural": "Prozente",
       "english": "percent",
+      "englishSynonyms": ["per cent"],
+      "englishPlural": "percent",
       "type": "noun",
       "level": "A2",
       "example": {
@@ -406,6 +413,7 @@
       "plural": null,
       "english": "first",
       "synonyms": ["der erste", "die erste", "das erste"],
+      "englishSynonyms": ["1st"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -420,6 +428,7 @@
       "plural": null,
       "english": "second",
       "synonyms": ["der zweite", "die zweite", "das zweite"],
+      "englishSynonyms": ["2nd"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -434,6 +443,7 @@
       "plural": null,
       "english": "third",
       "synonyms": ["der dritte", "die dritte", "das dritte"],
+      "englishSynonyms": ["3rd"],
       "type": "adjective",
       "level": "A2",
       "example": {
@@ -461,6 +471,7 @@
       "plural": null,
       "english": "much / a lot",
       "synonyms": ["viele", "eine Menge", "sehr viel"],
+      "englishSynonyms": ["many", "lots"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -475,6 +486,7 @@
       "plural": null,
       "english": "little / not much",
       "synonyms": ["nicht viel"],
+      "englishSynonyms": ["few"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -506,6 +518,353 @@
       "example": {
         "german": "Wie viele Geschwister hast du?",
         "english": "How many brothers and sisters do you have?"
+      }
+    },
+    {
+      "id": "vierzehn",
+      "german": "vierzehn",
+      "article": null,
+      "plural": null,
+      "english": "fourteen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "In vierzehn Tagen habe ich Urlaub.",
+        "english": "I'm on vacation in fourteen days."
+      }
+    },
+    {
+      "id": "fuenfzehn",
+      "german": "fünfzehn",
+      "article": null,
+      "plural": null,
+      "english": "fifteen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Der Bus kommt in fünfzehn Minuten.",
+        "english": "The bus is coming in fifteen minutes."
+      }
+    },
+    {
+      "id": "achtzehn",
+      "german": "achtzehn",
+      "article": null,
+      "plural": null,
+      "english": "eighteen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Sie wird heute achtzehn.",
+        "english": "She turns eighteen today."
+      }
+    },
+    {
+      "id": "neunzehn",
+      "german": "neunzehn",
+      "article": null,
+      "plural": null,
+      "english": "nineteen",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Das kostet neunzehn Euro.",
+        "english": "That costs nineteen euros."
+      }
+    },
+    {
+      "id": "sechzig",
+      "german": "sechzig",
+      "article": null,
+      "plural": null,
+      "english": "sixty",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Eine Stunde hat sechzig Minuten.",
+        "english": "An hour has sixty minutes."
+      }
+    },
+    {
+      "id": "siebzig",
+      "german": "siebzig",
+      "article": null,
+      "plural": null,
+      "english": "seventy",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Mein Opa ist siebzig Jahre alt.",
+        "english": "My grandpa is seventy years old."
+      }
+    },
+    {
+      "id": "achtzig",
+      "german": "achtzig",
+      "article": null,
+      "plural": null,
+      "english": "eighty",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Hier darf man achtzig fahren.",
+        "english": "You're allowed to drive eighty here."
+      }
+    },
+    {
+      "id": "neunzig",
+      "german": "neunzig",
+      "article": null,
+      "plural": null,
+      "english": "ninety",
+      "type": "number",
+      "level": "A1",
+      "example": {
+        "german": "Der Film dauert neunzig Minuten.",
+        "english": "The movie lasts ninety minutes."
+      }
+    },
+    {
+      "id": "million",
+      "german": "Million",
+      "article": "die",
+      "plural": "Millionen",
+      "english": "million",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Köln hat über eine Million Einwohner.",
+        "english": "Cologne has over a million inhabitants."
+      }
+    },
+    {
+      "id": "kilo",
+      "german": "Kilo",
+      "article": "das",
+      "plural": "Kilos",
+      "english": "kilo / kilogram",
+      "synonyms": ["das Kilogramm"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ein Kilo Äpfel, bitte.",
+        "english": "A kilo of apples, please."
+      }
+    },
+    {
+      "id": "liter",
+      "german": "Liter",
+      "article": "der",
+      "plural": "Liter",
+      "english": "liter",
+      "synonyms": ["das Liter"],
+      "englishSynonyms": ["litre"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich trinke zwei Liter Wasser am Tag.",
+        "english": "I drink two liters of water a day."
+      }
+    },
+    {
+      "id": "meter",
+      "german": "Meter",
+      "article": "der",
+      "plural": "Meter",
+      "english": "meter",
+      "synonyms": ["das Meter"],
+      "englishSynonyms": ["metre"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Haus ist zehn Meter hoch.",
+        "english": "The house is ten meters high."
+      }
+    },
+    {
+      "id": "kilometer",
+      "german": "Kilometer",
+      "article": "der",
+      "plural": "Kilometer",
+      "english": "kilometer",
+      "englishSynonyms": ["kilometre"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Es sind noch fünf Kilometer.",
+        "english": "It's another five kilometers."
+      }
+    },
+    {
+      "id": "paar",
+      "german": "Paar",
+      "article": "das",
+      "plural": "Paare",
+      "english": "pair / couple",
+      "synonyms": ["das Pärchen"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich brauche ein Paar Schuhe.",
+        "english": "I need a pair of shoes."
+      }
+    },
+    {
+      "id": "stueck",
+      "german": "Stück",
+      "article": "das",
+      "plural": "Stücke",
+      "english": "piece",
+      "synonyms": ["das Teil"],
+      "englishSynonyms": ["slice", "bit"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ein Stück Kuchen, bitte.",
+        "english": "A piece of cake, please."
+      }
+    },
+    {
+      "id": "naechste",
+      "german": "nächste",
+      "article": null,
+      "plural": null,
+      "english": "next",
+      "synonyms": ["der nächste", "die nächste", "das nächste"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der nächste Zug kommt um neun.",
+        "english": "The next train comes at nine."
+      }
+    },
+    {
+      "id": "letzte",
+      "german": "letzte",
+      "article": null,
+      "plural": null,
+      "english": "last",
+      "synonyms": ["der letzte", "die letzte", "das letzte"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das ist der letzte Bus.",
+        "english": "This is the last bus."
+      }
+    },
+    {
+      "id": "doppelt",
+      "german": "doppelt",
+      "article": null,
+      "plural": null,
+      "english": "double",
+      "synonyms": ["zweifach"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe das Buch doppelt.",
+        "english": "I have two copies of the book."
+      }
+    },
+    {
+      "id": "einmal",
+      "german": "einmal",
+      "article": null,
+      "plural": null,
+      "english": "once",
+      "synonyms": ["ein Mal"],
+      "englishSynonyms": ["one time"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich war einmal in Wien.",
+        "english": "I've been to Vienna once."
+      }
+    },
+    {
+      "id": "zweimal",
+      "german": "zweimal",
+      "article": null,
+      "plural": null,
+      "english": "twice",
+      "synonyms": ["zwei Mal"],
+      "englishSynonyms": ["two times"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich gehe zweimal pro Woche schwimmen.",
+        "english": "I go swimming twice a week."
+      }
+    },
+    {
+      "id": "genug",
+      "german": "genug",
+      "article": null,
+      "plural": null,
+      "english": "enough",
+      "synonyms": ["ausreichend", "genügend"],
+      "englishSynonyms": ["sufficient"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wir haben genug Zeit.",
+        "english": "We have enough time."
+      }
+    },
+    {
+      "id": "mehr",
+      "german": "mehr",
+      "article": null,
+      "plural": null,
+      "english": "more",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich möchte mehr Reis.",
+        "english": "I'd like more rice."
+      }
+    },
+    {
+      "id": "weniger",
+      "german": "weniger",
+      "article": null,
+      "plural": null,
+      "english": "less / fewer",
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Ich esse weniger Zucker.",
+        "english": "I'm eating less sugar."
+      }
+    },
+    {
+      "id": "ungefaehr",
+      "german": "ungefähr",
+      "article": null,
+      "plural": null,
+      "english": "about / approximately",
+      "synonyms": ["etwa", "circa", "zirka", "rund"],
+      "englishSynonyms": ["roughly", "around"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Es kostet ungefähr zehn Euro.",
+        "english": "It costs about ten euros."
+      }
+    },
+    {
+      "id": "zu-viel",
+      "german": "zu viel",
+      "article": null,
+      "plural": null,
+      "english": "too much",
+      "synonyms": ["zu viele"],
+      "englishSynonyms": ["too many"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Das ist mir zu viel.",
+        "english": "That's too much for me."
       }
     }
   ]

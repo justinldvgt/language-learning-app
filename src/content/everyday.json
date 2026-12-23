@@ -1,0 +1,864 @@
+{
+  "id": "everyday",
+  "title": "Everyday words",
+  "icon": "💬",
+  "description": "The most useful verbs, question words and small words.",
+  "words": [
+    {
+      "id": "sein",
+      "german": "sein",
+      "article": null,
+      "plural": null,
+      "english": "to be",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin müde.",
+        "english": "I am tired."
+      }
+    },
+    {
+      "id": "haben",
+      "german": "haben",
+      "article": null,
+      "plural": null,
+      "english": "to have",
+      "synonyms": ["besitzen"],
+      "englishSynonyms": ["to have got"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir haben ein kleines Haus.",
+        "english": "We have a small house."
+      }
+    },
+    {
+      "id": "werden",
+      "german": "werden",
+      "article": null,
+      "plural": null,
+      "english": "to become / to get",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Es wird kalt.",
+        "english": "It's getting cold."
+      }
+    },
+    {
+      "id": "machen",
+      "german": "machen",
+      "article": null,
+      "plural": null,
+      "english": "to do / to make",
+      "synonyms": ["tun"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Was machst du heute?",
+        "english": "What are you doing today?"
+      }
+    },
+    {
+      "id": "tun",
+      "german": "tun",
+      "article": null,
+      "plural": null,
+      "english": "to do",
+      "synonyms": ["machen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe viel zu tun.",
+        "english": "I have a lot to do."
+      }
+    },
+    {
+      "id": "gehen",
+      "german": "gehen",
+      "article": null,
+      "plural": null,
+      "english": "to go / to walk",
+      "synonyms": ["laufen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich gehe jetzt nach Hause.",
+        "english": "I'm going home now."
+      }
+    },
+    {
+      "id": "kommen",
+      "german": "kommen",
+      "article": null,
+      "plural": null,
+      "english": "to come",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Kommst du mit ins Kino?",
+        "english": "Are you coming to the movies with me?"
+      }
+    },
+    {
+      "id": "bleiben",
+      "german": "bleiben",
+      "article": null,
+      "plural": null,
+      "english": "to stay / to remain",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Wir bleiben zu Hause.",
+        "english": "We're staying home."
+      }
+    },
+    {
+      "id": "laufen",
+      "german": "laufen",
+      "article": null,
+      "plural": null,
+      "english": "to run / to walk",
+      "synonyms": ["rennen", "joggen", "gehen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Der Hund läuft schnell.",
+        "english": "The dog runs fast."
+      }
+    },
+    {
+      "id": "sehen",
+      "german": "sehen",
+      "article": null,
+      "plural": null,
+      "english": "to see",
+      "synonyms": ["schauen"],
+      "englishSynonyms": ["to watch"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich sehe einen Vogel.",
+        "english": "I see a bird."
+      }
+    },
+    {
+      "id": "schauen",
+      "german": "schauen",
+      "article": null,
+      "plural": null,
+      "english": "to look / to watch",
+      "synonyms": ["gucken", "sehen", "ansehen", "blicken"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Schau mal, ein Schmetterling!",
+        "english": "Look, a butterfly!"
+      }
+    },
+    {
+      "id": "hoeren",
+      "german": "hören",
+      "article": null,
+      "plural": null,
+      "english": "to hear / to listen",
+      "synonyms": ["zuhören", "anhören"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Hörst du die Musik?",
+        "english": "Can you hear the music?"
+      }
+    },
+    {
+      "id": "sagen",
+      "german": "sagen",
+      "article": null,
+      "plural": null,
+      "english": "to say / to tell",
+      "synonyms": ["erzählen"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Was hast du gesagt?",
+        "english": "What did you say?"
+      }
+    },
+    {
+      "id": "erzaehlen",
+      "german": "erzählen",
+      "article": null,
+      "plural": null,
+      "english": "to tell (a story)",
+      "synonyms": ["berichten", "sagen"],
+      "englishSynonyms": ["to talk about"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Er erzählt eine lustige Geschichte.",
+        "english": "He's telling a funny story."
+      }
+    },
+    {
+      "id": "geben",
+      "german": "geben",
+      "article": null,
+      "plural": null,
+      "english": "to give",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Gib mir bitte das Salz.",
+        "english": "Please give me the salt."
+      }
+    },
+    {
+      "id": "nehmen",
+      "german": "nehmen",
+      "article": null,
+      "plural": null,
+      "english": "to take",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich nehme den Salat.",
+        "english": "I'll take the salad."
+      }
+    },
+    {
+      "id": "bringen",
+      "german": "bringen",
+      "article": null,
+      "plural": null,
+      "english": "to bring",
+      "synonyms": ["mitbringen", "holen"],
+      "englishSynonyms": ["to take"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Bringst du mir ein Glas Wasser?",
+        "english": "Will you bring me a glass of water?"
+      }
+    },
+    {
+      "id": "holen",
+      "german": "holen",
+      "article": null,
+      "plural": null,
+      "english": "to get / to fetch",
+      "synonyms": ["abholen", "bringen", "besorgen"],
+      "englishSynonyms": ["to pick up"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich hole schnell Brot.",
+        "english": "I'm just going to get some bread."
+      }
+    },
+    {
+      "id": "finden",
+      "german": "finden",
+      "article": null,
+      "plural": null,
+      "english": "to find",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich finde meine Brille nicht.",
+        "english": "I can't find my glasses."
+      }
+    },
+    {
+      "id": "bekommen",
+      "german": "bekommen",
+      "article": null,
+      "plural": null,
+      "english": "to get / to receive",
+      "synonyms": ["kriegen", "erhalten"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Sie bekommt viele Geschenke.",
+        "english": "She gets a lot of presents."
+      }
+    },
+    {
+      "id": "kennen",
+      "german": "kennen",
+      "article": null,
+      "plural": null,
+      "english": "to know (a person, a place)",
+      "englishSynonyms": ["to be familiar with"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Kennst du meinen Bruder?",
+        "english": "Do you know my brother?"
+      }
+    },
+    {
+      "id": "wissen",
+      "german": "wissen",
+      "article": null,
+      "plural": null,
+      "english": "to know (a fact)",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich weiß die Antwort.",
+        "english": "I know the answer."
+      }
+    },
+    {
+      "id": "denken",
+      "german": "denken",
+      "article": null,
+      "plural": null,
+      "english": "to think",
+      "synonyms": ["glauben", "meinen", "nachdenken"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Woran denkst du?",
+        "english": "What are you thinking about?"
+      }
+    },
+    {
+      "id": "glauben",
+      "german": "glauben",
+      "article": null,
+      "plural": null,
+      "english": "to believe / to think",
+      "synonyms": ["denken", "meinen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich glaube dir.",
+        "english": "I believe you."
+      }
+    },
+    {
+      "id": "vergessen",
+      "german": "vergessen",
+      "article": null,
+      "plural": null,
+      "english": "to forget",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Vergiss deinen Schlüssel nicht!",
+        "english": "Don't forget your key!"
+      }
+    },
+    {
+      "id": "sich-erinnern",
+      "german": "sich erinnern",
+      "article": null,
+      "plural": null,
+      "english": "to remember",
+      "synonyms": ["erinnern"],
+      "englishSynonyms": ["to recall"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich erinnere mich an den Tag.",
+        "english": "I remember the day."
+      }
+    },
+    {
+      "id": "moegen",
+      "german": "mögen",
+      "article": null,
+      "plural": null,
+      "english": "to like",
+      "synonyms": ["gern haben", "gernhaben"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich mag Hunde.",
+        "english": "I like dogs."
+      }
+    },
+    {
+      "id": "wollen",
+      "german": "wollen",
+      "article": null,
+      "plural": null,
+      "english": "to want",
+      "synonyms": ["möchten"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Er will ein Eis.",
+        "english": "He wants an ice cream."
+      }
+    },
+    {
+      "id": "koennen",
+      "german": "können",
+      "article": null,
+      "plural": null,
+      "english": "can / to be able to",
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich kann gut kochen.",
+        "english": "I can cook well."
+      }
+    },
+    {
+      "id": "muessen",
+      "german": "müssen",
+      "article": null,
+      "plural": null,
+      "english": "must / to have to",
+      "englishSynonyms": ["to need to"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich muss jetzt gehen.",
+        "english": "I have to go now."
+      }
+    },
+    {
+      "id": "duerfen",
+      "german": "dürfen",
+      "article": null,
+      "plural": null,
+      "english": "may / to be allowed to",
+      "synonyms": ["können"],
+      "englishSynonyms": ["can"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Darf ich hier sitzen?",
+        "english": "May I sit here?"
+      }
+    },
+    {
+      "id": "sollen",
+      "german": "sollen",
+      "article": null,
+      "plural": null,
+      "english": "should / to be supposed to",
+      "englishSynonyms": ["ought to"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Soll ich dir helfen?",
+        "english": "Should I help you?"
+      }
+    },
+    {
+      "id": "aufstehen",
+      "german": "aufstehen",
+      "article": null,
+      "plural": null,
+      "english": "to get up / to stand up",
+      "synonyms": ["sich erheben"],
+      "type": "verb",
+      "level": "A1",
+      "example": {
+        "german": "Ich stehe um sieben Uhr auf.",
+        "english": "I get up at seven o'clock."
+      }
+    },
+    {
+      "id": "aufwachen",
+      "german": "aufwachen",
+      "article": null,
+      "plural": null,
+      "english": "to wake up",
+      "synonyms": ["erwachen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich wache immer früh auf.",
+        "english": "I always wake up early."
+      }
+    },
+    {
+      "id": "sich-treffen",
+      "german": "sich treffen",
+      "article": null,
+      "plural": null,
+      "english": "to meet",
+      "synonyms": ["treffen", "sich verabreden"],
+      "englishSynonyms": ["to meet up"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir treffen uns vor dem Kino.",
+        "english": "We're meeting in front of the movie theater."
+      }
+    },
+    {
+      "id": "aufhoeren",
+      "german": "aufhören",
+      "article": null,
+      "plural": null,
+      "english": "to stop",
+      "synonyms": ["enden", "beenden"],
+      "englishSynonyms": ["to quit", "to finish"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Hör bitte auf!",
+        "english": "Please stop!"
+      }
+    },
+    {
+      "id": "aendern",
+      "german": "ändern",
+      "article": null,
+      "plural": null,
+      "english": "to change",
+      "synonyms": ["verändern", "wechseln"],
+      "englishSynonyms": ["to alter"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Kann ich den Termin ändern?",
+        "english": "Can I change the appointment?"
+      }
+    },
+    {
+      "id": "benutzen",
+      "german": "benutzen",
+      "article": null,
+      "plural": null,
+      "english": "to use",
+      "synonyms": ["benützen", "verwenden", "gebrauchen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Darf ich dein Handy benutzen?",
+        "english": "May I use your phone?"
+      }
+    },
+    {
+      "id": "passieren",
+      "german": "passieren",
+      "article": null,
+      "plural": null,
+      "english": "to happen",
+      "synonyms": ["geschehen"],
+      "englishSynonyms": ["to occur"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Was ist passiert?",
+        "english": "What happened?"
+      }
+    },
+    {
+      "id": "wer",
+      "german": "wer",
+      "article": null,
+      "plural": null,
+      "english": "who",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wer ist das?",
+        "english": "Who is that?"
+      }
+    },
+    {
+      "id": "was",
+      "german": "was",
+      "article": null,
+      "plural": null,
+      "english": "what",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Was möchten Sie trinken?",
+        "english": "What would you like to drink?"
+      }
+    },
+    {
+      "id": "wo",
+      "german": "wo",
+      "article": null,
+      "plural": null,
+      "english": "where",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wo wohnst du?",
+        "english": "Where do you live?"
+      }
+    },
+    {
+      "id": "wann",
+      "german": "wann",
+      "article": null,
+      "plural": null,
+      "english": "when",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wann kommt der Zug?",
+        "english": "When does the train come?"
+      }
+    },
+    {
+      "id": "warum",
+      "german": "warum",
+      "article": null,
+      "plural": null,
+      "english": "why",
+      "synonyms": ["wieso", "weshalb"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Warum lernst du Deutsch?",
+        "english": "Why are you learning German?"
+      }
+    },
+    {
+      "id": "wie",
+      "german": "wie",
+      "article": null,
+      "plural": null,
+      "english": "how",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Wie war dein Tag?",
+        "english": "How was your day?"
+      }
+    },
+    {
+      "id": "auch",
+      "german": "auch",
+      "article": null,
+      "plural": null,
+      "english": "also / too",
+      "synonyms": ["ebenfalls", "ebenso"],
+      "englishSynonyms": ["as well"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich komme auch.",
+        "english": "I'm coming too."
+      }
+    },
+    {
+      "id": "nur",
+      "german": "nur",
+      "article": null,
+      "plural": null,
+      "english": "only / just",
+      "synonyms": ["bloß", "lediglich"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich habe nur fünf Euro.",
+        "english": "I only have five euros."
+      }
+    },
+    {
+      "id": "sehr",
+      "german": "sehr",
+      "article": null,
+      "plural": null,
+      "english": "very",
+      "synonyms": ["wirklich"],
+      "englishSynonyms": ["really"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Das ist sehr nett von dir.",
+        "english": "That's very nice of you."
+      }
+    },
+    {
+      "id": "nicht",
+      "german": "nicht",
+      "article": null,
+      "plural": null,
+      "english": "not",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Ich bin nicht müde.",
+        "english": "I'm not tired."
+      }
+    },
+    {
+      "id": "fast",
+      "german": "fast",
+      "article": null,
+      "plural": null,
+      "english": "almost / nearly",
+      "synonyms": ["beinahe", "beinah"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Wir sind fast da.",
+        "english": "We're almost there."
+      }
+    },
+    {
+      "id": "leider",
+      "german": "leider",
+      "article": null,
+      "plural": null,
+      "english": "unfortunately",
+      "synonyms": ["bedauerlicherweise"],
+      "englishSynonyms": ["sadly"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Leider habe ich keine Zeit.",
+        "english": "Unfortunately, I don't have time."
+      }
+    },
+    {
+      "id": "neu",
+      "german": "neu",
+      "article": null,
+      "plural": null,
+      "english": "new",
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das Auto ist neu.",
+        "english": "The car is new."
+      }
+    },
+    {
+      "id": "schnell",
+      "german": "schnell",
+      "article": null,
+      "plural": null,
+      "english": "fast / quick",
+      "synonyms": ["rasch", "flott"],
+      "englishSynonyms": ["quickly"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Zug ist sehr schnell.",
+        "english": "The train is very fast."
+      }
+    },
+    {
+      "id": "langsam",
+      "german": "langsam",
+      "article": null,
+      "plural": null,
+      "english": "slow",
+      "englishSynonyms": ["slowly"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Bus ist langsam.",
+        "english": "The bus is slow."
+      }
+    },
+    {
+      "id": "schlecht",
+      "german": "schlecht",
+      "article": null,
+      "plural": null,
+      "english": "bad",
+      "synonyms": ["schlimm", "böse"],
+      "englishSynonyms": ["poor", "badly"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Das Wetter ist schlecht.",
+        "english": "The weather is bad."
+      }
+    },
+    {
+      "id": "leicht",
+      "german": "leicht",
+      "article": null,
+      "plural": null,
+      "english": "light (not heavy) / easy",
+      "synonyms": ["einfach"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Koffer ist leicht.",
+        "english": "The suitcase is light."
+      }
+    },
+    {
+      "id": "schwer",
+      "german": "schwer",
+      "article": null,
+      "plural": null,
+      "english": "heavy / difficult",
+      "synonyms": ["schwierig"],
+      "englishSynonyms": ["hard"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Die Tasche ist schwer.",
+        "english": "The bag is heavy."
+      }
+    },
+    {
+      "id": "breit",
+      "german": "breit",
+      "article": null,
+      "plural": null,
+      "english": "wide / broad",
+      "synonyms": ["weit"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Die Straße ist breit.",
+        "english": "The street is wide."
+      }
+    },
+    {
+      "id": "gleich",
+      "german": "gleich",
+      "article": null,
+      "plural": null,
+      "english": "same / equal",
+      "synonyms": ["dasselbe", "derselbe", "identisch"],
+      "englishSynonyms": ["identical"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Wir haben das gleiche Handy.",
+        "english": "We have the same phone."
+      }
+    },
+    {
+      "id": "moeglich",
+      "german": "möglich",
+      "article": null,
+      "plural": null,
+      "english": "possible",
+      "synonyms": ["machbar"],
+      "type": "adjective",
+      "level": "A2",
+      "example": {
+        "german": "Ist das heute möglich?",
+        "english": "Is that possible today?"
+      }
+    },
+    {
+      "id": "ich-moechte",
+      "german": "Ich möchte …",
+      "article": null,
+      "plural": null,
+      "english": "I would like …",
+      "synonyms": ["Ich hätte gern …", "Ich will …"],
+      "englishSynonyms": ["I'd like …", "I want …"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Ich möchte einen Kaffee, bitte.",
+        "english": "I would like a coffee, please."
+      }
+    }
+  ]
+}

@@ -11,6 +11,7 @@
       "plural": "Bahnhöfe",
       "english": "train station",
       "synonyms": ["die Bahnstation"],
+      "englishSynonyms": ["railway station", "station"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -53,6 +54,7 @@
       "plural": "Autos",
       "english": "car",
       "synonyms": ["der Wagen", "der PKW"],
+      "englishSynonyms": ["automobile"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -79,8 +81,9 @@
       "german": "Flugzeug",
       "article": "das",
       "plural": "Flugzeuge",
-      "english": "plane / aeroplane",
+      "english": "airplane / plane",
       "synonyms": ["der Flieger"],
+      "englishSynonyms": ["aeroplane", "aircraft"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -108,6 +111,7 @@
       "plural": "Fahrkarten",
       "english": "ticket (train, bus)",
       "synonyms": ["das Ticket", "der Fahrschein", "die Karte"],
+      "englishSynonyms": ["ticket"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -120,13 +124,13 @@
       "german": "Fahrplan",
       "article": "der",
       "plural": "Fahrpläne",
-      "english": "timetable",
+      "english": "schedule / timetable",
       "synonyms": ["der Stundenplan"],
       "type": "noun",
       "level": "A2",
       "example": {
         "german": "Der Fahrplan hängt am Bahnhof.",
-        "english": "The timetable is posted at the station."
+        "english": "The schedule is posted at the station."
       }
     },
     {
@@ -134,7 +138,7 @@
       "german": "Gleis",
       "article": "das",
       "plural": "Gleise",
-      "english": "platform / track",
+      "english": "track / platform",
       "synonyms": ["der Bahnsteig"],
       "type": "noun",
       "level": "A2",
@@ -163,6 +167,7 @@
       "plural": "Taschen",
       "english": "bag / pocket",
       "synonyms": ["die Handtasche", "die Tüte", "der Beutel"],
+      "englishSynonyms": ["purse", "handbag"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -194,7 +199,7 @@
       "level": "A1",
       "example": {
         "german": "Das Hotel liegt im Zentrum.",
-        "english": "The hotel is in the centre."
+        "english": "The hotel is in the center."
       }
     },
     {
@@ -204,6 +209,7 @@
       "plural": "Reisen",
       "english": "trip / journey",
       "synonyms": ["der Ausflug", "die Fahrt"],
+      "englishSynonyms": ["travel"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -216,13 +222,14 @@
       "german": "Urlaub",
       "article": "der",
       "plural": "Urlaube",
-      "english": "holiday / vacation",
+      "english": "vacation",
       "synonyms": ["die Ferien"],
+      "englishSynonyms": ["holiday", "holidays"],
       "type": "noun",
       "level": "A1",
       "example": {
         "german": "Wir machen Urlaub in Spanien.",
-        "english": "We're on holiday in Spain."
+        "english": "We're on vacation in Spain."
       }
     },
     {
@@ -286,6 +293,7 @@
       "plural": "Meere",
       "english": "sea",
       "synonyms": ["die See", "der Ozean"],
+      "englishSynonyms": ["ocean"],
       "type": "noun",
       "level": "A1",
       "example": {
@@ -339,6 +347,7 @@
       "plural": "Haltestellen",
       "english": "stop (bus, tram)",
       "synonyms": ["die Bushaltestelle", "die Station"],
+      "englishSynonyms": ["bus stop", "tram stop"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -353,6 +362,7 @@
       "plural": "Ausgänge",
       "english": "exit",
       "synonyms": ["die Ausfahrt"],
+      "englishSynonyms": ["way out"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -367,6 +377,7 @@
       "plural": "Eingänge",
       "english": "entrance",
       "synonyms": ["die Einfahrt"],
+      "englishSynonyms": ["way in", "entry"],
       "type": "noun",
       "level": "A2",
       "example": {
@@ -409,6 +420,7 @@
       "plural": null,
       "english": "straight ahead / straight on",
       "synonyms": ["immer geradeaus"],
+      "englishSynonyms": ["straight"],
       "type": "adverb",
       "level": "A1",
       "example": {
@@ -423,6 +435,7 @@
       "plural": null,
       "english": "far",
       "synonyms": ["weit weg", "fern", "entfernt"],
+      "englishSynonyms": ["far away"],
       "type": "adjective",
       "level": "A1",
       "example": {
@@ -467,7 +480,7 @@
       "level": "A1",
       "example": {
         "german": "Ich reise gern.",
-        "english": "I like travelling."
+        "english": "I like traveling."
       }
     },
     {
@@ -491,6 +504,7 @@
       "plural": null,
       "english": "to depart / to leave",
       "synonyms": ["losfahren", "wegfahren", "abreisen"],
+      "englishSynonyms": ["to set off"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -504,6 +518,7 @@
       "article": null,
       "plural": null,
       "english": "to change (trains, buses)",
+      "englishSynonyms": ["to transfer"],
       "type": "verb",
       "level": "A2",
       "example": {
@@ -518,11 +533,522 @@
       "plural": null,
       "english": "to book",
       "synonyms": ["reservieren"],
+      "englishSynonyms": ["to reserve"],
       "type": "verb",
       "level": "A2",
       "example": {
         "german": "Ich möchte ein Zimmer buchen.",
         "english": "I'd like to book a room."
+      }
+    },
+    {
+      "id": "schiff",
+      "german": "Schiff",
+      "article": "das",
+      "plural": "Schiffe",
+      "english": "ship",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Das Schiff fährt nach Schweden.",
+        "english": "The ship is going to Sweden."
+      }
+    },
+    {
+      "id": "boot",
+      "german": "Boot",
+      "article": "das",
+      "plural": "Boote",
+      "english": "boat",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir mieten ein kleines Boot.",
+        "english": "We're renting a small boat."
+      }
+    },
+    {
+      "id": "u-bahn",
+      "german": "U-Bahn",
+      "article": "die",
+      "plural": "U-Bahnen",
+      "english": "subway",
+      "synonyms": ["die Untergrundbahn", "die Metro"],
+      "englishSynonyms": ["underground", "metro", "tube"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Ich fahre mit der U-Bahn zur Arbeit.",
+        "english": "I take the subway to work."
+      }
+    },
+    {
+      "id": "strassenbahn",
+      "german": "Straßenbahn",
+      "article": "die",
+      "plural": "Straßenbahnen",
+      "english": "streetcar / tram",
+      "synonyms": ["die Tram", "die Trambahn"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Straßenbahn hält hier.",
+        "english": "The streetcar stops here."
+      }
+    },
+    {
+      "id": "taxi",
+      "german": "Taxi",
+      "article": "das",
+      "plural": "Taxis",
+      "english": "taxi / cab",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Wir nehmen ein Taxi.",
+        "english": "We're taking a taxi."
+      }
+    },
+    {
+      "id": "fahrer",
+      "german": "Fahrer",
+      "article": "der",
+      "plural": "Fahrer",
+      "english": "driver",
+      "synonyms": ["die Fahrerin"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Fahrer kennt den Weg.",
+        "english": "The driver knows the way."
+      }
+    },
+    {
+      "id": "fuehrerschein",
+      "german": "Führerschein",
+      "article": "der",
+      "plural": "Führerscheine",
+      "english": "driver's license",
+      "synonyms": ["die Fahrerlaubnis"],
+      "englishSynonyms": ["driving licence", "driving license"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Hast du einen Führerschein?",
+        "english": "Do you have a driver's license?"
+      }
+    },
+    {
+      "id": "tankstelle",
+      "german": "Tankstelle",
+      "article": "die",
+      "plural": "Tankstellen",
+      "english": "gas station",
+      "englishSynonyms": ["petrol station", "filling station"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Tankstelle ist noch offen.",
+        "english": "The gas station is still open."
+      }
+    },
+    {
+      "id": "benzin",
+      "german": "Benzin",
+      "article": "das",
+      "plural": null,
+      "english": "gas / gasoline",
+      "synonyms": ["der Sprit", "der Kraftstoff"],
+      "englishSynonyms": ["petrol", "fuel"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Benzin ist teuer.",
+        "english": "Gas is expensive."
+      }
+    },
+    {
+      "id": "stau",
+      "german": "Stau",
+      "article": "der",
+      "plural": "Staus",
+      "english": "traffic jam",
+      "synonyms": ["die Stauung"],
+      "englishSynonyms": ["congestion"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir stehen im Stau.",
+        "english": "We're stuck in a traffic jam."
+      }
+    },
+    {
+      "id": "autobahn",
+      "german": "Autobahn",
+      "article": "die",
+      "plural": "Autobahnen",
+      "english": "highway / freeway",
+      "synonyms": ["die Schnellstraße"],
+      "englishSynonyms": ["motorway", "expressway", "interstate"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Auf der Autobahn ist viel Verkehr.",
+        "english": "There's a lot of traffic on the highway."
+      }
+    },
+    {
+      "id": "grenze",
+      "german": "Grenze",
+      "article": "die",
+      "plural": "Grenzen",
+      "english": "border",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir fahren über die Grenze.",
+        "english": "We're driving across the border."
+      }
+    },
+    {
+      "id": "gepaeck",
+      "german": "Gepäck",
+      "article": "das",
+      "plural": null,
+      "english": "luggage / baggage",
+      "englishSynonyms": ["bags"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Mein Gepäck ist schwer.",
+        "english": "My luggage is heavy."
+      }
+    },
+    {
+      "id": "rucksack",
+      "german": "Rucksack",
+      "article": "der",
+      "plural": "Rucksäcke",
+      "english": "backpack",
+      "englishSynonyms": ["rucksack"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Sie reist nur mit Rucksack.",
+        "english": "She travels with just a backpack."
+      }
+    },
+    {
+      "id": "reservierung",
+      "german": "Reservierung",
+      "article": "die",
+      "plural": "Reservierungen",
+      "english": "reservation",
+      "synonyms": ["die Buchung"],
+      "englishSynonyms": ["booking"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe eine Reservierung für zwei Nächte.",
+        "english": "I have a reservation for two nights."
+      }
+    },
+    {
+      "id": "einzelzimmer",
+      "german": "Einzelzimmer",
+      "article": "das",
+      "plural": "Einzelzimmer",
+      "english": "single room",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ein Einzelzimmer mit Frühstück, bitte.",
+        "english": "A single room with breakfast, please."
+      }
+    },
+    {
+      "id": "doppelzimmer",
+      "german": "Doppelzimmer",
+      "article": "das",
+      "plural": "Doppelzimmer",
+      "english": "double room",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir möchten ein Doppelzimmer.",
+        "english": "We'd like a double room."
+      }
+    },
+    {
+      "id": "rezeption",
+      "german": "Rezeption",
+      "article": "die",
+      "plural": "Rezeptionen",
+      "english": "front desk / reception",
+      "synonyms": ["der Empfang"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Die Rezeption ist immer besetzt.",
+        "english": "There's always someone at the front desk."
+      }
+    },
+    {
+      "id": "flug",
+      "german": "Flug",
+      "article": "der",
+      "plural": "Flüge",
+      "english": "flight",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Der Flug dauert acht Stunden.",
+        "english": "The flight takes eight hours."
+      }
+    },
+    {
+      "id": "verspaetung",
+      "german": "Verspätung",
+      "article": "die",
+      "plural": "Verspätungen",
+      "english": "delay",
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Zug hat zehn Minuten Verspätung.",
+        "english": "The train has a ten-minute delay."
+      }
+    },
+    {
+      "id": "insel",
+      "german": "Insel",
+      "article": "die",
+      "plural": "Inseln",
+      "english": "island",
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Rügen ist eine Insel.",
+        "english": "Rügen is an island."
+      }
+    },
+    {
+      "id": "ausweis",
+      "german": "Ausweis",
+      "article": "der",
+      "plural": "Ausweise",
+      "english": "ID card / ID",
+      "synonyms": ["der Personalausweis"],
+      "englishSynonyms": ["identity card", "identification"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ihren Ausweis, bitte.",
+        "english": "Your ID card, please."
+      }
+    },
+    {
+      "id": "unterkunft",
+      "german": "Unterkunft",
+      "article": "die",
+      "plural": "Unterkünfte",
+      "english": "accommodation",
+      "synonyms": ["die Übernachtungsmöglichkeit"],
+      "englishSynonyms": ["accommodations", "place to stay"],
+      "englishPlural": null,
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Wir suchen eine billige Unterkunft.",
+        "english": "We're looking for cheap accommodation."
+      }
+    },
+    {
+      "id": "tourist",
+      "german": "Tourist",
+      "article": "der",
+      "plural": "Touristen",
+      "english": "tourist",
+      "synonyms": ["die Touristin"],
+      "type": "noun",
+      "level": "A1",
+      "example": {
+        "german": "Im Sommer sind hier viele Touristen.",
+        "english": "There are many tourists here in summer."
+      }
+    },
+    {
+      "id": "sehenswuerdigkeit",
+      "german": "Sehenswürdigkeit",
+      "article": "die",
+      "plural": "Sehenswürdigkeiten",
+      "english": "sight / attraction",
+      "synonyms": ["die Attraktion"],
+      "englishSynonyms": ["tourist attraction", "place of interest"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Der Dom ist eine bekannte Sehenswürdigkeit.",
+        "english": "The cathedral is a famous sight."
+      }
+    },
+    {
+      "id": "postkarte",
+      "german": "Postkarte",
+      "article": "die",
+      "plural": "Postkarten",
+      "english": "postcard",
+      "synonyms": ["die Ansichtskarte"],
+      "type": "noun",
+      "level": "A2",
+      "example": {
+        "german": "Ich schreibe eine Postkarte an Oma.",
+        "english": "I'm writing a postcard to Grandma."
+      }
+    },
+    {
+      "id": "hier",
+      "german": "hier",
+      "article": null,
+      "plural": null,
+      "english": "here",
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Hier ist mein Pass.",
+        "english": "Here is my passport."
+      }
+    },
+    {
+      "id": "dort",
+      "german": "dort",
+      "article": null,
+      "plural": null,
+      "english": "there / over there",
+      "synonyms": ["da", "da drüben", "dort drüben"],
+      "type": "adverb",
+      "level": "A1",
+      "example": {
+        "german": "Dort ist der Ausgang.",
+        "english": "The exit is over there."
+      }
+    },
+    {
+      "id": "nah",
+      "german": "nah",
+      "article": null,
+      "plural": null,
+      "english": "near / close",
+      "synonyms": ["nahe", "in der Nähe", "nicht weit"],
+      "englishSynonyms": ["nearby"],
+      "type": "adjective",
+      "level": "A1",
+      "example": {
+        "german": "Der Strand ist ganz nah.",
+        "english": "The beach is very near."
+      }
+    },
+    {
+      "id": "hin-und-zurueck",
+      "german": "hin und zurück",
+      "article": null,
+      "plural": null,
+      "english": "round trip",
+      "synonyms": ["Hin- und Rückfahrt"],
+      "englishSynonyms": ["return", "there and back"],
+      "type": "adverb",
+      "level": "A2",
+      "example": {
+        "german": "Einmal nach Bonn, hin und zurück, bitte.",
+        "english": "One round trip to Bonn, please."
+      }
+    },
+    {
+      "id": "einsteigen",
+      "german": "einsteigen",
+      "article": null,
+      "plural": null,
+      "english": "to get on / to get in",
+      "synonyms": ["zusteigen"],
+      "englishSynonyms": ["to board"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Bitte einsteigen!",
+        "english": "Please get on!"
+      }
+    },
+    {
+      "id": "aussteigen",
+      "german": "aussteigen",
+      "article": null,
+      "plural": null,
+      "english": "to get off / to get out",
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir müssen hier aussteigen.",
+        "english": "We have to get off here."
+      }
+    },
+    {
+      "id": "packen",
+      "german": "packen",
+      "article": null,
+      "plural": null,
+      "english": "to pack",
+      "synonyms": ["einpacken"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich packe meinen Koffer.",
+        "english": "I'm packing my suitcase."
+      }
+    },
+    {
+      "id": "uebernachten",
+      "german": "übernachten",
+      "article": null,
+      "plural": null,
+      "english": "to stay overnight / to spend the night",
+      "synonyms": ["die Nacht verbringen"],
+      "englishSynonyms": ["to stay the night"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Wir übernachten im Hotel.",
+        "english": "We're staying overnight at the hotel."
+      }
+    },
+    {
+      "id": "verpassen",
+      "german": "verpassen",
+      "article": null,
+      "plural": null,
+      "english": "to miss (a train, a chance)",
+      "synonyms": ["versäumen"],
+      "type": "verb",
+      "level": "A2",
+      "example": {
+        "german": "Ich habe den Zug verpasst.",
+        "english": "I missed the train."
+      }
+    },
+    {
+      "id": "wo-ist",
+      "german": "Wo ist …?",
+      "article": null,
+      "plural": null,
+      "english": "where is …?",
+      "synonyms": ["Wo finde ich …?"],
+      "englishSynonyms": ["where's …?"],
+      "type": "phrase",
+      "level": "A1",
+      "example": {
+        "german": "Wo ist die Toilette?",
+        "english": "Where is the bathroom?"
       }
     }
   ]
