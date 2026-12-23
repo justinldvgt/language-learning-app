@@ -248,7 +248,7 @@ export default function SettingsPage() {
         <div className="mt-3 flex gap-2">
           {ALL_LEVELS.map((level) => (
             <Choice key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
-              {level} <span className="font-normal">· {LEVEL_INFO[level]}</span>
+              {level} <span className="font-normal">· {t(LEVEL_INFO[level])}</span>
             </Choice>
           ))}
         </div>

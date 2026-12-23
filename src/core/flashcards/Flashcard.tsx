@@ -42,7 +42,7 @@ export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
           {/* Front: the learned word */}
           <div className={face} aria-hidden={flipped}>
             <span className="text-xs font-medium tracking-wide text-stone-500 uppercase">
-              {word.type} · {word.level}
+              {t(word.type)} · {word.level}
             </span>
             <span className={`${learned.length > 24 ? "text-3xl" : learned.length > 14 ? "text-4xl" : "text-5xl"} font-black tracking-tight break-words`}>{learned}</span>
             <span className="mt-4 text-sm text-stone-500">{t("Tap to see the answer")}</span>
