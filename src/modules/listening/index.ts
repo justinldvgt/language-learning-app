@@ -6,6 +6,7 @@ export const listeningModule: LearningModule = {
   id: "listening",
   title: "Listening",
   description: "**Hear a German sentence** and type what you hear, at normal speed or slowly.",
+  keywords: "dictation audio hearing sentences hören",
   icon: "👂",
   color: "#7a9a00",
   route: "/listening",

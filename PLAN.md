@@ -277,6 +277,10 @@ Later (when the user says so):
 - [x] Logged out: no XP, level or streak in the header, start page, daily plan, Progress page, login reminder or reward messages. Daily goal, words learned and practice time stay visible.
 - [x] Practice is still counted and appears after logging in. Rule: `showsRewards()` in `src/core/cloud/reminder.ts`, hook `useShowsRewards()`. If accounts are switched off in `config.ts`, everyone sees them.
 
+### Module search (December 2026, done)
+
+- [x] 🔍 button at the top right expands into a search field (`src/app/ModuleSearch.tsx`, logic in `src/core/search.ts`). Finds all enabled modules plus the guide, level test and practice history, by title, `keywords` (in each module's `index.ts`) and description. Keys: ↑/↓, Enter, Escape.
+
 ## Ideas backlog
 
 Empty: both ideas are built. Later ideas are listed in the sections above.

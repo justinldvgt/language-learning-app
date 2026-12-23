@@ -6,6 +6,7 @@ export const articlesQuizModule: LearningModule = {
   id: "articles-quiz",
   title: "der, die, das",
   description: "Pick the **right article** for each noun. Mistakes come back until they stick.",
+  keywords: "articles gender nouns artikel der die das",
   icon: "🎯",
   color: "#1f6bff",
   route: "/articles-quiz",

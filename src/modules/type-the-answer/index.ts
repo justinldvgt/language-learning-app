@@ -7,6 +7,7 @@ export const typeTheAnswerModule: LearningModule = {
   title: "Type the answer",
   navTitle: "Typing",
   description: "See the English and **type the German** word. Small typos are forgiven.",
+  keywords: "writing spelling vocabulary words translate schreiben",
   icon: "⌨️",
   color: "#8b3dff",
   route: "/type-the-answer",

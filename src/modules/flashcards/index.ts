@@ -6,6 +6,7 @@ export const flashcardsModule: LearningModule = {
   id: "flashcards",
   title: "Flashcards",
   description: "**Flip cards** and rate yourself. Words come back **right before you'd forget them**.",
+  keywords: "vocabulary vocab words cards karteikarten vokabeln learn",
   icon: "🃏",
   color: "#ff8a00",
   route: "/flashcards",

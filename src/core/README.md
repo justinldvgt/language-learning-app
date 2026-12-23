@@ -35,6 +35,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `pacing.ts` | Practice days and time (`getPracticePlan`), weekly streak (`getWeekStats`), calendar reminder (`buildReminderIcs`) | Feature list v2 |
 | `profile.ts` | The learner's optional name (`getName`, `setName`) | Feature list v2 |
 | `speech.ts` | German pronunciation via the Web Speech API: `speak(text, { language, rate })`, best German voice, tap twice = slower; `speakLong()` for whole paragraphs | Phase 6 |
+| `search.ts` | `search(items, query)`: finds modules by title, keywords and description | Module search |
 | `history.ts` | Practice history: the last sessions with every answer: `getHistory()`, filled by `recordAnswer({ …, detail })` | Ideas backlog |
 | `flashcards/` | `<StudySession>`, `<SessionSummary>`: a flashcard session for any list of words | Flashcards, Mistakes deck |
 | `ownWords.ts` | The learner's own word lists: `loadSets()`, `setToWords()` | My exercises, Mistakes deck |

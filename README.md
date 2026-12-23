@@ -34,6 +34,7 @@
 | ⚙️ **Settings** | Your name, daily goal, practice days (e.g. 3 a week, with a weekly streak) and a calendar reminder, levels (A1/A2), light/dark mode, backup and restore, start over. |
 
 Everywhere:
+- 🔍 **Search** at the top right finds every module, also by topic ("articles", "dictation").
 - 🔊 **Pronunciation** with your device's German voice (tap twice to hear it slower).
 - 💡 **Short grammar notes** after you answer, with an explanation when you make a mistake.
 - **346 words** in 9 topics: greetings, family, food & drink, numbers, time, home, travel, work, and Christmas.
@@ -191,6 +192,7 @@ New instructions and rules given during the project are added here.
 - Login: optional accounts with the **Supabase free plan** (no credit card, email + password, no emails sent) so each user saves their own progress and gets "Hey [Name], bereit für dein Deutsch-Abenteuer? 🚀". Learning without an account must keep working. After logging in, the user lands on the start page; only right after creating an account they stay on the account page. Setup: [docs/ACCOUNTS.md](docs/ACCOUNTS.md).
 - Users who are not signed in get a reminder on the start page to sign in and save their progress ("Not now" hides it for 3 days). The reminder must be obvious and attract attention.
 - Start page: a new word or phrase of the day, today's goal and a progress dashboard, and a dedicated daily learning plan. All other modules stay available for extra XP. Day streak and XP are shown at the top right (only when logged in).
+- Search for modules at the top right: first only the search icon; a click expands it into a field.
 - **Not logged in = no XP, levels or streaks shown anywhere** (header, start page, Progress, messages). They are still counted in the background and appear after logging in (if the account already has progress, the learner chooses which one to keep).
 - If an English word has several German translations, synonyms count as correct too (`synonyms` in the content files).
 - The daily plan includes one Grammar exercise every day. Every day brings new tasks and questions; for Grammar and Tutor chat the plan suggests a new topic each day.

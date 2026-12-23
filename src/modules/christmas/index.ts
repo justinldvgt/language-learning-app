@@ -11,6 +11,7 @@ export const christmasModule: LearningModule = {
   title: "Christmas special",
   navTitle: "Christmas",
   description: "*Weihnachten!* Christmas words in a **random mix** of flashcards, der/die/das, multiple choice and typing.",
+  keywords: "xmas holiday weihnachten",
   icon: "🎄",
   color: "#e5152f",
   route: "/christmas",
