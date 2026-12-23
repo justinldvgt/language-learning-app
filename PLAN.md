@@ -281,6 +281,36 @@ Later (when the user says so):
 
 - [x] 🔍 button at the top right expands into a search field (`src/app/ModuleSearch.tsx`, logic in `src/core/search.ts`). Finds all enabled modules plus the guide, level test and practice history, by title, `keywords` (in each module's `index.ts`) and description. Keys: ↑/↓, Enter, Escape.
 
+## Two courses: German and English (planned December 2026)
+
+Goal: German natives can learn English in the same app. The learner picks the course (German or English) in the menu.
+
+**Decisions by the user (23 December 2026)**
+- App language (menu, buttons, explanations) is a **separate setting**: English or German, independent of the course.
+- **XP, level and day streak are shared** by both courses. Words learned, level test, mistakes deck, daily plan, history and best scores are kept **per course**.
+- Vocabulary grows from 346 to **about 1,000** words and phrases, used by both courses.
+- The English course teaches **American English**; British spellings and words also count as correct.
+
+**Defaults chosen by the developer (the user can change them)**
+- The first start asks "I want to learn: German / English" and suggests the app language from the browser. Existing learners stay in the German course with all their progress.
+- "der, die, das" makes no sense for English. The English course shows **Irregular verbs** (go, went, gone) in its place.
+- Grammar, Guidebook, Reading, Listening, Tutor chat and Describe the picture can't be translated one to one: English has other rules and mistakes. They get their own English content.
+- The app stays one website with one account.
+
+**Phases** (after each one: test, publish, stop and wait for "continue")
+- [ ] **11. Vocabulary to about 1,000.** More words in all 9 topics, plus new topics such as health, clothes, weather, shopping, hobbies, feelings, nature and technology. Each entry gets what both courses need: synonyms in both languages, British variants, English plurals where irregular.
+- [ ] **12. Course switch and vocabulary modules.** Course setting in the menu, progress per course, English voice and speech recognition. Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas work in both directions. The English course is marked "Beta" until phase 16.
+- [ ] **13. App language.** All texts of the app in English and German, with a switch in the menu.
+- [ ] **14. English grammar.** 12 Grammar topics, Guidebook, Irregular verbs and the English level test. Rules are available in both app languages.
+- [ ] **15. English reading and listening.** 8 texts with questions, 15 sentences.
+- [ ] **16. English chats and pictures.** 5 tutor chats and Describe the picture with English checks; daily plan complete for English; "Beta" removed.
+- [ ] **17. More content for both courses.** More Grammar questions, Reading texts, Listening sentences, chats and pictures ("more words and phrases for every module").
+
+**Risks to handle**
+- The account table allows at most 1 MB per user. With 1,000 words in two courses, per-word progress must be stored more compactly (phase 12, before the English course goes live).
+- Moving progress to per-course storage must never lose data: tested with a copy of old data, and old backups must still import.
+- The content is written by the developer (AI). The user should spot-check it, best together with native speakers.
+
 ## Ideas backlog
 
 Empty: both ideas are built. Later ideas are listed in the sections above.
