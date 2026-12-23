@@ -47,7 +47,7 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
   const rate = useCallback(
     (rating: Rating) => {
       if (!current || !flipped) return;
-      const label = RATING_BUTTONS.find((b) => b.rating === rating)!.label;
+      const label = t(RATING_BUTTONS.find((b) => b.rating === rating)!.label);
       rateCard(current.key, rating, moduleId, askedFor(otherLanguage(getCourse()), current, label));
 
       const rest = queue.slice(1);
@@ -118,7 +118,7 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
               className={`px-2 leading-tight ${className}`}
               aria-keyshortcuts={shortcut}
             >
-              {label}
+              {t(label)}
             </Button>
           ))}
         </div>
