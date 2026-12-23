@@ -11,6 +11,7 @@ export const tutorModule: LearningModule = {
   title: "Tutor chat",
   navTitle: "Tutor",
   description: "Practise **real situations** in short guided chats: reply chips, tap any word to translate, “Rescue me” and gentle tips.",
+  keywords: "conversation dialogue roleplay talk speaking ai coffee gespräch",
   icon: "💬",
   color: "#ff3d8b",
   route: "/tutor",

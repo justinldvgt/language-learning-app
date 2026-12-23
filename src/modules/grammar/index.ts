@@ -7,6 +7,7 @@ export const grammarModule: LearningModule = {
   id: "grammar",
   title: "Grammar",
   description: "The **foundations of German**, topic by topic: a short rule, examples and an exercise.",
+  keywords: "rules verbs cases accusative dative word order grammatik",
   icon: "🧩",
   color: "#e6007a",
   route: "/grammar",

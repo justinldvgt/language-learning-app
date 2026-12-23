@@ -8,6 +8,7 @@ import { useActivity } from "../core/useActivity.ts";
 import { getLevel, totalXp } from "../core/xp.ts";
 import { getStreaks } from "../modules/progress/stats.ts";
 import { enabledModules } from "../modules/registry.ts";
+import { ModuleSearch } from "./ModuleSearch.tsx";
 import { RewardToast } from "./RewardToast.tsx";
 
 /** Home plus every enabled module, in registry order. */
@@ -63,7 +64,8 @@ export default function Layout() {
       const GAP = 16; // gap-4 between logo and tabs
       const account = accountButton.current ? accountButton.current.offsetWidth + GAP : 0;
       const stats = statsButton.current ? statsButton.current.offsetWidth + GAP : 0;
-      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats <= free);
+      const SEARCH = 40 + GAP;
+      setFits(logo.current.offsetWidth + GAP + measure.current.scrollWidth + account + stats + SEARCH <= free);
     }
     check();
     const observer = new ResizeObserver(check);
@@ -100,7 +102,7 @@ export default function Layout() {
     >
       <Backdrop />
       <header className="sticky top-2 z-10 mx-2 mt-2">
-        <div ref={menu} className="glass relative flex items-center gap-2 rounded-full px-4 sm:gap-4 py-2">
+        <div ref={menu} className="glass relative flex items-center gap-2 rounded-full px-4 py-2 max-[24rem]:gap-1 max-[24rem]:px-2 sm:gap-4">
           <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-black tracking-tight">
             <img src={LOGO_URL} alt="" className="size-8" /> <span className="max-[30rem]:sr-only">{APP_NAME}</span>
           </Link>
@@ -165,7 +167,7 @@ export default function Layout() {
             aria-controls="mobile-menu"
             className="flex min-h-10 items-center gap-2 rounded-full border border-stone-300 px-3 text-sm font-medium dark:border-white/20"
           >
-            <span aria-hidden="true">{current.icon}</span>
+            <span aria-hidden="true" className="max-[24rem]:hidden">{current.icon}</span>
             <span className="max-w-36 truncate max-[30rem]:sr-only">{current.label}</span>
             <span aria-hidden="true" className="text-stone-400">
               {menuOpen ? "✕" : "☰"}
@@ -173,6 +175,9 @@ export default function Layout() {
             <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
           </button>
           )}
+
+          {/* Search: a round button that expands to the left. */}
+          <ModuleSearch onOpen={() => setMenuOpen(false)} />
 
           {!fits && menuOpen && (
             <nav

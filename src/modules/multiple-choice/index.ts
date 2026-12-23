@@ -6,6 +6,7 @@ export const multipleChoiceModule: LearningModule = {
   id: "multiple-choice",
   title: "Multiple choice",
   description: "Choose the **right translation** out of four options, in either direction.",
+  keywords: "quiz vocabulary words translate options",
   icon: "✅",
   color: "#00b86b",
   route: "/multiple-choice",

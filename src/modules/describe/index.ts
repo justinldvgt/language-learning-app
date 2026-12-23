@@ -7,6 +7,7 @@ export const describeModule: LearningModule = {
   title: "Describe the picture",
   navTitle: "Describe",
   description: "Look at a picture and describe it in **2–3 German sentences**. Get corrections (articles, spelling, capitals) and see a possible solution.",
+  keywords: "write writing image photo bild schreiben sentences",
   icon: "🖼️",
   color: "#ff5a2b",
   route: "/describe",

@@ -14,6 +14,8 @@ export type LearningModule = {
   description: string;
   /** Optional shorter name for the navigation tabs, e.g. "Typing" for "Type the answer". */
   navTitle?: string;
+  /** Optional extra words (English or German) that find the module in the search, e.g. "dictation audio hören". */
+  keywords?: string;
   /** An emoji used as the module's icon. */
   icon: string;
   /** The module's own vivid colour, as hex. Used for its icon, highlights and background. */

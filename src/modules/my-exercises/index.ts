@@ -6,6 +6,7 @@ export const myExercisesModule: LearningModule = {
   id: "my-exercises",
   title: "My exercises",
   description: "Make **your own word lists**, e.g. from your German class, and practise them with every exercise type.",
+  keywords: "custom own words vocabulary create lists add",
   icon: "✏️",
   color: "#c02bff",
   route: "/my-exercises",

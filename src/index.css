@@ -219,6 +219,16 @@
   }
 }
 
+/* The header search grows out of its button at the right edge. */
+.search-expand {
+  animation: search-expand 220ms ease-out;
+}
+@keyframes search-expand {
+  from {
+    width: 3.5rem;
+  }
+}
+
 @keyframes reminder-glow {
   50% {
     box-shadow: 0 0 0 7px rgb(255 184 0 / 0.55), 0 14px 40px -8px rgb(211 0 79 / 0.9);
@@ -237,7 +247,8 @@
 @media (prefers-reduced-motion: reduce) {
   .login-reminder,
   .reminder-icon,
-  .reward-toast {
+  .reward-toast,
+  .search-expand {
     animation: none;
   }
 
