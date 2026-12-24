@@ -50,7 +50,7 @@ export function DayChart({ days, goal }: DayChartProps) {
             type="button"
             aria-pressed={metric === m.id}
             onClick={() => setMetric(m.id)}
-            className={`rounded-full px-3 py-1 text-sm transition ${
+            className={`min-h-10 rounded-full px-3 py-1 text-sm transition ${
               metric === m.id
                 ? "bg-stone-900 text-white dark:bg-stone-100 dark:text-stone-900"
                 : "text-stone-600 hover:bg-(--inset-fill) dark:text-stone-400"

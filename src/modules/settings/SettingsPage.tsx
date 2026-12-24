@@ -198,7 +198,7 @@ export default function SettingsPage() {
             max={500}
             value={goal}
             onChange={(event) => changeGoal(event.target.valueAsNumber)}
-            className="w-24 rounded-lg border border-stone-300 glass-field px-2 py-1 tabular-nums dark:border-white/20"
+            className="w-24 min-h-10 rounded-lg border border-stone-300 glass-field px-2 py-1 text-base tabular-nums dark:border-white/20"
           />
           {t("answers per day")}
         </label>
@@ -234,7 +234,7 @@ export default function SettingsPage() {
               type="time"
               value={plan.time}
               onChange={(event) => event.target.value && changePlan({ ...plan, time: event.target.value })}
-              className="rounded-lg border border-stone-300 glass-field px-2 py-1 tabular-nums dark:border-white/20"
+              className="min-h-10 rounded-lg border border-stone-300 glass-field px-2 py-1 text-base tabular-nums dark:border-white/20"
             />
           </label>
           <Button variant="secondary" onClick={downloadReminder} className="flex-1">{t("📅 Add reminder to calendar")}</Button>
