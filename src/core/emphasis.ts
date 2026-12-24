@@ -1,7 +1,7 @@
 /**
  * Highlighted words in texts.
  *
- *   "Pick a **learning mode** for your *Deutsch*" → **bold** = important, *italic* = German
+ *   "Pick a **learning mode** for your *Deutsch*" → **bold** = important, *italic* = the language you learn
  *   "See [Settings](/settings)" → a link inside the app
  *
  * `Rich` (src/core/ui/Rich.tsx) shows the result. The other functions add the marks

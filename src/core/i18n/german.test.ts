@@ -12,6 +12,9 @@ import { TOPICS } from "../../modules/grammar/topics.ts";
 import { CHAPTERS } from "../../modules/guidebook/chapters.ts";
 import { GLOSSARY } from "../../modules/tutor/glossary.ts";
 import { SCENARIOS } from "../../modules/tutor/scenarios.ts";
+import { ENGLISH_TOPICS } from "../../modules/grammar/topicsEnglish.ts";
+import { ENGLISH_CHAPTERS } from "../../modules/guidebook/chaptersEnglish.ts";
+import { LESSON_PAIRS } from "./both.ts";
 import { GERMAN } from "./german.ts";
 import { GERMAN_LESSONS } from "./germanLessons.ts";
 
@@ -112,6 +115,17 @@ test("every grammar explanation has a German version", () => {
   assert.deepEqual([...lessons].filter((text) => !(text in GERMAN_LESSONS)), []);
 });
 
+test("the lessons of the English course are written with both()", () => {
+  const texts = [
+    ...ENGLISH_TOPICS.flatMap((t) => [t.title, t.summary, ...t.rules, ...t.questions.map((q) => q.why)]),
+    ...ENGLISH_CHAPTERS.flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
+  ];
+  assert.deepEqual(texts.filter((text) => !(text in LESSON_PAIRS)), []);
+  // The same English text must not mean something else on another screen.
+  const other = { ...GERMAN, ...GERMAN_LESSONS };
+  assert.deepEqual(Object.entries(LESSON_PAIRS).filter(([en, de]) => en in other && other[en] !== de), []);
+});
+
 test("no German text is left over from an old version", () => {
   assert.deepEqual(Object.keys(GERMAN).filter((text) => !used.has(text)), []);
   assert.deepEqual(Object.keys(GERMAN_LESSONS).filter((text) => !lessons.has(text)), []);
@@ -119,7 +133,7 @@ test("no German text is left over from an old version", () => {
 
 test("both versions have the same gaps and links", () => {
   const links = (text: string) => [...text.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]).join();
-  const wrong = Object.entries({ ...GERMAN, ...GERMAN_LESSONS }).filter(([en, de]) => !sameGaps(en, de) || links(en) !== links(de) || de.trim() === "");
+  const wrong = Object.entries({ ...GERMAN, ...GERMAN_LESSONS, ...LESSON_PAIRS }).filter(([en, de]) => !sameGaps(en, de) || links(en) !== links(de) || de.trim() === "");
   assert.deepEqual(wrong.map(([en]) => en), []);
 });
 

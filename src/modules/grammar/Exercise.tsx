@@ -11,6 +11,7 @@ import { Rich } from "../../core/ui/Rich.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { BEST_KEY, DONE_KEY, isPassed, QUESTIONS_PER_ROUND } from "./progress.ts";
 import type { GrammarTopic } from "./topics.ts";
+import { courseInfo, getCourse } from "../../core/course.ts";
 import { t } from "../../core/i18n/index.ts";
 
 /** A new round: some of the topic's questions, in random order, with shuffled options. */
@@ -81,7 +82,7 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
         </p>
         <h2 className="mt-2 text-xl font-extrabold">{t("{correct} of {total} correct", { correct, total })}</h2>
         <p role="status" className="mt-1 text-stone-700 dark:text-stone-300">
-          {passed ? t("Topic passed. Sehr gut!") : t("You need 80% to pass. Read the rule again and give it another try.")}
+          {passed ? `${t("Topic passed.")} ${courseInfo().wellDone}` : t("You need 80% to pass. Read the rule again and give it another try.")}
         </p>
         <div className="mt-5 grid gap-2">
           {passed && next && (
@@ -116,15 +117,15 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
 
       <div className="mt-5 flex items-start gap-3">
         <div className="flex-1">
-          <p lang="de" className="text-2xl leading-snug font-bold">
+          <p lang={getCourse()} className="text-2xl leading-snug font-bold">
             {parts[0]}
             {chosen === null ? <span aria-label={t("gap")}>___</span> : <strong className="underline underline-offset-4">{question.answer}</strong>}
             {parts[1]}
           </p>
-          <p className="mt-1 text-stone-600 dark:text-stone-400">{question.en}</p>
+          <p className="mt-1 text-stone-600 dark:text-stone-400">{question.translation}</p>
         </div>
         {/* Hearing the sentence would give the answer away, so only after answering. */}
-        {chosen !== null && <SpeakButton text={question.text.replace("___", question.answer)} />}
+        {chosen !== null && <SpeakButton text={question.text.replace("___", question.answer === "–" ? "" : question.answer)} />}
       </div>
 
       <div className="mt-4 grid gap-2">
@@ -137,7 +138,7 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
             className={`flex items-center gap-3 text-left ${optionStyle(option)}`}
           >
             <span className="text-sm text-stone-400 tabular-nums">{i + 1}</span>
-            <span lang="de" className="flex-1">
+            <span lang={getCourse()} className="flex-1">
               {option}
             </span>
             {chosen !== null && option === question.answer && <span aria-label={t("correct")}>✓</span>}
@@ -150,7 +151,7 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
         {chosen !== null && (
           <p className="glass-inset mt-3 rounded-2xl px-4 py-3">
             <span className={`font-bold ${isCorrect ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
-              {isCorrect ? "Richtig! " : t("Not quite. ")}
+              {isCorrect ? `${courseInfo().right} ` : t("Not quite. ")}
             </span>
             <Rich text={t(question.why)} />
           </p>

@@ -1,5 +1,4 @@
 import { HashRouter, Route, Routes } from "react-router";
-import { t } from "../core/i18n/index.ts";
 import { useAppLanguage } from "../core/i18n/useAppLanguage.ts";
 import { useCourse } from "../core/useCourse.ts";
 import { getMissingModules, getModules } from "../modules/registry.ts";
@@ -27,7 +26,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="guide" element={<GuidePage />} />
-          <Route path="level-test" element={course === "de" ? <PlacementPage /> : <NotInCoursePage title={t("Level test")} />} />
+          <Route path="level-test" element={<PlacementPage />} />
           <Route path="progress/history" element={<HistoryPage />} />
           <Route path="account" element={<AccountPage />} />
 

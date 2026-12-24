@@ -9,6 +9,8 @@
  * Notes are hand-written for the words in src/content; new words get a general note.
  */
 import type { Word } from "./content/index.ts";
+import { getCourse } from "./course.ts";
+import { getEnglishNotes } from "./grammarEnglish.ts";
 import { noteInAppLanguage } from "./grammarGerman.ts";
 
 type HintRule = {
@@ -253,10 +255,11 @@ const GENDER_NOTE =
   "Every noun has a gender: der (masculine), die (feminine), das (neuter). Often there's no rule, so learn each noun with its article.";
 
 /**
- * Up to two short grammar notes for a word.
+ * Up to two short grammar notes for a word (in the English course: about the English word).
  * `mistake` adds a note about what went wrong (e.g. the article).
  */
 export function getGrammarNotes(word: Word, options: { mistake?: Mistake } = {}): string[] {
+  if (getCourse() === "en") return getEnglishNotes(word);
   const notes: string[] = [];
   const { mistake } = options;
 

@@ -8,10 +8,12 @@ import { getLevelFilter, setLevelFilter } from "../core/settings.ts";
 import { Button } from "../core/ui/Button.tsx";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
+import { getCourse } from "../core/course.ts";
 import { t } from "../core/i18n/index.ts";
 
 /** Placement test: 12 quick questions → a level recommendation the learner can apply. */
 export default function PlacementPage() {
+  const course = getCourse();
   const pool = useMemo(() => getAllWords(), []);
   const [questions, setQuestions] = useState(() => pickPlacementWords(pool));
   const [started, setStarted] = useState(false);
@@ -26,7 +28,9 @@ export default function PlacementPage() {
       <div className="space-y-4">
         {header}
         <Card className="space-y-2 text-stone-700 dark:text-stone-300">
-          <p>{t("You'll see German words and pick the English meaning. The questions get harder halfway (A1, then A2).")}</p>
+          <p>{course === "de"
+            ? t("You'll see German words and pick the English meaning. The questions get harder halfway (A1, then A2).")
+            : t("You'll see English words and pick the German meaning. The questions get harder halfway (A1, then A2).")}</p>
           <p>{t("Don't guess wildly: if you don't know a word, any answer is fine. The test takes about 2 minutes and doesn't count for your progress.")}</p>
         </Card>
         <Button className="w-full" onClick={() => setStarted(true)}>{t("Start the test")}</Button>
@@ -98,7 +102,7 @@ export default function PlacementPage() {
         key={index}
         word={word}
         pool={pool}
-        direction="de-en"
+        direction={course === "de" ? "de-en" : "en-de"}
         isLast={index + 1 === questions.length}
         onAnswer={(correct) => {
           const next = [...answers, { level: word.level, correct }];

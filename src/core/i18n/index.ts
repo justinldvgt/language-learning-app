@@ -7,12 +7,13 @@
  *   msg("Start the test")                   → marks a text in a constant; call t() when showing it
  *
  * The English text is the key. The German texts are in german.ts (screens) and
- * germanLessons.ts (grammar explanations). A test checks that none is missing.
+ * germanLessons.ts (grammar explanations); lessons of the English course use both() instead (both.ts). A test checks that none is missing.
  * {language} is always available: "German" / "Deutsch", for the current course.
  * German texts can also use {adj}: "deutsch" or "englisch", e.g. "das {adj}e Wort".
  */
 import { getCourse, needsCourseChoice, type Course } from "../course.ts";
 import { onStorageChange, readStored, writeStored } from "../storage.ts";
+import { LESSON_PAIRS } from "./both.ts";
 import { GERMAN } from "./german.ts";
 import { GERMAN_LESSONS } from "./germanLessons.ts";
 
@@ -76,7 +77,7 @@ type Values = Record<string, string | number>;
 
 /** A text in the app language. */
 export function t(text: string, values: Values = {}): string {
-  const template = getAppLanguage() === "de" ? (GERMAN[text] ?? GERMAN_LESSONS[text] ?? text) : text;
+  const template = getAppLanguage() === "de" ? (GERMAN[text] ?? GERMAN_LESSONS[text] ?? LESSON_PAIRS[text] ?? text) : text;
   if (!template.includes("{")) return template;
   return template.replace(/\{(\w+)\}/g, (gap: string, name: string) => {
     if (name in values) return String(values[name]);

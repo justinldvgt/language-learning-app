@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 13 – App language (done and published). Next: phase 14, English grammar (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 14 – English grammar (done on `develop`, not published yet; publish when the user says so). Next: phase 15, English reading and listening (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -314,7 +314,12 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - Not tested: a real microphone, and packed upload with a real account.
 - [x] **13. App language.** All texts of the app in English and German, with a switch in the menu. Done: texts use `t()` from `src/core/i18n/`, German is in `german.ts` and `germanLessons.ts`, grammar notes in `grammarGerman.ts`; tests fail if a German text is missing. The course switch is now at the top of the start page and in the header.
   - Tested after publishing (December 2026) with a pretend account server, a pretend microphone and phone-size emulation: sign-up, login on a second device, logout, server offline, choosing which progress to keep, deleting the account, speaking in both courses, all pages at 375 px. Fixed: loading an account from before the app language no longer resets the chosen language (`keepAppLanguage` in `sync.ts`); number and time fields in Settings are 16 px so iPhones don't zoom in; small buttons are easier to tap. Still to try by the user: a real phone, the real microphone, the real account.
-- [ ] **14. English grammar.** 12 Grammar topics, Guidebook, Irregular verbs and the English level test. Rules are available in both app languages.
+- [x] **14. English grammar.** Done: 12 Grammar topics with 96 questions, a Guidebook with 16 chapters, Irregular verbs (54 verbs, 108 sentences), the level test and short notes after each answer. Everything is available in both app languages.
+  - Content: `modules/grammar/topicsEnglish.ts`, `modules/guidebook/chaptersEnglish.ts`, `core/irregularVerbs.ts`, `core/grammarEnglish.ts`. Texts use `both("English", "Deutsch")` (`core/i18n/both.ts`).
+  - The level test uses the vocabulary the other way round (English word, German meaning).
+  - The learner's own words only get a note if it is surely right (word lists, no guessing).
+  - The English daily plan still has 3 vocabulary exercises; Grammar and Irregular verbs join it in phase 16.
+  - The content is written by the developer (AI): a spot check by an English native speaker is still open.
 - [ ] **15. English reading and listening.** 8 texts with questions, 15 sentences.
 - [ ] **16. English chats and pictures.** 5 tutor chats and Describe the picture with English checks; daily plan complete for English; "Beta" removed.
 - [ ] **17. More content for both courses.** More Grammar questions, Reading texts, Listening sentences, chats and pictures ("more words and phrases for every module").

@@ -22,6 +22,9 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `wordProgress.ts` | Per-word progress from all modes; a word is learned after correct answers on 2 different days (`recordAnswer` updates it) | after Phase 9 |
 | `settings.ts` | Level filter (`getLevelFilter`; used by `getWords` automatically) and colour theme (`initTheme`, `setTheme`) | Phase 8 |
 | `backup.ts` | Save/restore all `lla:` data as a JSON file, delete all data | Phase 8 |
+| `irregularVerbs.ts` | The irregular English verbs with sentences; `regularPast()`, `ingForm()`, `formOptions()` | Phase 14 |
+| `grammarEnglish.ts` | Notes about the English word for the English course; `getGrammarNotes()` uses it by itself | Phase 14 |
+| `i18n/both.ts` | `both("English", "Deutsch")`: lesson texts with both app languages side by side | Phase 14 |
 | `english.ts` | English helpers for the English course: `getEnglishPlural()`, `firstMeaning()`, `meaningsOf()`, `withoutNotes()` | Phase 11, 12 |
 | `answers.ts` | `checkTranslation()` (English → German, also accepts `synonyms`) and `checkGermanAnswer()` (exactly this word, for dictation): accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
 | `quizStats.ts` | Per-word quiz results (`loadQuizStats`, `recordQuizResult`, `pickQuizWords`, `quizAccuracy`) | Phase 5 |

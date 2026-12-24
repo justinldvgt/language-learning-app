@@ -16,6 +16,9 @@ export const grammarModule: LearningModule = {
     const topic = getTopicOfDay();
     return topic && { title: topic.title, route: `/grammar/${topic.id}` };
   },
-  courses: ["de"],
+  inEnglishCourse: {
+    description: "The **foundations of English**, topic by topic: a short rule, examples and an exercise.",
+    keywords: "rules verbs tenses past perfect future questions grammatik zeiten vergangenheit",
+  },
   enabled: true,
 };

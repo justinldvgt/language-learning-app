@@ -3,10 +3,20 @@ import { test } from "node:test";
 import { percentOf, withResult } from "../../core/bestResults.ts";
 import { isPassed, QUESTIONS_PER_ROUND } from "./progress.ts";
 import { TOPICS } from "./topics.ts";
+import { ENGLISH_TOPICS } from "./topicsEnglish.ts";
+
+const COURSES = [
+  { language: "de", topics: TOPICS },
+  { language: "en", topics: ENGLISH_TOPICS },
+] as const;
+const ALL = [...TOPICS, ...ENGLISH_TOPICS];
 
 test("every topic is complete", () => {
-  assert.equal(new Set(TOPICS.map((t) => t.id)).size, TOPICS.length);
-  for (const t of TOPICS) {
+  for (const { topics } of COURSES) {
+    assert.equal(topics.length, 12);
+    assert.equal(new Set(topics.map((t) => t.id)).size, topics.length);
+  }
+  for (const t of ALL) {
     assert.ok(t.rules.length >= 3 && t.examples.length >= 3, t.id);
     assert.ok(t.questions.length >= QUESTIONS_PER_ROUND, t.id);
     assert.equal(new Set(t.questions.map((q) => q.text)).size, t.questions.length, t.id);
@@ -14,11 +24,11 @@ test("every topic is complete", () => {
 });
 
 test("every question has one gap, different options, a translation and a reason", () => {
-  for (const q of TOPICS.flatMap((t) => t.questions)) {
+  for (const q of ALL.flatMap((t) => t.questions)) {
     assert.equal(q.text.split("___").length, 2, q.text);
     assert.ok(q.options.length >= 2, q.text);
     assert.equal(new Set(q.options).size, q.options.length, q.text);
-    assert.ok(q.en && q.why, q.text);
+    assert.ok(q.translation && q.why, q.text);
     // An answer at the start of a sentence is capitalised, and all options look alike.
     const upper = (s: string) => s[0] === s[0].toUpperCase();
     if (q.text.startsWith("___")) assert.ok(q.options.every(upper), q.text);
@@ -26,8 +36,8 @@ test("every question has one gap, different options, a translation and a reason"
 });
 
 test("no exercise sentence is already solved in the examples", () => {
-  for (const t of TOPICS) {
-    const examples = t.examples.map((e) => e.de.replaceAll("*", ""));
+  for (const { language, topics } of COURSES) for (const t of topics) {
+    const examples = t.examples.map((e) => e[language].replaceAll("*", ""));
     for (const q of t.questions) assert.ok(!examples.includes(q.text.replace("___", q.options[0])), q.text);
   }
 });

@@ -15,7 +15,7 @@
 Choose on your first visit. To switch, use the big **"I'm learning"** buttons at the top of the start page, the flag button in the header, or the menu:
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
-- 🇺🇸 **English** for German speakers (**Beta**): Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round. It teaches American English; British words and spellings are right too. Grammar, Reading, Listening, chats and pictures follow (see [PLAN.md](PLAN.md)).
+- 🇺🇸 **English** for German speakers (**Beta**): Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round, plus its own Grammar, Guidebook, Irregular verbs and level test. It teaches American English; British words and spellings are right too. Grammar, Reading, Listening, chats and pictures follow (see [PLAN.md](PLAN.md)).
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
@@ -35,10 +35,11 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | 🎧 **Listen & speak** | Dictation (hear German, type it), pronunciation with an instant score (or relaxed, without scores), and a hands-free 5-minute audio lesson. |
 | 💬 **Tutor chat** | Short guided conversations for real situations (order a coffee, introduce yourself, ask for the bathroom, bakery, train ticket): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, free and offline. Optional ✨ free on-device AI (Chrome 148+ on computers) understands freer answers; nothing is sent anywhere, no cost. |
 | 🖼️ **Describe the picture** | Describe a picture in 2–3 German sentences and get corrections (articles, dative/accusative, capitals, spelling), notes on what's still in the picture, and a possible solution behind a button. Optional ✨ AI feedback from the free on-device AI. |
-| 🧩 Grammar | 12 foundation topics with the rule, examples and an exercise side by side. Score 80% to pass a topic. |
+| 🔀 Irregular verbs | English course only: 54 verbs (go, went, gone) in a table with 🔊, and rounds of 10 gaps. |
+| 🧩 Grammar | 12 foundation topics per course with the rule, examples and an exercise side by side. Score 80% to pass a topic. |
 | 👂 Listening | 15 spoken sentences (A1/A2) to type, at normal speed or slowly, with a word-by-word check. |
 | 📰 Reading | 8 short German texts (A1 to A2+) with read-aloud, a glossary and 3 questions in English. |
-| 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. |
+| 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. The English course has its own 16 chapters (tenses, prepositions, false friends, th, w/v …). |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
 | 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, A1, A2, per topic) and your most common mistakes. **Practice history** shows the last 30 sessions with every question and answer. |

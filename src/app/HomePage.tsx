@@ -70,7 +70,7 @@ export default function HomePage() {
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
   const started = Object.keys(getActivity()).length > 0;
-  // Two link cards of the same size.
+  // Two link cards of the same size, and a note while the course isn't finished.
   const banners = (
     <div className="mb-4 grid gap-3 sm:grid-cols-2">
       <Banner
@@ -80,17 +80,12 @@ export default function HomePage() {
         title={t("New here? Get started")}
         text={t("A 2-minute guide to all features: modes, courses, progress, backup and more.")}
       />
-      {beta ? (
-        <Card>
-          <h2 className="font-bold">{t("🧪 The {language} course is new (Beta)")}</h2>
-          <p className="mt-1 text-sm">{t("All vocabulary modes work. Grammar, reading, listening and chats follow step by step.")}</p>
-        </Card>
-      ) : placement ? (
+      {placement ? (
         <Banner
           to="/level-test"
           color="blue"
           icon="🧭"
-          title={t("Your German level: {levels}", { levels })}
+          title={t("Your {language} level: {levels}", { levels })}
           text={t("Every mode picks words at this level. Tested on {day}. Retake the level test any time.", { day: formatDay(placement.day) })}
         />
       ) : (
@@ -98,9 +93,15 @@ export default function HomePage() {
           to="/level-test"
           color="blue"
           icon="🧭"
-          title={t("Find your German level")}
+          title={t("Find your {language} level")}
           text={t("A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard.")}
         />
+      )}
+      {beta && (
+        <Card className="sm:col-span-2">
+          <h2 className="font-bold">{t("🧪 The {language} course is new (Beta)")}</h2>
+          <p className="mt-1 text-sm">{t("Vocabulary and grammar work. Reading, listening and chats follow step by step.")}</p>
+        </Card>
       )}
     </div>
   );
