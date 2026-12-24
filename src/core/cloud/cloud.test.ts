@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { errorMessage, toSession } from "./auth.ts";
 import { isPublicKey } from "./config.ts";
-import { decideOnLogin, decideOnStart, hasProgress } from "./sync.ts";
+import { decideOnLogin, decideOnStart, hasProgress, keepAppLanguage } from "./sync.ts";
 
 const withProgress = { activity: { "2026-12-21": { answers: 5 } }, "profile:name": "Anna" };
 const settingsOnly = { "settings:theme": "dark" };
@@ -51,4 +51,11 @@ test("only public keys are accepted in the website", () => {
   assert.equal(isPublicKey(jwt("anon")), true);
   assert.equal(isPublicKey(jwt("service_role")), false);
   assert.equal(isPublicKey("nonsense"), false);
+});
+
+test("an account from before the app language keeps the choice made on this device", () => {
+  const local = { "settings:app-language": "de" };
+  assert.deepEqual(keepAppLanguage({ words: {} }, local), { words: {}, "settings:app-language": "de" });
+  assert.deepEqual(keepAppLanguage({ "settings:app-language": "en" }, local), { "settings:app-language": "en" });
+  assert.deepEqual(keepAppLanguage({ words: {} }, {}), { words: {} });
 });

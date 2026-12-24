@@ -55,6 +55,13 @@ export function decideOnStart(meta: Meta | null, userId: string, remote: Remote)
   return "nothing";
 }
 
+const LANGUAGE_KEY = "settings:app-language";
+
+/** Accounts from before the app language existed don't contain it: then this device's choice stays. */
+export function keepAppLanguage(remote: Progress, local: Progress): Progress {
+  return LANGUAGE_KEY in remote || !(LANGUAGE_KEY in local) ? remote : { ...remote, [LANGUAGE_KEY]: local[LANGUAGE_KEY] };
+}
+
 // ---------- Status for the screens ----------
 
 /** "choose": both this device and the account have progress; the learner must pick one (Account page). */
@@ -121,8 +128,9 @@ let applying = false;
 
 /** Replaces this device's progress with the account's, then reloads the app to show it (on the start page after a login). */
 function applyRemote(session: Session, remote: NonNullable<Remote>, goHome = false) {
+  const data = keepAppLanguage(remote.data, createBackup().data);
   applying = true;
-  restoreBackup({ app: "language-learning-app", version: 1, exportedAt: new Date(remote.updatedAt).toISOString(), data: remote.data });
+  restoreBackup({ app: "language-learning-app", version: 1, exportedAt: new Date(remote.updatedAt).toISOString(), data });
   applying = false;
   writeMeta({ userId: session.user.id, lastSyncedAt: remote.updatedAt, localChangedAt: remote.updatedAt });
   if (goHome) window.location.hash = "#/";

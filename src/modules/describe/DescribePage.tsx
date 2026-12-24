@@ -181,7 +181,7 @@ export default function DescribePage() {
         <ScenePicture id={scene.id} alt={t(scene.alt)} />
 
         <div>
-          <button type="button" onClick={() => setShowHelp(!showHelp)} className="text-sm font-medium text-amber-700 underline dark:text-amber-400">
+          <button type="button" onClick={() => setShowHelp(!showHelp)} className="min-h-10 text-left text-sm font-medium text-amber-700 underline dark:text-amber-400">
             {showHelp ? t("Hide word help") : t("💡 Need words? Show word help")}
           </button>
           {showHelp && (
