@@ -2,7 +2,9 @@ import { Link, Route, Routes, useParams } from "react-router";
 import { getBest, percentOf } from "../../core/bestResults.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { TextPage } from "./TextPage.tsx";
-import { minutesFor, TEXTS } from "./texts.ts";
+import { getCourse } from "../../core/course.ts";
+import { getTexts } from "./courseTexts.ts";
+import { minutesFor } from "./texts.ts";
 import { t } from "../../core/i18n/index.ts";
 
 const BEST_KEY = "reading:best";
@@ -20,14 +22,16 @@ export default function ReadingPage() {
 
 function TextRoute() {
   const { textId } = useParams();
-  const index = TEXTS.findIndex((t) => t.id === textId);
+  const texts = getTexts();
+  const index = texts.findIndex((t) => t.id === textId);
   if (index === -1) return <Overview />;
-  return <TextPage key={textId} text={TEXTS[index]} next={TEXTS[index + 1]} bestKey={BEST_KEY} />;
+  return <TextPage key={textId} text={texts[index]} next={texts[index + 1]} bestKey={BEST_KEY} />;
 }
 
 function Overview() {
   const best = getBest(BEST_KEY);
-  const read = TEXTS.filter((t) => best[t.id]).length;
+  const texts = getTexts();
+  const read = texts.filter((t) => best[t.id]).length;
   return (
     <div>
       <PageHeader
@@ -35,9 +39,9 @@ function Overview() {
         title={t("Reading")}
         description={t("Short texts that get a little harder each time. Read, then answer **three questions**.")}
       />
-      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{read} of {texts} texts read", { read, texts: TEXTS.length })}</p>
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{read} of {texts} texts read", { read, texts: texts.length })}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {TEXTS.map((text) => {
+        {texts.map((text) => {
           const result = best[text.id];
           return (
             <li key={text.id}>
@@ -56,7 +60,7 @@ function Overview() {
                   )}
                   <span className="ml-auto font-medium text-stone-700 dark:text-stone-300">{t("{text} min", { text: minutesFor(text) })}</span>
                 </span>
-                <span lang="de" className="mt-3 block text-lg leading-tight font-extrabold">
+                <span lang={getCourse()} className="mt-3 block text-lg leading-tight font-extrabold">
                   {text.title}
                 </span>
               </Link>

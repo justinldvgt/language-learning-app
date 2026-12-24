@@ -1,6 +1,8 @@
 /** Compares what the learner typed with the spoken sentence, and picks the next sentence. Pure and tested. */
 import { normalizeGerman } from "../../core/answers.ts";
+import { LONG_FORMS } from "../../core/answersEnglish.ts";
 import type { Level } from "../../core/content/types.ts";
+import type { Course } from "../../core/course.ts";
 import type { Sentence } from "./sentences.ts";
 
 /** From this share of right words on, a sentence counts as understood. */
@@ -8,8 +10,25 @@ export const PASS_PERCENT = 80;
 
 const NUMBERS = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 
+const ENGLISH_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+/** Short forms typed without the apostrophe. */
+const NO_APOSTROPHE: Record<string, string> = { im: "i am", id: "i would", ive: "i have", dont: "do not", shes: "she is", hes: "he is" };
+
+/** "I'm here at 6!" → ["i", "am", "here", "at", "six"]: short and long forms are the same, they sound almost alike. */
+function toEnglishWords(text: string): string[] {
+  const lower = text.toLowerCase().replace(/[’`´]/g, "'").replace(/\d+/g, (digits) => ENGLISH_NUMBERS[Number(digits)] ?? digits);
+  const long = LONG_FORMS.reduce((result, [short, full]) => result.replace(short, full), lower);
+  return long
+    .replace(/\bo[' ]clock\b/g, "oclock")
+    .replace(/'/g, "")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean)
+    .flatMap((word) => (NO_APOSTROPHE[word] ?? word).split(" "));
+}
+
 /** "Um 7 Uhr!" → ["um", "sieben", "uhr"]: capitals, punctuation, ae/ä and digits don't matter. */
-function toWords(text: string): string[] {
+function toWords(text: string, course: Course): string[] {
+  if (course === "en") return toEnglishWords(text);
   const withoutDigits = text.replace(/\d+/g, (digits) => NUMBERS[Number(digits)] ?? digits);
   return normalizeGerman(withoutDigits).split(" ").filter(Boolean);
 }
@@ -21,10 +40,13 @@ export type ListeningCheck = {
   passed: boolean;
 };
 
-export function checkSentence(typed: string, sentence: string): ListeningCheck {
+export function checkSentence(typed: string, sentence: string, course: Course = "de"): ListeningCheck {
   const shown = sentence.split(" ");
-  const target = shown.map((word) => toWords(word).join(" "));
-  const given = toWords(typed);
+  // One shown word can be two spoken ones: "I'm" = "i", "am". `owner` = the shown word each one belongs to.
+  const parts = shown.map((word) => toWords(word, course));
+  const target = parts.flat();
+  const owner = parts.flatMap((words, i) => words.map(() => i));
+  const given = toWords(typed, course);
 
   // best[i][j] = most words in the same order in target[i…] and given[j…]
   // (so one missing word doesn't make all following words wrong).
@@ -44,7 +66,7 @@ export function checkSentence(typed: string, sentence: string): ListeningCheck {
   }
   // Extra words count as mistakes too.
   const percent = Math.round((best[0][0] / Math.max(target.length, given.length)) * 100);
-  return { words: shown.map((text, i) => ({ text, right: right[i] })), percent, passed: percent >= PASS_PERCENT };
+  return { words: shown.map((text, i) => ({ text, right: right.every((r, k) => r || owner[k] !== i) })), percent, passed: percent >= PASS_PERCENT };
 }
 
 /** Per sentence: the best result, and when it was last played (milliseconds). */

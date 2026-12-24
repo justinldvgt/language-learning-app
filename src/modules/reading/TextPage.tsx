@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { recordAnswer } from "../../core/activity.ts";
 import { saveResult } from "../../core/bestResults.ts";
+import { courseInfo, getCourse, otherLanguage } from "../../core/course.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -16,9 +17,10 @@ type Props = { text: ReadingText; next: ReadingText | undefined; bestKey: string
 
 const newQuestions = (text: ReadingText) => text.questions.map((q) => ({ ...q, options: shuffle(q.options), answer: q.options[0] }));
 
-/** One text: German paragraphs with a glossary beside them (below on phones), then the three questions. */
+/** One text: its paragraphs with a glossary beside them (below on phones), then the three questions. */
 export function TextPage({ text, next, bestKey }: Props) {
   const [questions, setQuestions] = useState(() => newQuestions(text));
+  const course = getCourse();
   /** The chosen option per question. */
   const [chosen, setChosen] = useState<Record<number, string>>({});
 
@@ -49,7 +51,7 @@ export function TextPage({ text, next, bestKey }: Props) {
   return (
     <div className="lg:-mx-36">
       <Link to="/reading" className="on-backdrop mb-3 inline-block text-sm font-medium underline-offset-2 hover:underline">{t("← All texts")}</Link>
-      <div lang="de">
+      <div lang={course}>
         <PageHeader icon="📰" title={text.title} />
       </div>
       <p className="on-backdrop -mt-2 mb-4 w-fit text-sm font-bold">{t("Level {level} · about {text} min", { level: text.level, text: minutesFor(text) })}</p>
@@ -58,7 +60,7 @@ export function TextPage({ text, next, bestKey }: Props) {
         <Card className="space-y-6 sm:p-6">
           {text.paragraphs.map((paragraph) => (
             <div key={paragraph}>
-              <p lang="de" className="text-lg leading-relaxed">
+              <p lang={course} className="text-lg leading-relaxed">
                 {paragraph}
               </p>
               <HearButton text={paragraph} />
@@ -70,12 +72,12 @@ export function TextPage({ text, next, bestKey }: Props) {
           <h2 className="text-xl font-extrabold">{t("Glossary")}</h2>
           <ul className="mt-2 divide-y divide-stone-300 dark:divide-white/15">
             {text.glossary.map((entry) => (
-              <li key={entry.de} className="flex items-center gap-3 py-2">
-                <span lang="de" className="font-bold">
-                  {entry.de}
+              <li key={entry[course]} className="flex items-center gap-3 py-2">
+                <span lang={course} className="font-bold">
+                  {entry[course]}
                 </span>
-                <span className="ml-auto text-right text-sm text-stone-700 dark:text-stone-300">{entry.en}</span>
-                <SpeakButton text={entry.de.replace(/ \(.*\)/, "")} size="sm" />
+                <span lang={otherLanguage(course)} className="ml-auto text-right text-sm text-stone-700 dark:text-stone-300">{entry[otherLanguage(course)]}</span>
+                <SpeakButton text={entry[course].replace(/ \(.*\)/, "")} size="sm" />
               </li>
             ))}
           </ul>
@@ -124,6 +126,8 @@ type CardProps = {
 /** One question. After answering: right and wrong options, and the sentence from the text that proves it. */
 function QuestionCard({ question, chosen, onChoose }: CardProps) {
   const isCorrect = chosen === question.answer;
+  const course = getCourse();
+  const quote = /^[„“]/.test(question.quote) ? question.quote : course === "en" ? `“${question.quote}”` : `„${question.quote}“`;
   function optionStyle(option: string): string {
     if (chosen === undefined) return "";
     if (option === question.answer) return "!border-emerald-500 !bg-emerald-50 dark:!bg-emerald-950";
@@ -132,8 +136,8 @@ function QuestionCard({ question, chosen, onChoose }: CardProps) {
   }
   return (
     <Card className="sm:p-6">
-      <h3 className="text-lg font-bold">{question.question}</h3>
-      <div className="mt-3 grid gap-2">
+      <h3 lang={otherLanguage(course)} className="text-lg font-bold">{question.question}</h3>
+      <div lang={otherLanguage(course)} className="mt-3 grid gap-2">
         {question.options.map((option) => (
           <Button
             key={option}
@@ -151,8 +155,8 @@ function QuestionCard({ question, chosen, onChoose }: CardProps) {
         {chosen !== undefined && (
           <p className="glass-inset mt-3 rounded-2xl px-4 py-3">
             <span className={`font-bold ${isCorrect ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>
-              {isCorrect ? "Richtig! " : t("Not quite. ")}
-            </span> {t("The text says:")} <em lang="de">{question.quote.startsWith("„") ? question.quote : `„${question.quote}“`}</em>
+              {isCorrect ? `${courseInfo().right} ` : t("Not quite. ")}
+            </span> {t("The text says:")} <em lang={course}>{quote}</em>
           </p>
         )}
       </div>

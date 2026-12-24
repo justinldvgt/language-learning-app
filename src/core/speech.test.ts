@@ -43,6 +43,12 @@ test("toSentences splits a paragraph, but not dates", () => {
   ]);
 });
 
+test("toSentences works with English quotes and titles", () => {
+  assert.deepEqual(toSentences("Mrs. Lopez laughs. “I'm Ben,” says the man. “Hi!” It is hot in the U.S. and Canada."), [
+    "Mrs. Lopez laughs.", "“I'm Ben,” says the man.", "“Hi!”", "It is hot in the U.S. and Canada.",
+  ]);
+});
+
 test("English: prefers an American voice", () => {
   const voices = [voice("Anna", "de-DE"), voice("Daniel", "en-GB"), voice("Samantha", "en-US")];
   assert.equal(chooseVoice(voices, "en-US")?.name, "Samantha");

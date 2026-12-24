@@ -1,5 +1,5 @@
 /**
- * The reading texts, from easy to harder.
+ * The reading texts of the German course, from easy to harder (English course: textsEnglish.ts).
  *
  * How to write one:
  * - `options[0]` is the CORRECT answer (the app shuffles them). Only one option may be right.

@@ -7,7 +7,7 @@ import { LOGO_URL } from "./brand.ts";
 /** Shown to each group in its own language. */
 const TEXTS: Record<Course, { title: string; text: string }> = {
   de: { title: "I want to learn German", text: "For English speakers · A1–A2" },
-  en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–A2. Noch im Aufbau: Wortschatz und Grammatik sind fertig, der Rest folgt." },
+  en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–A2. Noch im Aufbau: Nur die Gespräche fehlen noch." },
 };
 
 /** First visit: which language do you want to learn? The more likely one (from the browser's language) comes first. */
