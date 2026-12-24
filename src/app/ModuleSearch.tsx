@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { search } from "../core/search.ts";
-import { getCourse } from "../core/course.ts";
 import { getModules } from "../modules/registry.ts";
 import { inAppLanguage } from "../modules/types.ts";
 import { msg, t } from "../core/i18n/index.ts";
@@ -38,7 +37,7 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
   const { pathname } = useLocation();
   // Everything that can be found in this course.
   const items = useMemo<Item[]>(
-    () => [...getModules(), ...PAGES.filter((page) => page.route !== "/level-test" || getCourse() === "de").map(inAppLanguage)],
+    () => [...getModules(), ...PAGES.map(inAppLanguage)],
     [],
   );
   const results = search(items, query);
@@ -138,7 +137,7 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
             <div className="glass-solid absolute inset-x-0 top-full mt-2 max-h-[70dvh] overflow-y-auto rounded-3xl p-2">
               {results.length === 0 && (
                 <p role="status" className="p-3 text-sm">
-                  {getCourse() === "de" ? t("Nothing found. Try “words”, “typing” or “grammar”.") : t("Nothing found. Try “words”, “typing” or “progress”.")}
+                  {t("Nothing found. Try “words”, “typing” or “grammar”.")}
                 </p>
               )}
               <ul id="search-results" role="listbox" aria-label={t("Search results")}>

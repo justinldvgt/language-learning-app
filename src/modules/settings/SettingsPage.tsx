@@ -3,7 +3,6 @@ import { Link } from "react-router";
 import { backupFileName, createBackup, deleteAllData, parseBackup, restoreBackup } from "../../core/backup.ts";
 import type { Level } from "../../core/content/index.ts";
 import { CourseSwitch } from "../../core/ui/CourseSwitch.tsx";
-import { getCourse } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal, setDailyGoal } from "../../core/goal.ts";
 import { buildReminderIcs, getPracticePlan, setPracticePlan, WEEKDAYS, type PracticePlan, type Weekday } from "../../core/pacing.ts";
@@ -252,9 +251,7 @@ export default function SettingsPage() {
             </Choice>
           ))}
         </div>
-        {getCourse() === "de" && (
-          <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">{t("Not sure? Take the 2-minute level test")}</Link>
-        )}
+        <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">{t("Not sure? Take the 2-minute level test")}</Link>
       </Card>
 
       <Card>

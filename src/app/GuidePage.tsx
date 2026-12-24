@@ -35,7 +35,7 @@ export default function GuidePage() {
         <p><Rich text={t("Pick a learning mode, practise for a few minutes a day, and watch your progress grow. You don't need an account: your progress is saved in this browser automatically. To use it on several devices, create a free [account](/account).")} /></p>
         <p><Rich text={t("Most modes let you choose a **topic** first (greetings, food, travel …) or practise all topics at once.")} /></p>
         <p><Rich text={t("There are **two courses**: 🇩🇪 German for English speakers and 🇺🇸 English for German speakers. Switch any time in the menu. Each course keeps its own progress; XP and streak count for both.")} /></p>
-        {german && <p><Rich text={t("Not sure where to start? [Take the 2-minute level test](/level-test): it recommends A1, A1 + A2, or A2 (skipping the basics).")} /></p>}
+        <p><Rich text={t("Not sure where to start? [Take the 2-minute level test](/level-test): it recommends A1, A1 + A2, or A2 (skipping the basics).")} /></p>
         <p>{t("Every mode picks words that fit your level: words you've already learned come back only now and then for a quick review, and with A1 + A2 you start mostly with A1 and get more A2 as you learn.")}</p>
       </Section>
 
@@ -60,7 +60,7 @@ export default function GuidePage() {
       <Section icon="✨" title={t("While you practise")}>
         <ul className="list-disc space-y-1 pl-5">
           <li><Rich text={t("**🔊 Listen:** tap the speaker to hear the {language} word. Tap it again to hear it slower.")} /></li>
-          {german && <li><Rich text={t("**💡 Grammar notes:** after you answer, a short note explains the grammar, especially when you made a mistake.")} /></li>}
+          <li><Rich text={t("**💡 Grammar notes:** after you answer, a short note explains the grammar, especially when you made a mistake.")} /></li>
           <li>
             <Rich text={german ? t("**Typing:** small typos are forgiven. No ä, ö, ü or ß on your keyboard? Use the buttons, or type ae, oe, ue, ss.") : t("**Typing:** small typos are forgiven. American and British English are both right, and “to” or “the” can be left out.")} />
           </li>

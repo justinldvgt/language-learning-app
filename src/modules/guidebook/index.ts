@@ -11,6 +11,9 @@ export const guidebookModule: LearningModule = {
   color: "#00a896",
   route: "/guidebook",
   component: GuidebookPage,
-  courses: ["de"],
+  inEnglishCourse: {
+    description: "Bite-sized **grammar and pronunciation** notes: tenses, prepositions, false friends, *th, w/v* and more.",
+    keywords: "rules explanations verbs prepositions grammatik aussprache falsche freunde zeiten",
+  },
   enabled: true,
 };

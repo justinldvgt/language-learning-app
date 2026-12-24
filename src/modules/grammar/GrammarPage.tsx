@@ -5,7 +5,7 @@ import { Rich } from "../../core/ui/Rich.tsx";
 import { BEST_KEY, isPassed } from "./progress.ts";
 import { getTopicOfDay } from "./suggestion.ts";
 import { TopicPage } from "./TopicPage.tsx";
-import { TOPICS } from "./topics.ts";
+import { getGrammarTopics } from "./courseTopics.ts";
 import { t } from "../../core/i18n/index.ts";
 
 /** "/grammar" = all topics, "/grammar/verb-second" = one topic. */
@@ -21,26 +21,28 @@ export default function GrammarPage() {
 
 function TopicRoute() {
   const { topicId } = useParams();
-  const index = TOPICS.findIndex((t) => t.id === topicId);
+  const topics = getGrammarTopics();
+  const index = topics.findIndex((t) => t.id === topicId);
   if (index === -1) return <Overview />;
   // The key starts every topic with a fresh exercise.
-  return <TopicPage key={topicId} topic={TOPICS[index]} next={TOPICS[index + 1]} />;
+  return <TopicPage key={topicId} topic={topics[index]} next={topics[index + 1]} />;
 }
 
 function Overview() {
+  const topics = getGrammarTopics();
   const best = getBest(BEST_KEY);
   const topicOfDay = getTopicOfDay();
-  const passed = TOPICS.filter((t) => isPassed(best[t.id])).length;
+  const passed = topics.filter((t) => isPassed(best[t.id])).length;
   return (
     <div>
       <PageHeader
         icon="🧩"
         title={t("Grammar")}
-        description={t("{topics} topics that build your foundation. Score **80% or more** to pass a topic.", { topics: TOPICS.length })}
+        description={t("{topics} topics that build your foundation. Score **80% or more** to pass a topic.", { topics: topics.length })}
       />
-      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{passed} of {topics} topics passed", { passed, topics: TOPICS.length })}</p>
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{passed} of {topics} topics passed", { passed, topics: topics.length })}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {TOPICS.map((topic, i) => {
+        {topics.map((topic, i) => {
           const result = best[topic.id];
           return (
             <li key={topic.id}>
