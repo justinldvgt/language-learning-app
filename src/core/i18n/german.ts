@@ -88,7 +88,7 @@ export const GERMAN: Record<string, string> = {
   "New here? Get started": "Neu hier? So geht’s los",
   "A 2-minute guide to all features: modes, courses, progress, backup and more.": "Alle Funktionen in 2 Minuten erklärt: Lernmodi, Kurse, Fortschritt, Sicherung und mehr.",
   "🧪 The {language} course is new (Beta)": "🧪 Der {language}-Kurs ist neu (Beta)",
-  "Vocabulary and grammar work. Reading, listening and chats follow step by step.": "Wortschatz und Grammatik sind fertig. Lesen, Hören und Gespräche folgen Schritt für Schritt.",
+  "Vocabulary, grammar, reading and listening work. Chats follow next.": "Wortschatz, Grammatik, Lesen und Hören sind fertig. Als Nächstes folgen Gespräche.",
   "Your {language} level: {levels}": "Dein {language}-Niveau: {levels}",
   "Every mode picks words at this level. Tested on {day}. Retake the level test any time.": "Alle Modi wählen Wörter auf diesem Niveau. Getestet am {day}. Du kannst den Test jederzeit wiederholen.",
   "Find your {language} level": "Finde dein {language}-Niveau",
@@ -525,7 +525,6 @@ export const GERMAN: Record<string, string> = {
   "**Hear English** and type it, say words and get a **pronunciation score**, or play a hands-free 5-minute audio lesson.": "**Höre Englisch** und schreib es auf, sprich Wörter und bekomme **Punkte für die Aussprache** oder starte eine 5-Minuten-Audio-Lektion.",
   // modules/listening/ListeningPage.tsx
   "Play the sentence, then **type exactly what you hear**. Capital letters and punctuation don't count.": "Spiel den Satz ab und **schreib genau, was du hörst**. Großschreibung und Satzzeichen zählen nicht.",
-  "This browser can't speak German aloud. Try Chrome, Edge or Safari.": "Dieser Browser kann Deutsch nicht vorlesen. Versuch es mit Chrome, Edge oder Safari.",
   "🏆 All {total} sentences understood": "🏆 Alle {total} Sätze verstanden",
   "{n} of {total} sentences understood": "{n} von {total} Sätzen verstanden",
   "🔊 Play sentence": "🔊 Satz abspielen",
@@ -534,7 +533,7 @@ export const GERMAN: Record<string, string> = {
   "{percent}% of the words right": "{percent} % der Wörter richtig",
   "Listen again and follow the underlined words.": "Hör es dir noch einmal an und achte auf die unterstrichenen Wörter.",
   "Next sentence": "Nächster Satz",
-  "The voice comes from your device. If you hear nothing or the accent sounds wrong, add a German voice in your device's speech settings.": "Die Stimme kommt von deinem Gerät. Wenn du nichts hörst oder der Akzent falsch klingt, füge in den Spracheinstellungen deines Geräts eine deutsche Stimme hinzu.",
+  "The voice comes from your device. If you hear nothing or the accent sounds wrong, add a voice for {language} in your device's speech settings.": "Die Stimme kommt von deinem Gerät. Wenn du nichts hörst oder der Akzent falsch klingt, füge in den Spracheinstellungen deines Geräts eine {adj}e Stimme hinzu.",
   // modules/listening/index.ts
   "Listening": "Hörverstehen",
   "**Hear a German sentence** and type what you hear, at normal speed or slowly.": "**Höre einen deutschen Satz** und schreib auf, was du hörst, in normalem Tempo oder langsam.",
@@ -703,6 +702,8 @@ export const GERMAN: Record<string, string> = {
   "The text says:": "Im Text steht:",
   // modules/reading/index.ts
   "Reading": "Lesen",
+  "**Short English texts** that get a little harder each time. Read, then answer three questions.": "**Kurze englische Texte**, die nach und nach etwas schwerer werden. Lies und beantworte dann drei Fragen.",
+  "**Hear an English sentence** and type what you hear, at normal speed or slowly.": "**Höre einen englischen Satz** und schreib auf, was du hörst, in normalem Tempo oder langsam.",
   "**Short German texts** that get a little harder each time. Read, then answer three questions.": "**Kurze deutsche Texte**, die nach und nach etwas schwerer werden. Lies und beantworte dann drei Fragen.",
   // modules/settings/SettingsPage.tsx
   "Your name": "Dein Name",

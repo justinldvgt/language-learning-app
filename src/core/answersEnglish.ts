@@ -13,7 +13,7 @@ import { firstMeaning, meaningsOf, withoutNotes } from "./english.ts";
 
 type EnglishWord = Pick<Word, "english" | "englishSynonyms" | "type">;
 
-const LONG_FORMS: [RegExp, string][] = [
+export const LONG_FORMS: [RegExp, string][] = [
   [/\bcan't\b/g, "cannot"],
   [/\bwon't\b/g, "will not"],
   [/n't\b/g, " not"],

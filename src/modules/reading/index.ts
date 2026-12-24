@@ -1,7 +1,7 @@
 import type { LearningModule } from "../types.ts";
 import ReadingPage from "./ReadingPage.tsx";
 
-/** Reading: short German texts with a glossary and three questions in English. */
+/** Reading: short texts with a glossary and three questions in the language the learner already speaks. */
 export const readingModule: LearningModule = {
   id: "reading",
   title: "Reading",
@@ -11,6 +11,9 @@ export const readingModule: LearningModule = {
   color: "#b0651d",
   route: "/reading",
   component: ReadingPage,
-  courses: ["de"],
+  inEnglishCourse: {
+    description: "**Short English texts** that get a little harder each time. Read, then answer three questions.",
+    keywords: "texts stories read lesen texte geschichten",
+  },
   enabled: true,
 };

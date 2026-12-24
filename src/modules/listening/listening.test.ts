@@ -2,18 +2,33 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { checkSentence, pickSentence, type ListeningStats } from "./check.ts";
 import { SENTENCES } from "./sentences.ts";
+import { ENGLISH_SENTENCES } from "./sentencesEnglish.ts";
 
 const missed = (typed: string, sentence: string) =>
   checkSentence(typed, sentence).words.filter((w) => !w.right).map((w) => w.text);
 
-test("15 short sentences with unique ids, A1 before A2", () => {
-  assert.equal(SENTENCES.length, 15);
-  assert.equal(new Set(SENTENCES.map((s) => s.id)).size, 15);
-  assert.deepEqual(SENTENCES.map((s) => s.level), SENTENCES.map((s) => s.level).sort());
-  for (const s of SENTENCES) {
-    assert.ok(s.de.split(" ").length <= 8, s.de);
-    assert.equal(checkSentence(s.de, s.de).percent, 100, s.de);
+test("15 short sentences per course with unique ids, A1 before A2", () => {
+  for (const [course, list] of [["de", SENTENCES], ["en", ENGLISH_SENTENCES]] as const) {
+    assert.equal(list.length, 15);
+    assert.equal(new Set(list.map((s) => s.id)).size, 15);
+    assert.deepEqual(list.map((s) => s.level), list.map((s) => s.level).sort());
+    for (const s of list) {
+      assert.ok(s[course].split(" ").length <= 8, s[course]);
+      const plain = s[course].toLowerCase().replace(/[^a-zäöüß ]/g, "");
+      for (const typed of [s[course], plain]) assert.equal(checkSentence(typed, s[course], course).percent, 100, typed);
+    }
   }
+});
+
+test("English: short and long forms, digits and o'clock", () => {
+  const percent = (typed: string, sentence: string) => checkSentence(typed, sentence, "en").percent;
+  assert.equal(percent("I am from a small town in germany", "I'm from a small town in Germany."), 100);
+  assert.equal(percent("sorry I do not understand the question", "Sorry, I don't understand the question."), 100);
+  assert.equal(percent("I would like a table for 2", "I'd like a table for two."), 100);
+  assert.equal(percent("we have dinner at 6 o’clock", "We have dinner at six o'clock."), 100);
+  assert.equal(percent("we have dinner at six o clock", "We have dinner at six o'clock."), 100);
+  const check = checkSentence("I like a table for two", "I'd like a table for two.", "en");
+  assert.deepEqual(check.words.filter((w) => !w.right).map((w) => w.text), ["I'd"]);
 });
 
 test("capitals, punctuation, ae/oe/ue/ss and digits don't matter", () => {

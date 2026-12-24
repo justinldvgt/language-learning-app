@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 14 – English grammar (done and published). Next: phase 15, English reading and listening (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 15 – English reading and listening (done on `develop`, not published yet; publish when the user says so). Next: phase 16, English chats and pictures (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -320,7 +320,11 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - The learner's own words only get a note if it is surely right (word lists, no guessing).
   - The English daily plan still has 3 vocabulary exercises; Grammar and Irregular verbs join it in phase 16.
   - The content is written by the developer (AI): a spot check by an English native speaker is still open.
-- [ ] **15. English reading and listening.** 8 texts with questions, 15 sentences.
+- [x] **15. English reading and listening.** Done: 8 texts (A1 to A2+) with a glossary and 3 questions each, and 15 sentences to type.
+  - Content: `modules/reading/textsEnglish.ts`, `modules/listening/sentencesEnglish.ts`; `courseTexts.ts` and `courseSentences.ts` pick the course.
+  - The questions about English texts are always in German (the learner's own language), also when the app is in English. The German course does the same the other way round.
+  - Listening accepts short and long forms ("I'm" = "I am"), digits and missing apostrophes.
+  - Written by the developer (AI): a spot check by an English native speaker is still open.
 - [ ] **16. English chats and pictures.** 5 tutor chats and Describe the picture with English checks; daily plan complete for English; "Beta" removed.
 - [ ] **17. More content for both courses.** More Grammar questions, Reading texts, Listening sentences, chats and pictures ("more words and phrases for every module").
 

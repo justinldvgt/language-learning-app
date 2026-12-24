@@ -100,7 +100,7 @@ export default function HomePage() {
       {beta && (
         <Card className="sm:col-span-2">
           <h2 className="font-bold">{t("🧪 The {language} course is new (Beta)")}</h2>
-          <p className="mt-1 text-sm">{t("Vocabulary and grammar work. Reading, listening and chats follow step by step.")}</p>
+          <p className="mt-1 text-sm">{t("Vocabulary, grammar, reading and listening work. Chats follow next.")}</p>
         </Card>
       )}
     </div>

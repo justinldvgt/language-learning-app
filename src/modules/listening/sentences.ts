@@ -1,4 +1,4 @@
-/** The sentences for Listening, from easy to harder. Keep them short: learners type them from memory. */
+/** The sentences for Listening in the German course, from easy to harder. Keep them short: learners type them from memory. */
 import type { Level } from "../../core/content/types.ts";
 
 export type Sentence = {
