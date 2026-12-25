@@ -15,7 +15,7 @@ export type OnDeviceAI = {
   setEnabled: (value: boolean) => void;
   /** AI is ready and switched on. */
   active: boolean;
-  /** German → English translation works on this device. */
+  /** Translation from the language of the course works on this device. */
   canTranslate: boolean;
   /** 0–1 while downloading, else null. */
   progress: number | null;

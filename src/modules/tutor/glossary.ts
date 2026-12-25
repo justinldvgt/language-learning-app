@@ -1,10 +1,15 @@
 /**
- * Tap-to-translate for the tutor: the meaning of every word the tutor says.
+ * Tap-to-translate for the tutor: the meaning of every word the tutor says (English course: glossaryEnglish.ts).
  * Keys are lowercase. `note` is the short "word breakdown" (grammar, word family).
  * Words that aren't here are looked up in the app's word lists instead.
  * A test checks that every word in scenarios.ts is covered.
  */
+import { getCourse, type Course } from "../../core/course.ts";
+import { ENGLISH_GLOSSARY } from "./glossaryEnglish.ts";
+
 export type GlossaryEntry = { en: string; note?: string };
+/** What a tapped word means, in the learner's own language. */
+export type MeaningEntry = { meaning: string; note?: string };
 
 export const GLOSSARY: Record<string, GlossaryEntry> = {
   abend: { en: "evening", note: "der Abend. „Guten Abend“ = good evening." },
@@ -110,12 +115,15 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
   zwanzig: { en: "twenty" },
 };
 
-/** Splits a German line into words and the spaces/punctuation between them (for tappable words). */
+/** Splits a line into words and the spaces/punctuation between them (for tappable words). */
 export function splitWords(text: string): { text: string; isWord: boolean }[] {
-  return text.split(/([\p{L}]+)/u).filter((part) => part !== "").map((part) => ({ text: part, isWord: /\p{L}/u.test(part) }));
+  return text.split(/(\p{L}+(?:['’]\p{L}+)*)/u).filter((part) => part !== "").map((part) => ({ text: part, isWord: /\p{L}/u.test(part) }));
 }
 
 /** The glossary entry for a word as it appears in a sentence ("Möchten" → möchten). */
-export function lookupGlossary(word: string): GlossaryEntry | undefined {
-  return GLOSSARY[word.toLowerCase()];
+export function lookupGlossary(word: string, course: Course = getCourse()): MeaningEntry | undefined {
+  const key = word.toLowerCase().replace("’", "'");
+  if (course === "en") return ENGLISH_GLOSSARY[key];
+  const entry = GLOSSARY[key];
+  return entry && { meaning: entry.en, note: entry.note };
 }

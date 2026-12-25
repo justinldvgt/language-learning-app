@@ -26,7 +26,7 @@ function Section({ icon, title, children }: { icon: string; title: string; child
 /** "Get started": explains how the app works. Linked from the banner on the home page. */
 export default function GuidePage() {
   const german = getCourse() === "de";
-  const planSize = ["", "one", "two", "three", "four"][getDailyPlan(toDayKey()).length];
+  const planSize = getDailyPlan(toDayKey()).length;
   return (
     <div className="space-y-4">
       <PageHeader icon="🚀" title={t("Get started")} description={t("Everything you need to know about {app}, in **two minutes**.", { app: APP_NAME })} />
@@ -73,7 +73,7 @@ export default function GuidePage() {
         <p>
           <Rich
             text={
-              t(german ? "The start page shows **{planSize} exercises for today**, including one in Grammar." : "The start page shows **{planSize} exercises for today**.", { planSize }) +
+              t("The start page shows **{planSize} exercises for today**, including one in Grammar.", { planSize }) +
               " " +
               t(
                 "Finish all {planSize} to earn **{bonus} XP**. Every correct answer, in any mode, gives {perAnswer} XP. Every {perLevel} XP you reach a new **level** and collect a badge. There's also a new **word of the day** every day. XP, levels and streaks are shown **when you're logged in** (free).",

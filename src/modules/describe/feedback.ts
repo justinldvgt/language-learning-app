@@ -1,5 +1,5 @@
 /**
- * Feedback on a picture description, without AI (always available, free, offline).
+ * Feedback on a German picture description (English: feedbackEnglish.ts), without AI (always available, free, offline).
  *
  *   const feedback = checkDescription("Da ist eine Baum.", scene, nouns);
  *   // → corrections: [{ from: "eine", to: "ein", why: "Baum is a der-word …" }], mentioned: [Baum], …
@@ -13,6 +13,7 @@
  * - 2–3 sentences, each with a verb and a full stop; which things in the picture were mentioned.
  */
 import { editDistance, normalizeGerman } from "../../core/answers.ts";
+import type { Course } from "../../core/course.ts";
 import type { Thing, Scene } from "./scenes.ts";
 import type { Article } from "./types.ts";
 import { msg, t } from "../../core/i18n/index.ts";
@@ -28,7 +29,7 @@ export type Correction = {
   index: number;
   from: string;
   to: string;
-  kind: "article" | "capital" | "spelling";
+  kind: "article" | "capital" | "spelling" | "grammar";
   /** One short explanation, in the app language. */
   why: string;
 };
@@ -138,9 +139,9 @@ function nounIndex(nouns: Noun[]): Map<string, NounHit> {
   return map;
 }
 
-/** Splits text into words and the gaps between them (gaps keep spaces and punctuation). */
-export function splitText(text: string): { words: string[]; gaps: string[] } {
-  const parts = text.split(/(\p{L}+)/u);
+/** Splits text into words and the gaps between them (gaps keep spaces and punctuation). English: "it's" is one word. */
+export function splitText(text: string, course: Course = "de"): { words: string[]; gaps: string[] } {
+  const parts = text.split(course === "en" ? /(\p{L}+(?:['’]\p{L}+)*)/u : /(\p{L}+)/u);
   const words: string[] = [];
   const gaps: string[] = [];
   parts.forEach((part, i) => (i % 2 === 1 ? words.push(part) : gaps.push(part)));

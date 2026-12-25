@@ -1,5 +1,5 @@
 /**
- * The tutor's micro-scenarios: short, hand-written dialogues for absolute beginners.
+ * The tutor's micro-scenarios for the German course (English course: scenariosEnglish.ts): short, hand-written dialogues for absolute beginners.
  * No AI: every line is written here, so it is free, works offline and is always correct German.
  *
  * How a scenario works:
@@ -19,7 +19,7 @@ import type { Level } from "../../core/content/types.ts";
 export type Phrase = { de: string; en: string };
 
 export type Reply = {
-  /** German reply; "___" marks a blank. */
+  /** The reply and its meaning; "___" marks a blank in both. */
   de: string;
   en: string;
   /** Suggestions for the blank (any other word is accepted too). Empty = free blank, e.g. your name. */
@@ -388,8 +388,3 @@ export const SCENARIOS: Scenario[] = [
     ],
   },
 ];
-
-/** The scenario with this id, or undefined. */
-export function getScenario(id: string): Scenario | undefined {
-  return SCENARIOS.find((scenario) => scenario.id === id);
-}

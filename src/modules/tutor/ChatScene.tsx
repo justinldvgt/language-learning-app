@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import { getAllWords, withArticle } from "../../core/content/index.ts";
+import { getCourse, otherLanguage } from "../../core/course.ts";
+import { meaningsOf } from "../../core/english.ts";
 import { isListeningSupported, listenOnce, stopListening } from "../../core/listening.ts";
-import { createChatSession, promptJSON, translateToEnglish, type ChatSession } from "../../core/onDeviceAI.ts";
+import { createChatSession, promptJSON, translateOnDevice, type ChatSession } from "../../core/onDeviceAI.ts";
 import { getName } from "../../core/profile.ts";
 import { isSpeechSupported, speak } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -21,13 +23,17 @@ type Message =
 
 type Stats = { replies: number; tips: number; unclear: number; rescues: number };
 
+/** The line in the language you learn, and its meaning in your own. */
+const learned = (phrase: Phrase) => phrase[getCourse()];
+const meaning = (phrase: Phrase) => phrase[otherLanguage(getCourse())];
+
 const CONFUSED: Phrase = { de: "Entschuldigung, wie bitte?", en: "Sorry, could you say that again?" };
 
 type Props = {
   scenario: Scenario;
   /** Use the free on-device AI for answers the script doesn't recognise. */
   ai: boolean;
-  /** The browser can translate German → English on the device. */
+  /** The browser can translate words on the device. */
   canTranslate: boolean;
   readAloud: boolean;
   onReadAloudChange: (value: boolean) => void;
@@ -40,16 +46,20 @@ type Props = {
 /** Meaning of a tapped word: the tutor glossary first, then the app's word lists. */
 function useWordLookup() {
   const words = useMemo(() => getAllWords(), []);
-  return (word: string): { title: string; en: string; note?: string } | null => {
+  return (word: string): { title: string; meaning: string; note?: string } | null => {
     const entry = lookupGlossary(word);
-    if (entry) return { title: word, en: entry.en, note: entry.note && t(entry.note) };
-    const found = words.find((w) => w.german.toLowerCase() === word.toLowerCase());
-    if (found) return { title: withArticle(found), en: found.english };
-    return null;
+    if (entry) return { title: word, meaning: entry.meaning, note: entry.note && t(entry.note) };
+    const same = (text: string) => text.toLowerCase() === word.toLowerCase();
+    if (getCourse() === "en") {
+      const found = words.find((w) => meaningsOf(w.english).some(same));
+      return found ? { title: word, meaning: withArticle(found) } : null;
+    }
+    const found = words.find((w) => same(w.german));
+    return found ? { title: withArticle(found), meaning: found.english } : null;
   };
 }
 
-/** A tutor message: every word can be tapped for its meaning, plus 🔊 and an English toggle. */
+/** A tutor message: every word can be tapped for its meaning, plus 🔊 and a translation. */
 function TutorBubble({
   message,
   lookup,
@@ -60,17 +70,17 @@ function TutorBubble({
   canTranslate: boolean;
 }) {
   const [tapped, setTapped] = useState<number | null>(null);
-  const [showEnglish, setShowEnglish] = useState(false);
+  const [showMeaning, setShowMeaning] = useState(false);
   // On-device translations of words that aren't in our lists ("" = still translating).
   const [machine, setMachine] = useState<Record<string, string | null>>({});
-  const parts = splitWords(message.phrase.de);
+  const parts = splitWords(learned(message.phrase));
   const tappedWord = tapped !== null ? parts[tapped].text : "";
   const info = tapped !== null ? lookup(tappedWord) : null;
 
   useEffect(() => {
     if (!tappedWord || info || !canTranslate || tappedWord in machine) return;
     setMachine((m) => ({ ...m, [tappedWord]: "" }));
-    translateToEnglish(tappedWord).then((english) => setMachine((m) => ({ ...m, [tappedWord]: english })));
+    translateOnDevice(tappedWord).then((translated) => setMachine((m) => ({ ...m, [tappedWord]: translated })));
   }, [tappedWord, info, canTranslate, machine]);
   const machineText = machine[tappedWord];
 
@@ -78,7 +88,7 @@ function TutorBubble({
     <div className="flex max-w-[85%] flex-col items-start gap-1">
       <div className="rounded-2xl rounded-tl-sm glass-solid px-4 py-2.5">
         <div className="flex items-start gap-2">
-          <p lang="de" className="text-lg leading-relaxed">
+          <p lang={getCourse()} className="text-lg leading-relaxed">
             {parts.map((part, i) =>
               part.isWord ? (
                 <button
@@ -96,24 +106,24 @@ function TutorBubble({
               ),
             )}
           </p>
-          <SpeakButton text={message.phrase.de} size="sm" />
+          <SpeakButton text={learned(message.phrase)} size="sm" />
         </div>
-        {showEnglish && <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{message.phrase.en}</p>}
+        {showMeaning && <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{meaning(message.phrase)}</p>}
       </div>
 
       {tapped !== null && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm dark:border-amber-700 dark:bg-amber-950" role="status">
           {info ? (
             <>
-              <span lang="de" className="font-semibold">
+              <span lang={getCourse()} className="font-semibold">
                 {info.title}
               </span>{" "}
-              = {info.en}
+              = {info.meaning}
               {info.note && <span className="block text-stone-600 dark:text-stone-400">{info.note}</span>}
             </>
           ) : machineText ? (
             <>
-              <span lang="de" className="font-semibold">
+              <span lang={getCourse()} className="font-semibold">
                 {tappedWord}
               </span>{" "}
               = {machineText} <span className="text-stone-500">{t("(✨ on-device translation)")}</span>
@@ -129,8 +139,8 @@ function TutorBubble({
       )}
 
       <span className="on-backdrop flex gap-2 text-xs text-stone-500">
-        <button type="button" onClick={() => setShowEnglish(!showEnglish)} className="hover:underline">
-          {showEnglish ? t("Hide translation") : t("Translate")}
+        <button type="button" onClick={() => setShowMeaning(!showMeaning)} className="hover:underline">
+          {showMeaning ? t("Hide translation") : t("Translate")}
         </button>
         {message.ai && <span title={t("Written by the free AI on your device")}>{t("✨ AI")}</span>}
       </span>
@@ -142,7 +152,7 @@ function TutorBubble({
 function MyBubble({ message }: { message: Extract<Message, { from: "me" }> }) {
   return (
     <div className="flex max-w-[85%] flex-col items-end gap-1 self-end">
-      <p lang="de" className="rounded-2xl rounded-tr-sm gel px-4 py-2.5 text-lg text-stone-950">
+      <p lang={getCourse()} className="rounded-2xl rounded-tr-sm gel px-4 py-2.5 text-lg text-stone-950">
         {message.text}
       </p>
       {message.tip && (
@@ -202,12 +212,12 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
 
   // Read the first line aloud when the scene opens (it was started by a tap, so browsers allow it).
   useEffect(() => {
-    if (readAloud) speak(scenario.steps[0].tutor.de);
+    if (readAloud) speak(learned(scenario.steps[0].tutor));
     // Only once per scene (a new scene remounts this component).
   }, []);
 
   function say(lines: Phrase[]) {
-    if (readAloud && lines.length > 0) speak(lines.map((line) => line.de).join(" "));
+    if (readAloud && lines.length > 0) speak(lines.map((line) => learned(line)).join(" "));
   }
 
   /** Shows the tutor's lines and moves to step `next` (-1 = scene over). */
@@ -223,7 +233,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
   }
 
   /** For the practice history: the tutor's line, the reply and the tip. */
-  const detailFor = (given: string, tip?: string | null) => ({ question: step.tutor.de, given, note: tip ?? undefined });
+  const detailFor = (given: string, tip?: string | null) => ({ question: learned(step.tutor), given, note: tip ?? undefined });
 
   function send(text: string) {
     const trimmed = text.trim();
@@ -317,19 +327,19 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
 
   function chooseChip(index: number) {
     const reply = step.replies[index];
-    if (!reply.de.includes(BLANK)) {
-      putInField(reply.de);
+    if (!learned(reply).includes(BLANK)) {
+      putInField(learned(reply));
       setOpenChip(null);
     } else {
       setOpenChip(openChip === index ? null : index);
-      putInField(reply.de);
+      putInField(learned(reply));
     }
   }
 
   function openRescue() {
     if (!rescue) setStats((s) => ({ ...s, rescues: s.rescues + 1 }));
     setRescue(!rescue);
-    if (!rescue) speak(suggestion.de);
+    if (!rescue) speak(learned(suggestion));
   }
 
   async function listen() {
@@ -363,7 +373,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
             <span className="font-semibold text-stone-800 dark:text-stone-200">
               {scenario.icon} {t(scenario.title)}
             </span>{" "}
-            · {t("The tutor is {role}. Tap any German word to see what it means.", { role: t(scenario.role) })}{ai && t(" ✨ Free on-device AI is on.")}
+            · {t("The tutor is {role}. Tap any {language} word to see what it means.", { role: t(scenario.role) })}{ai && t(" ✨ Free on-device AI is on.")}
           </p>
           {isSpeechSupported() && (
             <label className="flex items-center gap-2 text-sm">
@@ -411,21 +421,21 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           {rescue && (
             <Card className="!border-sky-300 !bg-sky-50 space-y-2 !p-4 dark:!border-sky-800 dark:!bg-sky-950/40">
               <p className="text-sm">
-                <span className="font-semibold">{t("🛟 The tutor said:")}</span> <span lang="de">“{lastTutor?.phrase.de}”</span> = {lastTutor?.phrase.en}
+                <span className="font-semibold">{t("🛟 The tutor said:")}</span> <span lang={getCourse()}>“{lastTutor && learned(lastTutor.phrase)}”</span> = {lastTutor && meaning(lastTutor.phrase)}
               </p>
               {lastTutor?.confused && (
-                <p className="text-sm"><Rich text={t("The question was: *“{de}”* = {en}", { de: step.tutor.de, en: step.tutor.en })} /></p>
+                <p className="text-sm"><Rich text={t("The question was: *“{line}”* = {meaning}", { line: learned(step.tutor), meaning: meaning(step.tutor) })} /></p>
               )}
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm">
                   <span className="font-semibold">{t("You could say:")}</span>{" "}
-                  <span lang="de" className="font-medium">
-                    {suggestion.de}
+                  <span lang={getCourse()} className="font-medium">
+                    {learned(suggestion)}
                   </span>{" "}
-                  <span className="text-stone-500">({suggestion.en})</span>
+                  <span className="text-stone-500">({meaning(suggestion)})</span>
                 </p>
-                <SpeakButton text={suggestion.de} size="sm" />
-                <Button variant="secondary" className="!min-h-9 !px-3 text-sm" onClick={() => putInField(suggestion.de)}>{t("Use this")}</Button>
+                <SpeakButton text={learned(suggestion)} size="sm" />
+                <Button variant="secondary" className="!min-h-9 !px-3 text-sm" onClick={() => putInField(learned(suggestion))}>{t("Use this")}</Button>
               </div>
             </Card>
           )}
@@ -433,39 +443,39 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           <div className="flex flex-wrap gap-2" aria-label={t("Reply ideas")}>
             {step.replies.slice(0, 3).map((reply, index) => (
               <button
-                key={reply.de}
+                key={learned(reply)}
                 type="button"
                 onClick={() => chooseChip(index)}
-                title={reply.en}
+                title={meaning(reply)}
                 className={`rounded-full border px-3 py-1.5 text-left text-sm transition ${
                   openChip === index
                     ? "border-amber-500 bg-amber-100 dark:bg-amber-900/40"
                     : "border-stone-300 glass-field dark:border-white/20"
                 }`}
               >
-                <span lang="de" className="font-medium">
-                  {reply.de}
+                <span lang={getCourse()} className="font-medium">
+                  {learned(reply)}
                 </span>
-                <span className="block text-xs text-stone-500">{reply.en}</span>
+                <span className="block text-xs text-stone-500">{meaning(reply)}</span>
               </button>
             ))}
           </div>
 
-          {openChip !== null && step.replies[openChip].de.includes(BLANK) && (
+          {openChip !== null && learned(step.replies[openChip]).includes(BLANK) && (
             <div className="on-backdrop flex flex-wrap items-center gap-2 text-sm">
               <span className="text-stone-500">{t("Fill the blank:")}</span>
               {(step.replies[openChip].fill?.length ? step.replies[openChip].fill! : name ? [{ de: name, en: name }] : []).map((fill) => (
                 <button
-                  key={fill.de}
+                  key={learned(fill)}
                   type="button"
                   onClick={() => {
-                    setInput(fillBlank(step.replies[openChip].de, fill.de));
+                    setInput(fillBlank(learned(step.replies[openChip]), learned(fill)));
                     setOpenChip(null);
                     inputRef.current?.focus();
                   }}
                   className="rounded-full border border-amber-400 bg-amber-50 px-3 py-1 dark:bg-amber-950"
                 >
-                  <span lang="de">{fill.de}</span> <span className="text-xs text-stone-500">{fill.en}</span>
+                  <span lang={getCourse()}>{learned(fill)}</span> <span className="text-xs text-stone-500">{meaning(fill)}</span>
                 </button>
               ))}
               <span className="text-stone-500">{t("or type your own word.")}</span>
@@ -477,12 +487,12 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              lang="de"
+              lang={getCourse()}
               autoComplete="off"
               autoCapitalize="sentences"
               spellCheck={false}
-              placeholder={t("Type your answer in German…")}
-              aria-label={t("Your answer in German")}
+              placeholder={t("Type your answer in {language}…")}
+              aria-label={t("Your answer in {language}")}
               className="min-h-12 min-w-0 flex-1 rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
             />
             {isListeningSupported() && (

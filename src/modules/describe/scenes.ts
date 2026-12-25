@@ -3,7 +3,8 @@
  * The drawings themselves are in pictures.tsx (hand-made SVG, so no copyright issues).
  *
  * To add a scene: add an entry here, a drawing with the same id in pictures.tsx,
- * and list every important thing in the picture under `things` (with article and plural).
+ * list every important thing in the picture under `things` (with article and plural),
+ * and add its English word and helpful verbs in scenesEnglish.ts.
  */
 import type { DoneLog } from "../../core/suggestion.ts";
 import type { Article, Level, Phrase } from "./types.ts";
@@ -27,7 +28,7 @@ export type Scene = {
   things: Thing[];
   /** Helpful verbs for this picture, shown as hints. */
   verbs: Phrase[];
-  /** A possible solution, 3 sentences. */
+  /** A possible solution, 3 sentences. Both languages must be good: each course shows its own. */
   solution: Phrase[];
 };
 
@@ -55,8 +56,8 @@ export const SCENES: Scene[] = [
       { de: "scheint", en: "shines" },
     ],
     solution: [
-      { de: "Da ist ein Baum auf der Wiese.", en: "There is a tree on the meadow." },
-      { de: "Ein rotes Auto fährt auf der Straße neben dem Baum.", en: "A red car drives on the road next to the tree." },
+      { de: "Da ist ein Baum auf der Wiese.", en: "There is a tree in the meadow." },
+      { de: "Ein rotes Auto fährt auf der Straße neben dem Baum.", en: "A red car is driving on the road next to the tree." },
       { de: "Die Sonne scheint und am Himmel ist eine Wolke.", en: "The sun is shining and there is a cloud in the sky." },
     ],
   },
@@ -81,8 +82,8 @@ export const SCENES: Scene[] = [
     ],
     solution: [
       { de: "Auf dem Tisch steht eine Tasse Kaffee.", en: "There is a cup of coffee on the table." },
-      { de: "Auf dem Teller liegt ein Brot.", en: "There is bread on the plate." },
-      { de: "Daneben liegen ein Apfel und ein Ei.", en: "Next to it are an apple and an egg." },
+      { de: "Auf dem Teller liegt ein Brot.", en: "There is a slice of bread on the plate." },
+      { de: "Daneben liegen ein Apfel und ein Ei.", en: "Next to it, there is an apple and an egg." },
     ],
   },
   {
@@ -107,8 +108,8 @@ export const SCENES: Scene[] = [
       { de: "steht", en: "stands" },
     ],
     solution: [
-      { de: "Ein Kind spielt im Park mit einem Ball.", en: "A child plays with a ball in the park." },
-      { de: "Ein Hund läuft neben dem Kind.", en: "A dog runs next to the child." },
+      { de: "Ein Kind spielt im Park mit einem Ball.", en: "A child is playing with a ball in the park." },
+      { de: "Ein Hund läuft neben dem Kind.", en: "A dog is running next to the child." },
       { de: "Unter dem Baum steht eine Bank.", en: "There is a bench under the tree." },
     ],
   },
@@ -137,7 +138,7 @@ export const SCENES: Scene[] = [
     solution: [
       { de: "Eine Katze schläft auf dem Sofa.", en: "A cat is sleeping on the sofa." },
       { de: "Neben dem Sofa steht eine Lampe.", en: "There is a lamp next to the sofa." },
-      { de: "An der Wand hängen ein Bild und eine Uhr.", en: "A picture and a clock hang on the wall." },
+      { de: "An der Wand hängen ein Bild und eine Uhr.", en: "A picture and a clock are hanging on the wall." },
     ],
   },
   {
@@ -163,9 +164,9 @@ export const SCENES: Scene[] = [
       { de: "ist rot", en: "is red" },
     ],
     solution: [
-      { de: "Es regnet in der Stadt.", en: "It is raining in the town." },
-      { de: "Eine Frau geht mit einem Regenschirm über die Straße.", en: "A woman walks across the street with an umbrella." },
-      { de: "Vor dem Haus steht ein Fahrrad und die Ampel ist rot.", en: "A bicycle is in front of the house and the traffic light is red." },
+      { de: "Es regnet in der Stadt.", en: "It is raining in the city." },
+      { de: "Eine Frau geht mit einem Regenschirm über die Straße.", en: "A woman is walking across the street with an umbrella." },
+      { de: "Vor dem Haus steht ein Fahrrad und die Ampel ist rot.", en: "There is a bicycle in front of the house and the traffic light is red." },
     ],
   },
   {

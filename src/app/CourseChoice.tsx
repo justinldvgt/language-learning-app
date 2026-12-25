@@ -7,7 +7,7 @@ import { LOGO_URL } from "./brand.ts";
 /** Shown to each group in its own language. */
 const TEXTS: Record<Course, { title: string; text: string }> = {
   de: { title: "I want to learn German", text: "For English speakers · A1–A2" },
-  en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–A2. Noch im Aufbau: Nur die Gespräche fehlen noch." },
+  en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–A2" },
 };
 
 /** First visit: which language do you want to learn? The more likely one (from the browser's language) comes first. */
@@ -37,7 +37,6 @@ export function CourseChoice() {
           <span className="flex-1">
             <span className="block text-xl leading-tight font-black">
               {TEXTS[course].title}
-              {COURSES[course].beta && <span className="ml-2 rounded-full bg-[#1f5fff] px-2 py-0.5 align-middle text-xs font-bold text-white">Beta</span>}
             </span>
             <span className="mt-1 block text-sm text-stone-700 dark:text-stone-300">{TEXTS[course].text}</span>
           </span>

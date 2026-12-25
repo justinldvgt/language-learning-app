@@ -9,7 +9,8 @@ import { Rich } from "../../core/ui/Rich.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { ChatScene } from "./ChatScene.tsx";
-import { getScenario, SCENARIOS, type Scenario } from "./scenarios.ts";
+import { getScenario, getScenarios } from "./courseScenarios.ts";
+import type { Scenario } from "./scenarios.ts";
 import { DONE_KEY, getScenarioOfDay } from "./suggestion.ts";
 import { t } from "../../core/i18n/index.ts";
 
@@ -25,7 +26,7 @@ export default function TutorPage() {
   const ai = useOnDeviceAI();
   const levels = getLevelFilter();
   // Scenes at the learner's level first.
-  const scenarios = [...SCENARIOS].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
+  const scenarios = [...getScenarios()].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
 
   const scenarioOfDay = getScenarioOfDay();
 
@@ -60,7 +61,7 @@ export default function TutorPage() {
       {header}
       <Card className="mb-4 !p-4 text-sm text-stone-600 dark:text-stone-400">
         <p>
-          <Rich text={t("**How it works:** the tutor says something in German. Answer by typing, by voice 🎙️, or tap a reply idea and fill the blank. Tap any German word to see what it means. Stuck? 🛟 **Rescue me** translates and suggests an answer. Small mistakes are fine: the chat goes on and you get a 💡 tip.")} />
+          <Rich text={t("**How it works:** the tutor says something in {language}. Answer by typing, by voice 🎙️, or tap a reply idea and fill the blank. Tap any {language} word to see what it means. Stuck? 🛟 **Rescue me** translates and suggests an answer. Small mistakes are fine: the chat goes on and you get a 💡 tip.")} />
         </p>
       </Card>
       <OnDeviceAiCard

@@ -13,19 +13,27 @@ import { firstMeaning, meaningsOf, withoutNotes } from "./english.ts";
 
 type EnglishWord = Pick<Word, "english" | "englishSynonyms" | "type">;
 
-export const LONG_FORMS: [RegExp, string][] = [
-  [/\bcan't\b/g, "cannot"],
-  [/\bwon't\b/g, "will not"],
-  [/n't\b/g, " not"],
-  [/'m\b/g, " am"],
-  [/'re\b/g, " are"],
-  [/'ve\b/g, " have"],
-  [/'ll\b/g, " will"],
-  [/'d\b/g, " would"],
-  [/'s\b/g, " is"],
-  [/\bmister\b/g, "mr"],
+const LONG_FORMS: [RegExp, string][] = [
+  [/\bcan't\b/gi, "cannot"],
+  [/\bwon't\b/gi, "will not"],
+  [/n't\b/gi, " not"],
+  [/'m\b/gi, " am"],
+  [/'re\b/gi, " are"],
+  [/'ve\b/gi, " have"],
+  [/'ll\b/gi, " will"],
+  [/'d\b/gi, " would"],
+  [/'s\b/gi, " is"],
+  [/\bmister\b/gi, "mr"],
 ];
+/** Short forms typed without the apostrophe. */
+const NO_APOSTROPHE: Record<string, string> = { im: "I am", id: "I would", ive: "I have", dont: "do not", shes: "she is", hes: "he is", thats: "that is", whats: "what is" };
 
+/** "I'm sure it's here" → "I am sure it is here". The capitals of the other words stay. */
+export function expandShortForms(text: string): string {
+  const straight = text.replace(/[’`´]/g, "'").replace(/\p{L}+(?!['\p{L}])/gu, (word, at: number, all: string) =>
+    /['\p{L}]/u.test(all[at - 1] ?? "") ? word : (NO_APOSTROPHE[word.toLowerCase()] ?? word));
+  return LONG_FORMS.reduce((result, [short, full]) => result.replace(short, full), straight);
+}
 /** The spellings to compare: with short forms ("im fine") and with long forms ("i am fine"). */
 function spellings(text: string, type: Word["type"]): string[] {
   const lower = text

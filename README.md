@@ -2,7 +2,7 @@
 
 # Canamany – learn German and English
 
-**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers) or English (for German speakers, **Beta**) at levels **A1–A2**.
+**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers) or English (for German speakers) at levels **A1–A2**.
 
 **👉 Open the app: https://justinldvgt.github.io/language-learning-app/** (works on phones and computers)
 
@@ -15,7 +15,7 @@
 Choose on your first visit. To switch, use the big **"I'm learning"** buttons at the top of the start page, the flag button in the header, or the menu:
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
-- 🇺🇸 **English** for German speakers (**Beta**): Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading and Listening. It teaches American English; British words and spellings are right too. Chats and pictures follow (see [PLAN.md](PLAN.md)).
+- 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
@@ -33,8 +33,8 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
 | 🎧 **Listen & speak** | Dictation (hear German, type it), pronunciation with an instant score (or relaxed, without scores), and a hands-free 5-minute audio lesson. |
-| 💬 **Tutor chat** | Short guided conversations for real situations (order a coffee, introduce yourself, ask for the bathroom, bakery, train ticket): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, free and offline. Optional ✨ free on-device AI (Chrome 148+ on computers) understands freer answers; nothing is sent anywhere, no cost. |
-| 🖼️ **Describe the picture** | Describe a picture in 2–3 German sentences and get corrections (articles, dative/accusative, capitals, spelling), notes on what's still in the picture, and a possible solution behind a button. Optional ✨ AI feedback from the free on-device AI. |
+| 💬 **Tutor chat** | Short guided conversations for real situations (German: order a coffee, introduce yourself, ask for the bathroom, bakery, train ticket; English: coffee shop, introduce yourself, directions, diner, hotel): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, free and offline. Optional ✨ free on-device AI (Chrome 148+ on computers) understands freer answers; nothing is sent anywhere, no cost. |
+| 🖼️ **Describe the picture** | Describe a picture in 2–3 sentences and get corrections (German: articles, dative/accusative, capitals, spelling; English: a/an, there is/are, verb forms, plurals, capitals, spelling), notes on what's still in the picture, and a possible solution behind a button. Optional ✨ AI feedback from the free on-device AI. |
 | 🔀 Irregular verbs | English course only: 54 verbs (go, went, gone) in a table with 🔊, and rounds of 10 gaps. |
 | 🧩 Grammar | 12 foundation topics per course with the rule, examples and an exercise side by side. Score 80% to pass a topic. |
 | 👂 Listening | 15 spoken sentences per course (A1/A2) to type, at normal speed or slowly, with a word-by-word check. |

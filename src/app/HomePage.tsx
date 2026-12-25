@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { getActivity } from "../core/activity.ts";
-import { courseInfo, needsCourseChoice, onCourseChange } from "../core/course.ts";
+import { needsCourseChoice, onCourseChange } from "../core/course.ts";
 import { getPlacementResult } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
 import { getLevelFilter } from "../core/settings.ts";
@@ -66,11 +66,10 @@ export default function HomePage() {
 
   const name = getName();
   const enabledModules = getModules();
-  const { beta } = courseInfo();
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
   const started = Object.keys(getActivity()).length > 0;
-  // Two link cards of the same size, and a note while the course isn't finished.
+  // Two link cards of the same size.
   const banners = (
     <div className="mb-4 grid gap-3 sm:grid-cols-2">
       <Banner
@@ -96,12 +95,6 @@ export default function HomePage() {
           title={t("Find your {language} level")}
           text={t("A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard.")}
         />
-      )}
-      {beta && (
-        <Card className="sm:col-span-2">
-          <h2 className="font-bold">{t("🧪 The {language} course is new (Beta)")}</h2>
-          <p className="mt-1 text-sm">{t("Vocabulary, grammar, reading and listening work. Chats follow next.")}</p>
-        </Card>
       )}
     </div>
   );
