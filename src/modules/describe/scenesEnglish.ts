@@ -63,6 +63,27 @@ const THINGS: Record<string, EnglishThing> = {
   Sonnenschirm: thing("beach umbrella", "a", "beach umbrellas", ["umbrella", "parasol"]),
   Eis: thing("ice cream", "an"),
   Sand: thing("sand", "", null),
+  Schnee: thing("snow", "", null),
+  Schneemann: thing("snowman", "a", "snowmen"),
+  Schlitten: thing("sled", "a", "sleds", ["sledge", "sleigh"]),
+  Berg: thing("mountain", "a"),
+  Hut: thing("hat", "a"),
+  Karotte: thing("carrot", "a"),
+  Küche: thing("kitchen", "a"),
+  Herd: thing("stove", "a", "stoves", ["cooker"]),
+  Topf: thing("pot", "a", "pots", ["saucepan"]),
+  Kühlschrank: thing("fridge", "a", "fridges", ["refrigerator"]),
+  Tomate: thing("tomato", "a", "tomatoes"),
+  Messer: thing("knife", "a", "knives"),
+  Bahnhof: thing("train station", "a", "train stations", ["station"]),
+  Zug: thing("train", "a"),
+  Bahnsteig: thing("platform", "a"),
+  Koffer: thing("suitcase", "a", "suitcases", ["bag"]),
+  Markt: thing("market", "a"),
+  Marktstand: thing("market stall", "a", "market stalls", ["stall"]),
+  Verkäuferin: thing("saleswoman", "a", "saleswomen", ["seller", "vendor", "woman"]),
+  Korb: thing("basket", "a"),
+  Banane: thing("banana", "a"),
 };
 
 export function englishThing(thing: Thing): EnglishThing | undefined {
@@ -107,6 +128,26 @@ const VERBS: Record<string, Phrase[]> = {
     { en: "is sitting", de: "sitzt (gerade)" },
     { en: "is eating", de: "isst (gerade)" },
     { en: "it is hot", de: "es ist heiß" },
+  ],
+  winter: [
+    { en: "is pulling", de: "zieht (gerade)" },
+    { en: "is wearing", de: "trägt (gerade)" },
+    { en: "it is cold", de: "es ist kalt" },
+  ],
+  kitchen: [
+    { en: "is cooking", de: "kocht (gerade)" },
+    { en: "is standing", de: "steht (gerade)" },
+    { en: "there is / there are", de: "da ist / da sind" },
+  ],
+  "train-station": [
+    { en: "is waiting", de: "wartet (gerade)" },
+    { en: "is arriving", de: "kommt (gerade) an" },
+    { en: "is hanging", de: "hängt" },
+  ],
+  market: [
+    { en: "is selling", de: "verkauft (gerade)" },
+    { en: "is buying", de: "kauft (gerade)" },
+    { en: "is holding", de: "hält (gerade)" },
   ],
 };
 

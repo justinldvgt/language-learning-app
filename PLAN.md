@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 16 – English chats and pictures (done and published). Next: phase 17, more content for both courses (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 17 – more content for both courses (done on `develop`, not published yet; publish when the user says so). It was the last planned phase (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -331,10 +331,14 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - Daily plan in English: words, irregular verbs, grammar, and one of listening/speaking, picture or chat.
   - Not tested: the optional on-device AI in English (needs Chrome 148 on a computer) and the microphone.
   - Written by the developer (AI): a spot check by an English native speaker is still open.
-- [ ] **17. More content for both courses.** More Grammar questions, Reading texts, Listening sentences, chats and pictures ("more words and phrases for every module").
+- [x] **17. More content for both courses.** Done, per course: Grammar 12 questions per topic (was 8), 12 Reading texts (was 8), 30 Listening sentences (was 15), 8 chats (was 5), 10 pictures (was 6, shared by both courses).
+  - Listening: avoid English sentences with "we'll", "I'll" or "T-shirt": without the apostrophe or hyphen they look like other words, and a right answer would be marked wrong (a test checks it).
+  - Pictures: "wartet auf den Zug" is right, so verbs like *warten* and *schauen* allow both cases after a preposition (`EITHER_CASE_VERBS` in `feedback.ts`).
+  - The new content adds no words to the word lists, so the size of the saved progress hardly changes.
+  - Written by the developer (AI): a spot check by native speakers of both languages is still open.
 
 **Risks to handle**
-- The account table allows at most 1 MB per user. With 1,000 words in two courses, big progress is packed before the upload (done in phase 12). Check the size test again when content grows (phase 17).
+- The account table allows at most 1 MB per user. With 1,000 words in two courses, big progress is packed before the upload (done in phase 12). Check the size test again when words are added.
 - Moving progress to per-course storage must never lose data: tested with a copy of old data, and old backups must still import.
 - The content is written by the developer (AI). The user should spot-check it, best together with native speakers.
 

@@ -94,6 +94,7 @@ const ACCUSATIVE_PREPS = new Set(["durch", "fuer", "ohne", "um", "gegen"]);
 const ACC_VERBS = new Set([
   "hat", "habe", "hast", "haben", "sehe", "sieht", "siehst", "sehen", "isst", "esse", "essen", "trinkt", "trinke", "trinken",
   "liest", "lese", "lesen", "kauft", "kaufe", "kaufen", "mag", "moechte", "braucht", "brauche", "haelt", "traegt", "spielt",
+  "zieht", "verkauft", "kocht",
 ]);
 const PRONOUNS = new Set(["ich", "du", "er", "sie", "es", "wir", "ihr", "man"]);
 
@@ -105,6 +106,7 @@ const VERBS = [
   "wartet", "kommt", "sehen", "mag", "macht", "wohnt", "arbeitet", "kocht", "lacht", "traegt", "haelt", "bellt", "blueht", "waechst",
   "esse", "sehe", "trinke", "lese", "spiele", "gehe", "fahre", "sitze", "liege", "stehe", "finde", "findet", "wohne", "schlafe",
   "laufe", "koche", "kaufe", "kauft", "mache", "glaube", "denke", "hoere", "hoert", "lebt", "bleibt", "schaut", "guckt",
+  "zieht", "ziehen", "verkauft", "verkaufen", "warten", "zeigt",
 ];
 /** Verbs of being somewhere (no movement): after in/auf/neben … only the dative fits ("liegt auf dem Tisch"). */
 const STATIC_VERBS = new Set([
@@ -112,6 +114,9 @@ const STATIC_VERBS = new Set([
   "spielen", "gibt", "isst", "essen", "lebt", "bleibt", "schwimmt", "segelt",
 ]);
 const MOTION_VERBS = new Set(["faehrt", "fahren", "geht", "gehen", "laeuft", "laufen", "fliegt", "fliegen", "kommt", "legt", "stellt", "setzt", "springt"]);
+
+/** Verbs with a fixed preposition or a direction ("wartet auf den Zug", "schaut in den Topf"): dative and accusative are both possible. */
+const EITHER_CASE_VERBS = new Set(["wartet", "warten", "warte", "schaut", "schauen", "guckt", "zeigt", "blickt", "freut", "denkt"]);
 
 /** Small words that are always fine (for the spelling check). */
 const COMMON = [
@@ -241,7 +246,7 @@ export function checkDescription(text: string, scene: Scene, vocabulary: { nouns
       if (DATIVE_PREPS.has(prev)) [allowed, reason] = [["dat"], t("After “{word}” use the dative", { word: words[a - 1] })];
       else if (TWO_WAY_PREPS.has(prev)) {
         const sentence = lower.filter((_, k) => sentenceOf[k] === sentenceOf[a]);
-        const staticOnly = sentence.some((w2) => STATIC_VERBS.has(w2)) && !sentence.some((w2) => MOTION_VERBS.has(w2));
+        const staticOnly = sentence.some((w2) => STATIC_VERBS.has(w2)) && !sentence.some((w2) => MOTION_VERBS.has(w2) || EITHER_CASE_VERBS.has(w2));
         [allowed, reason] = staticOnly
           ? [["dat"], t("After “{word}” (where? no movement) use the dative", { word: words[a - 1] })]
           : [["dat", "acc"], t("After “{word}” use the dative for “where?” (or the accusative for “where to?”)", { word: words[a - 1] })];
