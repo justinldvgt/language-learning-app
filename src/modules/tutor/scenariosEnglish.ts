@@ -1,0 +1,379 @@
+/**
+ * The tutor scenes of the English course (American English). Same rules as in scenarios.ts, the other
+ * way round: the learner answers in English, `de` is the meaning. Add new tutor words to glossaryEnglish.ts.
+ */
+import { both } from "../../core/i18n/both.ts";
+import type { Phrase, Scenario } from "./scenarios.ts";
+
+const DRINKS: Phrase[] = [
+  { en: "a coffee", de: "einen Kaffee" },
+  { en: "a tea", de: "einen Tee" },
+  { en: "a hot chocolate", de: "eine heiße Schokolade" },
+];
+
+const MEALS: Phrase[] = [
+  { en: "the burger", de: "den Burger" },
+  { en: "the soup", de: "die Suppe" },
+  { en: "a salad", de: "einen Salat" },
+];
+
+export const ENGLISH_SCENARIOS: Scenario[] = [
+  {
+    id: "coffee",
+    icon: "☕",
+    title: "Order a coffee",
+    level: "A1",
+    role: both("a barista in a coffee shop in Chicago", "eine Bedienung in einem Café in Chicago"),
+    goal: "Order a drink, choose the size and pay.",
+    steps: [
+      {
+        id: "order",
+        tutor: { en: "Hi! What can I get you?", de: "Hallo! Was darf es sein?" },
+        replies: [
+          { en: "I'd like ___, please.", de: "Ich hätte gern ___, bitte.", fill: DRINKS, reaction: { en: "Sure!", de: "Gern!" } },
+          { en: "Can I get ___, please?", de: "Kann ich bitte ___ bekommen?", fill: DRINKS, reaction: { en: "Sure!", de: "Gern!" } },
+          { en: "___, please.", de: "___, bitte.", fill: DRINKS, reaction: { en: "Sure!", de: "Gern!" } },
+        ],
+      },
+      {
+        id: "size",
+        tutor: { en: "What size would you like?", de: "Welche Größe möchten Sie?" },
+        replies: [
+          { en: "Small, please.", de: "Klein, bitte." },
+          { en: "Medium, please.", de: "Mittel, bitte." },
+          { en: "Large, please.", de: "Groß, bitte." },
+        ],
+      },
+      {
+        id: "here",
+        tutor: { en: "For here or to go?", de: "Für hier oder zum Mitnehmen?" },
+        replies: [
+          { en: "For here, please.", de: "Für hier, bitte." },
+          { en: "To go, please.", de: "Zum Mitnehmen, bitte." },
+        ],
+      },
+      {
+        id: "name",
+        tutor: { en: "And what's your name?", de: "Und wie ist Ihr Name?" },
+        replies: [
+          { en: "It's ___.", de: "Ich heiße ___.", reaction: { en: "Thanks, {fill}!", de: "Danke, {fill}!" } },
+          { en: "My name is ___.", de: "Mein Name ist ___.", reaction: { en: "Thanks, {fill}!", de: "Danke, {fill}!" } },
+        ],
+      },
+      {
+        id: "pay",
+        tutor: { en: "That's four dollars and fifty cents.", de: "Das macht vier Dollar fünfzig." },
+        replies: [
+          { en: "Here you go.", de: "Hier, bitte.", reaction: { en: "Thank you!", de: "Danke schön!" } },
+          { en: "Can I pay by card?", de: "Kann ich mit Karte zahlen?", reaction: { en: "Yes, of course.", de: "Ja, natürlich." } },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "Have a nice day!", de: "Schönen Tag noch!" },
+        replies: [
+          { en: "Thanks, you too!", de: "Danke, gleichfalls!", next: "end" },
+          { en: "Thank you, bye!", de: "Danke, tschüss!", next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "introduce",
+    icon: "👋",
+    title: "Say your name and where you're from",
+    level: "A1",
+    role: both("Emily, a classmate in your English course", "Emily, eine Mitschülerin in deinem Englischkurs"),
+    goal: "Introduce yourself: name, home country, city and a hobby.",
+    steps: [
+      {
+        id: "name",
+        tutor: { en: "Hi! I'm Emily. What's your name?", de: "Hallo! Ich bin Emily. Wie heißt du?" },
+        replies: [
+          { en: "My name is ___.", de: "Ich heiße ___.", reaction: { en: "Nice to meet you, {fill}!", de: "Freut mich, {fill}!" } },
+          { en: "I'm ___.", de: "Ich bin ___.", reaction: { en: "Nice to meet you, {fill}!", de: "Freut mich, {fill}!" } },
+        ],
+      },
+      {
+        id: "from",
+        tutor: { en: "Where are you from?", de: "Woher kommst du?" },
+        replies: [
+          {
+            en: "I'm from ___.",
+            de: "Ich komme aus ___.",
+            fill: [
+              { en: "Germany", de: "Deutschland" },
+              { en: "Austria", de: "Österreich" },
+              { en: "Switzerland", de: "der Schweiz" },
+            ],
+            reaction: { en: "Oh, cool!", de: "Oh, cool!" },
+          },
+        ],
+      },
+      {
+        id: "live",
+        tutor: { en: "And where do you live now?", de: "Und wo wohnst du jetzt?" },
+        replies: [
+          {
+            en: "I live in ___.",
+            de: "Ich wohne in ___.",
+            fill: [
+              { en: "Berlin", de: "Berlin" },
+              { en: "Munich", de: "München" },
+              { en: "a small town", de: "einer kleinen Stadt" },
+            ],
+            reaction: { en: "That sounds nice.", de: "Das klingt schön." },
+          },
+          {
+            en: "I live near ___.",
+            de: "Ich wohne in der Nähe von ___.",
+            fill: [
+              { en: "Cologne", de: "Köln" },
+              { en: "Hamburg", de: "Hamburg" },
+              { en: "Vienna", de: "Wien" },
+            ],
+            reaction: { en: "That sounds nice.", de: "Das klingt schön." },
+          },
+        ],
+      },
+      {
+        id: "hobby",
+        tutor: { en: "What do you like to do in your free time?", de: "Was machst du gern in deiner Freizeit?" },
+        replies: [
+          {
+            en: "I like to ___.",
+            de: "Ich ___ gern.",
+            fill: [
+              { en: "read", de: "lese" },
+              { en: "cook", de: "koche" },
+              { en: "play soccer", de: "spiele Fußball" },
+            ],
+            reaction: { en: "Me too!", de: "Ich auch!" },
+          },
+          {
+            en: "I like ___.",
+            de: "Ich mag ___.",
+            fill: [
+              { en: "music", de: "Musik" },
+              { en: "sports", de: "Sport" },
+              { en: "movies", de: "Filme" },
+            ],
+            reaction: { en: "Me too!", de: "Ich auch!" },
+          },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "It was nice to meet you. See you tomorrow!", de: "Es war schön, dich kennenzulernen. Bis morgen!" },
+        replies: [
+          { en: "Nice to meet you, too!", de: "Freut mich auch!", next: "end" },
+          { en: "See you tomorrow!", de: "Bis morgen!", next: "end" },
+          { en: "Bye, Emily!", de: "Tschüss, Emily!", next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "directions",
+    icon: "🗺️",
+    title: both("Ask for directions", "Nach dem Weg fragen"),
+    level: "A1",
+    role: both("a friendly woman on the street in Boston", "eine freundliche Frau auf der Straße in Boston"),
+    goal: both("Ask how to get somewhere and understand the answer.", "Frag nach dem Weg und versteh die Antwort."),
+    steps: [
+      {
+        id: "help",
+        tutor: { en: "Hi there! Do you need help?", de: "Hallo! Brauchen Sie Hilfe?" },
+        replies: [
+          {
+            en: "Yes, please. Where is ___?",
+            de: "Ja, bitte. Wo ist ___?",
+            fill: [
+              { en: "the train station", de: "der Bahnhof" },
+              { en: "the museum", de: "das Museum" },
+              { en: "the nearest restroom", de: "die nächste Toilette" },
+            ],
+          },
+          {
+            en: "How do I get to ___?",
+            de: "Wie komme ich ___?",
+            fill: [
+              { en: "the train station", de: "zum Bahnhof" },
+              { en: "the museum", de: "zum Museum" },
+              { en: "the park", de: "zum Park" },
+            ],
+          },
+          {
+            en: "I'm looking for ___.",
+            de: "Ich suche ___.",
+            fill: [
+              { en: "the train station", de: "den Bahnhof" },
+              { en: "the museum", de: "das Museum" },
+              { en: "a supermarket", de: "einen Supermarkt" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "way",
+        tutor: { en: "Go straight and turn left at the bank.", de: "Gehen Sie geradeaus und an der Bank links." },
+        replies: [
+          { en: "Is it far?", de: "Ist es weit?", reaction: { en: "No, only five minutes on foot.", de: "Nein, nur fünf Minuten zu Fuß." } },
+          { en: "Left at the bank?", de: "An der Bank links?", reaction: { en: "Yes, that's right.", de: "Ja, genau." } },
+          { en: "Can you say that again, please?", de: "Können Sie das bitte noch einmal sagen?", reaction: { en: "Of course.", de: "Natürlich." }, next: "way" },
+        ],
+      },
+      {
+        id: "bus",
+        tutor: { en: "You can also take the bus.", de: "Sie können auch den Bus nehmen." },
+        replies: [
+          { en: "Where is the bus stop?", de: "Wo ist die Bushaltestelle?", reaction: { en: "It's over there.", de: "Sie ist da drüben." } },
+          { en: "Which bus do I take?", de: "Welchen Bus nehme ich?", reaction: { en: "Take bus number 7.", de: "Nehmen Sie den Bus Nummer 7." } },
+          { en: "No, thanks. I'd like to walk.", de: "Nein, danke. Ich möchte zu Fuß gehen.", reaction: { en: "Good idea!", de: "Gute Idee!" } },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "Have a good day!", de: "Schönen Tag noch!" },
+        replies: [
+          { en: "Thanks for your help!", de: "Danke für Ihre Hilfe!", next: "end" },
+          { en: "Thank you, you too!", de: "Danke, gleichfalls!", next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "diner",
+    icon: "🍔",
+    title: both("Eat at a diner", "Im Diner essen"),
+    level: "A1",
+    role: both("a waiter in a diner", "ein Kellner in einem Diner"),
+    goal: both("Get a table, order food and drinks and ask for the check.", "Bitte um einen Tisch, bestelle Essen und Getränke und frag nach der Rechnung."),
+    steps: [
+      {
+        id: "table",
+        tutor: { en: "Hello! A table for how many?", de: "Hallo! Ein Tisch für wie viele Personen?" },
+        replies: [
+          {
+            en: "A table for ___, please.",
+            de: "Ein Tisch für ___, bitte.",
+            fill: [
+              { en: "one", de: "eine Person" },
+              { en: "two", de: "zwei" },
+              { en: "four", de: "vier" },
+            ],
+            reaction: { en: "This way, please.", de: "Hier entlang, bitte." },
+          },
+          {
+            en: "There are ___ of us.",
+            de: "Wir sind ___.",
+            fill: [
+              { en: "two", de: "zu zweit" },
+              { en: "three", de: "zu dritt" },
+              { en: "four", de: "zu viert" },
+            ],
+            reaction: { en: "This way, please.", de: "Hier entlang, bitte." },
+          },
+        ],
+      },
+      {
+        id: "drink",
+        tutor: { en: "Here's the menu. Something to drink?", de: "Hier ist die Speisekarte. Etwas zu trinken?" },
+        replies: [
+          {
+            en: "I'd like ___, please.",
+            de: "Ich hätte gern ___, bitte.",
+            fill: [
+              { en: "some water", de: "Wasser" },
+              { en: "an orange juice", de: "einen Orangensaft" },
+              { en: "an iced tea", de: "einen Eistee" },
+            ],
+            reaction: { en: "Sure!", de: "Gern!" },
+          },
+          { en: "Just water, please.", de: "Nur Wasser, bitte.", reaction: { en: "Sure!", de: "Gern!" } },
+        ],
+      },
+      {
+        id: "food",
+        tutor: { en: "Are you ready to order?", de: "Möchten Sie bestellen?" },
+        replies: [
+          { en: "Yes, I'd like ___, please.", de: "Ja, ich hätte gern ___, bitte.", fill: MEALS, reaction: { en: "Great choice!", de: "Gute Wahl!" } },
+          { en: "Can I have ___, please?", de: "Kann ich bitte ___ haben?", fill: MEALS, reaction: { en: "Great choice!", de: "Gute Wahl!" } },
+          { en: "One more minute, please.", de: "Noch eine Minute, bitte.", reaction: { en: "No problem.", de: "Kein Problem." }, next: "food" },
+        ],
+      },
+      {
+        id: "good",
+        tutor: { en: "Is everything okay?", de: "Ist alles in Ordnung?" },
+        replies: [
+          { en: "Yes, it's delicious!", de: "Ja, es ist lecker!", reaction: { en: "I'm happy to hear that.", de: "Das freut mich." } },
+          { en: "Yes, thank you.", de: "Ja, danke." },
+          { en: "Can I have more water, please?", de: "Kann ich bitte noch etwas Wasser haben?", reaction: { en: "Of course.", de: "Natürlich." } },
+        ],
+      },
+      {
+        id: "check",
+        tutor: { en: "Would you like anything else?", de: "Möchten Sie noch etwas?" },
+        replies: [
+          { en: "No, thanks. Just the check, please.", de: "Nein, danke. Nur die Rechnung, bitte.", reaction: { en: "Here you go. Have a great day!", de: "Bitte sehr. Einen schönen Tag!" }, next: "end" },
+          { en: "Can I have the check, please?", de: "Kann ich bitte die Rechnung haben?", reaction: { en: "Here you go. Have a great day!", de: "Bitte sehr. Einen schönen Tag!" }, next: "end" },
+          { en: "Yes, a coffee, please.", de: "Ja, einen Kaffee, bitte.", reaction: { en: "Sure!", de: "Gern!" }, next: "check" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "hotel",
+    icon: "🏨",
+    title: both("Check in at a hotel", "Im Hotel einchecken"),
+    level: "A2",
+    role: both("a receptionist at a hotel in New York", "eine Empfangskraft in einem Hotel in New York"),
+    goal: both("Check in, understand where your room is and ask questions.", "Check ein, versteh, wo dein Zimmer ist, und stell Fragen."),
+    steps: [
+      {
+        id: "reservation",
+        tutor: { en: "Good evening and welcome! Do you have a reservation?", de: "Guten Abend und willkommen! Haben Sie eine Reservierung?" },
+        replies: [
+          { en: "Yes, my name is ___.", de: "Ja, mein Name ist ___.", reaction: { en: "Thank you. I found it.", de: "Danke. Ich habe sie gefunden." } },
+          { en: "Yes, for two nights.", de: "Ja, für zwei Nächte.", reaction: { en: "Thank you. I found it.", de: "Danke. Ich habe sie gefunden." } },
+          { en: "No. Do you have a room for tonight?", de: "Nein. Haben Sie ein Zimmer für heute Nacht?", reaction: { en: "Yes, we have one room left.", de: "Ja, wir haben noch ein Zimmer." } },
+        ],
+      },
+      {
+        id: "passport",
+        tutor: { en: "Can I see your passport, please?", de: "Kann ich bitte Ihren Reisepass sehen?" },
+        replies: [
+          { en: "Of course. Here it is.", de: "Natürlich. Hier ist er." },
+          { en: "Yes, here you go.", de: "Ja, bitte sehr." },
+          { en: "One moment, please.", de: "Einen Moment, bitte.", reaction: { en: "No problem.", de: "Kein Problem." } },
+        ],
+      },
+      {
+        id: "room",
+        tutor: { en: "Your room is on the fifth floor. Here's your key.", de: "Ihr Zimmer ist im vierten Stock. Hier ist Ihr Schlüssel." },
+        replies: [
+          { en: "Thank you. Where is the elevator?", de: "Danke. Wo ist der Aufzug?", reaction: { en: "It's on your right.", de: "Rechts von Ihnen." } },
+          { en: "What time is breakfast?", de: "Um wie viel Uhr gibt es Frühstück?", reaction: { en: "From seven to ten.", de: "Von sieben bis zehn." } },
+          { en: "What's the Wi-Fi password?", de: "Wie ist das WLAN-Passwort?", reaction: { en: "It's in your room.", de: "Es liegt in Ihrem Zimmer." } },
+        ],
+      },
+      {
+        id: "more",
+        tutor: { en: "Do you need anything else?", de: "Brauchen Sie sonst noch etwas?" },
+        replies: [
+          { en: "When do I have to check out?", de: "Wann muss ich auschecken?", reaction: { en: "Before eleven o'clock.", de: "Vor elf Uhr." } },
+          { en: "Could I have another pillow, please?", de: "Könnte ich bitte noch ein Kissen haben?", reaction: { en: "Sure, no problem.", de: "Gern, kein Problem." } },
+          { en: "No, that's all. Thank you.", de: "Nein, das ist alles. Danke." },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "Enjoy your stay!", de: "Einen schönen Aufenthalt!" },
+        replies: [
+          { en: "Thank you! Good night!", de: "Danke! Gute Nacht!", next: "end" },
+          { en: "Thanks a lot!", de: "Vielen Dank!", next: "end" },
+        ],
+      },
+    ],
+  },
+];

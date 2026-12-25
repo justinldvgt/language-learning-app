@@ -1,7 +1,7 @@
 import type { LearningModule } from "../types.ts";
 import DescribePage from "./DescribePage.tsx";
 
-/** Describe the picture: write 2–3 German sentences about a picture, get corrections and a sample solution. */
+/** Describe the picture: write 2–3 sentences about a picture, get corrections and a sample solution. */
 export const describeModule: LearningModule = {
   id: "describe",
   title: "Describe the picture",
@@ -12,6 +12,9 @@ export const describeModule: LearningModule = {
   color: "#ff5a2b",
   route: "/describe",
   component: DescribePage,
-  courses: ["de"],
+  inEnglishCourse: {
+    description: "Look at a picture and describe it in **2–3 English sentences**. Get corrections (articles, verbs, spelling) and see a possible solution.",
+    keywords: "write writing image photo bild schreiben sentences sätze",
+  },
   enabled: true,
 };

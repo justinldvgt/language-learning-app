@@ -12,7 +12,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `i18n/` | App language: `t("English text", { gaps })` shows a text in English or German, `msg()` marks texts in constants, `getAppLanguage()`, `setAppLanguage()`, `languageName()`, `locale()`. German texts: `german.ts` (screens), `germanLessons.ts` (lessons) | Phase 13 |
 | `grammarGerman.ts` | The grammar notes of `grammar.ts` in German | Phase 13 |
 | `words.ts` | A word as the course shows it: `learnText()`, `meaningText()`, `sayText()`, `exampleOf()`, `checkTyped()`, `checkDictation()` | Phase 12 |
-| `answersEnglish.ts` | Checks typed English: each meaning, synonyms, British spellings, short forms, small typos | Phase 12 |
+| `answersEnglish.ts` | Checks typed English: each meaning, synonyms, British spellings, short forms (`expandShortForms()`), small typos | Phase 12 |
 | `dates.ts` | Calendar-day helpers (`toDayKey`, `addDays`, `daysBetween`) | Phase 3 |
 | `random.ts` | `shuffle()` and `pickRandom()` | Phase 4 |
 | `useStoredState.ts` | `useState` that is remembered between visits (e.g. chosen topic) | Phase 4 |
@@ -31,11 +31,11 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `exercises/` | Mixed rounds of all exercise types: `planMixedRound(words)` and `<MixedSession words pool moduleId onBack />` (used by Christmas and My exercises) | Christmas update |
 | `distractors.ts` | `pickDistractors(word, pool)`: wrong options for multiple choice | Phase 5 (moved to core later) |
 | `listening.ts` | Speech to text: `listenOnce()`, `pronunciationScore(heard, target)`, `isListeningSupported()` | Feature list v2 |
-| `onDeviceAI.ts` | Free AI built into the browser (Chrome): `languageModelAvailability()`, `createChatSession()`, `promptJSON()`, `translateToEnglish()`. No key, no server, no cost; fails softly | AI tutor step 2 |
+| `onDeviceAI.ts` | Free AI built into the browser (Chrome): `languageModelAvailability()`, `createChatSession()`, `promptJSON()`, `translateOnDevice()`. No key, no server, no cost; fails softly | AI tutor step 2 |
 | `cloud/` | Optional accounts and progress sync with the Supabase free plan: `auth.ts`, `sync.ts`, `useAccount.ts`, `pack.ts` (makes big uploads smaller), `config.ts` (empty = off). See docs/ACCOUNTS.md | Login |
 | `suggestion.ts` | `pickForToday(items, done, …)`: one new grammar topic or chat per day; `markDone()` | Daily learning |
 | `useToday.ts` | `useToday()`: the current day, updates by itself at midnight | Daily learning |
-| `dailyPlan.ts` | `getDailyPlan(day)`: today's exercises (German 4, English 3); `isPlanDone()` (checked by `activity.ts`) | Daily learning |
+| `dailyPlan.ts` | `getDailyPlan(day)`: today's 4 exercises; `isPlanDone()` (checked by `activity.ts`) | Daily learning |
 | `xp.ts` | XP and levels from the activity log: `dayXp()`, `totalXp()`, `getLevel()`, `getReward()` | Daily learning |
 | `wordOfDay.ts`, `useActivity.ts` | `pickOfDay(items, day)`; the activity log as a live React hook | Daily learning |
 | `ui/OnDeviceAiCard.tsx` | `useOnDeviceAI()` (availability, shared on/off switch, download) and the status card shown in modules that use the free AI | Describe the picture |

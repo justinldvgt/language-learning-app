@@ -7,7 +7,7 @@ export function CourseSwitch({ onSwitch, large = false }: { onSwitch?: () => voi
   return (
     <div role="group" aria-label={t("Course")} className={`grid grid-cols-2 ${large ? "gap-3" : "gap-2"}`}>
       {ALL_COURSES.map((course) => {
-        const { flag, beta } = COURSES[course];
+        const { flag } = COURSES[course];
         return (
           <button
             key={course}
@@ -25,7 +25,6 @@ export function CourseSwitch({ onSwitch, large = false }: { onSwitch?: () => voi
             }`}
           >
             <span aria-hidden="true">{flag}</span> {languageName(course)}
-            {beta && <span className="rounded-full bg-[#1f5fff] px-2 py-0.5 text-xs font-bold text-white">Beta</span>}
           </button>
         );
       })}

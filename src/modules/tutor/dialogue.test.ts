@@ -1,31 +1,39 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import type { Course } from "../../core/course.ts";
 import { fillReaction, matchReply, nextStepIndex, rawWords, suggestReply, validateScenarios } from "./dialogue.ts";
 import { lookupGlossary, splitWords } from "./glossary.ts";
-import { BLANK, SCENARIOS, getScenario, type Step } from "./scenarios.ts";
+import { getScenario } from "./courseScenarios.ts";
+import { ENGLISH_GLOSSARY } from "./glossaryEnglish.ts";
+import { BLANK, SCENARIOS, type Step } from "./scenarios.ts";
+import { ENGLISH_SCENARIOS } from "./scenariosEnglish.ts";
 
 const coffee = getScenario("coffee")!;
 const order = coffee.steps[0];
 const intro = getScenario("introduce")!;
 
-function ok(step: Step, input: string) {
-  const match = matchReply(step, input);
+function ok(step: Step, input: string, course: Course = "de") {
+  const match = matchReply(step, input, course);
   assert.ok(match.ok, `expected "${input}" to be understood`);
   return match;
 }
 
 test("the scenario data is valid and every tutor word is in the glossary", () => {
   assert.deepEqual(validateScenarios(SCENARIOS, (word) => lookupGlossary(word) !== undefined), []);
+  const tapped = new Set<string>();
+  const known = (word: string) => tapped.add(word.toLowerCase()) && lookupGlossary(word, "en") !== undefined;
+  assert.deepEqual(validateScenarios(ENGLISH_SCENARIOS, known, "en"), []);
+  assert.deepEqual(Object.keys(ENGLISH_GLOSSARY).filter((word) => !tapped.has(word)), []);
 });
 
 test("every reply chip (with each suggested fill) is accepted without a tip", () => {
-  for (const scenario of SCENARIOS) {
+  for (const [course, scenarios] of [["de", SCENARIOS], ["en", ENGLISH_SCENARIOS]] as const) for (const scenario of scenarios) {
     for (const step of scenario.steps) {
       step.replies.forEach((reply, index) => {
-        const fills = reply.de.includes(BLANK) ? (reply.fill?.length ? reply.fill.map((f) => f.de) : ["Anna"]) : [""];
+        const fills = reply[course].includes(BLANK) ? (reply.fill?.length ? reply.fill.map((f) => f[course]) : ["Anna"]) : [""];
         for (const fill of fills) {
-          const text = reply.de.replace(BLANK, fill);
-          const match = ok(step, text);
+          const text = reply[course].replace(BLANK, fill);
+          const match = ok(step, text, course);
           assert.equal(match.ok && match.tip, null, `${scenario.id}/${step.id}: "${text}"`);
           // The same words may also fit an earlier reply; it must at least be a reply of this step.
           assert.ok(match.ok && match.replyIndex <= index, text);
@@ -106,4 +114,27 @@ test("a one-word answer is understood, with a full-sentence tip", () => {
   // Correct German with another verb isn't called a spelling mistake.
   const pay = ok(coffee.steps[3], "Kann ich mit Karte bezahlen?");
   assert.ok(pay.ok && !pay.tip?.startsWith("Spelling"));
+});
+
+test("English: short and long forms, missing apostrophes and articles", () => {
+  const scene = getScenario("introduce", "en")!;
+  for (const text of ["I'm Anna", "I am Anna", "im Anna", "Im Anna", "My name's Anna", "I’m Anna!"]) {
+    const match = ok(scene.steps[0], text, "en");
+    assert.equal(match.ok && match.fill, "Anna", text);
+    assert.equal(match.ok && match.tip, null, text);
+  }
+  const drink = getScenario("coffee", "en")!.steps[0];
+  assert.equal(ok(drink, "i would like a coffee please", "en").tip, null);
+  assert.equal(ok(drink, "I'd like a beer, please", "en").fill, "a beer");
+  assert.equal(ok(drink, "I'd like a coffee", "en").tip, "Add “please” to sound polite: “I'd like a coffee, please.”");
+  const juice = getScenario("diner", "en")!.steps[1];
+  const tip = ok(juice, "I'd like a orange juice, please.", "en").tip;
+  assert.ok(tip?.includes("“an”, not “a”") && tip.includes("vowel"), String(tip));
+  assert.equal(matchReply(drink, "Where is the train station?", "en").ok, false);
+});
+
+test("English: Rescue me and one-word answers", () => {
+  const scene = getScenario("introduce", "en")!;
+  assert.deepEqual(suggestReply(scene.steps[0], "Justin", "en"), { en: "My name is Justin.", de: "Ich heiße Justin." });
+  assert.equal(ok(scene.steps[1], "Austria", "en").tip, "Try a full sentence: “I'm from Austria.”");
 });

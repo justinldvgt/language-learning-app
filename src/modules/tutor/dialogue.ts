@@ -12,6 +12,8 @@
  * - Only replies that are too far off get "Entschuldigung, wie bitte?".
  */
 import { editDistance, normalizeGerman } from "../../core/answers.ts";
+import { expandShortForms } from "../../core/answersEnglish.ts";
+import { getCourse, otherLanguage, type Course } from "../../core/course.ts";
 import { BLANK, type Phrase, type Reply, type Scenario, type Step } from "./scenarios.ts";
 import { t } from "../../core/i18n/index.ts";
 
@@ -20,7 +22,11 @@ export const MAX_ERROR_RATIO = 0.35;
 /** A blank can hold at most this many words (so "___, bitte" can't swallow a whole sentence). */
 const MAX_FILL_WORDS = 3;
 
-const ARTICLE_FORMS = ["ein", "eine", "einen", "einem", "einer", "der", "die", "das", "den", "dem"];
+const ARTICLE_FORMS: Record<Course, string[]> = {
+  de: ["ein", "eine", "einen", "einem", "einer", "der", "die", "das", "den", "dem"],
+  en: ["a", "an", "the"],
+};
+const PLEASE: Record<Course, string> = { de: "bitte", en: "please" };
 
 export type Match =
   | {
@@ -44,7 +50,9 @@ export function rawWords(text: string): string[] {
     .filter((word) => word !== "");
 }
 
-const normWords = (text: string) => rawWords(text).map(normalizeGerman).filter((word) => word !== "");
+/** English: "I'm" and "I am" are the same reply. */
+const longForm = (text: string, course: Course) => (course === "en" ? expandShortForms(text) : text);
+const normWords = (text: string, course: Course) => rawWords(longForm(text, course)).map(normalizeGerman).filter((word) => word !== "");
 const join = (words: string[]) => words.join(" ");
 
 /** "Ich möchte ___, bitte." + "einen Tee" → "Ich möchte einen Tee, bitte." */
@@ -59,8 +67,8 @@ type Candidate = {
   distance: number;
   /** Length the distance is compared with. */
   length: number;
-  /** The learner left out "bitte". */
-  missingBitte: boolean;
+  /** The learner left out "bitte" / "please". */
+  missingPlease: boolean;
 };
 
 function better(a: Candidate, b: Candidate | null): boolean {
@@ -71,28 +79,28 @@ function better(a: Candidate, b: Candidate | null): boolean {
 }
 
 /** Candidates for one reply: every suggested fill, plus "any words in the blank". */
-function candidatesFor(reply: Reply, replyIndex: number, given: string[], givenRaw: string[]): Candidate[] {
+function candidatesFor(reply: Reply, replyIndex: number, given: string[], givenRaw: string[], course: Course): Candidate[] {
   const list: Candidate[] = [];
-  const hasBlank = reply.de.includes(BLANK);
-  const suggestions = hasBlank ? (reply.fill ?? []).map((fill) => fill.de) : [""];
+  const hasBlank = reply[course].includes(BLANK);
+  const suggestions = hasBlank ? (reply.fill ?? []).map((fill) => fill[course]) : [""];
 
   // 1. The reply as written (with each suggested fill), with and without "bitte".
   for (const fill of suggestions) {
-    const expected = hasBlank ? fillBlank(reply.de, fill) : reply.de;
-    const target = normWords(expected);
+    const expected = hasBlank ? fillBlank(reply[course], fill) : reply[course];
+    const target = normWords(expected, course);
     const length = join(target).length || 1;
-    list.push({ replyIndex, fill, expected, distance: editDistance(join(given), join(target)), length, missingBitte: false });
-    const withoutBitte = target.filter((word) => word !== "bitte");
-    if (withoutBitte.length > 0 && withoutBitte.length < target.length) {
-      list.push({ replyIndex, fill, expected, distance: editDistance(join(given), join(withoutBitte)), length, missingBitte: true });
+    list.push({ replyIndex, fill, expected, distance: editDistance(join(given), join(target)), length, missingPlease: false });
+    const withoutPlease = target.filter((word) => word !== PLEASE[course]);
+    if (withoutPlease.length > 0 && withoutPlease.length < target.length) {
+      list.push({ replyIndex, fill, expected, distance: editDistance(join(given), join(withoutPlease)), length, missingPlease: true });
     }
   }
 
   // 2. Any words in the blank: compare only the fixed words before and after it.
   if (hasBlank) {
-    const [before, after] = reply.de.split(BLANK);
-    const pre = normWords(before);
-    const post = normWords(after);
+    const [before, after] = reply[course].split(BLANK);
+    const pre = normWords(before, course);
+    const post = normWords(after, course);
     const length = join([...pre, ...post]).length || 1;
     // Also allow leaving out the words after the blank (costs their length), e.g. a missing "bitte".
     for (const tail of post.length > 0 ? [post, []] : [post]) {
@@ -112,31 +120,31 @@ function candidatesFor(reply: Reply, replyIndex: number, given: string[], givenR
           break;
         }
       }
-      list.push({ replyIndex, fill, expected: fillBlank(reply.de, fill), distance, length, missingBitte: false });
+      list.push({ replyIndex, fill, expected: fillBlank(reply[course], fill), distance, length, missingPlease: false });
     }
 
     // 3. Just the answer, no sentence ("Kanada" for "Ich komme aus ___."): understood, with a tip.
-    //    Only when the blank ends the sentence, so the full sentence stays correct German.
-    const blankAtEnd = post.every((word) => word === "bitte");
+    //    Only when the blank ends the sentence, so the full sentence stays correct.
+    const blankAtEnd = post.every((word) => word === PLEASE[course]);
     if (pre.length > 0 && blankAtEnd && given.length <= MAX_FILL_WORDS) {
       const fill = givenRaw.join(" ");
       const near = suggestions.find((suggestion) => editDistance(normalizeGerman(fill), normalizeGerman(suggestion)) <= 2);
       const used = near ?? fill;
-      list.push({ replyIndex, fill: used, expected: fillBlank(reply.de, used), distance: Math.ceil(length * 0.3), length, missingBitte: false });
+      list.push({ replyIndex, fill: used, expected: fillBlank(reply[course], used), distance: Math.ceil(length * 0.3), length, missingPlease: false });
     }
   }
   return list;
 }
 
 /** Checks the learner's reply against a step. */
-export function matchReply(step: Step, input: string): Match {
-  const givenRaw = rawWords(input);
+export function matchReply(step: Step, input: string, course: Course = getCourse()): Match {
+  const givenRaw = rawWords(longForm(input, course));
   const given = givenRaw.map(normalizeGerman).filter((word) => word !== "");
   if (given.length === 0) return { ok: false };
 
   let best: Candidate | null = null;
   step.replies.forEach((reply, index) => {
-    for (const candidate of candidatesFor(reply, index, given, givenRaw)) {
+    for (const candidate of candidatesFor(reply, index, given, givenRaw, course)) {
       if (better(candidate, best)) best = candidate;
     }
   });
@@ -148,19 +156,19 @@ export function matchReply(step: Step, input: string): Match {
     replyIndex: found.replyIndex,
     fill: found.fill,
     expected: capitalise(found.expected),
-    tip: makeTip(input, { ...found, expected: capitalise(found.expected) }),
+    tip: makeTip(input, { ...found, expected: capitalise(found.expected) }, course),
   };
 }
 
 /** One friendly line about what to improve, or null if nothing. */
-function makeTip(input: string, found: Candidate): string | null {
-  const { expected, distance, missingBitte } = found;
-  if (distance === 0 && !missingBitte) return null;
-  if (distance === 0 && missingBitte) return t("Add “bitte” to sound polite: “{expected}”", { expected });
+function makeTip(input: string, found: Candidate, course: Course): string | null {
+  const { expected, distance, missingPlease } = found;
+  if (distance === 0 && !missingPlease) return null;
+  if (distance === 0 && missingPlease) return t("Add “{please}” to sound polite: “{expected}”", { please: PLEASE[course], expected });
 
-  const polite = missingBitte ? ` ${t("Add “bitte” to sound polite.")}` : "";
-  const givenRaw = rawWords(input);
-  const expectedRaw = rawWords(expected).filter((word) => !(missingBitte && normalizeGerman(word) === "bitte"));
+  const polite = missingPlease ? ` ${t("Add “{please}” to sound polite.", { please: PLEASE[course] })}` : "";
+  const givenRaw = rawWords(longForm(input, course));
+  const expectedRaw = rawWords(longForm(expected, course)).filter((word) => !(missingPlease && normalizeGerman(word) === PLEASE[course]));
   const given = givenRaw.map(normalizeGerman);
   const want = expectedRaw.map(normalizeGerman);
 
@@ -169,8 +177,13 @@ function makeTip(input: string, found: Candidate): string | null {
     const diff = want.map((word, i) => (word === given[i] ? -1 : i)).filter((i) => i >= 0);
     if (diff.length === 1) {
       const i = diff[0];
-      if (ARTICLE_FORMS.includes(want[i]) && ARTICLE_FORMS.includes(given[i])) {
-        const why = want[i] === "einen" && given[i] === "ein" ? ` ${t("Masculine words (der Kaffee) become “einen” when you order them.")}` : "";
+      if (ARTICLE_FORMS[course].includes(want[i]) && ARTICLE_FORMS[course].includes(given[i])) {
+        const why =
+          want[i] === "einen" && given[i] === "ein"
+            ? ` ${t("Masculine words (der Kaffee) become “einen” when you order them.")}`
+            : want[i] === "an" && given[i] === "a"
+              ? ` ${t("Before a vowel sound, “a” becomes “an”.")}`
+              : "";
         return `${t("Watch the article: “{right}”, not “{wrong}”.", { right: expectedRaw[i], wrong: givenRaw[i] })}${why} → “${expected}”${polite}`;
       }
       const isSlip = editDistance(given[i], want[i]) <= 2 && Math.abs(given[i].length - want[i].length) <= 1;
@@ -190,11 +203,11 @@ export function fillReaction(reaction: Phrase, fill: string): Phrase {
 }
 
 /** "Rescue me": a reply the learner can use right now. `name` fills a free blank (e.g. "Ich heiße ___"). */
-export function suggestReply(step: Step, name = ""): Phrase {
+export function suggestReply(step: Step, name = "", course: Course = getCourse()): Phrase {
   const reply = step.replies[0];
-  if (!reply.de.includes(BLANK)) return { de: reply.de, en: reply.en };
+  if (!reply[course].includes(BLANK)) return { de: reply.de, en: reply.en };
   const fill = reply.fill?.[0] ?? { de: name || "Alex", en: name || "Alex" };
-  return { de: fillBlank(reply.de, fill.de), en: reply.en.replace(BLANK, fill.en) };
+  return { de: capitalise(fillBlank(reply.de, fill.de)), en: capitalise(fillBlank(reply.en, fill.en)) };
 }
 
 /** Index of the step after this reply, or -1 when the scene is over. */
@@ -205,7 +218,7 @@ export function nextStepIndex(scenario: Scenario, stepIndex: number, reply: Repl
 }
 
 /** Problems in the scenario data (used by the tests). Empty list = all fine. */
-export function validateScenarios(scenarios: Scenario[], knownWord: (word: string) => boolean): string[] {
+export function validateScenarios(scenarios: Scenario[], knownWord: (word: string) => boolean, course: Course = "de"): string[] {
   const problems: string[] = [];
   const ids = new Set<string>();
   for (const scenario of scenarios) {
@@ -215,16 +228,17 @@ export function validateScenarios(scenarios: Scenario[], knownWord: (word: strin
     const lines: string[] = [];
     for (const step of scenario.steps) {
       if (step.replies.length < 1 || step.replies.length > 3) problems.push(`${scenario.id}/${step.id}: needs 1–3 replies`);
-      lines.push(step.tutor.de);
+      lines.push(step.tutor[course]);
       for (const reply of step.replies) {
         if (reply.next && reply.next !== "end" && !stepIds.includes(reply.next)) problems.push(`${scenario.id}/${step.id}: unknown next "${reply.next}"`);
-        if (reply.reaction) lines.push(reply.reaction.de.replaceAll("{fill}", ""));
-        if ((reply.de.split(BLANK).length - 1) > 1) problems.push(`${scenario.id}/${step.id}: only one blank per reply`);
+        if (reply.reaction) lines.push(reply.reaction[course].replaceAll("{fill}", ""));
+        const blanks = [course, otherLanguage(course)].map((language) => reply[language].split(BLANK).length - 1);
+        if (blanks[0] > 1 || blanks[0] !== blanks[1]) problems.push(`${scenario.id}/${step.id}: one blank per reply, also in the translation`);
       }
     }
     if (scenario.steps.length === 0) problems.push(`${scenario.id}: no steps`);
     for (const line of lines) {
-      for (const word of line.match(/\p{L}+/gu) ?? []) {
+      for (const word of line.match(/\p{L}+(?:'\p{L}+)*/gu) ?? []) {
         if (!knownWord(word)) problems.push(`${scenario.id}: "${word}" is missing from the glossary`);
       }
     }

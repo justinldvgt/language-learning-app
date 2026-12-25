@@ -11,7 +11,9 @@ import { SCENES } from "../../modules/describe/scenes.ts";
 import { TOPICS } from "../../modules/grammar/topics.ts";
 import { CHAPTERS } from "../../modules/guidebook/chapters.ts";
 import { GLOSSARY } from "../../modules/tutor/glossary.ts";
+import { ENGLISH_GLOSSARY } from "../../modules/tutor/glossaryEnglish.ts";
 import { SCENARIOS } from "../../modules/tutor/scenarios.ts";
+import { ENGLISH_SCENARIOS } from "../../modules/tutor/scenariosEnglish.ts";
 import { ENGLISH_TOPICS } from "../../modules/grammar/topicsEnglish.ts";
 import { ENGLISH_CHAPTERS } from "../../modules/guidebook/chaptersEnglish.ts";
 import { LESSON_PAIRS } from "./both.ts";
@@ -23,7 +25,7 @@ const SRC = fileURLToPath(new URL("../../", import.meta.url));
 const files = (readdirSync(SRC, { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f) && !f.includes(".test."));
 
 /** Texts that are the same for everyone or shown in both languages at once. */
-const NOT_TRANSLATED = new Set(["Beta", "Was möchtest du lernen?", "Richtig! ✓", "What do you want to learn?", "Da ist …"]);
+const NOT_TRANSLATED = new Set(["Was möchtest du lernen?", "Richtig! ✓", "What do you want to learn?", "Da ist …"]);
 
 const used = new Map<string, string>();
 const untranslated: string[] = [];
@@ -121,6 +123,8 @@ test("the lessons of the English course are written with both()", () => {
     ...ENGLISH_CHAPTERS.flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
   ];
   assert.deepEqual(texts.filter((text) => !(text in LESSON_PAIRS)), []);
+  const chats = [...ENGLISH_SCENARIOS.flatMap((s) => [s.title, s.role, s.goal]), ...Object.values(ENGLISH_GLOSSARY).flatMap(({ note }) => note ?? [])];
+  assert.deepEqual(chats.filter((text) => !(text in LESSON_PAIRS) && !(text in GERMAN)), []);
   // The same English text must not mean something else on another screen.
   const other = { ...GERMAN, ...GERMAN_LESSONS };
   assert.deepEqual(Object.entries(LESSON_PAIRS).filter(([en, de]) => en in other && other[en] !== de), []);

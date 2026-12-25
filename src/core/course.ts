@@ -16,8 +16,6 @@ export type CourseInfo = {
   nativeName: string;
   /** For the browser's voice and speech recognition. */
   speechLang: string;
-  /** Not finished yet: some modes are missing. */
-  beta?: boolean;
   /** Short cheers in the language you learn. */
   right: string;
   perfect: string;
@@ -41,7 +39,6 @@ export const COURSES: Record<Course, CourseInfo> = {
     language: "English",
     nativeName: "English",
     speechLang: "en-US",
-    beta: true,
     right: "Correct! ✓",
     perfect: "Perfect!",
     wellDone: "Well done!",

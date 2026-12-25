@@ -7,7 +7,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 15 – English reading and listening (done and published). Next: phase 16, English chats and pictures (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 16 – English chats and pictures (done on `develop`, not published yet; publish when the user says so). Next: phase 17, more content for both courses (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
 - **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
 
@@ -325,7 +325,12 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - The questions about English texts are always in German (the learner's own language), also when the app is in English. The German course does the same the other way round.
   - Listening accepts short and long forms ("I'm" = "I am"), digits and missing apostrophes.
   - Written by the developer (AI): a spot check by an English native speaker is still open.
-- [ ] **16. English chats and pictures.** 5 tutor chats and Describe the picture with English checks; daily plan complete for English; "Beta" removed.
+- [x] **16. English chats and pictures.** Done: 5 tutor chats, Describe the picture with English checks, 4 daily exercises for English, "Beta" removed.
+  - Chats: `modules/tutor/scenariosEnglish.ts` and `glossaryEnglish.ts`; `courseScenarios.ts` picks the course. "I'm" and "I am" are the same reply.
+  - Pictures: the same 6 pictures. `modules/describe/scenesEnglish.ts` has the English words, `feedbackEnglish.ts` the checks. It only corrects what it is sure about; right words that look like picture words are in its `LOOK_ALIKES` list.
+  - Daily plan in English: words, irregular verbs, grammar, and one of listening/speaking, picture or chat.
+  - Not tested: the optional on-device AI in English (needs Chrome 148 on a computer) and the microphone.
+  - Written by the developer (AI): a spot check by an English native speaker is still open.
 - [ ] **17. More content for both courses.** More Grammar questions, Reading texts, Listening sentences, chats and pictures ("more words and phrases for every module").
 
 **Risks to handle**

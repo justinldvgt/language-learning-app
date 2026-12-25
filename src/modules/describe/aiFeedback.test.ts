@@ -6,7 +6,7 @@ import { getScene } from "./scenes.ts";
 const land = getScene("countryside")!;
 
 test("the prompt describes the picture and quotes the learner", () => {
-  const prompt = feedbackPrompt(land, "Da ist  eine Baum.");
+  const prompt = feedbackPrompt(land, "Da ist  eine Baum.", "de");
   assert.ok(prompt.includes("der Baum (tree)"));
   assert.ok(prompt.includes("«Da ist eine Baum.»"));
   assert.ok(prompt.includes(land.solution[0].de));

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
+import { getCourse, otherLanguage } from "../../core/course.ts";
+import { getEnglishPlural, meaningsOf } from "../../core/english.ts";
 import { getAllWords } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { isListeningSupported, listenOnce, stopListening } from "../../core/listening.ts";
@@ -13,27 +15,37 @@ import { OnDeviceAiCard, useOnDeviceAI } from "../../core/ui/OnDeviceAiCard.tsx"
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
-import { AI_FEEDBACK_SCHEMA, SYSTEM_PROMPT, feedbackPrompt, parseAiFeedback, type AiFeedback } from "./aiFeedback.ts";
+import { AI_FEEDBACK_SCHEMA, feedbackPrompt, parseAiFeedback, systemPrompt, type AiFeedback } from "./aiFeedback.ts";
 import { checkDescription, splitText, type Feedback, type Noun } from "./feedback.ts";
+import { checkEnglishDescription, type EnglishVocabulary } from "./feedbackEnglish.ts";
 import { ScenePicture } from "./pictures.tsx";
-import { pickScene, SCENES } from "./scenes.ts";
+import { pickScene, SCENES, type Thing } from "./scenes.ts";
+import { englishThing, englishVerbs } from "./scenesEnglish.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { Rich } from "../../core/ui/Rich.tsx";
 
-const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
+const SPECIAL_LETTERS = { de: ["ä", "ö", "ü", "ß"], en: [] };
 const DONE_KEY = "describe:done";
 
 const VERDICT = {
-  great: { title: msg("Sehr gut! 🎉"), text: msg("No mistakes found.") },
-  good: { title: msg("Gut gemacht! 👍"), text: msg("Just a few things to polish.") },
-  "keep-going": { title: msg("Good try! 💪"), text: msg("Let's fix a few things together.") },
+  great: { title: { de: "Sehr gut! 🎉", en: "Very good! 🎉" }, text: msg("No mistakes found.") },
+  good: { title: { de: "Gut gemacht! 👍", en: "Well done! 👍" }, text: msg("Just a few things to polish.") },
+  "keep-going": { title: null, text: msg("Let's fix a few things together.") },
 };
+
+/** "der Baum" or "a tree": a thing in the language you learn. */
+function nameOf(thing: Thing): string {
+  const english = getCourse() === "en" ? englishThing(thing) : undefined;
+  return english ? `${english.article} ${english.word}`.trim() : `${thing.article} ${thing.de}`;
+}
+/** The same in your own language. */
+const meaningOf = (thing: Thing) => (getCourse() === "en" ? `${thing.article} ${thing.de}` : thing.en);
 
 /** The learner's text with corrected words highlighted. */
 function CorrectedText({ text, feedback }: { text: string; feedback: Feedback }) {
-  const { words, gaps } = splitText(text);
+  const { words, gaps } = splitText(text, getCourse());
   return (
-    <p lang="de" className="text-lg leading-relaxed">
+    <p lang={getCourse()} className="text-lg leading-relaxed">
       {gaps.map((gap, i) => {
         const fix = feedback.corrections.find((c) => c.index === i);
         return (
@@ -54,8 +66,9 @@ function CorrectedText({ text, feedback }: { text: string; feedback: Feedback })
   );
 }
 
-/** Describe the picture: write 2–3 German sentences, get corrections and a sample solution. */
+/** Describe the picture: write 2–3 sentences, get corrections and a sample solution. */
 export default function DescribePage() {
+  const course = getCourse();
   const levels = getLevelFilter();
   // Pictures at the learner's level first.
   const levelKey = levels.join(",");
@@ -92,6 +105,21 @@ export default function DescribePage() {
     const words = all.filter((w) => w.type !== "noun").flatMap((w) => splitText(w.german).words);
     return { nouns, words };
   }, []);
+  const englishVocabulary = useMemo((): EnglishVocabulary => {
+    const nouns = new Map<string, boolean>();
+    const words: string[] = [];
+    for (const word of getAllWords()) {
+      words.push(...splitText(`${word.english} ${word.example.english}`, "en").words.map((w) => w.toLowerCase()));
+      if (word.type !== "noun") continue;
+      const singular = meaningsOf(word.english)[0] ?? "";
+      const plural = getEnglishPlural(word);
+      // Single words only, and no names ("Monday", "English").
+      if (!/^[a-z]+$/.test(singular)) continue;
+      if (plural !== singular) nouns.set(singular, false);
+      if (plural && plural !== singular) nouns.set(plural, true);
+    }
+    return { nouns, words };
+  }, []);
 
   function goTo(next: number) {
     const target = scenes[(next + scenes.length) % scenes.length];
@@ -106,7 +134,7 @@ export default function DescribePage() {
   async function check() {
     const trimmed = text.trim();
     if (!trimmed) return;
-    const result = checkDescription(trimmed, scene, vocabulary);
+    const result = course === "en" ? checkEnglishDescription(trimmed, scene, englishVocabulary) : checkDescription(trimmed, scene, vocabulary);
     setCheckedText(trimmed);
     setFeedback(result);
     setShowSolution(false);
@@ -121,7 +149,7 @@ export default function DescribePage() {
       return;
     }
     setAiFeedback("loading");
-    const session = await createChatSession(SYSTEM_PROMPT);
+    const session = await createChatSession(systemPrompt());
     const parsed = session ? parseAiFeedback(await promptJSON(session, feedbackPrompt(scene, trimmed), AI_FEEDBACK_SCHEMA, 30000), trimmed) : null;
     session?.destroy();
     setAiFeedback(parsed ?? "failed");
@@ -161,7 +189,7 @@ export default function DescribePage() {
 
   return (
     <div>
-      <PageHeader icon="🖼️" title={t("Describe the picture")} description={t("Look at the picture and describe it in **2–3 German sentences**. Then get corrections and see a possible solution.")} />
+      <PageHeader icon="🖼️" title={t("Describe the picture")} description={t("Look at the picture and describe it in **2–3 sentences in {language}**. Then get corrections and see a possible solution.")} />
       <OnDeviceAiCard
         ai={ai}
         uses={t("The AI built into your browser also reads your description and gives extra corrections and tips.")}
@@ -189,24 +217,24 @@ export default function DescribePage() {
               <p className="flex flex-wrap gap-x-3 gap-y-1">
                 {scene.things.map((thing) => (
                   <span key={thing.de}>
-                    <span lang="de" className="font-medium">
-                      {thing.article} {thing.de}
+                    <span lang={course} className="font-medium">
+                      {nameOf(thing)}
                     </span>{" "}
-                    <span className="text-stone-500">{thing.en}</span>
+                    <span className="text-stone-500">{meaningOf(thing)}</span>
                   </span>
                 ))}
               </p>
               <p className="flex flex-wrap gap-x-3 gap-y-1">
-                {scene.verbs.map((verb) => (
+                {(course === "en" ? englishVerbs(scene) : scene.verbs).map((verb) => (
                   <span key={verb.de}>
-                    <span lang="de" className="font-medium">
-                      {verb.de}
+                    <span lang={course} className="font-medium">
+                      {verb[course]}
                     </span>{" "}
-                    <span className="text-stone-500">{verb.en}</span>
+                    <span className="text-stone-500">{verb[otherLanguage(course)]}</span>
                   </span>
                 ))}
               </p>
-              <p className="text-stone-500"><Rich text={t("Start like this: *„Da ist …“, „Auf dem Bild sehe ich …“, „Neben dem … steht …“*")} /></p>
+              <p className="text-stone-500"><Rich text={course === "en" ? t("Start like this: *“There is …”, “In the picture I can see …”, “Next to the … there is …”*") : t("Start like this: *„Da ist …“, „Auf dem Bild sehe ich …“, „Neben dem … steht …“*")} /></p>
             </div>
           )}
         </div>
@@ -218,15 +246,15 @@ export default function DescribePage() {
             ref={field}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            lang="de"
+            lang={course}
             rows={4}
             spellCheck={false}
             autoCapitalize="sentences"
-            placeholder="Da ist …"
+            placeholder={course === "en" ? "There is …" : "Da ist …"}
             className="w-full rounded-xl border border-stone-300 glass-field px-4 py-3 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
           />
           <div className="flex flex-wrap items-center gap-2">
-            {SPECIAL_LETTERS.map((letter) => (
+            {SPECIAL_LETTERS[course].map((letter) => (
               <button
                 key={letter}
                 type="button"
@@ -252,7 +280,7 @@ export default function DescribePage() {
       {feedback && (
         <Card className="mt-4 space-y-4" aria-live="polite">
           <div>
-            <h2 className="text-xl font-bold">{t(VERDICT[feedback.verdict].title)}</h2>
+            <h2 className="text-xl font-bold">{VERDICT[feedback.verdict].title?.[course] ?? t("Good try! 💪")}</h2>
             <p className="text-stone-600 dark:text-stone-400">{t(VERDICT[feedback.verdict].text)}</p>
           </div>
 
@@ -273,7 +301,7 @@ export default function DescribePage() {
             </div>
           ) : (
             <div className="flex items-start gap-2 rounded-xl glass-inset p-3">
-              <p lang="de" className="text-lg">
+              <p lang={course} className="text-lg">
                 {checkedText}
               </p>
               <SpeakButton text={checkedText} size="sm" />
@@ -293,8 +321,8 @@ export default function DescribePage() {
               <p>
                 <span className="font-semibold">{t("You described:")}</span>{" "}
                 {feedback.mentioned.map((t) => (
-                  <span key={t.de} lang="de" className="mr-2 text-green-700 dark:text-green-400">
-                    ✓ {t.article} {t.de}
+                  <span key={t.de} lang={course} className="mr-2 text-green-700 dark:text-green-400">
+                    ✓ {nameOf(t)}
                   </span>
                 ))}
               </p>
@@ -302,7 +330,7 @@ export default function DescribePage() {
             {feedback.missing.length > 0 && (
               <p className="mt-1 text-stone-600 dark:text-stone-400">
                 <span className="font-semibold">{t("Also in the picture:")}</span>{" "}
-                {feedback.missing.map((t) => `${t.article} ${t.de} (${t.en})`).join(", ")}
+                {feedback.missing.map((t) => `${nameOf(t)} (${meaningOf(t)})`).join(", ")}
               </p>
             )}
           </div>
@@ -313,7 +341,7 @@ export default function DescribePage() {
               <h3 className="font-semibold text-sky-900 dark:text-sky-200">{t("✨ AI feedback")}</h3>
               {aiFeedback.corrected !== checkedText && (
                 <p className="flex items-start gap-2">
-                  <span lang="de" className="text-base">
+                  <span lang={course} className="text-base">
                     {aiFeedback.corrected}
                   </span>
                   <SpeakButton text={aiFeedback.corrected} size="sm" />
@@ -353,12 +381,12 @@ export default function DescribePage() {
                 {scene.solution.map((sentence) => (
                   <li key={sentence.de} className="flex items-center gap-2 rounded-xl glass-inset px-3 py-2">
                     <span className="flex-1">
-                      <span lang="de" className="block font-medium">
-                        {sentence.de}
+                      <span lang={course} className="block font-medium">
+                        {sentence[course]}
                       </span>
-                      <span className="block text-sm text-stone-500">{sentence.en}</span>
+                      <span className="block text-sm text-stone-500">{sentence[otherLanguage(course)]}</span>
                     </span>
-                    <SpeakButton text={sentence.de} size="sm" />
+                    <SpeakButton text={sentence[course]} size="sm" />
                   </li>
                 ))}
               </ul>

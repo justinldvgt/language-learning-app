@@ -1,6 +1,6 @@
 /** Compares what the learner typed with the spoken sentence, and picks the next sentence. Pure and tested. */
 import { normalizeGerman } from "../../core/answers.ts";
-import { LONG_FORMS } from "../../core/answersEnglish.ts";
+import { expandShortForms } from "../../core/answersEnglish.ts";
 import type { Level } from "../../core/content/types.ts";
 import type { Course } from "../../core/course.ts";
 import type { Sentence } from "./sentences.ts";
@@ -11,19 +11,16 @@ export const PASS_PERCENT = 80;
 const NUMBERS = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 
 const ENGLISH_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
-/** Short forms typed without the apostrophe. */
-const NO_APOSTROPHE: Record<string, string> = { im: "i am", id: "i would", ive: "i have", dont: "do not", shes: "she is", hes: "he is" };
 
 /** "I'm here at 6!" → ["i", "am", "here", "at", "six"]: short and long forms are the same, they sound almost alike. */
 function toEnglishWords(text: string): string[] {
-  const lower = text.toLowerCase().replace(/[’`´]/g, "'").replace(/\d+/g, (digits) => ENGLISH_NUMBERS[Number(digits)] ?? digits);
-  const long = LONG_FORMS.reduce((result, [short, full]) => result.replace(short, full), lower);
-  return long
+  return expandShortForms(text)
+    .toLowerCase()
+    .replace(/\d+/g, (digits) => ENGLISH_NUMBERS[Number(digits)] ?? digits)
     .replace(/\bo[' ]clock\b/g, "oclock")
     .replace(/'/g, "")
     .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean)
-    .flatMap((word) => (NO_APOSTROPHE[word] ?? word).split(" "));
+    .filter(Boolean);
 }
 
 /** "Um 7 Uhr!" → ["um", "sieben", "uhr"]: capitals, punctuation, ae/ä and digits don't matter. */

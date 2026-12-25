@@ -5,13 +5,15 @@
  * Today this is Chrome's built-in AI (desktop/laptop only):
  * - Prompt API (`LanguageModel`, Chrome 148+): a small language model (Gemini Nano).
  *   German input and output are supported.
- * - Translator API (`Translator`, Chrome 138+): German → English translation.
+ * - Translator API (`Translator`, Chrome 138+): translates from the language you learn to your own.
  * The model is downloaded once by the browser (a few GB) when the learner agrees.
  *
  * Everything here fails softly: if the browser has no built-in AI, functions return
  * "unavailable" / null, and the app keeps using its hand-written content.
  * Docs: https://developer.chrome.com/docs/ai/prompt-api
  */
+
+import { getCourse, otherLanguage, type Course } from "./course.ts";
 
 /** What the browser reports for a built-in AI feature. */
 export type AIAvailability = "unavailable" | "downloadable" | "downloading" | "available";
@@ -55,7 +57,7 @@ function api() {
   return { LanguageModel: w.LanguageModel, Translator: w.Translator };
 }
 
-/** The learner writes English or German; the tutor answers in German (with English parts in its JSON). */
+/** Learners and the tutor use both languages (the tutor adds translations in its JSON). */
 const IO = {
   expectedInputs: [{ type: "text" as const, languages: ["en", "de"] }],
   expectedOutputs: [{ type: "text" as const, languages: ["de", "en"] }],
@@ -107,28 +109,32 @@ export async function promptJSON(session: ChatSession, input: string, schema: ob
   }
 }
 
-let translator: Promise<TranslatorInstance | null> | null = null;
+/** From the language you learn to the one you already speak. */
+const direction = (course: Course) => ({ sourceLanguage: course, targetLanguage: otherLanguage(course) });
+/** One translator per course, started when it is first needed. */
+const translators: Partial<Record<Course, Promise<TranslatorInstance | null>>> = {};
 
-/** Whether German → English translation works on this device. */
+/** Whether translation from the language of the course works on this device. */
 export async function translatorAvailability(): Promise<AIAvailability> {
   const { Translator } = api();
   if (!Translator) return "unavailable";
   try {
-    return await withTimeout(Translator.availability({ sourceLanguage: "de", targetLanguage: "en" }), CHECK_MS, "unavailable");
+    return await withTimeout(Translator.availability(direction(getCourse())), CHECK_MS, "unavailable");
   } catch {
     return "unavailable";
   }
 }
 
-/** Translates German to English on the device, or returns null if that isn't possible. */
-export async function translateToEnglish(text: string): Promise<string | null> {
+/** Translates a text in the language of the course on the device, or returns null if that isn't possible. */
+export async function translateOnDevice(text: string): Promise<string | null> {
+  const course = getCourse();
   const { Translator } = api();
   if (!Translator) return null;
   try {
-    translator ??= withTimeout<TranslatorInstance | null>(Translator.create({ sourceLanguage: "de", targetLanguage: "en" }), TRANSLATE_MS, null);
+    const translator = (translators[course] ??= withTimeout<TranslatorInstance | null>(Translator.create(direction(course)), TRANSLATE_MS, null));
     const instance = await translator;
     if (!instance) {
-      translator = null;
+      delete translators[course];
       return null;
     }
     return (await withTimeout<string | null>(instance.translate(text), TRANSLATE_MS, null))?.trim() || null;

@@ -20,6 +20,5 @@ export const tutorModule: LearningModule = {
     const scenario = getScenarioOfDay();
     return scenario && { title: scenario.title, route: `/tutor?scene=${scenario.id}` };
   },
-  courses: ["de"],
   enabled: true,
 };
