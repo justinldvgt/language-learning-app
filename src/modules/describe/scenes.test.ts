@@ -20,6 +20,10 @@ test("one picture a day: every picture comes once before any comes again", () =>
   seen.forEach((id, i) => assert.notEqual(id, seen[i + 1]));
 });
 
+test("every picture has its own id", () => {
+  assert.equal(new Set(SCENES.map((scene) => scene.id)).size, SCENES.length);
+});
+
 test("a picture that wasn't described yet stays", () => {
   assert.equal(pickScene(SCENES, {}, SCENES[2].id, "2026-12-22"), SCENES[2].id);
 });

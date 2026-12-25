@@ -7,10 +7,10 @@ import { ENGLISH_SENTENCES } from "./sentencesEnglish.ts";
 const missed = (typed: string, sentence: string) =>
   checkSentence(typed, sentence).words.filter((w) => !w.right).map((w) => w.text);
 
-test("15 short sentences per course with unique ids, A1 before A2", () => {
+test("30 short sentences per course with unique ids, A1 before A2", () => {
   for (const [course, list] of [["de", SENTENCES], ["en", ENGLISH_SENTENCES]] as const) {
-    assert.equal(list.length, 15);
-    assert.equal(new Set(list.map((s) => s.id)).size, 15);
+    assert.equal(list.length, 30);
+    assert.equal(new Set(list.map((s) => s.id)).size, 30);
     assert.deepEqual(list.map((s) => s.level), list.map((s) => s.level).sort());
     for (const s of list) {
       assert.ok(s[course].split(" ").length <= 8, s[course]);
@@ -53,13 +53,13 @@ test("all sentences come once, then the ones that weren't understood", () => {
   const stats: ListeningStats = {};
   const ids: string[] = [];
   let current: string | undefined;
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < SENTENCES.length + 3; i++) {
     current = pickSentence(SENTENCES, stats, ["A1", "A2"], current).id;
     ids.push(current);
-    const failed = i < 15 && (current === "tee" || current === "zug");
+    const failed = i < SENTENCES.length && (current === "tee" || current === "zug");
     stats[current] = { best: failed ? 40 : 100, at: i + 1 };
   }
-  assert.deepEqual(ids.slice(0, 15), SENTENCES.map((s) => s.id));
-  assert.deepEqual(ids.slice(15), ["tee", "zug", "bahnhof"]);
+  assert.deepEqual(ids.slice(0, SENTENCES.length), SENTENCES.map((s) => s.id));
+  assert.deepEqual(ids.slice(SENTENCES.length), ["tee", "zug", "bahnhof"]);
   assert.equal(pickSentence(SENTENCES, {}, ["A2"]).level, "A2");
 });

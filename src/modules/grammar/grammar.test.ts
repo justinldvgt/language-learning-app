@@ -18,7 +18,7 @@ test("every topic is complete", () => {
   }
   for (const t of ALL) {
     assert.ok(t.rules.length >= 3 && t.examples.length >= 3, t.id);
-    assert.ok(t.questions.length >= QUESTIONS_PER_ROUND, t.id);
+    assert.ok(t.questions.length >= 2 * QUESTIONS_PER_ROUND, t.id); // enough for two different rounds
     assert.equal(new Set(t.questions.map((q) => q.text)).size, t.questions.length, t.id);
   }
 });

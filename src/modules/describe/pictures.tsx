@@ -295,6 +295,226 @@ function Beach() {
   );
 }
 
+/** A simple standing person, seen from the front. x/y = middle of the head. */
+function Person({ x, y, skin, hair, top, legs = "#1f2937", longHair = false, children }: { x: number; y: number; skin: string; hair: string; top: string; legs?: string; longHair?: boolean; children?: ReactNode }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {longHair && <path d="M-16 -2 Q -16 -18 0 -18 Q 16 -18 16 -2 L 16 18 L -16 18 Z" fill={hair} />}
+      <rect x="-11" y="58" width="9" height="34" rx="3" fill={legs} />
+      <rect x="2" y="58" width="9" height="34" rx="3" fill={legs} />
+      <path d="M-16 15 Q 0 9 16 15 L 17 64 L -17 64 Z" fill={top} />
+      <circle cx="0" cy="0" r="13" fill={skin} />
+      <path d="M-13 -2 Q -12 -16 0 -16 Q 12 -16 13 -2 Q 0 -10 -13 -2 Z" fill={hair} />
+      <circle cx="-4.5" cy="1" r="1.6" fill="#1f2937" />
+      <circle cx="4.5" cy="1" r="1.6" fill="#1f2937" />
+      <path d="M-4 6 q 4 3 8 0" stroke="#1f2937" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      {children}
+    </g>
+  );
+}
+
+function Winter() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#bfdbfe" />
+      {/* mountains with snow on top */}
+      <polygon points="-20,160 90,40 200,160" fill="#64748b" />
+      <polygon points="90,40 62,71 80,66 92,78 104,64 120,72" fill="#ffffff" />
+      <polygon points="130,160 260,22 400,160" fill="#475569" />
+      <polygon points="260,22 226,58 246,54 262,70 278,54 298,60" fill="#ffffff" />
+      <path d="M0 150 Q 200 125 400 150 L 400 260 L 0 260 Z" fill="#f8fafc" />
+      <path d="M0 215 Q 180 190 400 222" stroke="#dbeafe" strokeWidth="5" fill="none" />
+      {/* snowy tree */}
+      <g transform="translate(48 120)">
+        <rect x="-6" y="55" width="12" height="22" fill="#78350f" />
+        <polygon points="0,-30 -24,12 24,12" fill="#15803d" />
+        <polygon points="0,-6 -31,38 31,38" fill="#15803d" />
+        <polygon points="0,18 -37,60 37,60" fill="#15803d" />
+        <polygon points="0,-30 -11,-10 0,-15 11,-10" fill="#ffffff" />
+        <path d="M-31 38 L -20 23 L 0 32 L 20 23 L 31 38 L 0 41 Z" fill="#ffffff" />
+      </g>
+      {/* child pulling a sled */}
+      <g>
+        <path d="M222 190 L 176 206" stroke="#1f2937" strokeWidth="2.5" />
+        <g transform="translate(118 206)">
+          <rect x="0" y="0" width="60" height="7" rx="3" fill="#b45309" />
+          <path d="M-4 22 L 58 22 Q 70 22 66 8" stroke="#7f1d1d" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <line x1="10" y1="7" x2="10" y2="21" stroke="#7f1d1d" strokeWidth="4" />
+          <line x1="48" y1="7" x2="48" y2="21" stroke="#7f1d1d" strokeWidth="4" />
+        </g>
+        <g transform="translate(244 150) scale(0.82)">
+          <Person x={0} y={0} skin="#d6a37b" hair="#78350f" top="#dc2626">
+            <path d="M-14 -4 Q -13 -20 0 -20 Q 13 -20 14 -4 Z" fill="#2563eb" />
+            <circle cx="0" cy="-22" r="5" fill="#ffffff" />
+            <line x1="-14" y1="24" x2="-27" y2="47" stroke="#b91c1c" strokeWidth="8" strokeLinecap="round" />
+            <line x1="14" y1="24" x2="24" y2="42" stroke="#b91c1c" strokeWidth="8" strokeLinecap="round" />
+          </Person>
+        </g>
+      </g>
+      {/* snowman */}
+      <g transform="translate(330 150)" stroke="#94a3b8" strokeWidth="2">
+        <circle cx="0" cy="56" r="33" fill="#ffffff" />
+        <circle cx="0" cy="14" r="24" fill="#ffffff" />
+        <circle cx="0" cy="-18" r="17" fill="#ffffff" />
+        <path d="M22 8 L 48 -10 M-22 8 L -44 -6" stroke="#78350f" strokeWidth="4" strokeLinecap="round" />
+        <g stroke="none">
+          <rect x="-22" y="-35" width="44" height="6" rx="2" fill="#1f2937" />
+          <rect x="-13" y="-57" width="26" height="24" fill="#1f2937" />
+          <circle cx="-6" cy="-21" r="2.4" fill="#1f2937" />
+          <circle cx="6" cy="-21" r="2.4" fill="#1f2937" />
+          <polygon points="0,-18 0,-12 -21,-12" fill="#f97316" />
+          {[8, 20, 46].map((y) => <circle key={y} cx="0" cy={y} r="2.8" fill="#1f2937" />)}
+        </g>
+      </g>
+      {Array.from({ length: 34 }, (_, i) => <circle key={i} cx={(i * 71) % W} cy={12 + ((i * 47) % 235)} r="2.6" fill="#ffffff" />)}
+    </>
+  );
+}
+
+function Kitchen() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#fef9c3" />
+      <rect y="195" width={W} height="65" fill="#d6d3d1" />
+      {/* window */}
+      <rect x="38" y="28" width="84" height="66" fill="#bae6fd" stroke="#ffffff" strokeWidth="6" />
+      <line x1="80" y1="28" x2="80" y2="94" stroke="#ffffff" strokeWidth="4" />
+      {/* fridge */}
+      <g transform="translate(320 52)">
+        <rect x="0" y="0" width="64" height="152" rx="6" fill="#e2e8f0" stroke="#94a3b8" strokeWidth="2.5" />
+        <line x1="0" y1="50" x2="64" y2="50" stroke="#94a3b8" strokeWidth="2.5" />
+        <rect x="8" y="24" width="5" height="18" rx="2" fill="#475569" />
+        <rect x="8" y="58" width="5" height="30" rx="2" fill="#475569" />
+      </g>
+      {/* man cooking */}
+      <Person x={195} y={106} skin="#fcd34d" hair="#7c2d12" top="#2563eb" legs="#334155">
+        <path d="M-10 26 L 10 26 L 13 66 L -13 66 Z" fill="#ffffff" />
+        <line x1="-15" y1="22" x2="-24" y2="46" stroke="#fcd34d" strokeWidth="6" strokeLinecap="round" />
+        <path d="M15 22 L 32 30 L 44 14" stroke="#fcd34d" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="44" y1="14" x2="60" y2="34" stroke="#92400e" strokeWidth="3.5" strokeLinecap="round" />
+      </Person>
+      {/* stove with a big pot */}
+      <g transform="translate(228 152)">
+        <rect x="0" y="0" width="84" height="54" rx="3" fill="#57534e" />
+        <rect x="0" y="0" width="84" height="6" fill="#1c1917" />
+        <rect x="16" y="20" width="52" height="26" rx="3" fill="#1c1917" />
+        {[14, 32, 52, 70].map((x) => <circle key={x} cx={x} cy="13" r="3" fill="#e7e5e4" />)}
+        <rect x="18" y="-30" width="50" height="30" rx="4" fill="#dc2626" />
+        <ellipse cx="43" cy="-30" rx="25" ry="5" fill="#fb923c" />
+        <path d="M18 -20 h -8 M68 -20 h 8" stroke="#7f1d1d" strokeWidth="5" strokeLinecap="round" />
+        <path d="M34 -42 q -5 -9 2 -18 M52 -42 q -5 -9 2 -18" stroke="#a8a29e" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </g>
+      {/* table with tomatoes and a knife */}
+      <g transform="translate(14 184)">
+        <rect x="8" y="10" width="8" height="58" fill="#78350f" />
+        <rect x="132" y="10" width="8" height="58" fill="#78350f" />
+        <rect x="0" y="0" width="148" height="11" rx="2" fill="#92400e" />
+        {[24, 48, 72].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="-10" r="11" fill="#ef4444" />
+            <path d={`M${x - 5} -20 L ${x} -17 L ${x + 5} -20 L ${x} -23 Z`} fill="#15803d" />
+          </g>
+        ))}
+        <path d="M94 -3 L 122 -3 L 122 -10 Q 104 -10 94 -3 Z" fill="#cbd5e1" stroke="#64748b" strokeWidth="1" />
+        <rect x="121" y="-10" width="20" height="7" rx="3" fill="#1f2937" />
+      </g>
+    </>
+  );
+}
+
+function TrainStation() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#e0f2fe" />
+      {/* roof with a hanging clock */}
+      <polygon points="0,0 400,0 400,20 0,34" fill="#475569" />
+      <line x1="300" y1="20" x2="300" y2="42" stroke="#1f2937" strokeWidth="4" />
+      <circle cx="300" cy="62" r="21" fill="#ffffff" stroke="#1f2937" strokeWidth="4" />
+      <line x1="300" y1="62" x2="300" y2="47" stroke="#1f2937" strokeWidth="3" strokeLinecap="round" />
+      <line x1="300" y1="62" x2="311" y2="62" stroke="#1f2937" strokeWidth="4" strokeLinecap="round" />
+      {/* red train */}
+      <g transform="translate(0 70)">
+        <path d="M0 0 L 205 0 Q 246 6 258 62 L 258 92 L 0 92 Z" fill="#dc2626" />
+        <rect y="62" width="258" height="9" fill="#ffffff" />
+        <path d="M204 14 Q 230 18 239 50 L 204 50 Z" fill="#bae6fd" stroke="#7f1d1d" strokeWidth="2" />
+        {[12, 60, 150].map((x) => <rect key={x} x={x} y="16" width="38" height="30" rx="4" fill="#bae6fd" stroke="#7f1d1d" strokeWidth="2" />)}
+        <rect x="107" y="12" width="34" height="78" rx="3" fill="#fca5a5" stroke="#7f1d1d" strokeWidth="2" />
+        <rect x="113" y="18" width="22" height="28" rx="2" fill="#bae6fd" />
+        <circle cx="248" cy="78" r="5" fill="#fde047" />
+        {[28, 74, 180, 226].map((x) => <circle key={x} cx={x} cy="94" r="10" fill="#1f2937" />)}
+      </g>
+      <rect y="174" width={W} height="5" fill="#57534e" />
+      {/* platform */}
+      <rect y="180" width={W} height="80" fill="#a8a29e" />
+      <rect y="186" width={W} height="6" fill="#ffffff" />
+      {/* bench */}
+      <g transform="translate(170 205)">
+        <rect x="0" y="-18" width="86" height="8" rx="2" fill="#92400e" />
+        <rect x="0" y="0" width="86" height="8" rx="2" fill="#92400e" />
+        <rect x="8" y="-14" width="6" height="38" fill="#44403c" />
+        <rect x="72" y="-14" width="6" height="38" fill="#44403c" />
+      </g>
+      {/* woman with a suitcase */}
+      <Person x={308} y={136} skin="#a16207" hair="#1c1917" top="#16a34a" longHair>
+        <line x1="-15" y1="22" x2="-23" y2="48" stroke="#a16207" strokeWidth="6" strokeLinecap="round" />
+        <line x1="15" y1="22" x2="30" y2="46" stroke="#a16207" strokeWidth="6" strokeLinecap="round" />
+      </Person>
+      <g transform="translate(328 188)">
+        <path d="M6 4 v -8 h 20 v 8" stroke="#1f2937" strokeWidth="3.5" fill="none" />
+        <rect x="-6" y="4" width="44" height="38" rx="5" fill="#2563eb" />
+        <path d="M5 4 v 38 M27 4 v 38" stroke="#1e3a8a" strokeWidth="3" />
+      </g>
+    </>
+  );
+}
+
+function Market() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#bae6fd" />
+      <House x={14} y={88} s={1.25} wall="#fecaca" roof="#475569" />
+      <House x={318} y={84} s={1.25} wall="#fef3c7" roof="#b91c1c" />
+      <rect y="142" width={W} height="118" fill="#d6d3d1" />
+      {/* saleswoman behind the stall */}
+      <Person x={150} y={106} skin="#fcd34d" hair="#b45309" top="#7c3aed" longHair>
+        <path d="M-9 26 L 9 26 L 12 66 L -12 66 Z" fill="#ffffff" />
+        <path d="M15 22 L 34 28 L 48 16" stroke="#fcd34d" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="52" cy="10" r="7" fill="#dc2626" />
+      </Person>
+      {/* stall */}
+      <rect x="62" y="58" width="6" height="180" fill="#78350f" />
+      <rect x="252" y="58" width="6" height="180" fill="#78350f" />
+      {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M${62 + i * 24.5} 34 h 24.5 l 3 34 q -14 12 -26 0 Z`} fill={i % 2 ? "#ffffff" : "#16a34a"} />)}
+      <rect x="54" y="172" width="212" height="62" fill="#b45309" />
+      <rect x="54" y="172" width="212" height="9" fill="#92400e" />
+      {/* apples */}
+      {[0, 1, 2, 3].map((i) => <circle key={i} cx={78 + i * 15} cy="164" r="8.5" fill="#dc2626" />)}
+      {[0, 1, 2].map((i) => <circle key={i} cx={85.5 + i * 15} cy="151" r="8.5" fill="#ef4444" />)}
+      {/* bananas */}
+      {[0, 1, 2].map((i) => <path key={i} d={`M${148 + i * 7} 152 q 5 20 28 18`} stroke={i % 2 ? "#facc15" : "#eab308"} strokeWidth="7.5" fill="none" strokeLinecap="round" />)}
+      {/* flowers in a bucket */}
+      <g transform="translate(228 150)">
+        {[-12, 0, 12].map((x, i) => (
+          <g key={x}>
+            <line x1={x / 2} y1="4" x2={x} y2="-14" stroke="#15803d" strokeWidth="3" />
+            <circle cx={x} cy="-17" r="7.5" fill={["#f472b6", "#fb923c", "#f472b6"][i]} />
+            <circle cx={x} cy="-17" r="3" fill="#fde047" />
+          </g>
+        ))}
+        <path d="M-12 2 L 12 2 L 9 22 L -9 22 Z" fill="#64748b" />
+      </g>
+      {/* customer with a basket */}
+      <Person x={306} y={148} skin="#a16207" hair="#1c1917" top="#ea580c">
+        <path d="M-15 22 L -30 34 L -42 24" stroke="#a16207" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="15" y1="22" x2="30" y2="42" stroke="#a16207" strokeWidth="6" strokeLinecap="round" />
+        <path d="M18 58 Q 34 26 50 58" stroke="#78350f" strokeWidth="4" fill="none" />
+        <path d="M14 57 L 54 57 L 48 80 L 20 80 Z" fill="#d97706" />
+        <path d="M17 65 h 34 M19 72 h 31" stroke="#92400e" strokeWidth="2" />
+      </Person>
+    </>
+  );
+}
+
 const PICTURES: Record<string, () => ReactNode> = {
   countryside: Countryside,
   breakfast: Breakfast,
@@ -302,6 +522,10 @@ const PICTURES: Record<string, () => ReactNode> = {
   "living-room": LivingRoom,
   "rainy-city": RainyCity,
   beach: Beach,
+  winter: Winter,
+  kitchen: Kitchen,
+  "train-station": TrainStation,
+  market: Market,
 };
 
 /** The picture for a scene id, scaled to the available width. */

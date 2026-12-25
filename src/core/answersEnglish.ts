@@ -26,7 +26,11 @@ const LONG_FORMS: [RegExp, string][] = [
   [/\bmister\b/gi, "mr"],
 ];
 /** Short forms typed without the apostrophe. */
-const NO_APOSTROPHE: Record<string, string> = { im: "I am", id: "I would", ive: "I have", dont: "do not", shes: "she is", hes: "he is", thats: "that is", whats: "what is" };
+const NO_APOSTROPHE: Record<string, string> = {
+  im: "I am", id: "I would", ive: "I have", youre: "you are", theyre: "they are", shes: "she is", hes: "he is", thats: "that is", whats: "what is",
+  dont: "do not", doesnt: "does not", didnt: "did not", isnt: "is not", arent: "are not", wasnt: "was not", cant: "cannot", couldnt: "could not", havent: "have not", hasnt: "has not",
+  lets: "let is", // "let's" becomes "let is" too, so both compare as equal
+};
 
 /** "I'm sure it's here" → "I am sure it is here". The capitals of the other words stay. */
 export function expandShortForms(text: string): string {

@@ -323,6 +323,131 @@ export const ENGLISH_SCENARIOS: Scenario[] = [
     ],
   },
   {
+    id: "clothes",
+    icon: "👕",
+    title: both("Buy clothes", "Kleidung kaufen"),
+    level: "A1",
+    role: both("a salesperson in a clothing store", "eine Verkäuferin in einem Modegeschäft"),
+    goal: both("Ask for something, choose the size and color, and pay.", "Frag nach etwas, wähle Größe und Farbe und bezahle."),
+    steps: [
+      {
+        id: "help",
+        tutor: { en: "Hi there! Can I help you?", de: "Hallo! Kann ich Ihnen helfen?" },
+        replies: [
+          { en: "Yes, I'm looking for ___.", de: "Ja, ich suche ___.", fill: [{ en: "a jacket", de: "eine Jacke" }, { en: "a sweater", de: "einen Pullover" }, { en: "a T-shirt", de: "ein T-Shirt" }], reaction: { en: "Sure, over here.", de: "Gern, hier drüben." } },
+          { en: "Yes, do you have ___?", de: "Ja, haben Sie ___?", fill: [{ en: "a jacket", de: "eine Jacke" }, { en: "a sweater", de: "einen Pullover" }, { en: "a T-shirt", de: "ein T-Shirt" }], reaction: { en: "Sure, over here.", de: "Gern, hier drüben." } },
+        ],
+      },
+      {
+        id: "size",
+        tutor: { en: "What size do you need?", de: "Welche Größe brauchen Sie?" },
+        replies: [
+          { en: "I need a ___.", de: "Ich brauche ___.", fill: [{ en: "medium", de: "eine M" }, { en: "small", de: "eine S" }, { en: "large", de: "eine L" }], reaction: { en: "Okay!", de: "In Ordnung!" } },
+          { en: "I'm not sure.", de: "Ich bin nicht sicher.", reaction: { en: "No problem. Try a medium.", de: "Kein Problem. Probieren Sie eine M." } },
+        ],
+      },
+      {
+        id: "color",
+        tutor: { en: "What color would you like?", de: "Welche Farbe möchten Sie?" },
+        replies: [
+          { en: "Do you have it in ___?", de: "Haben Sie das in ___?", fill: [{ en: "black", de: "Schwarz" }, { en: "blue", de: "Blau" }, { en: "green", de: "Grün" }], reaction: { en: "Yes, here you go.", de: "Ja, bitte sehr." } },
+          { en: "I'd like ___, please.", de: "Ich hätte gern ___, bitte.", fill: [{ en: "black", de: "Schwarz" }, { en: "blue", de: "Blau" }, { en: "green", de: "Grün" }], reaction: { en: "Here you go.", de: "Bitte sehr." } },
+        ],
+      },
+      {
+        id: "try",
+        tutor: { en: "Would you like to try it on?", de: "Möchten Sie es anprobieren?" },
+        replies: [
+          { en: "Yes, where is the fitting room?", de: "Ja, wo ist die Umkleidekabine?", reaction: { en: "It's in the back, on the left.", de: "Sie ist hinten links." } },
+          { en: "No, thanks. I'll take it.", de: "Nein, danke. Ich nehme es.", reaction: { en: "Great!", de: "Super!" }, next: "pay" },
+        ],
+      },
+      {
+        id: "fit",
+        tutor: { en: "How does it fit?", de: "Wie passt es?" },
+        replies: [
+          { en: "It fits great. I'll take it.", de: "Es passt super. Ich nehme es.", reaction: { en: "Great!", de: "Super!" } },
+          { en: "It's too ___.", de: "Es ist zu ___.", fill: [{ en: "small", de: "klein" }, { en: "big", de: "groß" }, { en: "long", de: "lang" }], reaction: { en: "No problem. Here is another size.", de: "Kein Problem. Hier ist eine andere Größe." }, next: "fit" },
+        ],
+      },
+      {
+        id: "pay",
+        tutor: { en: "That's thirty dollars plus tax.", de: "Das macht dreißig Dollar plus Steuer." },
+        replies: [
+          { en: "Can I pay by card?", de: "Kann ich mit Karte zahlen?", reaction: { en: "Yes, of course.", de: "Ja, natürlich." } },
+          { en: "Here you go.", de: "Hier, bitte.", reaction: { en: "Thank you!", de: "Danke schön!" } },
+        ],
+      },
+      {
+        id: "bag",
+        tutor: { en: "Do you need a bag?", de: "Brauchen Sie eine Tüte?" },
+        replies: [
+          { en: "Yes, please.", de: "Ja, bitte.", reaction: { en: "Have a great day!", de: "Einen schönen Tag!" }, next: "end" },
+          { en: "No, thanks. I have one.", de: "Nein, danke. Ich habe eine.", reaction: { en: "Have a great day!", de: "Einen schönen Tag!" }, next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "plans",
+    icon: "📅",
+    title: both("Make plans with a friend", "Sich mit Freunden verabreden"),
+    level: "A1",
+    role: both("Chris, a friend from work", "Chris, ein Freund von der Arbeit"),
+    goal: both("Suggest something, and agree on a time and a place.", "Schlag etwas vor und mach Zeit und Ort aus."),
+    steps: [
+      {
+        id: "free",
+        tutor: { en: "Hey! Are you free on Saturday?", de: "Hey! Hast du am Samstag Zeit?" },
+        replies: [
+          { en: "Yes, I am. Why?", de: "Ja, habe ich. Warum?", reaction: { en: "Let's do something together!", de: "Lass uns etwas zusammen machen!" } },
+          { en: "Sorry, I'm busy on Saturday.", de: "Tut mir leid, am Samstag habe ich keine Zeit.", reaction: { en: "No problem. Then let's meet on Sunday!", de: "Kein Problem. Dann treffen wir uns am Sonntag!" } },
+        ],
+      },
+      {
+        id: "idea",
+        tutor: { en: "What do you want to do?", de: "Was möchtest du machen?" },
+        replies: [
+          { en: "Let's go ___.", de: "Lass uns ___ gehen.", fill: [{ en: "swimming", de: "schwimmen" }, { en: "to the movies", de: "ins Kino" }, { en: "for a walk", de: "spazieren" }], reaction: { en: "That sounds fun!", de: "Das klingt gut!" } },
+          { en: "How about ___?", de: "Wie wäre es mit ___?", fill: [{ en: "a movie", de: "einem Film" }, { en: "a pizza", de: "einer Pizza" }, { en: "a concert", de: "einem Konzert" }], reaction: { en: "That sounds fun!", de: "Das klingt gut!" } },
+          { en: "I don't know. Do you have an idea?", de: "Ich weiß nicht. Hast du eine Idee?", reaction: { en: "There is a new pizza place in town.", de: "Es gibt eine neue Pizzeria in der Stadt." } },
+        ],
+      },
+      {
+        id: "time",
+        tutor: { en: "Great! What time?", de: "Super! Um wie viel Uhr?" },
+        replies: [
+          { en: "How about ___?", de: "Wie wäre es um ___?", fill: [{ en: "six o'clock", de: "sechs Uhr" }, { en: "seven thirty", de: "halb acht" }, { en: "noon", de: "zwölf Uhr mittags" }], reaction: { en: "Perfect!", de: "Perfekt!" } },
+          { en: "I'm free after ___.", de: "Ich habe ab ___ Zeit.", fill: [{ en: "six o'clock", de: "sechs Uhr" }, { en: "four", de: "vier" }, { en: "noon", de: "zwölf Uhr mittags" }], reaction: { en: "Perfect!", de: "Perfekt!" } },
+        ],
+      },
+      {
+        id: "where",
+        tutor: { en: "Where should we meet?", de: "Wo sollen wir uns treffen?" },
+        replies: [
+          { en: "Let's meet at ___.", de: "Treffen wir uns ___.", fill: [{ en: "the station", de: "am Bahnhof" }, { en: "the park", de: "am Park" }, { en: "my place", de: "bei mir" }], reaction: { en: "Good idea!", de: "Gute Idee!" } },
+          { en: "Can you pick me up?", de: "Kannst du mich abholen?", reaction: { en: "Sure, no problem.", de: "Klar, kein Problem." } },
+        ],
+      },
+      {
+        id: "sister",
+        tutor: { en: "Can I bring my sister?", de: "Kann ich meine Schwester mitbringen?" },
+        replies: [
+          { en: "Of course, no problem!", de: "Natürlich, kein Problem!", reaction: { en: "Thanks!", de: "Danke!" } },
+          { en: "Sure, that would be nice.", de: "Klar, das wäre schön.", reaction: { en: "Thanks!", de: "Danke!" } },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "See you then!", de: "Bis dann!" },
+        replies: [
+          { en: "See you!", de: "Bis dann!", next: "end" },
+          { en: "I can't wait! Bye!", de: "Ich freue mich schon! Tschüss!", next: "end" },
+        ],
+      },
+    ],
+  },
+  {
     id: "hotel",
     icon: "🏨",
     title: both("Check in at a hotel", "Im Hotel einchecken"),
@@ -372,6 +497,65 @@ export const ENGLISH_SCENARIOS: Scenario[] = [
         replies: [
           { en: "Thank you! Good night!", de: "Danke! Gute Nacht!", next: "end" },
           { en: "Thanks a lot!", de: "Vielen Dank!", next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "doctor",
+    icon: "🩺",
+    title: both("At the doctor's", "Beim Arzt"),
+    level: "A2",
+    role: both("a doctor in Boston", "eine Ärztin in Boston"),
+    goal: both("Say what's wrong, answer questions and understand the advice.", "Sag, was dir fehlt, beantworte Fragen und versteh den Rat."),
+    steps: [
+      {
+        id: "problem",
+        tutor: { en: "Hello, I'm Doctor Lee. What brings you in today?", de: "Hallo, ich bin Doktor Lee. Was führt Sie heute zu mir?" },
+        replies: [
+          { en: "I have ___.", de: "Ich habe ___.", fill: [{ en: "a headache", de: "Kopfschmerzen" }, { en: "a fever", de: "Fieber" }, { en: "a sore throat", de: "Halsschmerzen" }], reaction: { en: "I'm sorry to hear that.", de: "Das tut mir leid." } },
+          { en: "My ___ hurts.", de: "Mein ___ tut weh.", fill: [{ en: "back", de: "Rücken" }, { en: "knee", de: "Knie" }, { en: "stomach", de: "Bauch" }], reaction: { en: "I'm sorry to hear that.", de: "Das tut mir leid." } },
+        ],
+      },
+      {
+        id: "since",
+        tutor: { en: "How long have you had this problem?", de: "Seit wann haben Sie dieses Problem?" },
+        replies: [
+          { en: "For ___.", de: "Seit ___.", fill: [{ en: "two days", de: "zwei Tagen" }, { en: "a week", de: "einer Woche" }, { en: "three weeks", de: "drei Wochen" }], reaction: { en: "I see.", de: "Ich verstehe." } },
+          { en: "Since ___.", de: "Seit ___.", fill: [{ en: "yesterday", de: "gestern" }, { en: "Monday", de: "Montag" }, { en: "last week", de: "letzter Woche" }], reaction: { en: "I see.", de: "Ich verstehe." } },
+        ],
+      },
+      {
+        id: "medicine",
+        tutor: { en: "Do you take any medicine?", de: "Nehmen Sie Medikamente?" },
+        replies: [
+          { en: "No, I don't.", de: "Nein.", reaction: { en: "Okay.", de: "In Ordnung." } },
+          { en: "Yes, I take ___.", de: "Ja, ich nehme ___.", fill: [{ en: "ibuprofen", de: "Ibuprofen" }, { en: "vitamins", de: "Vitamine" }, { en: "aspirin", de: "Aspirin" }], reaction: { en: "Okay.", de: "In Ordnung." } },
+        ],
+      },
+      {
+        id: "allergies",
+        tutor: { en: "Do you have any allergies?", de: "Haben Sie Allergien?" },
+        replies: [
+          { en: "No, I don't.", de: "Nein.", reaction: { en: "Good.", de: "Gut." } },
+          { en: "Yes, I'm allergic to ___.", de: "Ja, ich bin allergisch gegen ___.", fill: [{ en: "nuts", de: "Nüsse" }, { en: "cats", de: "Katzen" }, { en: "penicillin", de: "Penicillin" }], reaction: { en: "Good to know.", de: "Gut zu wissen." } },
+        ],
+      },
+      {
+        id: "advice",
+        tutor: { en: "You should drink a lot of water and get some rest.", de: "Sie sollten viel Wasser trinken und sich ausruhen." },
+        replies: [
+          { en: "Okay, I will.", de: "In Ordnung, das mache ich.", reaction: { en: "Good.", de: "Gut." } },
+          { en: "Can I go to work?", de: "Kann ich arbeiten gehen?", reaction: { en: "No, please stay home for two days.", de: "Nein, bitte bleiben Sie zwei Tage zu Hause." } },
+          { en: "Do I need medicine?", de: "Brauche ich ein Medikament?", reaction: { en: "Yes, take this three times a day.", de: "Ja, nehmen Sie das dreimal am Tag." } },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "Come back if you don't feel better. Get well soon!", de: "Kommen Sie wieder, wenn es Ihnen nicht besser geht. Gute Besserung!" },
+        replies: [
+          { en: "Thank you, Doctor. Goodbye!", de: "Danke, Frau Doktor. Auf Wiedersehen!", next: "end" },
+          { en: "I will. Thank you!", de: "Das mache ich. Danke!", next: "end" },
         ],
       },
     ],

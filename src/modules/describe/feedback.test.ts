@@ -35,6 +35,14 @@ test("wrong articles are corrected, also after prepositions and es gibt", () => 
   assert.deepEqual(fixes("Die Auto ist rot."), ["Die→Das"]);
 });
 
+test("the new pictures: fixed prepositions and direct objects", () => {
+  const station = getScene("train-station")!;
+  assert.deepEqual(fixes("Die Frau wartet auf dem Bahnsteig auf den Zug. Sie schaut auf die Uhr.", station), []);
+  assert.deepEqual(fixes("Die Frau wartet auf der Zug.", station), ["der→dem"]); // "den" would be right too, "der" never is
+  assert.deepEqual(fixes("Das Kind zieht ein Schlitten.", getScene("winter")!), ["ein→einen"]);
+  assert.deepEqual(fixes("Der Mann kocht eine Suppe. Er ist in die Küche.", getScene("kitchen")!), ["die→der"]);
+});
+
 test("correct sentences with inversion are not 'corrected'", () => {
   assert.deepEqual(fixes("Auf der Wiese steht ein Baum. Am Himmel ist eine Wolke."), []);
   assert.deepEqual(fixes("Im Park hat ein Kind einen Ball.", getScene("park")!), []);
