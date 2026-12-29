@@ -27,7 +27,9 @@ Learning content: one JSON file per topic. The app finds every `*.json` file in 
 | `hobbies.json` | Hobbies & sports |
 | `nature.json` | Nature & animals |
 | `technology.json` | Technology & media |
-| `christmas.json` | Christmas |
+| `christmas.json` | Christmas (also the words of the day in December) |
+
+The folder `months/` has the **words of the day** for each month. They are not course words; how to write them is explained in `months/types.ts`.
 
 ## File format
 

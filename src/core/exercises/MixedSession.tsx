@@ -24,7 +24,7 @@ type MixedSessionProps = {
   words: Word[];
   /** Words for wrong multiple-choice options (usually `words` plus all content words). */
   pool: Word[];
-  /** Used to log answers, e.g. "christmas". */
+  /** Used to log answers, e.g. "my-exercises". */
   moduleId: string;
   count?: number;
   /** Back to the module's start screen. */

@@ -15,7 +15,7 @@
 Choose on your first visit. To switch, use the big **"I'm learning"** buttons at the top of the start page, the flag button in the header, or the menu:
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
-- 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
+- 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
@@ -26,7 +26,6 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | Mode | What it does |
 |---|---|
 | 🚀 **Get started** | A short guide to every feature. The banner on the home page opens it. |
-| 🎄 **Christmas special** | Christmas words in a random mix of all exercise types. Shown from 25 November to 6 January. |
 | 🃏 **Flashcards** | Turn cards over and rate yourself. Spaced repetition brings words back right before you'd forget them. |
 | 🔁 **Mistakes deck** | Words you got wrong in any mode, collected as flashcards. A word leaves after right answers on 2 different days. |
 | 🎯 **der, die, das** | Pick the right article for each noun. Mistakes come back until they stick. |
@@ -49,7 +48,7 @@ Everywhere:
 - 🔍 **Search** at the top right finds every module, also by topic ("articles", "dictation").
 - 🔊 **Pronunciation** with your device's German voice (tap twice to hear it slower).
 - 💡 **Short grammar notes** after you answer, with an explanation when you make a mistake.
-- **1,069 words and phrases** in 20 topics: greetings, everyday words, family, feelings, food & drink, numbers, time, weather, home, city, travel, shopping, clothes & colors, health, work, school, hobbies, nature, technology, and Christmas.
+- **1,069 words and phrases** in 20 topics (plus monthly words of the day): greetings, everyday words, family, feelings, food & drink, numbers, time, weather, home, city, travel, shopping, clothes & colors, health, work, school, hobbies, nature, technology, and Christmas.
 
 A word counts as **learned** when you answer it correctly on 2 different days, in any mode, without a mistake in between.
 
@@ -122,7 +121,7 @@ Every push to the `main` branch publishes the app automatically: GitHub Actions 
 
 ## Project status
 
-All 10 planned phases are done, plus a Christmas special, My exercises, a Get started guide and the quick part of the feature list v2 (speech, guidebook, level test, flexible pacing). The bigger items (login, AI features) are in PLAN.md under "Later". Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
+All 10 planned phases are done, plus My exercises, a Get started guide and the quick part of the feature list v2 (speech, guidebook, level test, flexible pacing). The bigger items (login, AI features) are in PLAN.md under "Later". Ideas for later are in the "Ideas backlog" in [PLAN.md](PLAN.md), which also records how the project was built, phase by phase.
 
 ## License
 
@@ -200,7 +199,8 @@ New instructions and rules given during the project are added here.
 - Navigation tabs in one row: on desktop the page may be wider; on mobile use a compact solution (menu).
 - The app is named **Canamany** (a fusion of Canada and Germany). The user will design a logo later; until then an emoji placeholder is used.
 - Logo inspiration from the user: a ring in German flag colours with a maple leaf in the middle, but not a copy of the example (copyright).
-- Christmas special: Christmas words, and a mix of all current modules in random order.
+- The Christmas special was removed after Christmas 2026 (user request). Its words stay in the course as the topic "Christmas".
+- **Word of the day fits the month:** one word for every day (no repeats within a year), with the holidays and traditions of the language's country (German course: Germany, English course: U.S. and Canada). These words are only shown on the start page and are not part of the course words.
 - Users can create their own exercises.
 - A "Get started" guide that explains the features. Its banner sits on the home page below "Pick a learning mode…" and above the module cards.
 - The level test is as prominent as the Get started guide (same banner size) and never disappears; after the test it shows the learner's level. Flashcards and all other modes must respect the learner's German level: words neither too easy nor too hard.

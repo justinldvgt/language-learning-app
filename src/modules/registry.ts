@@ -1,7 +1,6 @@
 import { getCourse, type Course } from "../core/course.ts";
 import { forCourse, inAppLanguage, type LearningModule } from "./types.ts";
 import { templateModule } from "./_template/index.ts";
-import { christmasModule } from "./christmas/index.ts";
 import { flashcardsModule } from "./flashcards/index.ts";
 import { mistakesModule } from "./mistakes/index.ts";
 import { irregularVerbsModule } from "./irregular-verbs/index.ts";
@@ -26,7 +25,6 @@ import { settingsModule } from "./settings/index.ts";
  * The order here is the order on the home screen.
  */
 export const modules: LearningModule[] = [
-  christmasModule, // seasonal: only shown around Christmas
   flashcardsModule,
   mistakesModule,
   grammarModule,

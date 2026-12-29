@@ -6,7 +6,6 @@ import { getAllWords, getWords } from "../core/content/index.ts";
 import { courseInfo, getCourse } from "../core/course.ts";
 import { getDailyPlan } from "../core/dailyPlan.ts";
 import { toDayKey } from "../core/dates.ts";
-import { markWord } from "../core/emphasis.ts";
 import { getDailyGoal } from "../core/goal.ts";
 import { getAllCardStates, isLearned } from "../core/srs/index.ts";
 import { Card } from "../core/ui/Card.tsx";
@@ -14,13 +13,11 @@ import { Rich } from "../core/ui/Rich.tsx";
 import { SpeakButton } from "../core/ui/SpeakButton.tsx";
 import { useActivity } from "../core/useActivity.ts";
 import { useToday } from "../core/useToday.ts";
-import { pickOfDay } from "../core/wordOfDay.ts";
-import { exampleOf, learnText, meaningText } from "../core/words.ts";
+import { getWordOfDay } from "../core/wordOfDay.ts";
 import { getWordProgress, isWordLearned } from "../core/wordProgress.ts";
 import { dayXp, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
-import { isChristmasSeason } from "../modules/christmas/season.ts";
 import { getModules } from "../modules/registry.ts";
-import { t } from "../core/i18n/index.ts";
+import { locale, t } from "../core/i18n/index.ts";
 
 function Box(props: { to: string; title: string; value: ReactNode; of?: string; percent: number; note: string; className?: string }) {
   const { to, title, value, of, percent, note, className = "" } = props;
@@ -161,39 +158,35 @@ export function DailyPlan() {
   );
 }
 
-/** Start page: a new word every day, at the learner's level (Christmas words around Christmas). */
+/** Start page: a new word every day that fits the month (see core/wordOfDay.ts). */
 export function WordOfDay() {
   const today = useToday();
-  const christmas = isChristmasSeason();
-  const word = pickOfDay(
-    getWords().filter((w) => (w.topicId === "christmas") === christmas && w.type !== "number"),
-    today,
-  );
+  const word = getWordOfDay(today, getAllWords(), getWords());
   if (!word) return null;
-  const text = learnText(word);
-  const example = exampleOf(word);
+  const monthName = word.month && new Date(2027, word.month - 1, 1).toLocaleDateString(locale(), { month: "long" });
   return (
     <section aria-label={t("Word of the day")} className="word-of-day glass-solid mr-2 mb-6 rounded-3xl p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xs font-bold tracking-widest text-stone-500 uppercase">
-            {christmas ? "🎄" : "☀️"} {word.type === "phrase" ? t("Phrase of the day") : t("Word of the day")}
+            <span aria-hidden="true">{word.icon}</span> {word.isPhrase ? t("Phrase of the day") : t("Word of the day")}
+            {monthName && ` · ${monthName}`}
           </h2>
           <p lang={getCourse()} className="mt-2 text-3xl leading-tight font-black break-words text-(--accent-text) sm:text-4xl">
-            {text}
+            {word.word}
           </p>
-          <p className="mt-1 text-lg text-stone-700 dark:text-stone-300">{meaningText(word)}</p>
+          <p className="mt-1 text-lg text-stone-700 dark:text-stone-300">{word.meaning}</p>
         </div>
-        <SpeakButton text={text} />
+        <SpeakButton text={word.word} />
       </div>
       <div className="mt-4 flex items-center gap-3 border-l-4 border-[#ffb800] pl-4">
         <div className="min-w-0 flex-1">
           <p lang={getCourse()} className="text-lg">
-            <Rich text={markWord(example.text, example.highlight)} />
+            <Rich text={word.example} />
           </p>
-          <p className="text-sm text-stone-700 dark:text-stone-300">{example.translation}</p>
+          <p className="text-sm text-stone-700 dark:text-stone-300">{word.translation}</p>
         </div>
-        <SpeakButton text={example.text} size="sm" />
+        <SpeakButton text={word.example.replaceAll("*", "")} size="sm" />
       </div>
     </section>
   );

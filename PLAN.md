@@ -7,9 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 17 – more content for both courses (done and published). It was the last planned phase (see "Two courses" below). Phases 0–10 are complete. Since then: Christmas special, My exercises, Get started guide (see "Christmas update" below).
+- **Phase:** 18 – word of the day for each month (see below). Step 1 (January to March, Christmas page removed) is built on `develop`, waiting for the user to try it. Everything up to phase 17 is published.
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
-- **Next step:** none planned. New work comes from the user; see the "Ideas backlog" below for candidates.
+- **Next step:** publish step 1 when the user says so (best before January 1), then step 2: April to June.
 
 ## Environment notes
 
@@ -341,6 +341,20 @@ Goal: German natives can learn English in the same app. The learner picks the co
 - The account table allows at most 1 MB per user. With 1,000 words in two courses, big progress is packed before the upload (done in phase 12). Check the size test again when words are added.
 - Moving progress to per-course storage must never lose data: tested with a copy of old data, and old backups must still import.
 - The content is written by the developer (AI). The user should spot-check it, best together with native speakers.
+
+## 18. Word of the day for each month (December 2026, user request)
+
+Decisions by the user: delete the Christmas page but keep its 44 words in the course; one word for every day; monthly words only as word of the day, not in the practice modes; holidays of the country whose language you learn.
+
+- [x] Christmas page, its menu entry and `season.ts` removed. Old Christmas rounds still have their name in "My history".
+- [x] `src/content/months/german.ts` and `english.ts`: the position in a month's list is the day (word 14 of February = February 14). Holidays that move (Rosenmontag, Easter, Martin Luther King Jr. Day, clock change …) have a date rule from `src/core/holidays.ts` and replace the month's word on that day.
+- [x] December uses 31 of the course's Christmas words (`DECEMBER` in `src/core/wordOfDay.ts`), so Nikolaus is on December 6 and Christmas Eve on December 24.
+- [x] Step 1: January, February, March (91 words and 6 movable holidays per course).
+- [ ] Step 2: April, May, June (movable: Mother's Day, Ascension Day, Pentecost, Memorial Day, Father's Day; Easter is already there)
+- [ ] Step 3: July, August, September (Labor Day; Oktoberfest)
+- [ ] Step 4: October, November (Thanksgiving in the U.S. and Canada, clock change, first Advent)
+
+Months without a list show a normal course word at the learner's level, as before. `npm test` checks the number of words, repeats within a year and every example.
 
 ## Ideas backlog
 

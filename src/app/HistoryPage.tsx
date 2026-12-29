@@ -6,7 +6,7 @@ import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { useToday } from "../core/useToday.ts";
 import { modules } from "../modules/registry.ts";
-import { locale, t } from "../core/i18n/index.ts";
+import { locale, msg, t } from "../core/i18n/index.ts";
 
 /** "Today", "Yesterday" or "Saturday, 19 December". */
 function dayTitle(day: string, start: number, today: string): string {
@@ -66,8 +66,11 @@ export default function HistoryPage() {
   );
 }
 
+/** Modules that no longer exist, but may still be in the history. */
+const REMOVED: Record<string, { icon: string; title: string } | undefined> = { christmas: { icon: "🎄", title: msg("Christmas special") } };
+
 function SessionCard({ session, answers }: { session: HistorySession; answers: HistoryAnswer[] }) {
-  const module = modules.find((m) => m.id === session.moduleId);
+  const module = modules.find((m) => m.id === session.moduleId) ?? REMOVED[session.moduleId];
   const correct = session.answers.filter((a) => a.correct).length;
   const time = new Date(session.start).toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" });
   return (

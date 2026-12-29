@@ -332,21 +332,8 @@ export const GERMAN: Record<string, string> = {
   // modules/articles-quiz/index.ts
   "der, die, das": "der, die, das",
   "Pick the **right article** for each noun. Mistakes come back until they stick.": "Wähle den **richtigen Artikel** für jedes Nomen. Fehler kommen wieder, bis sie sitzen.",
-  // modules/christmas/ChristmasPage.tsx
-  "*Frohe Weihnachten!* Learn the words of a German Christmas, from the *Weihnachtsmarkt* to *Silvester*.": "*Frohe Weihnachten!* Lerne die Wörter für ein deutsches Weihnachtsfest, vom *Weihnachtsmarkt* bis *Silvester*.",
-  "*Merry Christmas!* Learn the English words for Christmas, from the *sleigh* to *New Year's Eve*.": "*Merry Christmas!* Lerne die englischen Wörter für Weihnachten, von *sleigh* bis *New Year's Eve*.",
-  "A mix of everything": "Von allem etwas",
-  "Each round has {n} exercises in random order: 🃏 flashcards, 🎯 der/die/das, ✅ multiple choice and ⌨️ typing. Every answer counts for your daily goal and progress.": "Jede Runde hat {n} Übungen in zufälliger Reihenfolge: 🃏 Karteikarten, 🎯 der/die/das, ✅ Multiple Choice und ⌨️ Schreiben. Jede Antwort zählt für dein Tagesziel und deinen Fortschritt.",
-  "Each round has {n} exercises in random order: 🃏 flashcards, ✅ multiple choice and ⌨️ typing. Every answer counts for your daily goal and progress.": "Jede Runde hat {n} Übungen in zufälliger Reihenfolge: 🃏 Karteikarten, ✅ Multiple Choice und ⌨️ Schreiben. Jede Antwort zählt für dein Tagesziel und deinen Fortschritt.",
-  "Christmas words": "Weihnachtswörter",
-  "practised": "geübt",
-  "learned": "gelernt",
-  "🎁 Start · {n} exercises": "🎁 Start · {n} Übungen",
-  "The Christmas words are also in every other mode: pick the 🎄 Christmas topic there.": "Die Weihnachtswörter gibt es auch in allen anderen Modi: Wähle dort das Thema 🎄 Weihnachten.",
-  // modules/christmas/index.ts
+  // app/HistoryPage.tsx (removed module)
   "Christmas special": "Weihnachts-Special",
-  "*Weihnachten!* Christmas words in a **random mix** of flashcards, der/die/das, multiple choice and typing.": "*Frohe Weihnachten!* Weihnachtswörter in einer **bunten Mischung** aus Karteikarten, der/die/das, Multiple Choice und Schreiben.",
-  "*Merry Christmas!* Christmas words in a **random mix** of flashcards, multiple choice and typing.": "*Merry Christmas!* Weihnachtswörter in einer **bunten Mischung** aus Karteikarten, Multiple Choice und Schreiben.",
   // modules/describe/DescribePage.tsx
   "No mistakes found.": "Keine Fehler gefunden.",
   "Just a few things to polish.": "Nur ein paar Kleinigkeiten.",
