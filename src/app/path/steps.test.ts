@@ -23,7 +23,7 @@ test("every step has its own words, grammar topic and text, and they exist", () 
   assert.ok(B2_PATH.steps.every((step) => SWEDISH_TOPICS.find((t) => t.id === step.grammarId)?.level === "B2"));
 });
 
-test("a step is finished with 10 of 12 words, 80% in grammar and 2 of 3 answers about the text", () => {
+test("a step is finished with 80% of the words (10 of 12), 80% in grammar and 2 of 3 answers about the text", () => {
   const [step] = B2_PATH.steps;
   const wordKeys = Array.from({ length: 12 }, (_, i) => `w${i}`);
   const progress = (learned: number, grammar: number, text: number) =>

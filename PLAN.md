@@ -382,10 +382,13 @@ Decisions by the user: English meanings only; only B1 and B2 words for now; the 
   - The daily plan has 4 exercises again: vocabulary, en / ett, Grammar, and Listen & speak or Reading.
   - Written by AI: the new grammar questions. A check by a Swedish speaker is still open.
 - [x] **22. B1 → B2 path.** Page `/path` (`src/app/path/`), Swedish course only. Six steps, each with one word topic, one grammar topic and one text.
-  - A step is finished with 10 of 12 words learned, 80% in the grammar topic and 2 of 3 right answers about the text.
+  - A step is finished with 80% of its words learned (20 of 24), 80% in the grammar topic and 2 of 3 right answers about the text.
   - No new progress is stored: practice outside the path counts too. All steps are open; the first unfinished one is marked.
   - Reached from a banner on the start page (in place of the level test), the search and the guide.
-- [ ] **23. More.** Listening, a Guidebook, more words. (Tutor chats are done, see section 20.)
+- [ ] **23. More.** Tutor chats are done, see section 20.
+  - [x] More words: every Swedish topic now has 24 words, 432 in total (before: 215). Written by AI. A check by a Swedish speaker is still open.
+  - [ ] Listening
+  - [ ] Guidebook
 
 ## 20. Business Swedish (December 2026, user request)
 
@@ -393,14 +396,14 @@ The user is preparing to work in Sweden. This part of the Swedish course teaches
 
 - [x] **Step 1: page `/business`.** Works like the B1 → B2 path (same page and rules, `BUSINESS_PATH` in `src/app/path/steps.ts`). Reached from a green banner on the start page, the search and the guide.
 
-  | Step | Words (12 each) | Grammar (existing topic) | Text |
+  | Step | Words (24 each) | Grammar (existing topic) | Text |
   |---|---|---|---|
   | 1 | Job interview | Did or have done | Elin på arbetsintervju |
   | 2 | Emails & phone calls | If I had … I would have (polite *skulle*, *vore*) | Ett mejl till kunden |
   | 3 | Meetings | Word order after att, eftersom, som | Möten på svenska |
   | 4 | Contract & workplace | The s-passive | Villkor på svenska arbetsplatser |
 
-  The 48 words and 4 texts are also in all practice modes and in Reading. The Swedish course now has 215 words in 18 topics and 14 texts.
+  The words and 4 texts are also in all practice modes and in Reading.
 - [ ] **Check by a Swedish speaker.** Written by AI. Facts in the texts (25 vacation days, collective agreements, probation) are general information, not legal advice.
 - [x] **Step 2: conversations.** The Tutor chat is in the Swedish course, with 6 scenes (`src/modules/tutor/scenariosSwedish.ts`): job interview, a customer calls, team meeting, your contract, small talk at fika, call in sick.
   - Each step of `/business` has its own conversation as a fourth part. Fika and calling in sick are extra.

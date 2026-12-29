@@ -41,6 +41,8 @@ One file per topic in `src/content/sv/`. Lagom's 14 themes stay 14 topics, becau
 
 ## Topics
 
+The word counts are the original ones from Lagom. Since December 29, 2026 every topic has 24 words (432 with the four `sv-business-…` topics); the new ones were written by AI.
+
 | Lagom theme | New topic | Words | German title |
 |---|---|---|---|
 | Work | `sv-work` 💼 Jobs & applications | 12 B1 | Jobs & Bewerbungen |

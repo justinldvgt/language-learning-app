@@ -169,6 +169,11 @@ test("all courses completely practised fit into the account (1 MB), and unpackin
   const bytes = new Blob([JSON.stringify(packed)]).size;
   assert.ok(bytes < 850_000, `${bytes} bytes`);
   assert.deepEqual(unpack(packed), data);
+  // Days are packed next to null, and progress saved before days were packed can still be read.
+  const some = { words: { a: { n: 1, day: "2026-12-22" }, b: { n: 2, day: null } }, srs: { b: { day: "2026-12-23", text: "x" } } };
+  assert.deepEqual(unpack(pack(some, 0, 0)), some);
+  const older = JSON.stringify({ keys: ["a"], tables: { words: { fields: ["n", "day"], rows: [[0, 1, "2026-12-22"]] } }, rest: { goal: 20 } });
+  assert.deepEqual(unpack({ "packed-v2": older }), { goal: 20, words: { a: { n: 1, day: "2026-12-22" } } });
   // Up to about 700 KB, the format that older app versions can read is still used.
   const twoCourses = { activity, ...course("en:"), ...course("sv:", swedishKeys) };
   assert.deepEqual(Object.keys(pack(twoCourses)), ["packed-v1"]);

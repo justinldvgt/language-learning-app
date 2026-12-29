@@ -16,7 +16,7 @@ Choose on your first visit. To switch, use the big **"I'm learning"** buttons at
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
 - 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
-- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 215 words in 18 topics with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 14 Reading texts, a **B1 → B2 path** in six steps **Business Swedish** in four steps (job interview, emails, meetings, contract) and 6 Tutor chats about work.
+- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 432 words in 18 topics (24 each) with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 14 Reading texts, a **B1 → B2 path** in six steps **Business Swedish** in four steps (job interview, emails, meetings, contract) and 6 Tutor chats about work.
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
