@@ -80,7 +80,12 @@ test("fixed days, holidays, December and months without a list", () => {
   assert.equal(onDay("2026-12-06").word, "der Nikolaus");
   assert.equal(onDay("2026-12-24", "en").word, "Christmas Eve");
   assert.equal(onDay("2026-12-31").word, "das Silvester");
-  assert.equal(onDay("2027-07-04").month, null);
+  assert.equal(onDay("2027-07-04", "en").word, "Independence Day");
+  assert.equal(onDay("2027-09-06", "en").word, "Labor Day");
+  assert.equal(onDay("2027-09-12", "en").word, "Grandparents Day");
+  assert.equal(onDay("2026-09-19").word, "O'zapft is!");
+  assert.equal(onDay("2027-09-18").word, "O'zapft is!");
+  assert.equal(onDay("2027-10-04").month, null);
 });
 
 test("every day of two years has a word, never the same two days in a row", () => {
