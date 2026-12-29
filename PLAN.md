@@ -7,9 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 18 – word of the day for each month (see below). Step 1 (January to March, Christmas page removed) is built on `develop`, waiting for the user to try it. Everything up to phase 17 is published.
+- **Phase:** 18 – word of the day for each month (see below). Steps 1 and 2 (January to June, Christmas page removed) are built on `develop`, waiting for the user to try it. Everything up to phase 17 is published.
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
-- **Next step:** publish step 1 when the user says so (best before January 1), then step 2: April to June.
+- **Next step:** publish steps 1 and 2 when the user says so (best before January 1), then step 3: July to September.
 
 ## Environment notes
 
@@ -350,7 +350,7 @@ Decisions by the user: delete the Christmas page but keep its 44 words in the co
 - [x] `src/content/months/german.ts` and `english.ts`: the position in a month's list is the day (word 14 of February = February 14). Holidays that move (Rosenmontag, Easter, Martin Luther King Jr. Day, clock change …) have a date rule from `src/core/holidays.ts` and replace the month's word on that day.
 - [x] December uses 31 of the course's Christmas words (`DECEMBER` in `src/core/wordOfDay.ts`), so Nikolaus is on December 6 and Christmas Eve on December 24.
 - [x] Step 1: January, February, March (91 words and 6 movable holidays per course).
-- [ ] Step 2: April, May, June (movable: Mother's Day, Ascension Day, Pentecost, Memorial Day, Father's Day; Easter is already there)
+- [x] Step 2: April, May, June (91 words per course; movable: Mother's Day, Ascension Day, Pentecost and Whit Monday; Mother's Day, Victoria Day, Memorial Day, Father's Day)
 - [ ] Step 3: July, August, September (Labor Day; Oktoberfest)
 - [ ] Step 4: October, November (Thanksgiving in the U.S. and Canada, clock change, first Advent)
 

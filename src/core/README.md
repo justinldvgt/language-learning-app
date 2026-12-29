@@ -37,7 +37,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `useToday.ts` | `useToday()`: the current day, updates by itself at midnight | Daily learning |
 | `dailyPlan.ts` | `getDailyPlan(day)`: today's 4 exercises; `isPlanDone()` (checked by `activity.ts`) | Daily learning |
 | `xp.ts` | XP and levels from the activity log: `dayXp()`, `totalXp()`, `getLevel()`, `getReward()` | Daily learning |
-| `wordOfDay.ts`, `holidays.ts`, `useActivity.ts` | `getWordOfDay(day, …)`: holiday, month word or course word; dates of holidays that move (`easter`, `nthWeekday`, `lastSunday`); the activity log as a live React hook | Daily learning |
+| `wordOfDay.ts`, `holidays.ts`, `useActivity.ts` | `getWordOfDay(day, …)`: holiday, month word or course word; dates of holidays that move (`easter`, `nthWeekday`, `lastWeekday`); the activity log as a live React hook | Daily learning |
 | `ui/OnDeviceAiCard.tsx` | `useOnDeviceAI()` (availability, shared on/off switch, download) and the status card shown in modules that use the free AI | Describe the picture |
 | `placement.ts` | Level test: `pickPlacementWords()`, `recommend(answers)`, saved result | Feature list v2 |
 | `difficulty.ts`, `levelFit.ts` | Words that fit the learner: `fitWords(ordered, count, getLevelFit())` (few learned words, A2 step by step) | Level fit |

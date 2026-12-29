@@ -5,7 +5,7 @@ import { ENGLISH_YEAR } from "../content/months/english.ts";
 import { GERMAN_YEAR } from "../content/months/german.ts";
 import type { TopicFile, Word } from "./content/types.ts";
 import { addDays } from "./dates.ts";
-import { easter, lastSunday, nthWeekday } from "./holidays.ts";
+import { easter, lastWeekday, nthWeekday } from "./holidays.ts";
 import { DECEMBER, getWordOfDay } from "./wordOfDay.ts";
 
 const load = (id: string): Word[] => {
@@ -26,7 +26,11 @@ test("holidays that move are on the right day", () => {
   assert.equal(nthWeekday(2027, 1, 1, 3), "2027-01-18"); // Martin Luther King Jr. Day
   assert.equal(nthWeekday(2027, 3, 0, 2), "2027-03-14"); // U.S. daylight saving time
   assert.equal(nthWeekday(2026, 2, 0, 1), "2026-02-01"); // the month starts on that weekday
-  assert.deepEqual([2026, 2027, 2028].map((y) => lastSunday(y, 3)), ["2026-03-29", "2027-03-28", "2028-03-26"]);
+  assert.equal(easter(2027, 39), "2027-05-06"); // Ascension Day
+  assert.equal(nthWeekday(2027, 5, 0, 2), "2027-05-09"); // Mother's Day
+  assert.deepEqual([2026, 2027].map((y) => lastWeekday(y, 5, 1)), ["2026-05-25", "2027-05-31"]); // Memorial Day
+  assert.deepEqual([2026, 2027].map((y) => lastWeekday(y, 5, 1, 24)), ["2026-05-18", "2027-05-24"]); // Victoria Day
+  assert.deepEqual([2026, 2027, 2028].map((y) => lastWeekday(y, 3, 0)), ["2026-03-29", "2027-03-28", "2028-03-26"]);
 });
 
 test("each month has one word per day, and no word comes twice in a year", () => {
@@ -67,6 +71,12 @@ test("fixed days, holidays, December and months without a list", () => {
   assert.equal(onDay("2027-02-02", "en").word, "Groundhog Day");
   assert.equal(onDay("2027-01-18", "en").word, "Martin Luther King Jr. Day");
   assert.equal(onDay("2027-03-17", "en").word, "St. Patrick's Day");
+  assert.equal(onDay("2027-05-01").word, "der Tag der Arbeit");
+  assert.equal(onDay("2027-05-16").word, "Frohe Pfingsten!");
+  assert.equal(onDay("2027-06-24").word, "der Johannistag");
+  assert.equal(onDay("2027-04-15", "en").word, "Tax Day");
+  assert.equal(onDay("2027-06-19", "en").word, "Juneteenth");
+  assert.equal(onDay("2027-06-20", "en").word, "Father's Day");
   assert.equal(onDay("2026-12-06").word, "der Nikolaus");
   assert.equal(onDay("2026-12-24", "en").word, "Christmas Eve");
   assert.equal(onDay("2026-12-31").word, "das Silvester");

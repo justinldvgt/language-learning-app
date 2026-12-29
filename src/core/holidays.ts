@@ -19,8 +19,8 @@ export function nthWeekday(year: number, month: number, weekday: number, n: numb
   return toDayKey(new Date(year, month - 1, 1 + ((weekday - first + 7) % 7) + (n - 1) * 7));
 }
 
-/** The last Sunday of a month. */
-export function lastSunday(year: number, month: number): DayKey {
-  const last = new Date(year, month, 0);
-  return toDayKey(new Date(year, month - 1, last.getDate() - last.getDay()));
+/** lastWeekday(2027, 5, 1) = the last Monday in May; with `upTo` 24: the last Monday on or before May 24. */
+export function lastWeekday(year: number, month: number, weekday: number, upTo = new Date(year, month, 0).getDate()): DayKey {
+  const end = new Date(year, month - 1, upTo).getDay();
+  return toDayKey(new Date(year, month - 1, upTo - ((end - weekday + 7) % 7)));
 }
