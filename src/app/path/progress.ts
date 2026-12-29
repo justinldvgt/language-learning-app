@@ -4,14 +4,14 @@ import { toDayKey } from "../../core/dates.ts";
 import { getLearnedCheck } from "../../core/learned.ts";
 import { BEST_KEY as GRAMMAR_BEST } from "../../modules/grammar/progress.ts";
 import { BEST_KEY as TEXTS_BEST } from "../../modules/reading/progress.ts";
-import { getStepProgress, PATH, type StepProgress } from "./steps.ts";
+import { getStepProgress, type Path, type StepProgress } from "./steps.ts";
 
-/** The learner's progress in every step, read fresh from storage. */
-export function getPathProgress(): StepProgress[] {
+/** The learner's progress in every step of a path, read fresh from storage. */
+export function getPathProgress(path: Path): StepProgress[] {
   const isLearned = getLearnedCheck(toDayKey());
   const grammar = getBest(GRAMMAR_BEST);
   const texts = getBest(TEXTS_BEST);
-  return PATH.map((step) => {
+  return path.steps.map((step) => {
     const wordKeys = (getTopic(step.topicId)?.words ?? []).map((word) => word.key);
     return getStepProgress(step, { wordKeys, isLearned, grammar, texts });
   });

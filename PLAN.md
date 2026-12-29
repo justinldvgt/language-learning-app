@@ -369,7 +369,7 @@ Decisions by the user: English meanings only; only B1 and B2 words for now; the 
   - Every module lists its courses. Lesson modules without Swedish content use `getLessonCourse()`.
   - Swedish answer checking is built already (`src/core/answersSwedish.ts`), because `words.ts` needs it.
   - Written by AI: definite and plural forms, the type "conjunction" and 4 synonyms. A check by a Swedish speaker is still open.
-- [x] **20. Swedish vocabulary and en/ett trainer.** Swedish is in the course switch (on `develop`, not live yet).
+- [x] **20. Swedish vocabulary and en/ett trainer.** Swedish is in the course switch (live since December 29, 2026).
   - Flashcards, Mistakes, Multiple choice, Type the answer, Listen & speak and Progress work in Swedish: buttons for å, ä, ö, Swedish praise, badges and greeting, German texts for everything new.
   - **en / ett** replaces der, die, das (moved here from phase 21, user request). Half of each round is *ett*, with short notes (definite form, endings such as -ning).
   - The daily plan has 3 exercises (4 since phase 21): en / ett plus two of Multiple choice, Type the answer and Listen & speak.
@@ -386,6 +386,24 @@ Decisions by the user: English meanings only; only B1 and B2 words for now; the 
   - No new progress is stored: practice outside the path counts too. All steps are open; the first unfinished one is marked.
   - Reached from a banner on the start page (in place of the level test), the search and the guide.
 - [ ] **23. More.** Listening, Tutor chats at B1–B2, a Guidebook, more words.
+
+## 20. Business Swedish (December 2026, user request)
+
+The user is preparing to work in Sweden. This part of the Swedish course teaches the language of the workplace.
+
+- [x] **Step 1: page `/business`.** Works like the B1 → B2 path (same page and rules, `BUSINESS_PATH` in `src/app/path/steps.ts`). Reached from a green banner on the start page, the search and the guide.
+
+  | Step | Words (12 each) | Grammar (existing topic) | Text |
+  |---|---|---|---|
+  | 1 | Job interview | Did or have done | Elin på arbetsintervju |
+  | 2 | Emails & phone calls | If I had … I would have (polite *skulle*, *vore*) | Ett mejl till kunden |
+  | 3 | Meetings | Word order after att, eftersom, som | Möten på svenska |
+  | 4 | Contract & workplace | The s-passive | Villkor på svenska arbetsplatser |
+
+  The 48 words and 4 texts are also in all practice modes and in Reading. The Swedish course now has 215 words in 18 topics and 14 texts.
+- [ ] **Check by a Swedish speaker.** Written by AI. Facts in the texts (25 vacation days, collective agreements, probation) are general information, not legal advice.
+- [ ] **Step 2: conversations.** Tutor chats for work: job interview, phone call with a customer, small talk at fika. Needs Swedish in the Tutor module (phase 23).
+- [ ] **Step 3: more topics.** Presentations, negotiating a salary, numbers and money, authorities (personnummer, Skatteverket), and words for the user's own field.
 
 ## Ideas backlog
 

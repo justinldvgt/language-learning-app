@@ -16,7 +16,7 @@ Choose on your first visit. To switch, use the big **"I'm learning"** buttons at
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
 - 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
-- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 167 words in 14 topics with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 10 Reading texts and a **B1 → B2 path** that combines them in six steps.
+- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 215 words in 18 topics with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 14 Reading texts, a **B1 → B2 path** in six steps and **Business Swedish** in four steps (job interview, emails, meetings, contract).
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
@@ -38,7 +38,7 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | 🔀 Irregular verbs | English course only: 54 verbs (go, went, gone) in a table with 🔊, and rounds of 10 gaps. |
 | 🧩 Grammar | 12 foundation topics per course (Swedish: 14 topics, B1–B2) with the rule, examples and an exercise side by side. Each round picks 6 of 12 questions. Score 80% to pass a topic. |
 | 👂 Listening | 30 spoken sentences per course (A1/A2) to type, at normal speed or slowly, with a word-by-word check. |
-| 📰 Reading | 12 short texts per course (A1 to A2+; Swedish: 10 texts, A2+ to B2) with read-aloud, a glossary and 3 questions in the learner's own language. |
+| 📰 Reading | 12 short texts per course (A1 to A2+; Swedish: 14 texts, A2+ to B2) with read-aloud, a glossary and 3 questions in the learner's own language. |
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. The English course has its own 16 chapters (tenses, prepositions, false friends, th, w/v …). |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
@@ -230,3 +230,4 @@ New instructions and rules given during the project are added here.
 - The app language is a separate setting, independent of the course. It must be very clear where to switch between learning German and learning English: big buttons at the top of the start page and a flag button in the header.
 - New features are built and tested on the `develop` branch. The live app (`main`) is only updated after the user has tried them and says so.
 - **Swedish as a third course** (from the user's app Lagom), built step by step. It is in the course switch since phase 20, with **en / ett** questions instead of der, die, das. For now: English meanings only, only B1 and B2 words, and the progress from Lagom is not moved over. Plan: PLAN.md, section 19.
+- **Business Swedish:** the user is preparing to work in Sweden, so the Swedish course has a part for the workplace. Plan: PLAN.md, section 20.

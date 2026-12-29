@@ -1,0 +1,20 @@
+{
+  "id": "sv-business-interview",
+  "title": "Job interview",
+  "icon": "🤝",
+  "description": "Introducing yourself, strengths and salary expectations.",
+  "words": [
+    {"id": "arbetsintervju", "swedish": "arbetsintervju", "article": "en", "definite": "arbetsintervjun", "plural": "arbetsintervjuer", "english": "job interview", "synonyms": ["en anställningsintervju"], "type": "noun", "level": "B1", "example": {"swedish": "Arbetsintervjun varade i en timme.", "english": "The job interview lasted for an hour."}},
+    {"id": "meritforteckning", "swedish": "meritförteckning", "article": "en", "definite": "meritförteckningen", "plural": "meritförteckningar", "english": "CV / résumé", "synonyms": ["ett cv"], "type": "noun", "level": "B2", "example": {"swedish": "Skicka din meritförteckning tillsammans med ansökan.", "english": "Send your CV together with the application."}},
+    {"id": "referens", "swedish": "referens", "article": "en", "definite": "referensen", "plural": "referenser", "english": "reference", "type": "noun", "level": "B1", "example": {"swedish": "Kan du lämna två referenser?", "english": "Can you give two references?"}},
+    {"id": "styrka", "swedish": "styrka", "article": "en", "definite": "styrkan", "plural": "styrkor", "english": "strength", "type": "noun", "level": "B1", "example": {"swedish": "Min största styrka är att jag är lugn under stress.", "english": "My greatest strength is that I am calm under stress."}},
+    {"id": "svaghet", "swedish": "svaghet", "article": "en", "definite": "svagheten", "plural": "svagheter", "english": "weakness", "type": "noun", "level": "B1", "example": {"swedish": "Alla har både styrkor och svagheter.", "english": "Everyone has both strengths and weaknesses."}},
+    {"id": "egenskap", "swedish": "egenskap", "article": "en", "definite": "egenskapen", "plural": "egenskaper", "english": "quality / trait", "type": "noun", "level": "B2", "example": {"swedish": "Tålamod är en viktig egenskap i det här yrket.", "english": "Patience is an important quality in this profession."}},
+    {"id": "examen", "swedish": "examen", "article": "en", "definite": "examen", "plural": "examina", "english": "degree", "type": "noun", "level": "B1", "example": {"swedish": "Hon har en examen i ekonomi.", "english": "She has a degree in economics."}},
+    {"id": "provanstallning", "swedish": "provanställning", "article": "en", "definite": "provanställningen", "plural": "provanställningar", "english": "probationary employment", "type": "noun", "level": "B2", "example": {"swedish": "En provanställning får vara i högst sex månader.", "english": "A probationary employment may last six months at most."}},
+    {"id": "loneansprak", "swedish": "löneanspråk", "article": "ett", "definite": "löneanspråket", "plural": "löneanspråk", "english": "salary expectation", "type": "noun", "level": "B2", "example": {"swedish": "Skriv ditt löneanspråk i ansökan.", "english": "State your salary expectation in the application."}},
+    {"id": "noggrann", "swedish": "noggrann", "article": null, "definite": null, "plural": null, "english": "careful / thorough", "type": "adjective", "level": "B1", "example": {"swedish": "Vi söker en noggrann person med öga för detaljer.", "english": "We are looking for a careful person with an eye for detail."}},
+    {"id": "sjalvstandig", "swedish": "självständig", "article": null, "definite": null, "plural": null, "english": "independent", "type": "adjective", "level": "B1", "example": {"swedish": "Du är självständig men tycker också om att arbeta i grupp.", "english": "You are independent but also like working in a team."}},
+    {"id": "presentera-sig", "swedish": "presentera sig", "article": null, "definite": null, "plural": null, "english": "to introduce oneself", "type": "verb", "level": "B1", "example": {"swedish": "Kan du presentera dig kort?", "english": "Can you introduce yourself briefly?"}}
+  ]
+}

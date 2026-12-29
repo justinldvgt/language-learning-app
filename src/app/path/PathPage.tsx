@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { getTopic } from "../../core/content/index.ts";
 import { courseInfo } from "../../core/course.ts";
 import { msg, t } from "../../core/i18n/index.ts";
-import { getLevelFilter } from "../../core/settings.ts";
+import { getCourseLevels, getLevelFilter } from "../../core/settings.ts";
 import { writeJSON } from "../../core/storage.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
@@ -12,7 +12,7 @@ import { LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
 import { getGrammarTopics } from "../../modules/grammar/courseTopics.ts";
 import { getTexts } from "../../modules/reading/courseTexts.ts";
 import { getPathProgress } from "./progress.ts";
-import { currentStep, PATH, pathPercent, type PathStep, type StepProgress } from "./steps.ts";
+import { currentStep, pathPercent, type Path, type PathStep, type StepProgress } from "./steps.ts";
 
 /** Ways to practise a word topic. The page behind each link remembers its topic under "<id>:topic". */
 const WORD_MODES = [
@@ -24,28 +24,32 @@ const WORD_MODES = [
 const LINK =
   "inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 glass-field px-3 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-(--accent) dark:border-white/20";
 
-/** "/path": all steps of the B1 → B2 path. Every step is open; the first unfinished one is suggested. */
-export default function PathPage() {
-  const progress = getPathProgress();
+/** All steps of one path (B1 → B2 or Business Swedish). Every step is open; the first unfinished one is suggested. */
+export default function PathPage({ path }: { path: Path }) {
+  const progress = getPathProgress(path);
+  const levels = getLevelFilter();
+  // Levels the path needs, but the learner has switched off in Settings.
+  const words = path.steps.flatMap((step) => getTopic(step.topicId)?.words ?? []);
+  const missing = getCourseLevels().filter((level) => !levels.includes(level) && words.some((word) => word.level === level));
   const current = currentStep(progress);
   const percent = pathPercent(progress);
   const finished = progress.filter((step) => step.done).length;
   return (
     <div className="space-y-4">
       <PageHeader
-        icon="🧗"
-        title={t("B1 → B2 path")}
-        description={t("**Six steps from B1 to B2.** Each step has words, a grammar topic and a text that belong together.")}
+        icon={path.icon}
+        title={t(path.title)}
+        description={t(path.description)}
       />
 
       <Card>
         <p className="font-bold">
-          {current === -1 ? `🏆 ${t("You finished the whole path.")} ${courseInfo().wellDone}` : t("{finished} of {total} steps finished", { finished, total: PATH.length })}
+          {current === -1 ? `🏆 ${t("You finished the whole path.")} ${courseInfo().wellDone}` : t("{finished} of {total} steps finished", { finished, total: path.steps.length })}
         </p>
         <div
           className="mt-3 h-3 overflow-hidden rounded-full glass-inset"
           role="progressbar"
-          aria-label={t("B1 → B2 path")}
+          aria-label={t(path.title)}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
@@ -57,16 +61,16 @@ export default function PathPage() {
         </p>
       </Card>
 
-      {!getLevelFilter().includes("B2") && (
+      {missing.length > 0 && (
         <Card>
           <p>
-            <Rich text={t("The words of this path are B2, but B2 is switched off. [Switch it on in Settings](/settings)")} />
+            <Rich text={t("This path has {level} words, but {level} is switched off. [Switch it on in Settings](/settings)", { level: missing.join(" + ") })} />
           </p>
         </Card>
       )}
 
       <ol className="space-y-4">
-        {PATH.map((step, i) => (
+        {path.steps.map((step, i) => (
           <li key={step.topicId}>
             <Step step={step} number={i + 1} progress={progress[i]} isCurrent={i === current} />
           </li>

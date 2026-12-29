@@ -1,5 +1,5 @@
 /**
- * The reading texts of the Swedish course, from easy to harder. From the user's app Lagom.
+ * The reading texts of the Swedish course, from easy to harder. From the user's app Lagom, plus four texts for Business Swedish.
  * Same rules as in texts.ts. The questions are in English, the language the learner already speaks.
  */
 import type { ReadingText } from "./texts.ts";
@@ -75,6 +75,52 @@ export const SWEDISH_TEXTS: ReadingText[] = [
       { question: "What does allemansrätten let you do?", options: ["Camp for a night or two on someone else's land", "Pick any flower you like", "Walk through private gardens"], quote: "Man får också tälta en natt eller två och plocka bär, svamp och blommor som inte är skyddade." },
       { question: "What does “Inte störa, inte förstöra” ask of you?", options: ["Don't disturb and don't destroy", "Don't camp and don't cycle", "Don't pick berries"], quote: "Det betyder att man inte får gå för nära andras hus, lämna skräp eller skada träd och djur." },
       { question: "Why are fires often forbidden in summer?", options: ["Because of the risk of forest fires", "Because of the noise", "Because wood is protected"], quote: "Om man vill göra upp eld måste man vara mycket försiktig, och på sommaren är det ofta förbjudet på grund av risken för skogsbränder." },
+    ],
+  },
+  {
+    id: "arbetsintervju",
+    level: "B1",
+    title: "Elin på arbetsintervju",
+    paragraphs: [
+      "Elin har sökt en tjänst som projektledare på ett företag i Göteborg. I dag är hon på arbetsintervju. Hon är lite nervös, men hon har förberett sig väl och läst mycket om företaget.",
+      "Chefen, Karin, börjar med att berätta om jobbet. Sedan ber hon Elin att presentera sig. Elin säger att hon är noggrann och självständig, men att hon också tycker om att arbeta i grupp. ”Min svaghet är att jag har svårt att säga nej”, erkänner hon.",
+      "Till slut frågar Karin om Elins löneanspråk. Elin har redan jämfört löner på fackförbundets webbplats och kan därför svara direkt. En vecka senare ringer Karin: Elin får jobbet! Hon börjar med en provanställning på sex månader, vilket är vanligt i Sverige.",
+    ],
+    glossary: [
+      { sv: "en projektledare", en: "a project manager" },
+      { sv: "att förbereda sig", en: "to prepare" },
+      { sv: "att erkänna", en: "to admit" },
+      { sv: "ett löneanspråk", en: "a salary expectation" },
+      { sv: "ett fackförbund", en: "a trade union" },
+      { sv: "en provanställning", en: "probationary employment" },
+    ],
+    questions: [
+      { question: "How did Elin prepare for the interview?", options: ["She read a lot about the company", "She visited the office", "She practised with a friend"], quote: "Hon är lite nervös, men hon har förberett sig väl och läst mycket om företaget." },
+      { question: "What does Elin say is her weakness?", options: ["She finds it hard to say no", "She is often late", "She doesn't like teamwork"], quote: "Min svaghet är att jag har svårt att säga nej" },
+      { question: "Why can she answer the question about salary right away?", options: ["She has already compared salaries", "Karin has told her the salary", "She earned the same before"], quote: "Elin har redan jämfört löner på fackförbundets webbplats och kan därför svara direkt." },
+    ],
+  },
+  {
+    id: "mejl",
+    level: "B1",
+    title: "Ett mejl till kunden",
+    paragraphs: [
+      "I Sverige är tonen i mejl ofta vänlig och ganska informell. Nästan alla säger ”du” till varandra, även till chefer och kunder. Man börjar vanligtvis med ”Hej” och förnamnet, inte med titel och efternamn.",
+      "”Hej Johan! Tack för din förfrågan. Jag bifogar vår prislista och ett förslag på en mötestid. Skulle du kunna bekräfta senast på fredag om tiden passar? Hör gärna av dig om du har frågor. Med vänliga hälsningar, Sofia”",
+      "Sofias mejl är kort, men det innehåller allt som behövs. Hon tackar, förklarar vad hon skickar och säger tydligt vad hon behöver och när. Frågan med ”skulle du kunna” låter artigare än ”kan du”.",
+    ],
+    glossary: [
+      { sv: "vanligtvis", en: "usually" },
+      { sv: "en förfrågan", en: "an inquiry" },
+      { sv: "en prislista", en: "a price list" },
+      { sv: "senast på fredag", en: "by Friday at the latest" },
+      { sv: "tydligt", en: "clearly" },
+      { sv: "artig", en: "polite" },
+    ],
+    questions: [
+      { question: "How do you usually start an email in Sweden?", options: ["With “Hej” and the first name", "With the title and surname", "With the name of the company"], quote: "Man börjar vanligtvis med ”Hej” och förnamnet, inte med titel och efternamn." },
+      { question: "What should Johan do by Friday?", options: ["Confirm whether the time suits him", "Send a price list", "Sign a contract"], quote: "Skulle du kunna bekräfta senast på fredag om tiden passar?" },
+      { question: "Why does Sofia write “skulle du kunna”?", options: ["It sounds more polite", "It is shorter", "It is only used with managers"], quote: "Frågan med ”skulle du kunna” låter artigare än ”kan du”." },
     ],
   },
   {
@@ -179,6 +225,31 @@ export const SWEDISH_TEXTS: ReadingText[] = [
     ],
   },
   {
+    id: "moteskultur",
+    level: "B1+",
+    title: "Möten på svenska",
+    paragraphs: [
+      "Den som börjar arbeta i Sverige märker snart att möten är en viktig del av arbetsdagen. De börjar i regel på utsatt tid, och den som kommer fem minuter för sent ber om ursäkt. Ofta finns det en dagordning som alla har fått i förväg.",
+      "På mötet förväntas alla säga vad de tycker, oavsett vilken roll de har. Chefen lyssnar och ställer frågor snarare än att ge order. Målet är att gruppen ska komma överens, något som brukar kallas konsensus. Det kan ta tid, men när beslutet väl är fattat står de flesta bakom det.",
+      "För nya kollegor från andra länder kan detta kännas ovant. ”Först undrade jag varför ingen bestämde något”, berättar Marco från Italien. ”Sedan förstod jag att beslutet ofta växer fram i samtalen före och efter mötet, till exempel under fikat.”",
+      "Efteråt skickar någon ut ett protokoll där det står vad man har bestämt och vem som ska göra vad. Om ingen säger emot räknas det som ett ja.",
+    ],
+    glossary: [
+      { sv: "i regel", en: "as a rule" },
+      { sv: "på utsatt tid", en: "at the agreed time" },
+      { sv: "oavsett", en: "regardless of" },
+      { sv: "att komma överens", en: "to agree" },
+      { sv: "ovan", en: "unfamiliar" },
+      { sv: "ett protokoll", en: "minutes (of a meeting)" },
+      { sv: "att säga emot", en: "to object" },
+    ],
+    questions: [
+      { question: "What is expected of everyone in a meeting?", options: ["To say what they think", "To follow the manager's orders", "To take the minutes"], quote: "På mötet förväntas alla säga vad de tycker, oavsett vilken roll de har." },
+      { question: "Where do decisions often take shape, according to Marco?", options: ["In conversations before and after the meeting", "In the manager's office", "In long emails"], quote: "Sedan förstod jag att beslutet ofta växer fram i samtalen före och efter mötet, till exempel under fikat." },
+      { question: "What happens if nobody objects to the minutes?", options: ["It counts as a yes", "There is another meeting", "The manager decides alone"], quote: "Om ingen säger emot räknas det som ett ja." },
+    ],
+  },
+  {
     id: "kallkritik",
     level: "B2",
     title: "Källkritik i en digital tid",
@@ -255,6 +326,31 @@ export const SWEDISH_TEXTS: ReadingText[] = [
       { question: "What do advocates expect from free public transport?", options: ["Fewer emissions and less congestion", "Faster buses", "More parking spaces"], quote: "Förespråkarna hävdar att fler skulle lämna bilen hemma om bussar och tåg var gratis, vilket skulle minska både utsläpp och trängsel i städerna." },
       { question: "What have cities that tried it found?", options: ["Mostly walkers and cyclists switched to the bus", "Most drivers sold their cars", "Hardly anyone used the buses"], quote: "Erfarenheter från städer som har prövat modellen visar att det främst är fotgängare och cyklister som börjar åka buss, medan bilisterna fortsätter att köra." },
       { question: "What makes people choose the bus, according to the last paragraph?", options: ["That it runs often and on time", "That it is free", "That it is good for the climate"], quote: "Det som får människor att välja bussen är varken priset eller miljön i första hand, utan att den går ofta och kommer i tid." },
+    ],
+  },
+  {
+    id: "arbetsvillkor",
+    level: "B2",
+    title: "Villkor på svenska arbetsplatser",
+    paragraphs: [
+      "I Sverige finns det ingen lagstadgad minimilön. I stället förhandlar fackförbund och arbetsgivare fram kollektivavtal som reglerar löner, arbetstider och tjänstepension. Omkring nio av tio anställda omfattas av ett sådant avtal, vilket förvånar många som kommer från andra länder.",
+      "Vissa rättigheter gäller däremot alla. Enligt lag har man rätt till minst 25 semesterdagar om året, och de flesta har rätt att ta fyra veckor i följd under sommaren. I juli kan det därför vara svårt att få tag på någon på kontoret. Föräldrar har dessutom rätt att vara lediga för att ta hand om sina barn.",
+      "Innan man skriver under ett anställningsavtal är det klokt att läsa det noga. Finns det ett kollektivavtal på arbetsplatsen? Hur lång är uppsägningstiden? Betalas övertiden ut i pengar, eller ingår den i lönen? Den som är medlem i facket kan få hjälp att granska avtalet.",
+    ],
+    glossary: [
+      { sv: "ett villkor", en: "a condition" },
+      { sv: "lagstadgad", en: "required by law" },
+      { sv: "att omfattas av", en: "to be covered by" },
+      { sv: "i följd", en: "in a row" },
+      { sv: "att få tag på", en: "to get hold of" },
+      { sv: "noga", en: "carefully" },
+      { sv: "att ingå", en: "to be included" },
+      { sv: "facket", en: "the trade union" },
+    ],
+    questions: [
+      { question: "How are wages regulated in Sweden?", options: ["By agreements between unions and employers", "By a minimum wage law", "By each employee alone"], quote: "I stället förhandlar fackförbund och arbetsgivare fram kollektivavtal som reglerar löner, arbetstider och tjänstepension." },
+      { question: "Why is it hard to reach people at the office in July?", options: ["Many are on vacation for weeks", "Offices are closed by law", "Everyone works from home"], quote: "Enligt lag har man rätt till minst 25 semesterdagar om året, och de flesta har rätt att ta fyra veckor i följd under sommaren." },
+      { question: "Who can get help checking a contract?", options: ["Members of the union", "Only managers", "Only parents"], quote: "Den som är medlem i facket kan få hjälp att granska avtalet." },
     ],
   },
 ];

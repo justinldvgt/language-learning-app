@@ -1,0 +1,20 @@
+{
+  "id": "sv-business-contract",
+  "title": "Contract & workplace",
+  "icon": "📝",
+  "description": "Your employment contract, vacation and working hours in Sweden.",
+  "words": [
+    {"id": "anstallningsavtal", "swedish": "anställningsavtal", "article": "ett", "definite": "anställningsavtalet", "plural": "anställningsavtal", "english": "employment contract", "synonyms": ["ett anställningskontrakt"], "type": "noun", "level": "B2", "example": {"swedish": "Läs anställningsavtalet noga innan du skriver under.", "english": "Read the employment contract carefully before you sign."}},
+    {"id": "kollektivavtal", "swedish": "kollektivavtal", "article": "ett", "definite": "kollektivavtalet", "plural": "kollektivavtal", "english": "collective agreement", "type": "noun", "level": "B2", "example": {"swedish": "Företaget har kollektivavtal.", "english": "The company has a collective agreement."}},
+    {"id": "uppsagningstid", "swedish": "uppsägningstid", "article": "en", "definite": "uppsägningstiden", "plural": "uppsägningstider", "english": "notice period", "type": "noun", "level": "B2", "example": {"swedish": "Min uppsägningstid är tre månader.", "english": "My notice period is three months."}},
+    {"id": "semester", "swedish": "semester", "article": "en", "definite": "semestern", "plural": "semestrar", "english": "vacation / holiday", "type": "noun", "level": "B1", "example": {"swedish": "I juli har många svenskar semester.", "english": "In July many Swedes are on vacation."}},
+    {"id": "foraldraledighet", "swedish": "föräldraledighet", "article": "en", "definite": "föräldraledigheten", "plural": null, "english": "parental leave", "type": "noun", "level": "B2", "example": {"swedish": "Han är tillbaka på jobbet efter sin föräldraledighet.", "english": "He is back at work after his parental leave."}},
+    {"id": "arbetstid", "swedish": "arbetstid", "article": "en", "definite": "arbetstiden", "plural": "arbetstider", "english": "working hours", "type": "noun", "level": "B1", "example": {"swedish": "Vi har flexibla arbetstider.", "english": "We have flexible working hours."}},
+    {"id": "overtid", "swedish": "övertid", "article": "en", "definite": "övertiden", "plural": null, "english": "overtime", "type": "noun", "level": "B1", "example": {"swedish": "Hon arbetade övertid hela veckan.", "english": "She worked overtime all week."}},
+    {"id": "tjanstepension", "swedish": "tjänstepension", "article": "en", "definite": "tjänstepensionen", "plural": "tjänstepensioner", "english": "occupational pension", "type": "noun", "level": "B2", "example": {"swedish": "Arbetsgivaren betalar in till min tjänstepension.", "english": "The employer pays into my occupational pension."}},
+    {"id": "friskvardsbidrag", "swedish": "friskvårdsbidrag", "article": "ett", "definite": "friskvårdsbidraget", "plural": "friskvårdsbidrag", "english": "wellness allowance", "type": "noun", "level": "B2", "example": {"swedish": "Jag betalar gymmet med mitt friskvårdsbidrag.", "english": "I pay for the gym with my wellness allowance."}},
+    {"id": "kollega", "swedish": "kollega", "article": "en", "definite": "kollegan", "plural": "kollegor", "english": "colleague", "synonyms": ["en arbetskamrat"], "type": "noun", "level": "B1", "example": {"swedish": "Mina kollegor fikar klockan tio.", "english": "My colleagues have a coffee break at ten."}},
+    {"id": "chef", "swedish": "chef", "article": "en", "definite": "chefen", "plural": "chefer", "english": "manager / boss", "type": "noun", "level": "B1", "example": {"swedish": "Min chef är öppen för nya idéer.", "english": "My manager is open to new ideas."}},
+    {"id": "sjukanmala-sig", "swedish": "sjukanmäla sig", "article": null, "definite": null, "plural": null, "english": "to call in sick", "type": "verb", "level": "B2", "example": {"swedish": "Du måste sjukanmäla dig före klockan åtta.", "english": "You have to call in sick before eight o'clock."}}
+  ]
+}

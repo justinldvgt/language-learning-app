@@ -7,7 +7,7 @@ Phase 20 did: course switch, en/ett trainer, daily plan, word of the day, texts 
 
 Phase 21 did: Grammar (`topicsSwedish.ts`) and Reading (`textsSwedish.ts`), 4 exercises in the daily plan.
 
-Phase 22 did: the B1 → B2 path (`src/app/path/`). Its steps use the ids of the word topics, grammar topics and texts, so never change those ids.
+Phase 22 did: the B1 → B2 path (`src/app/path/`). Business Swedish (PLAN.md, section 20) uses the same page with 4 more topics (`sv-business-…`) and texts. Its steps use the ids of the word topics, grammar topics and texts, so never change those ids.
 
 ## Places without Swedish content
 

@@ -41,7 +41,7 @@ export default function GuidePage() {
         {hasLevelTest() ? (
           <p><Rich text={t("Not sure where to start? [Take the 2-minute level test](/level-test): it recommends A1, A1 + A2, or A2 (skipping the basics).")} /></p>
         ) : (
-          <p><Rich text={t("The Swedish course has **B1 and B2 words**, so you should already know the basics. The [B1 → B2 path](/path) leads you through words, grammar and texts in six steps.")} /></p>
+          <p><Rich text={t("The Swedish course has **B1 and B2 words**, so you should already know the basics. The [B1 → B2 path](/path) leads you through words, grammar and texts in six steps. Getting ready for a job in Sweden? Try [Business Swedish](/business).")} /></p>
         )}
         <p>{t("Every mode picks words that fit your level: words you've already learned come back only now and then for a quick review, and with {lower} + {higher} you start mostly with {lower} and get more {higher} as you learn.", { lower, higher })}</p>
       </Section>

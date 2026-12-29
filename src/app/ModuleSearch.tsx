@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { getCourse } from "../core/course.ts";
 import { hasLevelTest } from "../core/placement.ts";
 import { search } from "../core/search.ts";
+import { PATHS } from "./path/steps.ts";
 import { getModules } from "../modules/registry.ts";
 import { inAppLanguage } from "../modules/types.ts";
 import { msg, t } from "../core/i18n/index.ts";
@@ -14,13 +15,14 @@ const PAGES: Item[] = [
   { title: msg("Get started"), description: msg("A short guide to all features."), keywords: "guide help how tutorial anleitung hilfe", icon: "🚀", route: "/guide" },
   { title: msg("Level test"), description: msg("12 quick questions to find your level."), keywords: "placement a1 a2 einstufungstest", icon: "🧭", route: "/level-test" },
   { title: msg("B1 → B2 path"), description: msg("Six steps with words, grammar and a text each."), keywords: "learning path steps course lernpfad plan", icon: "🧗", route: "/path" },
+  { title: msg("Business Swedish"), description: msg("Job interview, emails, meetings and your contract."), keywords: "work job office career beruf arbeit büro wirtschaft jobb", icon: "👔", route: "/business" },
   { title: msg("Practice history"), description: msg("Your last sessions with every answer."), keywords: "sessions review answers verlauf", icon: "🕘", route: "/progress/history" },
 ];
 
-/** Level test and path belong to different courses. */
+/** Level test and paths belong to different courses. */
 function isAvailable(page: Item): boolean {
   if (page.route === "/level-test") return hasLevelTest();
-  return page.route !== "/path" || getCourse() === "sv";
+  return !PATHS.some((path) => path.route === page.route) || getCourse() === "sv";
 }
 
 function SearchIcon() {

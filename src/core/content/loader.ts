@@ -21,9 +21,10 @@ const swedishFiles = import.meta.glob<TopicFile<SwedishEntry>>("../../content/sv
 const TOPIC_ORDER = [
   "greetings", "everyday", "family", "feelings", "food", "numbers", "time", "weather", "home", "city",
   "travel", "shopping", "clothes", "health", "work", "school", "hobbies", "nature", "technology",
-  // Swedish: B1 topics, then B2.
+  // Swedish: B1 topics, B2 topics, then Business Swedish.
   "sv-work", "sv-society", "sv-feelings", "sv-everyday-life", "sv-nature-climate", "sv-health", "sv-linking-words", "sv-key-verbs",
   "sv-working-life", "sv-media", "sv-consumption", "sv-education", "sv-wellbeing", "sv-debate",
+  "sv-business-interview", "sv-business-email", "sv-business-meetings", "sv-business-contract",
 ];
 
 function sortTopics(a: Topic, b: Topic): number {

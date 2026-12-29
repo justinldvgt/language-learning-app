@@ -15,7 +15,7 @@ import { CourseChoice } from "./CourseChoice.tsx";
 import { DailyPlan, Dashboard, WordOfDay } from "./HomeToday.tsx";
 import LoginReminder from "./LoginReminder.tsx";
 import { getPathProgress } from "./path/progress.ts";
-import { currentStep, PATH } from "./path/steps.ts";
+import { B2_PATH, BUSINESS_PATH, currentStep, type Path } from "./path/steps.ts";
 import { locale, t } from "../core/i18n/index.ts";
 import { CourseSwitch } from "../core/ui/CourseSwitch.tsx";
 
@@ -32,6 +32,7 @@ const accent = (color: string | undefined) => (color ? ({ "--accent": color } as
 const BANNER_COLORS = {
   gold: "bg-[#ffc400] text-stone-950",
   blue: "bg-[#1f5fff] text-white",
+  green: "bg-[#0a7a55] text-white",
 };
 
 function Banner(props: { to: string; icon: string; title: string; text: string; color: keyof typeof BANNER_COLORS }) {
@@ -55,20 +56,19 @@ function Banner(props: { to: string; icon: string; title: string; text: string; 
   );
 }
 
-/** Swedish course: where the learner is on the B1 → B2 path. */
-function PathBanner() {
-  const progress = getPathProgress();
-  const current = currentStep(progress);
-  const topic = getTopic(PATH[current]?.topicId ?? "");
+/** Swedish course: where the learner is on a path. */
+function PathBanner({ path, color }: { path: Path; color: keyof typeof BANNER_COLORS }) {
+  const current = currentStep(getPathProgress(path));
+  const topic = getTopic(path.steps[current]?.topicId ?? "");
   return (
     <Banner
-      to="/path"
-      color="blue"
-      icon="🧗"
-      title={t("B1 → B2 path")}
+      to={path.route}
+      color={color}
+      icon={path.icon}
+      title={t(path.title)}
       text={
         topic
-          ? t("Step {number} of {total}: {topic}. Words, grammar and a text that belong together.", { number: current + 1, total: PATH.length, topic: t(topic.title) })
+          ? t("Step {number} of {total}: {topic}. Words, grammar and a text that belong together.", { number: current + 1, total: path.steps.length, topic: t(topic.title) })
           : t("You finished the whole path.")
       }
     />
@@ -92,7 +92,7 @@ export default function HomePage() {
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
   const started = Object.keys(getActivity()).length > 0;
-  // Two link cards of the same size: the guide, and the level test or (Swedish) the path.
+  // Link cards: the guide, and the level test or (Swedish) the two paths.
   const banners = (
     <div className="mb-4 grid gap-3 sm:grid-cols-2">
       <Banner
@@ -103,7 +103,12 @@ export default function HomePage() {
         text={t("A 2-minute guide to all features: modes, courses, progress, backup and more.")}
       />
       {!hasLevelTest() ? (
-        <PathBanner />
+        <>
+          <PathBanner path={B2_PATH} color="blue" />
+          <div className="sm:col-span-2">
+            <PathBanner path={BUSINESS_PATH} color="green" />
+          </div>
+        </>
       ) : placement ? (
         <Banner
           to="/level-test"

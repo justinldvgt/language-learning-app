@@ -1,6 +1,7 @@
 /**
- * The B1 → B2 path of the Swedish course: six steps, each with a word topic, a grammar topic
- * and a text that belong together (from the user's app Lagom).
+ * The two paths of the Swedish course. Each step has a word topic, a grammar topic and a text that belong together:
+ * - B1 → B2: six steps (from the user's app Lagom)
+ * - Business Swedish: four steps to prepare for a job in Sweden
  * Nothing extra is stored: a step's progress comes from the words, grammar rounds and texts themselves,
  * so practice outside the path counts too.
  */
@@ -16,7 +17,7 @@ export type PathStep = {
   textId: string;
 };
 
-export const PATH: PathStep[] = [
+const B2_STEPS: PathStep[] = [
   { topicId: "sv-working-life", grammarId: "partikelverb", textId: "distansarbete", summary: msg("Talk about careers, contracts and how work is changing.") },
   { topicId: "sv-media", grammarId: "utbrytning", textId: "kallkritik", summary: msg("Follow the news and weigh up what you read.") },
   { topicId: "sv-consumption", grammarId: "particip", textId: "secondhand", summary: msg("Discuss what we buy, use and throw away.") },
@@ -24,6 +25,33 @@ export const PATH: PathStep[] = [
   { topicId: "sv-wellbeing", grammarId: "konditionalis", textId: "utmattning", summary: msg("Talk about stress, rest and what you would do differently.") },
   { topicId: "sv-debate", grammarId: "sambandsord", textId: "kollektivtrafik", summary: msg("Build an argument and weigh two sides against each other.") },
 ];
+
+const BUSINESS_STEPS: PathStep[] = [
+  { topicId: "sv-business-interview", grammarId: "past", textId: "arbetsintervju", summary: msg("Introduce yourself and talk about what you have done so far.") },
+  { topicId: "sv-business-email", grammarId: "konditionalis", textId: "mejl", summary: msg("Write friendly emails and ask politely: skulle du kunna …?") },
+  { topicId: "sv-business-meetings", grammarId: "bisats", textId: "moteskultur", summary: msg("Say what you think, agree on something and follow up.") },
+  { topicId: "sv-business-contract", grammarId: "passive", textId: "arbetsvillkor", summary: msg("Understand your contract, vacation and rights at work.") },
+];
+
+export type Path = { route: string; icon: string; title: string; description: string; steps: PathStep[] };
+
+export const B2_PATH: Path = {
+  route: "/path",
+  icon: "🧗",
+  title: msg("B1 → B2 path"),
+  description: msg("**Six steps from B1 to B2.** Each step has words, a grammar topic and a text that belong together."),
+  steps: B2_STEPS,
+};
+
+export const BUSINESS_PATH: Path = {
+  route: "/business",
+  icon: "👔",
+  title: msg("Business Swedish"),
+  description: msg("**Four steps to get ready for a job in Sweden:** interview, emails, meetings and your contract."),
+  steps: BUSINESS_STEPS,
+};
+
+export const PATHS: Path[] = [B2_PATH, BUSINESS_PATH];
 
 /** Share of a topic's words to learn. Not all of them, so one stubborn word doesn't block a step. */
 const WORDS_SHARE = 0.8;

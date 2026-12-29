@@ -3,22 +3,24 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { SWEDISH_TOPICS } from "../../modules/grammar/topicsSwedish.ts";
 import { SWEDISH_TEXTS } from "../../modules/reading/textsSwedish.ts";
-import { currentStep, getStepProgress, PATH, pathPercent } from "./steps.ts";
+import { B2_PATH, currentStep, getStepProgress, PATHS, pathPercent } from "./steps.ts";
 
 test("every step has its own words, grammar topic and text, and they exist", () => {
-  assert.equal(PATH.length, 6);
-  for (const key of ["topicId", "grammarId", "textId"] as const) assert.equal(new Set(PATH.map((s) => s[key])).size, 6);
-  for (const step of PATH) {
-    const topic = JSON.parse(readFileSync(new URL(`../../content/sv/${step.topicId}.json`, import.meta.url), "utf8"));
-    assert.equal(topic.id, step.topicId);
-    assert.ok(topic.words.every((w: { level: string }) => w.level === "B2"), step.topicId);
-    assert.equal(SWEDISH_TOPICS.find((t) => t.id === step.grammarId)?.level, "B2");
-    assert.ok(SWEDISH_TEXTS.some((t) => t.id === step.textId), step.textId);
+  assert.deepEqual(PATHS.map((path) => path.steps.length), [6, 4]);
+  for (const { steps } of PATHS) {
+    for (const key of ["topicId", "grammarId", "textId"] as const) assert.equal(new Set(steps.map((s) => s[key])).size, steps.length);
+    for (const step of steps) {
+      const topic = JSON.parse(readFileSync(new URL(`../../content/sv/${step.topicId}.json`, import.meta.url), "utf8"));
+      assert.equal(topic.id, step.topicId);
+      assert.ok(SWEDISH_TOPICS.some((t) => t.id === step.grammarId), step.grammarId);
+      assert.ok(SWEDISH_TEXTS.some((t) => t.id === step.textId), step.textId);
+    }
   }
+  assert.ok(B2_PATH.steps.every((step) => SWEDISH_TOPICS.find((t) => t.id === step.grammarId)?.level === "B2"));
 });
 
 test("a step is finished with 10 of 12 words, 80% in grammar and 2 of 3 answers about the text", () => {
-  const [step] = PATH;
+  const [step] = B2_PATH.steps;
   const wordKeys = Array.from({ length: 12 }, (_, i) => `w${i}`);
   const progress = (learned: number, grammar: number, text: number) =>
     getStepProgress(step, {

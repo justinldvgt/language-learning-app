@@ -1,0 +1,20 @@
+{
+  "id": "sv-business-meetings",
+  "title": "Meetings",
+  "icon": "📅",
+  "description": "Planning meetings, making decisions and following up.",
+  "words": [
+    {"id": "mote", "swedish": "möte", "article": "ett", "definite": "mötet", "plural": "möten", "english": "meeting", "type": "noun", "level": "B1", "example": {"swedish": "Mötet börjar klockan nio.", "english": "The meeting starts at nine o'clock."}},
+    {"id": "dagordning", "swedish": "dagordning", "article": "en", "definite": "dagordningen", "plural": "dagordningar", "english": "agenda", "type": "noun", "level": "B2", "example": {"swedish": "Första punkten på dagordningen är budgeten.", "english": "The first item on the agenda is the budget."}},
+    {"id": "protokoll", "swedish": "protokoll", "article": "ett", "definite": "protokollet", "plural": "protokoll", "english": "minutes (of a meeting)", "type": "noun", "level": "B2", "example": {"swedish": "Vem skriver protokoll i dag?", "english": "Who is taking the minutes today?"}},
+    {"id": "deltagare", "swedish": "deltagare", "article": "en", "definite": "deltagaren", "plural": "deltagare", "english": "participant", "type": "noun", "level": "B1", "example": {"swedish": "Alla deltagare fick materialet i förväg.", "english": "All participants got the material in advance."}},
+    {"id": "beslut", "swedish": "beslut", "article": "ett", "definite": "beslutet", "plural": "beslut", "english": "decision", "type": "noun", "level": "B1", "example": {"swedish": "Vi måste fatta ett beslut i dag.", "english": "We have to make a decision today."}},
+    {"id": "tidsfrist", "swedish": "tidsfrist", "article": "en", "definite": "tidsfristen", "plural": "tidsfrister", "english": "deadline", "synonyms": ["en deadline"], "type": "noun", "level": "B2", "example": {"swedish": "Tidsfristen går ut på fredag.", "english": "The deadline expires on Friday."}},
+    {"id": "aterkoppling", "swedish": "återkoppling", "article": "en", "definite": "återkopplingen", "plural": null, "english": "feedback", "synonyms": ["en feedback"], "type": "noun", "level": "B2", "example": {"swedish": "Jag skulle gärna vilja ha återkoppling på min presentation.", "english": "I would like to have feedback on my presentation."}},
+    {"id": "boka", "swedish": "boka", "article": null, "definite": null, "plural": null, "english": "to book / to schedule", "type": "verb", "level": "B1", "example": {"swedish": "Ska vi boka ett möte nästa vecka?", "english": "Shall we schedule a meeting next week?"}},
+    {"id": "stalla-in", "swedish": "ställa in", "article": null, "definite": null, "plural": null, "english": "to cancel", "synonyms": ["avboka"], "type": "verb", "level": "B1", "example": {"swedish": "Vi måste tyvärr ställa in mötet.", "english": "Unfortunately we have to cancel the meeting."}},
+    {"id": "skjuta-upp", "swedish": "skjuta upp", "article": null, "definite": null, "plural": null, "english": "to postpone", "type": "verb", "level": "B2", "example": {"swedish": "Kan vi skjuta upp mötet till måndag?", "english": "Can we postpone the meeting until Monday?"}},
+    {"id": "sammanfatta", "swedish": "sammanfatta", "article": null, "definite": null, "plural": null, "english": "to summarize", "type": "verb", "level": "B2", "example": {"swedish": "Kan du sammanfatta vad vi har bestämt?", "english": "Can you summarize what we have decided?"}},
+    {"id": "folja-upp", "swedish": "följa upp", "article": null, "definite": null, "plural": null, "english": "to follow up", "type": "verb", "level": "B2", "example": {"swedish": "Vi följer upp resultaten varje månad.", "english": "We follow up the results every month."}}
+  ]
+}

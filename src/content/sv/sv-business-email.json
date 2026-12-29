@@ -1,0 +1,20 @@
+{
+  "id": "sv-business-email",
+  "title": "Emails & phone calls",
+  "icon": "📧",
+  "description": "Writing to customers and colleagues, asking and confirming.",
+  "words": [
+    {"id": "bilaga", "swedish": "bilaga", "article": "en", "definite": "bilagan", "plural": "bilagor", "english": "attachment", "type": "noun", "level": "B1", "example": {"swedish": "Avtalet finns i bilagan.", "english": "The contract is in the attachment."}},
+    {"id": "amnesrad", "swedish": "ämnesrad", "article": "en", "definite": "ämnesraden", "plural": "ämnesrader", "english": "subject line", "type": "noun", "level": "B2", "example": {"swedish": "Skriv en tydlig ämnesrad.", "english": "Write a clear subject line."}},
+    {"id": "mottagare", "swedish": "mottagare", "article": "en", "definite": "mottagaren", "plural": "mottagare", "english": "recipient", "type": "noun", "level": "B2", "example": {"swedish": "Kontrollera att mottagaren är rätt.", "english": "Check that the recipient is right."}},
+    {"id": "avsandare", "swedish": "avsändare", "article": "en", "definite": "avsändaren", "plural": "avsändare", "english": "sender", "type": "noun", "level": "B2", "example": {"swedish": "Öppna inte bilagor från en okänd avsändare.", "english": "Don't open attachments from an unknown sender."}},
+    {"id": "forfragan", "swedish": "förfrågan", "article": "en", "definite": "förfrågan", "plural": "förfrågningar", "english": "inquiry / request", "type": "noun", "level": "B2", "example": {"swedish": "Tack för er förfrågan om priser.", "english": "Thank you for your inquiry about prices."}},
+    {"id": "bifoga", "swedish": "bifoga", "article": null, "definite": null, "plural": null, "english": "to attach", "type": "verb", "level": "B1", "example": {"swedish": "Jag bifogar offerten i det här mejlet.", "english": "I am attaching the quote to this email."}},
+    {"id": "vidarebefordra", "swedish": "vidarebefordra", "article": null, "definite": null, "plural": null, "english": "to forward", "type": "verb", "level": "B2", "example": {"swedish": "Kan du vidarebefordra mejlet till mig?", "english": "Can you forward the email to me?"}},
+    {"id": "aterkomma", "swedish": "återkomma", "article": null, "definite": null, "plural": null, "english": "to get back to someone", "type": "verb", "level": "B1", "example": {"swedish": "Jag återkommer med ett svar i morgon.", "english": "I'll get back to you with an answer tomorrow."}},
+    {"id": "bekrafta", "swedish": "bekräfta", "article": null, "definite": null, "plural": null, "english": "to confirm", "type": "verb", "level": "B1", "example": {"swedish": "Kan du bekräfta tiden för mötet?", "english": "Can you confirm the time of the meeting?"}},
+    {"id": "hora-av-sig", "swedish": "höra av sig", "article": null, "definite": null, "plural": null, "english": "to get in touch", "type": "verb", "level": "B1", "example": {"swedish": "Hör av dig om du har frågor.", "english": "Get in touch if you have any questions."}},
+    {"id": "med-vanliga-halsningar", "swedish": "med vänliga hälsningar", "article": null, "definite": null, "plural": null, "english": "kind regards", "synonyms": ["vänliga hälsningar"], "type": "phrase", "level": "B1", "example": {"swedish": "Med vänliga hälsningar, Anna Berg", "english": "Kind regards, Anna Berg"}},
+    {"id": "tack-pa-forhand", "swedish": "tack på förhand", "article": null, "definite": null, "plural": null, "english": "thanks in advance", "type": "phrase", "level": "B1", "example": {"swedish": "Tack på förhand för hjälpen!", "english": "Thanks in advance for your help!"}}
+  ]
+}
