@@ -4,11 +4,12 @@ import { getAllWords } from "../core/content/index.ts";
 import { toDayKey } from "../core/dates.ts";
 import { ChoiceExercise } from "../core/exercises/ExerciseViews.tsx";
 import { pickHarderWords, pickPlacementWords, recommend, savePlacementResult, type PlacementAnswer } from "../core/placement.ts";
-import { getLevelFilter, setLevelFilter } from "../core/settings.ts";
+import { clearModuleLevels, getLevelFilter, setLevelFilter } from "../core/settings.ts";
 import { Button } from "../core/ui/Button.tsx";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { getCourse } from "../core/course.ts";
+import { refreshLevel } from "../core/levels.ts";
 import { t } from "../core/i18n/index.ts";
 
 /** Placement test: 12 quick questions (English: up to 24) → a level recommendation the learner can apply. */
@@ -48,6 +49,7 @@ export default function PlacementPage() {
 
     function apply() {
       setLevelFilter(result.levels);
+      clearModuleLevels();
       setApplied(true);
     }
 
@@ -67,6 +69,7 @@ export default function PlacementPage() {
             <p className="font-medium text-emerald-700 dark:text-emerald-400">{t("✓ Saved. All modes now use {n}.", { n: result.levels.join(" + ") })}</p>
             <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
               {result.levels.length > 1 ? t("Words you already know come back only now and then for review, and {higher} words are added step by step as you learn the {lower} words.", { lower: result.levels[0], higher: result.levels[1] }) : t("Words you already know come back only now and then for review.")}
+              {refreshLevel(result.levels, course) && <> {t("Now and then an A2 word comes up to refresh it.")}</>}
             </p>
             <Link to="/" className="mt-2 inline-block text-amber-700 underline dark:text-amber-400">{t("Start learning →")}</Link>
           </Card>

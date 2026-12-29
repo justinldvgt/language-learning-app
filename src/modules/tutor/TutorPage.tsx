@@ -3,7 +3,10 @@ import { useSearchParams } from "react-router";
 import { OnDeviceAiCard, useOnDeviceAI } from "../../core/ui/OnDeviceAiCard.tsx";
 import { getCourse } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
-import { getLevelFilter } from "../../core/settings.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useModuleLevel } from "../../core/useModuleLevel.ts";
+import { atLevels } from "../../core/levels.ts";
+import { hasModuleLevels } from "../../core/settings.ts";
 import { getDone, markDone } from "../../core/suggestion.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
@@ -27,9 +30,10 @@ export default function TutorPage() {
   const ai = useOnDeviceAI();
   // The AI built into browsers doesn't know Swedish.
   const hasAi = getCourse() !== "sv";
-  const levels = getLevelFilter();
-  // Scenes at the learner's level first.
-  const scenarios = [...getScenarios()].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
+  const level = useModuleLevel("tutor");
+  const { levels } = level;
+  // With a level picker only the chosen level, otherwise the learner's level first.
+  const scenarios = [...(hasModuleLevels() ? atLevels(getScenarios(), levels) : getScenarios())].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
 
   const scenarioOfDay = getScenarioOfDay();
 
@@ -74,6 +78,7 @@ export default function TutorPage() {
           fallback={t("Tutor chat works fully without it.")}
         />
       )}
+      <LevelPicker choice={level.choice} onChange={level.choose} />
       <div className="grid gap-3 sm:grid-cols-2">
         {scenarios.map((scenario) => {
           const count = done[scenario.id]?.count ?? 0;

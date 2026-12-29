@@ -1,4 +1,5 @@
-import type { Topic } from "../../core/content/index.ts";
+import type { ReactNode } from "react";
+import type { Level, Topic } from "../../core/content/index.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
@@ -7,6 +8,8 @@ import type { DeckStats } from "./session.ts";
 import { t } from "../../core/i18n/index.ts";
 
 type StartScreenProps = {
+  levels: Level[];
+  levelPicker: ReactNode;
   topics: Topic[];
   /** null = all topics */
   topicId: string | null;
@@ -17,10 +20,11 @@ type StartScreenProps = {
 };
 
 /** Pick a topic, see what is due, start a session. */
-export function StartScreen({ topics, topicId, onTopicChange, stats, sessionSize, onStart }: StartScreenProps) {
+export function StartScreen({ levels, levelPicker, topics, topicId, onTopicChange, stats, sessionSize, onStart }: StartScreenProps) {
   return (
     <div className="space-y-4">
-      <TopicPicker topics={topics} value={topicId} onChange={onTopicChange} />
+      {levelPicker}
+      <TopicPicker topics={topics} levels={levels} value={topicId} onChange={onTopicChange} />
 
       <Card>
         <div className="grid grid-cols-4 gap-2">

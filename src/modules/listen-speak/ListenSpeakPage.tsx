@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
-import { getTopics, getWords, type Word } from "../../core/content/index.ts";
-import { fitWords } from "../../core/difficulty.ts";
+import { useState } from "react";
+import { getTopics, type Word } from "../../core/content/index.ts";
+import { fitWords, mixInRefreshers } from "../../core/difficulty.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { isListeningSupported } from "../../core/listening.ts";
 import { shuffle } from "../../core/random.ts";
@@ -8,6 +8,8 @@ import { isSpeechSupported } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useWordChoice } from "../../core/useModuleLevel.ts";
 import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { AudioLesson } from "./AudioLesson.tsx";
@@ -29,19 +31,18 @@ const ROUND_SIZE = 10;
 /** Listen & speak: pick a mode and topic, then play. */
 export default function ListenSpeakPage() {
   const topics = getTopics();
-  const [topicId, setTopicId] = useStoredState<string | null>("listen-speak:topic", null);
+  const { level, levels, topicId, setTopicId, words, refreshWords } = useWordChoice("listen-speak", topics);
   const [mode, setMode] = useStoredState<Mode>("listen-speak:mode", "dictation");
   const [graded, setGraded] = useStoredState<boolean>("listen-speak:graded", true);
   const [playing, setPlaying] = useState<{ words: Word[]; id: number } | null>(null);
 
-  const words = useMemo(() => getWords(topicId ? { topicIds: [topicId] } : {}), [topicId]);
   const canSpeak = isSpeechSupported();
   const canListen = isListeningSupported();
   const blocked = !canSpeak || (mode === "speaking" && !canListen);
 
   function start() {
     const count = mode === "lesson" ? wordsForMinutes(5) : ROUND_SIZE;
-    setPlaying({ words: fitWords(shuffle(words), count, getLevelFit()), id: Date.now() });
+    setPlaying({ words: mixInRefreshers(fitWords(shuffle(words), count, getLevelFit(levels)), shuffle(refreshWords)), id: Date.now() });
   }
 
   const back = () => setPlaying(null);
@@ -66,6 +67,8 @@ export default function ListenSpeakPage() {
         title={t("Listen & speak")}
         description={t("Train your **ears** and your **pronunciation**, with your browser's voice and microphone.")}
       />
+
+      <LevelPicker choice={level.choice} onChange={level.choose} refreshes={refreshWords.length > 0} />
 
       <div className="grid gap-2" role="radiogroup" aria-label={t("Mode")}>
         {MODES.map((m) => (
@@ -104,7 +107,7 @@ export default function ListenSpeakPage() {
         </Card>
       )}
 
-      <TopicPicker topics={topics} value={topicId} onChange={setTopicId} />
+      <TopicPicker topics={topics} levels={levels} value={topicId} onChange={setTopicId} />
 
       {!canSpeak && (
         <Card className="text-sm">{t("This browser can't speak {language} aloud. Try Chrome, Edge or Safari.")}</Card>

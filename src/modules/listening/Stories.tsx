@@ -8,12 +8,19 @@ import { NORMAL_RATE, SLOW_RATE, speakLong, stopSpeaking } from "../../core/spee
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { QuestionCard } from "../../core/ui/QuestionCard.tsx";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useModuleLevel } from "../../core/useModuleLevel.ts";
+import { atLevels } from "../../core/levels.ts";
+import { getCourseLevels, hasModuleLevels } from "../../core/settings.ts";
 import { getStories } from "./courseSentences.ts";
 import { STORIES_KEY, storyText, type Story } from "./stories.ts";
 
 /** "Listen and answer": the list of spoken texts, or the one that was picked. */
 export function Stories() {
-  const stories = getStories();
+  const all = getStories();
+  const level = useModuleLevel("listening-stories");
+  const available = getCourseLevels().filter((l) => all.some((story) => story.level === l));
+  const stories = hasModuleLevels() ? atLevels(all, level.levels) : all;
   const [openId, setOpenId] = useState<string | null>(null);
   const index = stories.findIndex((story) => story.id === openId);
   const best = getBest(STORIES_KEY);
@@ -29,6 +36,11 @@ export function Stories() {
     return <StoryPage key={openId} story={stories[index]} onBack={() => open(null)} onNext={next && (() => open(next.id))} />;
   }
   return (
+    <div>
+    <LevelPicker choice={level.choice} onChange={level.choose} available={available} />
+    {hasModuleLevels() && !level.levels.some((l) => available.includes(l)) && (
+      <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("Spoken texts start at level {level}. Here are all of them.", { level: available[0] })}</p>
+    )}
     <div className="grid gap-3 sm:grid-cols-2">
       {stories.map((story) => (
         <button
@@ -49,6 +61,7 @@ export function Stories() {
           </span>
         </button>
       ))}
+    </div>
     </div>
   );
 }

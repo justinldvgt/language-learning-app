@@ -418,6 +418,8 @@ The user is preparing to work in Sweden. This part of the Swedish course teaches
 ## 21. English up to B2 (December 2026, user request)
 
 - [x] **Levels.** The English course has A1, A2, B1 and B2. Without a choice, only A1 and A2 are on, so nothing changes for existing learners. B1 and B2 are switched on in Settings or by the level test.
+  - **A2 refresher:** with only B1 and/or B2 on, words are B1/B2, and about 1 word in 10 is an A2 word (`refreshLevel` in `core/levels.ts`). Not when the learner picks a topic or a level inside a mode. The level test now recommends B1, B1 + B2 or B2, never A2 + B1.
+  - **Choose your level:** a field on the start page sets the general level. Every English mode with levels has its own field (`core/ui/LevelPicker.tsx`), so a learner can read B1 texts and practise A2 flashcards. "My level" follows the general level. Saved in `settings:module-levels`; the level test resets it.
   - The level test (English only) continues with 12 B1/B2 questions when the first 12 go well.
   - The easiest level that is switched on is the starting level; harder words are added step by step.
   - Topic lists hide topics without words at the chosen levels.

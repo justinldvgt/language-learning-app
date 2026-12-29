@@ -1,5 +1,9 @@
 import { Link, Route, Routes, useParams } from "react-router";
 import { getBest, percentOf } from "../../core/bestResults.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useModuleLevel } from "../../core/useModuleLevel.ts";
+import { atLevels } from "../../core/levels.ts";
+import { getLevelFilter, hasModuleLevels } from "../../core/settings.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { TextPage } from "./TextPage.tsx";
 import { getCourse } from "../../core/course.ts";
@@ -21,7 +25,10 @@ export default function ReadingPage() {
 
 function TextRoute() {
   const { textId } = useParams();
-  const texts = getTexts();
+  const all = getTexts();
+  // "Next" stays at the chosen level. Links from elsewhere open every text.
+  const chosen = hasModuleLevels() ? atLevels(all, getLevelFilter("reading")) : all;
+  const texts = chosen.some((t) => t.id === textId) ? chosen : all;
   const index = texts.findIndex((t) => t.id === textId);
   if (index === -1) return <Overview />;
   return <TextPage key={textId} text={texts[index]} next={texts[index + 1]} bestKey={BEST_KEY} />;
@@ -29,7 +36,8 @@ function TextRoute() {
 
 function Overview() {
   const best = getBest(BEST_KEY);
-  const texts = getTexts();
+  const level = useModuleLevel("reading");
+  const texts = hasModuleLevels() ? atLevels(getTexts(), level.levels) : getTexts();
   const read = texts.filter((t) => best[t.id]).length;
   return (
     <div>
@@ -38,6 +46,7 @@ function Overview() {
         title={t("Reading")}
         description={t("Short texts that get a little harder each time. Read, then answer **three questions**.")}
       />
+      <LevelPicker choice={level.choice} onChange={level.choose} />
       <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{read} of {texts} texts read", { read, texts: texts.length })}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
         {texts.map((text) => {

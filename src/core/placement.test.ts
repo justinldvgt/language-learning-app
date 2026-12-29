@@ -34,9 +34,9 @@ test("English: B1 and B2 questions follow only when the basics are safe, and onl
   assert.equal(pickHarderWords(pool.filter((w) => w.level < "B"), good).length, 0);
 });
 
-test("English: the second part recommends A2 + B1, B1 + B2 or B2", () => {
+test("English: the second part recommends B1, B1 + B2 or B2, never A words", () => {
   const levels = (b1: number, b2: number) => recommend([...answers("A1", 6), ...answers("A2", 6), ...answers("B1", b1), ...answers("B2", b2)]).levels;
-  assert.deepEqual(levels(2, 1), ["A2", "B1"]);
+  assert.deepEqual(levels(2, 1), ["B1"]);
   assert.deepEqual(levels(4, 2), ["B1", "B2"]);
   assert.deepEqual(levels(6, 5), ["B2"]);
 });

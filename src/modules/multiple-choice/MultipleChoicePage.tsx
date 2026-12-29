@@ -4,6 +4,10 @@ import { getDirections, languagesOf, type Direction } from "../../core/course.ts
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { getLevelFit } from "../../core/levelFit.ts";
+import { mixInRefreshers } from "../../core/difficulty.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useWordChoice } from "../../core/useModuleLevel.ts";
+import { shuffle } from "../../core/random.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
@@ -25,16 +29,15 @@ export default function MultipleChoicePage() {
   const topics = getTopics();
   // The easier direction first: the learned word is shown.
   const directions = getDirections();
-  const [topicId, setTopicId] = useStoredState<string | null>("multiple-choice:topic", null);
+  const { level, levels, topicId, setTopicId, words, refreshWords } = useWordChoice("multiple-choice", topics);
   const [direction, setDirection] = useStoredState<Direction>("multiple-choice:direction", directions[0]);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
 
-  const words = useMemo(() => getWords(topicId ? { topicIds: [topicId] } : {}), [topicId]);
   const stats = useMemo(() => loadQuizStats(STATS_KEY), [screen]);
   const score = quizAccuracy(words, stats);
 
   function startRound() {
-    setScreen({ name: "quiz", questions: pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit()), round: Date.now() });
+    setScreen({ name: "quiz", questions: mixInRefreshers(pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit(levels)), shuffle(refreshWords)), round: Date.now() });
   }
 
   const shown = (word: Word) => textIn(languagesOf(direction)[1], word);
@@ -50,6 +53,8 @@ export default function MultipleChoicePage() {
       {screen.name === "start" && (
         <QuizStart
           topics={topics}
+          levels={levels}
+          levelPicker={<LevelPicker choice={level.choice} onChange={level.choose} refreshes={refreshWords.length > 0} />}
           topicId={topicId}
           onTopicChange={setTopicId}
           stats={[
@@ -90,7 +95,7 @@ export default function MultipleChoicePage() {
           key={screen.round}
           questions={screen.questions}
           // Distractors come from all topics, so even small topics get 4 options.
-          pool={getWords()}
+          pool={getWords({ levels })}
           direction={direction}
           statsKey={STATS_KEY}
           onFinish={(answers) => setScreen({ name: "result", answers })}

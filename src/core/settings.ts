@@ -9,6 +9,8 @@ import { readJSON, writeJSON } from "./storage.ts";
 
 const COURSE_LEVELS: Record<Course, Level[]> = { de: ["A1", "A2"], en: ["A1", "A2", "B1", "B2"], sv: ["B1", "B2"] };
 const LEVELS_KEY = "settings:levels";
+/** Own levels of single modules: { reading: ["B1"] }. */
+const MODULE_LEVELS_KEY = "settings:module-levels";
 
 /** All levels of a course, easier one first. */
 export function getCourseLevels(course: Course = getCourse()): Level[] {
@@ -24,8 +26,31 @@ export function getLevelRange(): string {
   return `${levels[0]}–${levels.at(-1)}`;
 }
 
-/** The levels the learner wants to practise. Never empty. */
-export function getLevelFilter(): Level[] {
+/** True if every module can have its own level. Only useful in courses with more than two levels (English). */
+export const hasModuleLevels = (): boolean => getCourseLevels().length > 2;
+
+/** The level chosen inside one module, or null if it follows the learner's general level. */
+export function getModuleLevels(moduleId: string): Level[] | null {
+  if (!hasModuleLevels()) return null;
+  const stored = readJSON<Record<string, unknown> | null>(MODULE_LEVELS_KEY, null)?.[moduleId];
+  const levels = Array.isArray(stored) ? getCourseLevels().filter((level) => stored.includes(level)) : [];
+  return levels.length > 0 ? levels : null;
+}
+
+export function setModuleLevels(moduleId: string, levels: Level[] | null): void {
+  const { [moduleId]: _old, ...others } = readJSON<Record<string, Level[]> | null>(MODULE_LEVELS_KEY, null) ?? {};
+  writeJSON(MODULE_LEVELS_KEY, levels ? { ...others, [moduleId]: levels } : others);
+}
+
+/** All modules follow the general level again (after the level test). */
+export function clearModuleLevels(): void {
+  writeJSON(MODULE_LEVELS_KEY, {});
+}
+
+/** The levels the learner wants to practise, in general or (with an id) in one module. Never empty. */
+export function getLevelFilter(moduleId?: string): Level[] {
+  const own = moduleId ? getModuleLevels(moduleId) : null;
+  if (own) return own;
   const all = getCourseLevels();
   const stored = readJSON<unknown>(LEVELS_KEY, null);
   const levels = Array.isArray(stored) ? all.filter((level) => stored.includes(level)) : [];

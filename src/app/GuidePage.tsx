@@ -43,7 +43,7 @@ export default function GuidePage() {
         ) : (
           <p><Rich text={t("The Swedish course has **B1 and B2 words**, so you should already know the basics. The [B1 → B2 path](/path) leads you through words, grammar and texts in six steps. Getting ready for a job in Sweden? Try [Business Swedish](/business).")} /></p>
         )}
-        {course === "en" && <p><Rich text={t("English goes **from A1 up to B2**. At the start only A1 and A2 are on. Switch on B1 and B2 in the [settings](/settings), or let the level test decide.")} /></p>}
+        {course === "en" && <p><Rich text={t("English goes **from A1 up to B2**. At the start only A1 and A2 are on. Choose your level on the [start page](/), or let the level test decide. Every mode can also have its own level, so you can read B1 texts and practise A2 flashcards.")} /></p>}
         <p>{t("Every mode picks words that fit your level: words you've already learned come back only now and then for a quick review, and with {lower} + {higher} you start mostly with {lower} and get more {higher} as you learn.", { lower, higher })}</p>
       </Section>
 

@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import { courseInfo, getCourse, otherLanguage, pairIn } from "../../core/course.ts";
-import { getLevelFilter } from "../../core/settings.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useModuleLevel } from "../../core/useModuleLevel.ts";
+import { atLevels } from "../../core/levels.ts";
+import { getLevelFilter, hasModuleLevels } from "../../core/settings.ts";
+import type { Level } from "../../core/content/types.ts";
 import { NORMAL_RATE, speak, stopSpeaking } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -18,9 +22,10 @@ const SLOWLY = 0.55;
 export function Dictation() {
   const course = getCourse();
   const { letters } = courseInfo();
-  const sentences = getSentences(course);
+  const level = useModuleLevel("listening");
+  const sentences = hasModuleLevels() ? atLevels(getSentences(course), level.levels) : getSentences(course);
   const [stats, setStats] = useStoredState<ListeningStats>("listening:stats", {});
-  const [sentence, setSentence] = useState<Sentence>(() => pickSentence(sentences, stats, getLevelFilter()));
+  const [sentence, setSentence] = useState<Sentence>(() => pickSentence(sentences, stats, level.levels));
   const { learned, meaning } = pairIn(sentence, course);
   const [typed, setTyped] = useState("");
   const [check, setCheck] = useState<ListeningCheck | null>(null);
@@ -44,8 +49,17 @@ export function Dictation() {
     recordAnswer({ moduleId: "listening", correct: result.passed, detail: { question: meaning, answer: learned, given: typed.trim() } });
   }
 
+  function chooseLevel(choice: Level[] | null) {
+    stopSpeaking();
+    level.choose(choice);
+    const levels = choice ?? getLevelFilter();
+    setSentence(pickSentence(atLevels(getSentences(course), levels), stats, levels));
+    setTyped("");
+    setCheck(null);
+  }
+
   function next() {
-    const following = pickSentence(sentences, stats, getLevelFilter(), sentence.id);
+    const following = pickSentence(sentences, stats, level.levels, sentence.id);
     setSentence(following);
     setTyped("");
     setCheck(null);
@@ -66,6 +80,7 @@ export function Dictation() {
 
   return (
     <div>
+      <LevelPicker choice={level.choice} onChange={chooseLevel} />
       <p className="on-backdrop mb-3 w-fit text-sm font-bold">
         {understood === sentences.length
           ? t("🏆 All {total} sentences understood", { total: sentences.length })

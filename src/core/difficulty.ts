@@ -72,3 +72,12 @@ export function fitWords<W extends Word>(ordered: W[], count: number, fit: Level
   }
   return shuffle(result.slice(0, count));
 }
+
+/** Share of a round for words of the level below, for learners who only practise B1 and B2. */
+export const REFRESH_SHARE = 0.1;
+
+/** Swaps about 1 word in 10 for a refresher. Short rounds (under 5 words) stay as they are. */
+export function mixInRefreshers<W>(round: W[], refreshers: W[]): W[] {
+  const count = Math.min(refreshers.length, Math.round(round.length * REFRESH_SHARE));
+  return count === 0 ? round : shuffle([...round.slice(0, round.length - count), ...refreshers.slice(0, count)]);
+}

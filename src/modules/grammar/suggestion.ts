@@ -10,7 +10,7 @@ export function getTopicOfDay() {
   const best = getBest(BEST_KEY);
   return pickForToday(getGrammarTopics(), getDone(DONE_KEY), {
     today: toDayKey(),
-    levels: getLevelFilter(),
+    levels: getLevelFilter("grammar"),
     isPassed: (id) => isPassed(best[id]),
   });
 }

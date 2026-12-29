@@ -6,7 +6,11 @@ import { getAllWords, isGermanWord } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { isListeningSupported, listenOnce, stopListening } from "../../core/listening.ts";
 import { createChatSession, promptJSON } from "../../core/onDeviceAI.ts";
-import { getLevelFilter } from "../../core/settings.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useModuleLevel } from "../../core/useModuleLevel.ts";
+import { atLevels } from "../../core/levels.ts";
+import { getCourseLevels, getLevelFilter, hasModuleLevels } from "../../core/settings.ts";
+import type { Level } from "../../core/content/types.ts";
 import { readJSON, writeJSON } from "../../core/storage.ts";
 import type { DoneLog } from "../../core/suggestion.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -69,11 +73,14 @@ function CorrectedText({ text, feedback }: { text: string; feedback: Feedback })
 /** Describe the picture: write 2–3 sentences, get corrections and a sample solution. */
 export default function DescribePage() {
   const course = getLessonCourse();
-  const levels = getLevelFilter();
-  // Pictures at the learner's level first.
+  const level = useModuleLevel("describe");
+  const { levels } = level;
+  const available = getCourseLevels().filter((l) => SCENES.some((s) => s.level === l));
+  // With a level picker only the chosen level, otherwise the learner's level first.
   const levelKey = levels.join(",");
   const scenes = useMemo(
-    () => [...SCENES].sort((a, b) => Number(!levelKey.includes(a.level)) - Number(!levelKey.includes(b.level))),
+    () => [...(hasModuleLevels() ? atLevels(SCENES, levels) : SCENES)].sort((a, b) => Number(!levelKey.includes(a.level)) - Number(!levelKey.includes(b.level))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [levelKey],
   );
   const [sceneId, setSceneId] = useStoredState<string>("describe:scene", scenes[0].id);
@@ -124,6 +131,17 @@ export default function DescribePage() {
   function goTo(next: number) {
     const target = scenes[(next + scenes.length) % scenes.length];
     setSceneId(target.id);
+    setText("");
+    setFeedback(null);
+    setAiFeedback(null);
+    setShowSolution(false);
+    setShowHelp(false);
+  }
+
+  /** Another level may show another picture: then start again with an empty text. */
+  function chooseLevel(choice: Level[] | null) {
+    level.choose(choice);
+    if (atLevels(SCENES, choice ?? getLevelFilter()).some((s) => s.id === scene.id)) return;
     setText("");
     setFeedback(null);
     setAiFeedback(null);
@@ -195,6 +213,11 @@ export default function DescribePage() {
         uses={t("The AI built into your browser also reads your description and gives extra corrections and tips.")}
         fallback={t("You always get corrections without it.")}
       />
+
+      <LevelPicker choice={level.choice} onChange={chooseLevel} available={available} />
+      {hasModuleLevels() && !levels.some((l) => available.includes(l)) && (
+        <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("The pictures are at A1 and A2. You can still write B1 or B2 sentences about them.")}</p>
+      )}
 
       <Card className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">

@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { getTopics, type Word } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getAllCardStates } from "../../core/srs/index.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
-import { useStoredState } from "../../core/useStoredState.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useWordChoice } from "../../core/useModuleLevel.ts";
 import { flashcardsModule } from "./index.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { buildSession, getDeckStats } from "./session.ts";
@@ -20,18 +21,17 @@ type Screen =
 /** Flashcards module: start screen → study session → summary. */
 export default function FlashcardsPage() {
   const topics = getTopics();
-  // The last chosen topic is remembered between visits.
-  const [topicId, setTopicId] = useStoredState<string | null>("flashcards:topic", null);
+  // The last chosen level and topic are remembered between visits.
+  const { level, levels, topicId, setTopicId, words, refreshWords } = useWordChoice("flashcards", topics);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
 
-  // Recalculated whenever the topic changes or we come back to the start screen.
+  // Recalculated whenever the level or topic changes or we come back to the start screen.
   const { stats, session } = useMemo(() => {
-    const words = getWords(topicId ? { topicIds: [topicId] } : {});
     const srs = getAllCardStates();
     const today = toDayKey();
-    return { stats: getDeckStats(words, srs, today), session: buildSession(words, srs, today, getLevelFit()) };
+    return { stats: getDeckStats(words, srs, today), session: buildSession(words, srs, today, getLevelFit(levels), refreshWords) };
     // `screen` is a dependency so the numbers refresh after a session.
-  }, [topicId, screen]);
+  }, [words, levels, refreshWords, screen]);
 
   return (
     <div>
@@ -43,6 +43,8 @@ export default function FlashcardsPage() {
 
       {screen.name === "start" && (
         <StartScreen
+          levels={levels}
+          levelPicker={<LevelPicker choice={level.choice} onChange={level.choose} refreshes={refreshWords.length > 0} />}
           topics={topics}
           topicId={topicId}
           onTopicChange={setTopicId}

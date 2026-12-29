@@ -7,5 +7,5 @@ export const DONE_KEY = "tutor:done";
 
 /** Today's chat: one that wasn't done yet, or the one done longest ago. */
 export function getScenarioOfDay() {
-  return pickForToday(getScenarios(), getDone(DONE_KEY), { today: toDayKey(), levels: getLevelFilter() });
+  return pickForToday(getScenarios(), getDone(DONE_KEY), { today: toDayKey(), levels: getLevelFilter("tutor") });
 }

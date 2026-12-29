@@ -1,13 +1,16 @@
 import { useMemo, useState } from "react";
-import { getTopics, getWords, type Word } from "../../core/content/index.ts";
+import { getTopics, type Word } from "../../core/content/index.ts";
 import { getCourse } from "../../core/course.ts";
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
+import { mixInRefreshers } from "../../core/difficulty.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useWordChoice } from "../../core/useModuleLevel.ts";
+import { shuffle } from "../../core/random.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
 import { meaningText } from "../../core/words.ts";
-import { useStoredState } from "../../core/useStoredState.ts";
 import { forCourse } from "../types.ts";
 import { typeTheAnswerModule } from "./index.ts";
 import { TypeRound, type TypeAnswer } from "./TypeRound.tsx";
@@ -23,15 +26,14 @@ type Screen =
 /** Type the answer: start screen → round → result. */
 export default function TypeAnswerPage() {
   const topics = getTopics();
-  const [topicId, setTopicId] = useStoredState<string | null>("type-the-answer:topic", null);
+  const { level, levels, topicId, setTopicId, words, refreshWords } = useWordChoice("type-the-answer", topics);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
 
-  const words = useMemo(() => getWords(topicId ? { topicIds: [topicId] } : {}), [topicId]);
   const stats = useMemo(() => loadQuizStats(STATS_KEY), [screen]);
   const score = quizAccuracy(words, stats);
 
   function startRound() {
-    setScreen({ name: "quiz", questions: pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit()), round: Date.now() });
+    setScreen({ name: "quiz", questions: mixInRefreshers(pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit(levels)), shuffle(refreshWords)), round: Date.now() });
   }
 
   return (
@@ -45,6 +47,8 @@ export default function TypeAnswerPage() {
       {screen.name === "start" && (
         <QuizStart
           topics={topics}
+          levels={levels}
+          levelPicker={<LevelPicker choice={level.choice} onChange={level.choose} refreshes={refreshWords.length > 0} />}
           topicId={topicId}
           onTopicChange={setTopicId}
           stats={[

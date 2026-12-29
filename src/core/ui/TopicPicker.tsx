@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import type { Topic } from "../content/index.ts";
-import { getCourseLevels, getLevelFilter } from "../settings.ts";
+import type { Level, Topic } from "../content/index.ts";
+import { getCourseLevels, getLevelFilter, hasModuleLevels } from "../settings.ts";
 import { Card } from "./Card.tsx";
 import { t } from "../i18n/index.ts";
 
 type TopicPickerProps = {
   topics: Topic[];
+  /** The levels of this module; default: the general level. */
+  levels?: Level[];
   /** The selected topic id; null = all topics. */
   value: string | null;
   onChange: (topicId: string | null) => void;
@@ -33,8 +35,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 /** A card with one button per topic, plus "All topics". Long lists start short. Mentions the level setting if it limits words. */
-export function TopicPicker({ topics: allTopics, value, onChange }: TopicPickerProps) {
-  const levels = getLevelFilter();
+export function TopicPicker({ topics: allTopics, levels = getLevelFilter(), value, onChange }: TopicPickerProps) {
   const [showAll, setShowAll] = useState(false);
   // Topics without words at the learner's level would only lead to an empty round.
   const topics = allTopics.filter((topic) => topic.id === value || topic.words.some((word) => levels.includes(word.level)));
@@ -45,7 +46,8 @@ export function TopicPicker({ topics: allTopics, value, onChange }: TopicPickerP
     <Card>
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 className="font-semibold">{t("Topic")}</h2>
-        {levels.length < getCourseLevels().length && (
+        {/* Courses with a level picker show the level there. */}
+        {!hasModuleLevels() && levels.length < getCourseLevels().length && (
           <Link to="/settings" className="text-sm text-stone-500 underline hover:text-stone-700 dark:hover:text-stone-300">{t("Level: {n} only", { n: levels.join(", ") })}</Link>
         )}
       </div>

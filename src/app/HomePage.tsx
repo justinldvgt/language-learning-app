@@ -5,7 +5,10 @@ import { getTopic } from "../core/content/index.ts";
 import { needsCourseChoice, onCourseChange } from "../core/course.ts";
 import { getPlacementResult, hasLevelTest } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
-import { getLevelFilter, getLevelRange } from "../core/settings.ts";
+import { getCourse } from "../core/course.ts";
+import { refreshLevel } from "../core/levels.ts";
+import { LevelToggles } from "../core/ui/LevelPicker.tsx";
+import { getLevelFilter, getLevelRange, hasModuleLevels, setLevelFilter } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
@@ -85,12 +88,13 @@ export default function HomePage() {
       stop();
     };
   }, []);
+  const [levelList, setLevelList] = useState(getLevelFilter);
   if (choosing) return <CourseChoice />;
 
   const name = getName();
   const enabledModules = getModules();
   const placement = getPlacementResult();
-  const levels = getLevelFilter().join(" + ");
+  const levels = levelList.join(" + ");
   const started = Object.keys(getActivity()).length > 0;
   // Link cards: the guide, and the level test or (Swedish) the two paths.
   const banners = (
@@ -145,6 +149,25 @@ export default function HomePage() {
         </h2>
         <CourseSwitch large />
       </section>
+
+      {hasModuleLevels() && (
+        <section aria-labelledby="level-heading" className="glass mb-4 rounded-3xl p-4 sm:p-5">
+          <h2 id="level-heading" className="mb-3 font-bold">{t("Choose your level")}</h2>
+          <LevelToggles
+            compact
+            levels={levelList}
+            onChange={(next) => {
+              setLevelFilter(next);
+              setLevelList(next);
+            }}
+          />
+          <p className="mt-2 text-sm text-stone-700 dark:text-stone-300">
+            {t("You can pick more than one. Every mode can also have its own level.")}
+            {refreshLevel(levelList, getCourse()) && <> {t("Now and then an A2 word comes up to refresh it.")}</>}{" "}
+            <Link to="/level-test" className="text-(--accent-text) underline">{t("Not sure? Take the quick level test")}</Link>
+          </p>
+        </section>
+      )}
 
       <LoginReminder />
 

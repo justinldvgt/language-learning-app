@@ -49,7 +49,7 @@ export function recommend(answers: PlacementAnswer[]): Recommendation {
     if (b1 >= 0.5) {
       return { levels: ["B1", "B2"], title: msg("B1 + B2"), text: msg("The basics are safe. Practise B1 and grow into B2.") };
     }
-    return { levels: ["A2", "B1"], title: msg("A2 + B1"), text: msg("You know the A1 words well. Practise A2 to fill the gaps, and B1 to grow.") };
+    return { levels: ["B1"], title: msg("B1: the next step"), text: msg("The basics are safe. Now it's time for B1.") };
   }
   if (knowsBasics(answers)) {
     return { levels: ["A2"], title: msg("A2: skip the basics"), text: msg("You know the A1 words well. Focus on A2 to keep it challenging.") };

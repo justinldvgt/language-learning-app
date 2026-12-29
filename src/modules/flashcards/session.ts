@@ -3,7 +3,7 @@
  * Due words come first (shuffled), then a few new words that fit the learner's level
  * (A1 before A2 for beginners; words already learned in other modes are skipped).
  */
-import { fitWords, type LevelFit } from "../../core/difficulty.ts";
+import { fitWords, mixInRefreshers, type LevelFit } from "../../core/difficulty.ts";
 import type { Word } from "../../core/content/index.ts";
 import type { DayKey } from "../../core/dates.ts";
 import { shuffle } from "../../core/random.ts";
@@ -31,12 +31,16 @@ export function getDeckStats(words: Word[], srs: SrsData, today: DayKey): DeckSt
   };
 }
 
-export function buildSession(words: Word[], srs: SrsData, today: DayKey, fit?: LevelFit): Word[] {
+/** `refreshWords`: easier words, of which a few are mixed in: due ones first, then ones that never had a card. */
+export function buildSession(words: Word[], srs: SrsData, today: DayKey, fit?: LevelFit, refreshWords: Word[] = []): Word[] {
   const due = shuffle(words.filter((word) => isDue(srs[word.key], today))).slice(
     0,
     MAX_DUE_PER_SESSION,
   );
   const unseen = words.filter((word) => !srs[word.key]);
   const fresh = fit ? fitWords(unseen, NEW_PER_SESSION, fit, { review: false }) : unseen.slice(0, NEW_PER_SESSION);
-  return [...due, ...fresh];
+  // Never more than the session itself, so "All done for today" stays reachable.
+  const isDueWord = (word: Word) => isDue(srs[word.key], today);
+  const refreshers = [...refreshWords.filter(isDueWord), ...refreshWords.filter((word) => !srs[word.key])];
+  return mixInRefreshers([...due, ...fresh], refreshers);
 }

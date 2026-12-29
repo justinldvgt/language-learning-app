@@ -1,5 +1,9 @@
 import { Link, Route, Routes, useParams } from "react-router";
 import { getBest, percentOf } from "../../core/bestResults.ts";
+import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
+import { useModuleLevel } from "../../core/useModuleLevel.ts";
+import { atLevels } from "../../core/levels.ts";
+import { getLevelFilter, hasModuleLevels } from "../../core/settings.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
 import { BEST_KEY, isPassed } from "./progress.ts";
@@ -21,7 +25,10 @@ export default function GrammarPage() {
 
 function TopicRoute() {
   const { topicId } = useParams();
-  const topics = getGrammarTopics();
+  const all = getGrammarTopics();
+  // "Next" stays at the chosen level. Links from elsewhere open every topic.
+  const chosen = hasModuleLevels() ? atLevels(all, getLevelFilter("grammar")) : all;
+  const topics = chosen.some((t) => t.id === topicId) ? chosen : all;
   const index = topics.findIndex((t) => t.id === topicId);
   if (index === -1) return <Overview />;
   // The key starts every topic with a fresh exercise.
@@ -29,7 +36,8 @@ function TopicRoute() {
 }
 
 function Overview() {
-  const topics = getGrammarTopics();
+  const level = useModuleLevel("grammar");
+  const topics = hasModuleLevels() ? atLevels(getGrammarTopics(), level.levels) : getGrammarTopics();
   const best = getBest(BEST_KEY);
   const topicOfDay = getTopicOfDay();
   const passed = topics.filter((t) => isPassed(best[t.id])).length;
@@ -38,11 +46,12 @@ function Overview() {
       <PageHeader
         icon="🧩"
         title={t("Grammar")}
-        description={t("{topics} topics that build your foundation. Score **80% or more** to pass a topic.", { topics: topics.length })}
+        description={t("{topics} topics that build your foundation. Score **80% or more** to pass a topic.", { topics: getGrammarTopics().length })}
       />
+      <LevelPicker choice={level.choice} onChange={level.choose} />
       <p className="on-backdrop mb-3 w-fit text-sm font-bold">{t("{passed} of {topics} topics passed", { passed, topics: topics.length })}</p>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {topics.map((topic, i) => {
+        {topics.map((topic) => {
           const result = best[topic.id];
           return (
             <li key={topic.id}>
@@ -52,7 +61,7 @@ function Overview() {
               >
                 <span className="flex items-center justify-between gap-2 text-sm font-bold">
                   <span className="text-(--accent-text) tabular-nums">
-                    {String(i + 1).padStart(2, "0")} · {topic.level}
+                    {String(getGrammarTopics().indexOf(topic) + 1).padStart(2, "0")} · {topic.level}
                     {topic.id === topicOfDay?.id && t(" · ⭐ Today")}
                   </span>
                   {result && (
