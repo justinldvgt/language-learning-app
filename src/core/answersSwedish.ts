@@ -23,6 +23,9 @@ function normalizeSwedish(text: string): string {
 /** Without the special letters: "återhämta" → "aterhamta". */
 const withoutDots = (text: string) => text.replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/é/g, "e");
 
+/** For comparing whole sentences: like normalizeSwedish, and å, ä, ö count as a and o. */
+export const foldSwedish = (text: string) => withoutDots(normalizeSwedish(text));
+
 /** "en lön", "att ansöka", "eftersom": the word with its article, verbs with "att". */
 export function swedishText(word: SwedishAnswer): string {
   if (word.article) return `${word.article} ${word.swedish}`;

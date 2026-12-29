@@ -11,6 +11,7 @@ import { Rich } from "../../core/ui/Rich.tsx";
 import { LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
 import { getGrammarTopics } from "../../modules/grammar/courseTopics.ts";
 import { getTexts } from "../../modules/reading/courseTexts.ts";
+import { getScenario } from "../../modules/tutor/courseScenarios.ts";
 import { getPathProgress } from "./progress.ts";
 import { currentStep, pathPercent, type Path, type PathStep, type StepProgress } from "./steps.ts";
 
@@ -84,6 +85,7 @@ function Step({ step, number, progress, isCurrent }: { step: PathStep; number: n
   const topic = getTopic(step.topicId);
   const grammar = getGrammarTopics().find((entry) => entry.id === step.grammarId);
   const text = getTexts().find((entry) => entry.id === step.textId);
+  const chat = step.chatId ? getScenario(step.chatId) : undefined;
   if (!topic || !grammar || !text) return null;
   return (
     <Card className={`sm:p-6 ${isCurrent ? "!border-(--accent)" : ""}`}>
@@ -120,12 +122,19 @@ function Step({ step, number, progress, isCurrent }: { step: PathStep; number: n
             <span aria-hidden="true">📰</span> <span lang="sv">{text.title}</span>
           </Link>
         </Part>
+        {chat && (
+          <Part done={progress.chat === true} title={t("Conversation")} note={t("Finish the chat once")}>
+            <Link to={`/tutor?scene=${chat.id}`} className={LINK}>
+              <span aria-hidden="true">💬</span> {t(chat.title)}
+            </Link>
+          </Part>
+        )}
       </ul>
     </Card>
   );
 }
 
-/** One of the three parts of a step: what to do, whether it is done, and the links to practise it. */
+/** One of the parts of a step: what to do, whether it is done, and the links to practise it. */
 function Part({ done, title, note, children }: { done: boolean; title: string; note: string; children: ReactNode }) {
   return (
     <li className="py-3">

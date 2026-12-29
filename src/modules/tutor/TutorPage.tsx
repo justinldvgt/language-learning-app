@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { OnDeviceAiCard, useOnDeviceAI } from "../../core/ui/OnDeviceAiCard.tsx";
+import { getCourse } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getLevelFilter } from "../../core/settings.ts";
 import { getDone, markDone } from "../../core/suggestion.ts";
@@ -24,6 +25,8 @@ export default function TutorPage() {
   const [readAloud, setReadAloud] = useStoredState<boolean>("tutor:read-aloud", true);
   const [done, setDone] = useState(() => getDone(DONE_KEY));
   const ai = useOnDeviceAI();
+  // The AI built into browsers doesn't know Swedish.
+  const hasAi = getCourse() !== "sv";
   const levels = getLevelFilter();
   // Scenes at the learner's level first.
   const scenarios = [...getScenarios()].sort((a, b) => Number(!levels.includes(a.level)) - Number(!levels.includes(b.level)));
@@ -38,7 +41,7 @@ export default function TutorPage() {
         {header}
         <ChatScene
           scenario={playing.scenario}
-          ai={ai.active}
+          ai={hasAi && ai.active}
           canTranslate={ai.canTranslate}
           readAloud={readAloud}
           onReadAloudChange={setReadAloud}
@@ -64,11 +67,13 @@ export default function TutorPage() {
           <Rich text={t("**How it works:** the tutor says something in {language}. Answer by typing, by voice 🎙️, or tap a reply idea and fill the blank. Tap any {language} word to see what it means. Stuck? 🛟 **Rescue me** translates and suggests an answer. Small mistakes are fine: the chat goes on and you get a 💡 tip.")} />
         </p>
       </Card>
-      <OnDeviceAiCard
-        ai={ai}
-        uses={t("When the tutor doesn't recognise your answer, the AI built into your browser understands it, replies naturally and gives a tip.")}
-        fallback={t("Tutor chat works fully without it.")}
-      />
+      {hasAi && (
+        <OnDeviceAiCard
+          ai={ai}
+          uses={t("When the tutor doesn't recognise your answer, the AI built into your browser understands it, replies naturally and gives a tip.")}
+          fallback={t("Tutor chat works fully without it.")}
+        />
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         {scenarios.map((scenario) => {
           const count = done[scenario.id]?.count ?? 0;

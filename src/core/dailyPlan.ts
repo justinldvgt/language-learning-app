@@ -29,14 +29,15 @@ const IRREGULAR_VERBS: PlanTask = { moduleId: "irregular-verbs", target: 10, tex
 const GRAMMAR: PlanTask = { moduleId: "grammar", target: 6, text: msg("Do 1 exercise with 6 questions") };
 const EN_ETT: PlanTask = { ...ARTICLES, text: msg("Pick 10 articles: en or ett") };
 const LISTEN_SPEAK: PlanTask = { moduleId: "listen-speak", target: 5, text: msg("Listen or speak 5 times") };
+const CHAT: PlanTask = { moduleId: "tutor", target: 3, text: msg("Send 3 chat replies") };
 const LANGUAGE_USE: PlanTask[] = [
   LISTEN_SPEAK,
   { moduleId: "describe", target: 1, text: msg("Describe 1 picture") },
-  { moduleId: "tutor", target: 3, text: msg("Send 3 chat replies") },
+  CHAT,
 ];
 
-/** The Swedish course has no chats or pictures yet, but short texts. */
-const SWEDISH_USE: PlanTask[] = [LISTEN_SPEAK, { moduleId: "reading", target: 3, text: msg("Read 1 text and answer 3 questions") }];
+/** The Swedish course has no pictures yet, but short texts. */
+const SWEDISH_USE: PlanTask[] = [LISTEN_SPEAK, { moduleId: "reading", target: 3, text: msg("Read 1 text and answer 3 questions") }, CHAT];
 
 /** Whole days since 1970, so consecutive days get consecutive numbers. */
 export function dayNumber(day: DayKey): number {
@@ -47,8 +48,8 @@ export function dayNumber(day: DayKey): number {
 export function getDailyPlan(day: DayKey, course: Course = getCourse()): PlanTask[] {
   const n = dayNumber(day);
   if (course === "sv") {
-    // Vocabulary changes every day, the last exercise every second day, so all four combinations come up.
-    return [VOCABULARY[n % 2], EN_ETT, GRAMMAR, SWEDISH_USE[Math.floor(n / 2) % 2]];
+    // Vocabulary changes every day, the last exercise every second day, so all six combinations come up.
+    return [VOCABULARY[n % 2], EN_ETT, GRAMMAR, SWEDISH_USE[Math.floor(n / 2) % SWEDISH_USE.length]];
   }
   const forms = course === "en" ? IRREGULAR_VERBS : ARTICLES;
   return [VOCABULARY[n % VOCABULARY.length], forms, GRAMMAR, LANGUAGE_USE[n % LANGUAGE_USE.length]];

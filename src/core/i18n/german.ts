@@ -906,6 +906,8 @@ export const GERMAN: Record<string, string> = {
   "Work": "Arbeit",
 
   // Swedish course
+  "Conversation": "Gespräch",
+  "Finish the chat once": "Schließ das Gespräch einmal ab",
   "Job interview": "Vorstellungsgespräch",
   "Emails & phone calls": "E-Mails & Telefonate",
   "Meetings": "Besprechungen",

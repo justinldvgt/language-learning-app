@@ -3,7 +3,7 @@ import { getScenarioOfDay } from "./suggestion.ts";
 import TutorPage from "./TutorPage.tsx";
 
 /**
- * Tutor: short guided conversations for beginners (order a coffee, ask for the bathroom, …).
+ * Tutor: short guided conversations (order a coffee, ask for the bathroom, …; Swedish: conversations at work).
  * Step 1 of the AI tutor plan: hand-written scenes, no AI, free and offline.
  */
 export const tutorModule: LearningModule = {
@@ -16,7 +16,8 @@ export const tutorModule: LearningModule = {
   color: "#ff3d8b",
   route: "/tutor",
   component: TutorPage,
-  courses: ["de", "en"],
+  courses: ["de", "en", "sv"],
+  inSwedishCourse: { keywords: "conversation dialogue roleplay talk speaking work job interview phone meeting fika gespräch beruf vorstellungsgespräch telefon" },
   getSuggestion: () => {
     const scenario = getScenarioOfDay();
     return scenario && { title: scenario.title, route: `/tutor?scene=${scenario.id}` };

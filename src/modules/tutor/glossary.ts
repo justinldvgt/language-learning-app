@@ -1,11 +1,12 @@
 /**
- * Tap-to-translate for the tutor: the meaning of every word the tutor says (English course: glossaryEnglish.ts).
+ * Tap-to-translate for the tutor: the meaning of every word the tutor says (other courses: glossaryEnglish.ts, glossarySwedish.ts).
  * Keys are lowercase. `note` is the short "word breakdown" (grammar, word family).
  * Words that aren't here are looked up in the app's word lists instead.
  * A test checks that every word in scenarios.ts is covered.
  */
-import { getLessonCourse, type LessonCourse } from "../../core/course.ts";
+import { getCourse, type Course } from "../../core/course.ts";
 import { ENGLISH_GLOSSARY } from "./glossaryEnglish.ts";
+import { SWEDISH_GLOSSARY } from "./glossarySwedish.ts";
 
 export type GlossaryEntry = { en: string; note?: string };
 /** What a tapped word means, in the learner's own language. */
@@ -170,9 +171,10 @@ export function splitWords(text: string): { text: string; isWord: boolean }[] {
 }
 
 /** The glossary entry for a word as it appears in a sentence ("Möchten" → möchten). */
-export function lookupGlossary(word: string, course: LessonCourse = getLessonCourse()): MeaningEntry | undefined {
+export function lookupGlossary(word: string, course: Course = getCourse()): MeaningEntry | undefined {
   const key = word.toLowerCase().replace("’", "'");
   if (course === "en") return ENGLISH_GLOSSARY[key];
+  if (course === "sv") return SWEDISH_GLOSSARY[key];
   const entry = GLOSSARY[key];
   return entry && { meaning: entry.en, note: entry.note };
 }

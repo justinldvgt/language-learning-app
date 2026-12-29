@@ -1,12 +1,13 @@
 /**
  * The two paths of the Swedish course. Each step has a word topic, a grammar topic and a text that belong together:
  * - B1 → B2: six steps (from the user's app Lagom)
- * - Business Swedish: four steps to prepare for a job in Sweden
- * Nothing extra is stored: a step's progress comes from the words, grammar rounds and texts themselves,
+ * - Business Swedish: four steps to prepare for a job in Sweden, each also with a conversation
+ * Nothing extra is stored: a step's progress comes from the words, grammar rounds, texts and chats themselves,
  * so practice outside the path counts too.
  */
 import { shareOf, type BestResults } from "../../core/bestResults.ts";
 import { msg } from "../../core/i18n/index.ts";
+import type { DoneLog } from "../../core/suggestion.ts";
 import { isPassed } from "../../modules/grammar/progress.ts";
 
 export type PathStep = {
@@ -15,6 +16,8 @@ export type PathStep = {
   summary: string;
   grammarId: string;
   textId: string;
+  /** Optional: a chat scene in modules/tutor/scenariosSwedish.ts. */
+  chatId?: string;
 };
 
 const B2_STEPS: PathStep[] = [
@@ -27,10 +30,10 @@ const B2_STEPS: PathStep[] = [
 ];
 
 const BUSINESS_STEPS: PathStep[] = [
-  { topicId: "sv-business-interview", grammarId: "past", textId: "arbetsintervju", summary: msg("Introduce yourself and talk about what you have done so far.") },
-  { topicId: "sv-business-email", grammarId: "konditionalis", textId: "mejl", summary: msg("Write friendly emails and ask politely: skulle du kunna …?") },
-  { topicId: "sv-business-meetings", grammarId: "bisats", textId: "moteskultur", summary: msg("Say what you think, agree on something and follow up.") },
-  { topicId: "sv-business-contract", grammarId: "passive", textId: "arbetsvillkor", summary: msg("Understand your contract, vacation and rights at work.") },
+  { topicId: "sv-business-interview", grammarId: "past", textId: "arbetsintervju", chatId: "job-interview", summary: msg("Introduce yourself and talk about what you have done so far.") },
+  { topicId: "sv-business-email", grammarId: "konditionalis", textId: "mejl", chatId: "customer-call", summary: msg("Write friendly emails and ask politely: skulle du kunna …?") },
+  { topicId: "sv-business-meetings", grammarId: "bisats", textId: "moteskultur", chatId: "team-meeting", summary: msg("Say what you think, agree on something and follow up.") },
+  { topicId: "sv-business-contract", grammarId: "passive", textId: "arbetsvillkor", chatId: "contract", summary: msg("Understand your contract, vacation and rights at work.") },
 ];
 
 export type Path = { route: string; icon: string; title: string; description: string; steps: PathStep[] };
@@ -57,7 +60,6 @@ export const PATHS: Path[] = [B2_PATH, BUSINESS_PATH];
 const WORDS_SHARE = 0.8;
 /** Share of right answers about the text: 2 of 3. */
 const TEXT_SHARE = 0.6;
-const PARTS = 3;
 
 export type StepProgress = {
   learned: number;
@@ -67,13 +69,19 @@ export type StepProgress = {
   words: boolean;
   grammar: boolean;
   text: boolean;
+  /** Undefined: the step has no conversation. */
+  chat?: boolean;
   done: boolean;
 };
+
+/** Whether each part of a step is finished: three parts, or four with a conversation. */
+const partsOf = ({ words, grammar, text, chat }: Pick<StepProgress, "words" | "grammar" | "text" | "chat">): boolean[] =>
+  chat === undefined ? [words, grammar, text] : [words, grammar, text, chat];
 
 /** Pure: how far the learner is in one step. */
 export function getStepProgress(
   step: PathStep,
-  data: { wordKeys: string[]; isLearned: (key: string) => boolean; grammar: BestResults; texts: BestResults },
+  data: { wordKeys: string[]; isLearned: (key: string) => boolean; grammar: BestResults; texts: BestResults; chats: DoneLog },
 ): StepProgress {
   const total = data.wordKeys.length;
   const learned = data.wordKeys.filter(data.isLearned).length;
@@ -84,7 +92,8 @@ export function getStepProgress(
     grammar: isPassed(data.grammar[step.grammarId]),
     text: text !== undefined && shareOf(text) >= TEXT_SHARE,
   };
-  return { learned, total, wordsNeeded, ...parts, done: parts.words && parts.grammar && parts.text };
+  const chat = step.chatId ? { chat: (data.chats[step.chatId]?.count ?? 0) > 0 } : {};
+  return { learned, total, wordsNeeded, ...parts, ...chat, done: partsOf({ ...parts, ...chat }).every(Boolean) };
 }
 
 /** Index of the first step that isn't finished, or -1 when the whole path is done. */
@@ -92,6 +101,6 @@ export const currentStep = (steps: StepProgress[]): number => steps.findIndex((s
 
 /** Finished parts of the whole path, in percent. */
 export function pathPercent(steps: StepProgress[]): number {
-  const done = steps.reduce((sum, s) => sum + Number(s.words) + Number(s.grammar) + Number(s.text), 0);
-  return Math.round((done / (steps.length * PARTS)) * 100);
+  const parts = steps.flatMap(partsOf);
+  return Math.round((parts.filter(Boolean).length / parts.length) * 100);
 }

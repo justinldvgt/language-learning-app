@@ -1,5 +1,5 @@
 /**
- * The tutor's micro-scenarios for the German course (English course: scenariosEnglish.ts): short, hand-written dialogues for absolute beginners.
+ * The tutor's micro-scenarios for the German course (English course: scenariosEnglish.ts, Swedish course: scenariosSwedish.ts): short, hand-written dialogues for absolute beginners.
  * No AI: every line is written here, so it is free, works offline and is always correct German.
  *
  * How a scenario works:
@@ -14,14 +14,13 @@
  * the tutor says to glossary.ts (a test checks this).
  */
 import type { Level } from "../../core/content/types.ts";
+import type { LessonPair } from "../../core/course.ts";
 
-/** A German line with its English meaning. */
-export type Phrase = { de: string; en: string };
+/** A line in the language you learn and its meaning. */
+export type Phrase = LessonPair;
 
-export type Reply = {
-  /** The reply and its meaning; "___" marks a blank in both. */
-  de: string;
-  en: string;
+/** The reply and its meaning; "___" marks a blank in both. */
+export type Reply = Phrase & {
   /** Suggestions for the blank (any other word is accepted too). Empty = free blank, e.g. your name. */
   fill?: Phrase[];
   /** The tutor's short answer to this reply, before the next step. */

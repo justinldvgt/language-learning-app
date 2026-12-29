@@ -76,7 +76,7 @@ export function getCourse(): Course {
   return stored === "en" || stored === "sv" ? stored : "de";
 }
 
-/** The courses with lessons (Grammar, Reading, chats …). Swedish doesn't have them yet. */
+/** The courses that every module knows. Some have no Swedish lessons yet (Listening, Guidebook, …). */
 export type LessonCourse = Exclude<Course, "sv">;
 
 /** For modules with only German and English content. Their `courses` list keeps them out of the Swedish course. */

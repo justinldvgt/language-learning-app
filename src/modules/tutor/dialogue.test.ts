@@ -5,6 +5,8 @@ import { fillReaction, matchReply, nextStepIndex, rawWords, suggestReply, valida
 import { lookupGlossary, splitWords } from "./glossary.ts";
 import { getScenario } from "./courseScenarios.ts";
 import { ENGLISH_GLOSSARY } from "./glossaryEnglish.ts";
+import { SWEDISH_GLOSSARY } from "./glossarySwedish.ts";
+import { SWEDISH_SCENARIOS } from "./scenariosSwedish.ts";
 import { BLANK, SCENARIOS, type Step } from "./scenarios.ts";
 import { ENGLISH_SCENARIOS } from "./scenariosEnglish.ts";
 
@@ -24,15 +26,19 @@ test("the scenario data is valid and every tutor word is in the glossary", () =>
   const known = (word: string) => tapped.add(word.toLowerCase()) && lookupGlossary(word, "en") !== undefined;
   assert.deepEqual(validateScenarios(ENGLISH_SCENARIOS, known, "en"), []);
   assert.deepEqual(Object.keys(ENGLISH_GLOSSARY).filter((word) => !tapped.has(word)), []);
+  tapped.clear();
+  const knownSwedish = (word: string) => tapped.add(word.toLowerCase()) && lookupGlossary(word, "sv") !== undefined;
+  assert.deepEqual(validateScenarios(SWEDISH_SCENARIOS, knownSwedish, "sv"), []);
+  assert.deepEqual(Object.keys(SWEDISH_GLOSSARY).filter((word) => !tapped.has(word)), []);
 });
 
 test("every reply chip (with each suggested fill) is accepted without a tip", () => {
-  for (const [course, scenarios] of [["de", SCENARIOS], ["en", ENGLISH_SCENARIOS]] as const) for (const scenario of scenarios) {
+  for (const [course, scenarios] of [["de", SCENARIOS], ["en", ENGLISH_SCENARIOS], ["sv", SWEDISH_SCENARIOS]] as const) for (const scenario of scenarios) {
     for (const step of scenario.steps) {
       step.replies.forEach((reply, index) => {
-        const fills = reply[course].includes(BLANK) ? (reply.fill?.length ? reply.fill.map((f) => f[course]) : ["Anna"]) : [""];
+        const fills = reply[course]!.includes(BLANK) ? (reply.fill?.length ? reply.fill.map((f) => f[course]!) : ["Anna"]) : [""];
         for (const fill of fills) {
-          const text = reply[course].replace(BLANK, fill);
+          const text = reply[course]!.replace(BLANK, fill);
           const match = ok(step, text, course);
           assert.equal(match.ok && match.tip, null, `${scenario.id}/${step.id}: "${text}"`);
           // The same words may also fit an earlier reply; it must at least be a reply of this step.
@@ -137,4 +143,46 @@ test("English: Rescue me and one-word answers", () => {
   const scene = getScenario("introduce", "en")!;
   assert.deepEqual(suggestReply(scene.steps[0], "Justin", "en"), { en: "My name is Justin.", de: "Ich heiße Justin." });
   assert.equal(ok(scene.steps[1], "Austria", "en").tip, "Try a full sentence: “I'm from Austria.”");
+});
+
+test("Swedish: a and o for å, ä, ö, long answers in a blank, and no tip about please", () => {
+  const interview = getScenario("job-interview", "sv")!;
+  const strength = interview.steps.find((s) => s.id === "strength")!;
+  assert.equal(ok(strength, "jag ar bra pa att losa problem", "sv").tip, null);
+  const long = ok(strength, "Jag är bra på att förklara svåra saker för nya kollegor", "sv");
+  assert.deepEqual([long.fill, long.tip], ["förklara svåra saker för nya kollegor", null]);
+  assert.ok(ok(strength, "Lösa problem", "sv").tip?.includes("“Jag är bra på att lösa problem.”"));
+  assert.equal(matchReply(strength, "Var ligger stationen?", "sv").ok, false);
+
+  // A whole sentence never lands in the blank of another one.
+  assert.equal(matchReply(strength, "Jag är noggrann", "sv").ok, false);
+  const start = getScenario("contract", "sv")!.steps.find((s) => s.id === "start")!;
+  assert.equal(ok(start, "Nästa vecka", "sv").expected, "Jag kan börja nästa vecka.");
+
+  const call = getScenario("customer-call", "sv")!;
+  const time = call.steps.find((s) => s.id === "how-long")!;
+  assert.ok(ok(time, "Det tar en par dagar", "sv").tip?.includes("“ett”, not “en”"));
+
+  const coffee = getScenario("fika", "sv")!;
+  assert.equal(matchReply(coffee.steps[1], "Nej, inte mycket", "sv").ok, false);
+});
+
+test("Swedish: names in reactions and Rescue me", () => {
+  const hello = getScenario("call-in-sick", "sv")!.steps[0];
+  const match = ok(hello, "Hej Maria, det är justin", "sv");
+  assert.equal(fillReaction(hello.replies[match.replyIndex].reaction!, match.fill).sv, "Hej, Justin! Du låter trött.");
+  assert.deepEqual(suggestReply(hello, "Justin", "sv"), { sv: "Hej Maria, det är Justin.", en: "Hi Maria, this is Justin." });
+});
+
+test("Swedish: opposite answers are not mixed up", () => {
+  const status = getScenario("team-meeting", "sv")!.steps[1];
+  assert.equal(matchReply(status, "Det går inte enligt planen", "sv").ok, false);
+  for (const scenario of SWEDISH_SCENARIOS) {
+    for (const step of scenario.steps) {
+      for (const reply of step.replies.filter((r) => !r.sv!.includes(BLANK))) {
+        const match = ok(step, reply.sv!, "sv");
+        assert.equal(step.replies[match.replyIndex], reply, `${scenario.id}/${step.id}: ${reply.sv}`);
+      }
+    }
+  }
 });

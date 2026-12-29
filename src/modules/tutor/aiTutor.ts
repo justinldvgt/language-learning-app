@@ -6,11 +6,12 @@
  * Rescue me and when the scene ends. The AI is only asked when the scripted check
  * doesn't recognise an answer. It then decides if the answer still makes sense,
  * writes a short natural reaction in the simple language of the course, and an optional one-line tip.
+ * The browser's AI doesn't know Swedish, so the Swedish course uses only the scripted scenes.
  * Anything odd in its answer (wrong shape, too long, empty) is thrown away and the app
  * falls back to the scripted "Entschuldigung, wie bitte?".
  */
 import { BLANK, type Phrase, type Scenario, type Step } from "./scenarios.ts";
-import { COURSES, getLessonCourse, otherLanguage, type LessonCourse } from "../../core/course.ts";
+import { COURSES, getLessonCourse, otherLanguage, pairIn, type LessonCourse } from "../../core/course.ts";
 import { tipLanguage } from "../../core/i18n/index.ts";
 
 /** What the app accepts from the AI for one learner reply. */
@@ -41,7 +42,7 @@ export const AI_TURN_SCHEMA = {
 
 /** Whether the tutor says "du" (informal) in this scene, otherwise "Sie". */
 export function usesDu(scenario: Scenario): boolean {
-  return scenario.steps.some((step) => /\bdu\b/i.test(step.tutor.de));
+  return scenario.steps.some((step) => /\bdu\b/i.test(step.tutor.de ?? ""));
 }
 
 /** The tutor's fixed role for one scene. */
@@ -63,7 +64,7 @@ export function systemPrompt(scenario: Scenario, course: LessonCourse = getLesso
 function examples(step: Step, course: LessonCourse): string[] {
   return step.replies.map((reply) => {
     const fill = reply.fill?.[0]?.[course] ?? "Anna";
-    return reply[course].replace(BLANK, fill);
+    return pairIn(reply, course).learned.replace(BLANK, fill);
   });
 }
 

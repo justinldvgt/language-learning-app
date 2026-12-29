@@ -15,6 +15,8 @@ import { GLOSSARY } from "../../modules/tutor/glossary.ts";
 import { ENGLISH_GLOSSARY } from "../../modules/tutor/glossaryEnglish.ts";
 import { SCENARIOS } from "../../modules/tutor/scenarios.ts";
 import { ENGLISH_SCENARIOS } from "../../modules/tutor/scenariosEnglish.ts";
+import { SWEDISH_GLOSSARY } from "../../modules/tutor/glossarySwedish.ts";
+import { SWEDISH_SCENARIOS } from "../../modules/tutor/scenariosSwedish.ts";
 import { ENGLISH_TOPICS } from "../../modules/grammar/topicsEnglish.ts";
 import { ENGLISH_CHAPTERS } from "../../modules/guidebook/chaptersEnglish.ts";
 import { LESSON_PAIRS } from "./both.ts";
@@ -127,7 +129,7 @@ test("the lessons of the English and Swedish courses are written with both()", (
     ...ENGLISH_CHAPTERS.flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
   ];
   assert.deepEqual(texts.filter((text) => !(text in LESSON_PAIRS)), []);
-  const chats = [...ENGLISH_SCENARIOS.flatMap((s) => [s.title, s.role, s.goal]), ...Object.values(ENGLISH_GLOSSARY).flatMap(({ note }) => note ?? [])];
+  const chats = [...[...ENGLISH_SCENARIOS, ...SWEDISH_SCENARIOS].flatMap((s) => [s.title, s.role, s.goal]), ...[ENGLISH_GLOSSARY, SWEDISH_GLOSSARY].flatMap((g) => Object.values(g)).flatMap(({ note }) => note ?? [])];
   assert.deepEqual(chats.filter((text) => !(text in LESSON_PAIRS) && !(text in GERMAN)), []);
   // The same English text must not mean something else on another screen.
   const other = { ...GERMAN, ...GERMAN_LESSONS };

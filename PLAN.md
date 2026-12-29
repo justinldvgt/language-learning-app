@@ -385,7 +385,7 @@ Decisions by the user: English meanings only; only B1 and B2 words for now; the 
   - A step is finished with 10 of 12 words learned, 80% in the grammar topic and 2 of 3 right answers about the text.
   - No new progress is stored: practice outside the path counts too. All steps are open; the first unfinished one is marked.
   - Reached from a banner on the start page (in place of the level test), the search and the guide.
-- [ ] **23. More.** Listening, Tutor chats at B1–B2, a Guidebook, more words.
+- [ ] **23. More.** Listening, a Guidebook, more words. (Tutor chats are done, see section 20.)
 
 ## 20. Business Swedish (December 2026, user request)
 
@@ -402,7 +402,12 @@ The user is preparing to work in Sweden. This part of the Swedish course teaches
 
   The 48 words and 4 texts are also in all practice modes and in Reading. The Swedish course now has 215 words in 18 topics and 14 texts.
 - [ ] **Check by a Swedish speaker.** Written by AI. Facts in the texts (25 vacation days, collective agreements, probation) are general information, not legal advice.
-- [ ] **Step 2: conversations.** Tutor chats for work: job interview, phone call with a customer, small talk at fika. Needs Swedish in the Tutor module (phase 23).
+- [x] **Step 2: conversations.** The Tutor chat is in the Swedish course, with 6 scenes (`src/modules/tutor/scenariosSwedish.ts`): job interview, a customer calls, team meeting, your contract, small talk at fika, call in sick.
+  - Each step of `/business` has its own conversation as a fourth part. Fika and calling in sick are extra.
+  - Every word the tutor says can be tapped (`glossarySwedish.ts`). Typing a and o for å, ä, ö is fine, and a blank takes longer answers than in the other courses.
+  - Scripted only: the free AI built into Chrome doesn't know Swedish. Answers that are very different from the reply ideas are therefore not understood.
+  - The daily plan now also suggests a chat ("Send 3 chat replies"), in turn with Listen & speak and Reading.
+  - Written by AI. A check by a Swedish speaker is still open.
 - [ ] **Step 3: more topics.** Presentations, negotiating a salary, numbers and money, authorities (personnummer, Skatteverket), and words for the user's own field.
 
 ## Ideas backlog
