@@ -11,5 +11,6 @@ export const progressModule: LearningModule = {
   color: "#4f46ff",
   route: "/progress",
   component: ProgressPage,
+  courses: ["de", "en", "sv"],
   enabled: true,
 };

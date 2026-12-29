@@ -11,5 +11,6 @@ export const flashcardsModule: LearningModule = {
   color: "#ff8a00",
   route: "/flashcards",
   component: FlashcardsPage,
+  courses: ["de", "en", "sv"],
   enabled: true,
 };

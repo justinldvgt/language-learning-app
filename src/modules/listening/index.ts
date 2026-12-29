@@ -11,6 +11,7 @@ export const listeningModule: LearningModule = {
   color: "#7a9a00",
   route: "/listening",
   component: ListeningPage,
+  courses: ["de", "en"],
   inEnglishCourse: {
     description: "**Hear an English sentence** and type what you hear, at normal speed or slowly.",
     keywords: "dictation audio hearing sentences hören diktat",

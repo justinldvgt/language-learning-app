@@ -5,8 +5,8 @@ import { beforeEach, test } from "node:test";
 import { getActivity, getDayPlan, getMistakes, recordAnswer } from "./activity.ts";
 import { createBackup, deleteAllData, restoreBackup, type Backup } from "./backup.ts";
 import { pack, unpack } from "./cloud/pack.ts";
-import type { TopicFile, Word } from "./content/types.ts";
-import { getCourse, needsCourseChoice, setCourse } from "./course.ts";
+import type { SwedishEntry, TopicFile, Word } from "./content/types.ts";
+import { ALL_COURSES, getCourse, needsCourseChoice, setCourse } from "./course.ts";
 import { getDailyPlan } from "./dailyPlan.ts";
 import { addDays, toDayKey } from "./dates.ts";
 import { getHistory } from "./history.ts";
@@ -93,17 +93,17 @@ test("answers in the English course only change the English progress, but count 
 });
 
 test("each course has its own daily plan and plan XP", () => {
-  for (const course of ["de", "en"] as const) {
+  for (const course of ALL_COURSES) {
     setCourse(course);
     for (const { moduleId, target } of getDailyPlan(TODAY)) {
       for (let i = 0; i < target; i++) recordAnswer({ moduleId, correct: false });
     }
     assert.equal(getDayPlan(getActivity()[TODAY]).planDone, true, course);
   }
-  assert.equal(totalXp(getActivity()), 100);
+  assert.equal(totalXp(getActivity()), 150);
   for (let i = 0; i < 30; i++) {
     const day = addDays(TODAY, i);
-    assert.notDeepEqual(getDailyPlan(day, "en"), getDailyPlan(addDays(day, 1), "en"));
+    for (const course of ["en", "sv"] as const) assert.notDeepEqual(getDailyPlan(day, course), getDailyPlan(addDays(day, 1), course));
   }
 });
 
@@ -133,7 +133,7 @@ test("listKeys gives the keys of the current course", () => {
   assert.deepEqual(listKeys().sort(), ["course", "srs"]);
 });
 
-test("both courses completely practised fit into the account (1 MB), and unpacking gives the same data", () => {
+test("all courses completely practised fit into the account (1 MB), and unpacking gives the same data", () => {
   const folder = new URL("../content/", import.meta.url);
   const words = readdirSync(folder)
     .filter((file) => file.endsWith(".json"))
@@ -141,8 +141,14 @@ test("both courses completely practised fit into the account (1 MB), and unpacki
       const topic: TopicFile = JSON.parse(readFileSync(new URL(file, folder), "utf8"));
       return topic.words.map((w) => ({ ...w, key: `${topic.id}:${w.id}` }) as Word);
     });
-  const perWord = (value: unknown) => Object.fromEntries(words.map((w) => [w.key, value]));
-  const course = (prefix: string) => ({
+  const swedishFolder = new URL("sv/", folder);
+  const swedishKeys = readdirSync(swedishFolder).flatMap((file) => {
+    const topic: TopicFile<SwedishEntry> = JSON.parse(readFileSync(new URL(file, swedishFolder), "utf8"));
+    return topic.words.map((w) => `${topic.id}:${w.id}`);
+  });
+  const course = (prefix: string, keys = words.map((w) => w.key)) => {
+    const perWord = (value: unknown) => Object.fromEntries(keys.map((key) => [key, value]));
+    return {
     [`${prefix}words`]: perWord({ correct: 123, wrong: 45, goodDays: 12, lastGoodDay: "2026-12-22" }),
     [`${prefix}srs`]: perWord({ box: 5, due: "2027-01-05", lastReviewed: "2026-12-22", reviews: 123, lapses: 45 }),
     [`${prefix}mistakes`]: perWord({ count: 45, lastDay: "2026-12-22" }),
@@ -153,15 +159,20 @@ test("both courses completely practised fit into the account (1 MB), and unpacki
       moduleId: "type-the-answer", start, end: start,
       answers: Array.from({ length: 13 }, () => ({ question: "x".repeat(60), given: "ü".repeat(60), answer: "y".repeat(60), correct: false })),
     })),
-  });
+    };
+  };
   const day = { answers: 100, correct: 90, ms: 1234567, sessions: 9, planDone: true };
-  const activity = Object.fromEntries(Array.from({ length: 730 }, (_, i) => [addDays("2026-12-22", i), i % 2 ? day : { ...day, en: { planDone: true } }]));
-  const data = { activity, ...course(""), ...course("en:") };
+  const activity = Object.fromEntries(Array.from({ length: 730 }, (_, i) => [addDays("2026-12-22", i), i % 2 ? day : { ...day, en: { planDone: true }, sv: { planDone: true } }]));
+  const data = { activity, ...course(""), ...course("en:"), ...course("sv:", swedishKeys) };
 
   const packed = pack(data);
   const bytes = new Blob([JSON.stringify(packed)]).size;
   assert.ok(bytes < 850_000, `${bytes} bytes`);
   assert.deepEqual(unpack(packed), data);
+  // Up to about 700 KB, the format that older app versions can read is still used.
+  const twoCourses = { activity, ...course("en:"), ...course("sv:", swedishKeys) };
+  assert.deepEqual(Object.keys(pack(twoCourses)), ["packed-v1"]);
+  assert.deepEqual(unpack(pack(twoCourses)), twoCourses);
   // Small progress isn't packed, and unpacked data is left alone.
   assert.equal(pack(OLD_DATA), OLD_DATA);
   assert.equal(unpack(OLD_DATA), OLD_DATA);

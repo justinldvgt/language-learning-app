@@ -29,7 +29,7 @@ export type DayPlan = {
   planDone?: boolean;
 };
 
-/** Totals for one day, both courses together. `modules` and `planDone` belong to the German course. */
+/** Totals for one day, all courses together. `modules` and `planDone` belong to the German course. */
 export type DayActivity = DayPlan & {
   answers: number;
   correct: number;
@@ -38,6 +38,8 @@ export type DayActivity = DayPlan & {
   sessions: number;
   /** The plan of the English course. */
   en?: DayPlan;
+  /** The plan of the Swedish course. */
+  sv?: DayPlan;
 };
 
 /** Activity per day, e.g. { "2026-12-19": { answers: 25, correct: 20, ms: 540000, sessions: 2 } }. */
@@ -82,7 +84,7 @@ export function getMistakes(): MistakeLog {
 
 /** The daily plan of one course on one day. */
 export function getDayPlan(day: DayActivity | undefined, course: Course = getCourse()): DayPlan {
-  return (course === "en" ? day?.en : day) ?? {};
+  return (course === "de" ? day : day?.[course]) ?? {};
 }
 
 /**
@@ -109,8 +111,8 @@ export function applyAnswer(
   const plan = getDayPlan(today, course);
   const modules = { ...plan.modules, [answer.moduleId]: (plan.modules?.[answer.moduleId] ?? 0) + 1 };
   const nextPlan: DayPlan = { modules, ...((plan.planDone || isPlanDone(day, modules, course)) && { planDone: true }) };
-  if (course === "en") today.en = nextPlan;
-  else Object.assign(today, nextPlan);
+  if (course === "de") Object.assign(today, nextPlan);
+  else today[course] = nextPlan;
 
   const nextMistakes = { ...mistakes };
   if (!answer.correct && answer.wordKey) {

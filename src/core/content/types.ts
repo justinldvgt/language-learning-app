@@ -3,14 +3,15 @@
  * Every JSON file in src/content/ must match the `TopicFile` type below.
  */
 
-/** CEFR level of a word. The app currently covers A1 and A2. */
-export type Level = "A1" | "A2";
+/** CEFR level of a word. The German and English courses cover A1 and A2, the Swedish one B1 and B2. */
+export type Level = "A1" | "A2" | "B1" | "B2";
 
 /** German grammatical gender, shown as the article. */
 export type Article = "der" | "die" | "das";
+export type SwedishArticle = "en" | "ett";
 
 /** What kind of word an entry is. Only nouns have an article and a plural. */
-export type WordType = "noun" | "verb" | "adjective" | "adverb" | "number" | "phrase";
+export type WordType = "noun" | "verb" | "adjective" | "adverb" | "number" | "phrase" | "conjunction";
 
 /** A German sentence that uses the word, with its English translation. */
 export type Example = {
@@ -18,8 +19,8 @@ export type Example = {
   english: string;
 };
 
-/** One vocabulary entry, exactly as written in a topic JSON file. */
-export type WordEntry = {
+/** One German–English entry, exactly as written in src/content/*.json. Used by the German and the English course. */
+export type GermanEntry = {
   /** Unique within its topic, kebab-case ASCII, e.g. "apfel". Never change it: progress is saved by id. */
   id: string;
   /** The German word or phrase, without the article, e.g. "Apfel". */
@@ -50,23 +51,51 @@ export type WordEntry = {
   example: Example;
 };
 
-/** The shape of one topic JSON file. */
-export type TopicFile = {
+/** One Swedish entry, exactly as written in src/content/sv/*.json. */
+export type SwedishEntry = {
+  /** Unique within its topic, lowercase ASCII (å ä ö → a a o). Never change it: progress is saved by id. */
+  id: string;
+  /** Without "en", "ett" or "att", e.g. "lön" or "ansöka". */
+  swedish: string;
+  /** "en" or "ett" for nouns; null for everything else. */
+  article: SwedishArticle | null;
+  /** "lönen"; null for other word types. */
+  definite: string | null;
+  /** "löner"; null if there is no usual plural (or not a noun). */
+  plural: string | null;
+  /** Several meanings are separated by " / ". */
+  english: string;
+  /** Other Swedish answers that are also right, nouns with their article, e.g. ["ett jobb"]. */
+  synonyms?: string[];
+  type: WordType;
+  level: Level;
+  example: { swedish: string; english: string };
+};
+
+/** A union on purpose: TypeScript then reports code that reads `word.german` without checking the course. */
+export type WordEntry = GermanEntry | SwedishEntry;
+
+/** The shape of one topic JSON file (German–English unless said otherwise). */
+export type TopicFile<Entry extends WordEntry = GermanEntry> = {
   /** Unique kebab-case id; must match the file name (food.json → "food"). */
   id: string;
   title: string;
   /** An emoji. */
   icon: string;
   description: string;
-  words: WordEntry[];
+  words: Entry[];
 };
 
-/** A word as the app uses it: the entry plus where it comes from. */
-export type Word = WordEntry & {
+type WordPlace = {
   /** Globally unique key, "<topicId>:<wordId>", e.g. "food:apfel". Use this to save progress. */
   key: string;
   topicId: string;
 };
+
+/** A word as the app uses it: the entry plus where it comes from. */
+export type GermanWord = GermanEntry & WordPlace;
+export type SwedishWord = SwedishEntry & WordPlace;
+export type Word = GermanWord | SwedishWord;
 
 /** A topic as the app uses it. */
 export type Topic = Omit<TopicFile, "words"> & {

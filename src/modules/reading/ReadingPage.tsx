@@ -4,10 +4,9 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { TextPage } from "./TextPage.tsx";
 import { getCourse } from "../../core/course.ts";
 import { getTexts } from "./courseTexts.ts";
+import { BEST_KEY } from "./progress.ts";
 import { minutesFor } from "./texts.ts";
 import { t } from "../../core/i18n/index.ts";
-
-const BEST_KEY = "reading:best";
 
 /** "/reading" = all texts, "/reading/cafe" = one text. */
 export default function ReadingPage() {

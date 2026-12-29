@@ -4,7 +4,7 @@
  * Words that aren't here are looked up in the app's word lists instead.
  * A test checks that every word in scenarios.ts is covered.
  */
-import { getCourse, type Course } from "../../core/course.ts";
+import { getLessonCourse, type LessonCourse } from "../../core/course.ts";
 import { ENGLISH_GLOSSARY } from "./glossaryEnglish.ts";
 
 export type GlossaryEntry = { en: string; note?: string };
@@ -170,7 +170,7 @@ export function splitWords(text: string): { text: string; isWord: boolean }[] {
 }
 
 /** The glossary entry for a word as it appears in a sentence ("Möchten" → möchten). */
-export function lookupGlossary(word: string, course: Course = getCourse()): MeaningEntry | undefined {
+export function lookupGlossary(word: string, course: LessonCourse = getLessonCourse()): MeaningEntry | undefined {
   const key = word.toLowerCase().replace("’", "'");
   if (course === "en") return ENGLISH_GLOSSARY[key];
   const entry = GLOSSARY[key];

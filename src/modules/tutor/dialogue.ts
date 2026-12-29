@@ -13,7 +13,7 @@
  */
 import { editDistance, normalizeGerman } from "../../core/answers.ts";
 import { expandShortForms } from "../../core/answersEnglish.ts";
-import { getCourse, otherLanguage, type Course } from "../../core/course.ts";
+import { getLessonCourse, otherLanguage, type LessonCourse } from "../../core/course.ts";
 import { BLANK, type Phrase, type Reply, type Scenario, type Step } from "./scenarios.ts";
 import { t } from "../../core/i18n/index.ts";
 
@@ -22,11 +22,11 @@ export const MAX_ERROR_RATIO = 0.35;
 /** A blank can hold at most this many words (so "___, bitte" can't swallow a whole sentence). */
 const MAX_FILL_WORDS = 3;
 
-const ARTICLE_FORMS: Record<Course, string[]> = {
+const ARTICLE_FORMS: Record<LessonCourse, string[]> = {
   de: ["ein", "eine", "einen", "einem", "einer", "der", "die", "das", "den", "dem"],
   en: ["a", "an", "the"],
 };
-const PLEASE: Record<Course, string> = { de: "bitte", en: "please" };
+const PLEASE: Record<LessonCourse, string> = { de: "bitte", en: "please" };
 
 export type Match =
   | {
@@ -51,8 +51,8 @@ export function rawWords(text: string): string[] {
 }
 
 /** English: "I'm" and "I am" are the same reply. */
-const longForm = (text: string, course: Course) => (course === "en" ? expandShortForms(text) : text);
-const normWords = (text: string, course: Course) => rawWords(longForm(text, course)).map(normalizeGerman).filter((word) => word !== "");
+const longForm = (text: string, course: LessonCourse) => (course === "en" ? expandShortForms(text) : text);
+const normWords = (text: string, course: LessonCourse) => rawWords(longForm(text, course)).map(normalizeGerman).filter((word) => word !== "");
 const join = (words: string[]) => words.join(" ");
 
 /** "Ich möchte ___, bitte." + "einen Tee" → "Ich möchte einen Tee, bitte." */
@@ -79,7 +79,7 @@ function better(a: Candidate, b: Candidate | null): boolean {
 }
 
 /** Candidates for one reply: every suggested fill, plus "any words in the blank". */
-function candidatesFor(reply: Reply, replyIndex: number, given: string[], givenRaw: string[], course: Course): Candidate[] {
+function candidatesFor(reply: Reply, replyIndex: number, given: string[], givenRaw: string[], course: LessonCourse): Candidate[] {
   const list: Candidate[] = [];
   const hasBlank = reply[course].includes(BLANK);
   const suggestions = hasBlank ? (reply.fill ?? []).map((fill) => fill[course]) : [""];
@@ -137,7 +137,7 @@ function candidatesFor(reply: Reply, replyIndex: number, given: string[], givenR
 }
 
 /** Checks the learner's reply against a step. */
-export function matchReply(step: Step, input: string, course: Course = getCourse()): Match {
+export function matchReply(step: Step, input: string, course: LessonCourse = getLessonCourse()): Match {
   const givenRaw = rawWords(longForm(input, course));
   const given = givenRaw.map(normalizeGerman).filter((word) => word !== "");
   if (given.length === 0) return { ok: false };
@@ -161,7 +161,7 @@ export function matchReply(step: Step, input: string, course: Course = getCourse
 }
 
 /** One friendly line about what to improve, or null if nothing. */
-function makeTip(input: string, found: Candidate, course: Course): string | null {
+function makeTip(input: string, found: Candidate, course: LessonCourse): string | null {
   const { expected, distance, missingPlease } = found;
   if (distance === 0 && !missingPlease) return null;
   if (distance === 0 && missingPlease) return t("Add “{please}” to sound polite: “{expected}”", { please: PLEASE[course], expected });
@@ -203,7 +203,7 @@ export function fillReaction(reaction: Phrase, fill: string): Phrase {
 }
 
 /** "Rescue me": a reply the learner can use right now. `name` fills a free blank (e.g. "Ich heiße ___"). */
-export function suggestReply(step: Step, name = "", course: Course = getCourse()): Phrase {
+export function suggestReply(step: Step, name = "", course: LessonCourse = getLessonCourse()): Phrase {
   const reply = step.replies[0];
   if (!reply[course].includes(BLANK)) return { de: reply.de, en: reply.en };
   const fill = reply.fill?.[0] ?? { de: name || "Alex", en: name || "Alex" };
@@ -218,7 +218,7 @@ export function nextStepIndex(scenario: Scenario, stepIndex: number, reply: Repl
 }
 
 /** Problems in the scenario data (used by the tests). Empty list = all fine. */
-export function validateScenarios(scenarios: Scenario[], knownWord: (word: string) => boolean, course: Course = "de"): string[] {
+export function validateScenarios(scenarios: Scenario[], knownWord: (word: string) => boolean, course: LessonCourse = "de"): string[] {
   const problems: string[] = [];
   const ids = new Set<string>();
   for (const scenario of scenarios) {

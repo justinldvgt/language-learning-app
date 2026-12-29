@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import type { Topic } from "../content/index.ts";
-import { ALL_LEVELS, getLevelFilter } from "../settings.ts";
+import { getCourseLevels, getLevelFilter } from "../settings.ts";
 import { Card } from "./Card.tsx";
 import { t } from "../i18n/index.ts";
 
@@ -43,7 +43,7 @@ export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
     <Card>
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 className="font-semibold">{t("Topic")}</h2>
-        {levels.length < ALL_LEVELS.length && (
+        {levels.length < getCourseLevels().length && (
           <Link to="/settings" className="text-sm text-stone-500 underline hover:text-stone-700 dark:hover:text-stone-300">{t("Level: {n} only", { n: levels.join(", ") })}</Link>
         )}
       </div>

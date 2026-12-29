@@ -12,5 +12,6 @@ export const mistakesModule: LearningModule = {
   color: "#e0357a",
   route: "/mistakes",
   component: MistakesPage,
+  courses: ["de", "en", "sv"],
   enabled: true,
 };

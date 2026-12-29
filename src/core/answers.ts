@@ -5,7 +5,7 @@
  * - For nouns, the article is optional, but a wrong article is pointed out.
  * - One small typo (two in long words) is accepted, and the correct spelling is shown.
  */
-import type { Word } from "./content/index.ts";
+import type { GermanWord } from "./content/index.ts";
 
 export type AnswerVerdict =
   /** Exactly right (after normalizing). */
@@ -75,7 +75,7 @@ export function allowedTypos(length: number): number {
  * Checks a typed answer against exactly this word. Use it for dictation;
  * for English → German use checkTranslation, which also accepts synonyms.
  */
-export function checkGermanAnswer(input: string, word: Pick<Word, "german" | "article">): AnswerCheck {
+export function checkGermanAnswer(input: string, word: Pick<GermanWord, "german" | "article">): AnswerCheck {
   const expected = word.article ? `${word.article} ${word.german}` : word.german;
   const given = normalizeGerman(input);
   const bare = normalizeGerman(word.german);
@@ -112,8 +112,8 @@ const VERDICT_ORDER: AnswerVerdict[] = ["correct", "typo", "wrong-article", "wro
  */
 export function checkTranslation(
   input: string,
-  word: Pick<Word, "german" | "article" | "synonyms">,
-  vocabulary: Pick<Word, "german">[],
+  word: Pick<GermanWord, "german" | "article" | "synonyms">,
+  vocabulary: Pick<GermanWord, "german">[],
 ): AnswerCheck {
   let best = checkGermanAnswer(input, word);
   const taughtWord = best.expected;

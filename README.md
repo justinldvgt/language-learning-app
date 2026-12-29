@@ -1,8 +1,8 @@
 <p align="center"><img src="public/logo.svg" alt="Canamany logo" width="110" /></p>
 
-# Canamany – learn German and English
+# Canamany – learn German, English and Swedish
 
-**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers) or English (for German speakers) at levels **A1–A2**.
+**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers) or English (for German speakers) at levels **A1–A2**, and Swedish (for English speakers) at levels **B1–B2**.
 
 **👉 Open the app: https://justinldvgt.github.io/language-learning-app/** (works on phones and computers)
 
@@ -10,12 +10,13 @@
 - **Works on your phone:** open the link and use "Add to Home Screen" to start it like an app.
 - **Built to grow:** every learning mode is a self-contained module, so new modes can be added without touching the others.
 
-## Two courses
+## Three courses
 
 Choose on your first visit. To switch, use the big **"I'm learning"** buttons at the top of the start page, the flag button in the header, or the menu:
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
 - 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
+- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 167 words in 14 topics with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 10 Reading texts and a **B1 → B2 path** that combines them in six steps.
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
@@ -28,16 +29,16 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | 🚀 **Get started** | A short guide to every feature. The banner on the home page opens it. |
 | 🃏 **Flashcards** | Turn cards over and rate yourself. Spaced repetition brings words back right before you'd forget them. |
 | 🔁 **Mistakes deck** | Words you got wrong in any mode, collected as flashcards. A word leaves after right answers on 2 different days. |
-| 🎯 **der, die, das** | Pick the right article for each noun. Mistakes come back until they stick. |
-| ✅ **Multiple choice** | Choose the right translation out of four, German → English or English → German. |
+| 🎯 **der, die, das** (Swedish: **en / ett**) | Pick the right article for each noun. Mistakes come back until they stick. |
+| ✅ **Multiple choice** | Choose the right translation out of four, in either direction. |
 | ⌨️ **Type the answer** | See the English and type the German. Small typos are forgiven; ä/ö/ü/ß buttons help. |
 | 🎧 **Listen & speak** | Dictation (hear German, type it), pronunciation with an instant score (or relaxed, without scores), and a hands-free 5-minute audio lesson. |
 | 💬 **Tutor chat** | Short guided conversations for real situations (8 per course, German: coffee, introduce yourself, bathroom, bakery, restaurant, supermarket, train ticket, doctor's appointment; English: coffee shop, introduce yourself, directions, diner, clothes store, plans with a friend, hotel, doctor): reply chips with blanks, tap any word to translate, 🛟 Rescue me, gentle 💡 tips, read aloud and voice answers. Hand-written, free and offline. Optional ✨ free on-device AI (Chrome 148+ on computers) understands freer answers; nothing is sent anywhere, no cost. |
 | 🖼️ **Describe the picture** | Describe one of 10 pictures in 2–3 sentences and get corrections (German: articles, dative/accusative, capitals, spelling; English: a/an, there is/are, verb forms, plurals, capitals, spelling), notes on what's still in the picture, and a possible solution behind a button. Optional ✨ AI feedback from the free on-device AI. |
 | 🔀 Irregular verbs | English course only: 54 verbs (go, went, gone) in a table with 🔊, and rounds of 10 gaps. |
-| 🧩 Grammar | 12 foundation topics per course with the rule, examples and an exercise side by side. Each round picks 6 of 12 questions. Score 80% to pass a topic. |
+| 🧩 Grammar | 12 foundation topics per course (Swedish: 14 topics, B1–B2) with the rule, examples and an exercise side by side. Each round picks 6 of 12 questions. Score 80% to pass a topic. |
 | 👂 Listening | 30 spoken sentences per course (A1/A2) to type, at normal speed or slowly, with a word-by-word check. |
-| 📰 Reading | 12 short texts per course (A1 to A2+) with read-aloud, a glossary and 3 questions in the learner's own language. |
+| 📰 Reading | 12 short texts per course (A1 to A2+; Swedish: 10 texts, A2+ to B2) with read-aloud, a glossary and 3 questions in the learner's own language. |
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. The English course has its own 16 chapters (tenses, prepositions, false friends, th, w/v …). |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
@@ -198,7 +199,7 @@ New instructions and rules given during the project are added here.
 - "Words learned" must count answers from all modes, not only flashcards.
 - Navigation tabs in one row: on desktop the page may be wider; on mobile use a compact solution (menu).
 - The app is named **Canamany** (a fusion of Canada and Germany). The user will design a logo later; until then an emoji placeholder is used.
-- Logo inspiration from the user: a ring in German flag colours with a maple leaf in the middle, but not a copy of the example (copyright).
+- Logo inspiration from the user: a ring in German flag colours with a maple leaf in the middle, but not a copy of the example (copyright). Since December 29, 2026 it is the user's own four-colour version: Swedish blue was added for the Swedish course.
 - The Christmas special was removed after Christmas 2026 (user request). Its words stay in the course as the topic "Christmas".
 - **Word of the day fits the month:** one word for every day (no repeats within a year), with the holidays and traditions of the language's country (German course: Germany, English course: U.S. and Canada). These words are only shown on the start page and are not part of the course words.
 - Users can create their own exercises.
@@ -228,3 +229,4 @@ New instructions and rules given during the project are added here.
 - The user's "last feature list" is in PLAN.md ("Feature list v2"): speech exercises (speech to text, text to speech), a simple backend with login and personalised greetings, smart flashcard decks with images and reminders, placement tests and flexible pacing, grammar and pronunciation guidebooks, AI roleplay, pronunciation trainers, feedback reports, parallel reading, a phrasebook, audio-first modes and simple 5-minute podcasts. Build what is quick and easy now; the rest later, when the user says so.
 - The app language is a separate setting, independent of the course. It must be very clear where to switch between learning German and learning English: big buttons at the top of the start page and a flag button in the header.
 - New features are built and tested on the `develop` branch. The live app (`main`) is only updated after the user has tried them and says so.
+- **Swedish as a third course** (from the user's app Lagom), built step by step. It is in the course switch since phase 20, with **en / ett** questions instead of der, die, das. For now: English meanings only, only B1 and B2 words, and the progress from Lagom is not moved over. Plan: PLAN.md, section 19.

@@ -1,0 +1,20 @@
+{
+  "id": "sv-linking-words",
+  "title": "Linking words",
+  "icon": "🔗",
+  "description": "Connect your sentences: because, although, however.",
+  "words": [
+    {"id": "dessutom", "swedish": "dessutom", "article": null, "definite": null, "plural": null, "english": "moreover / besides", "type": "adverb", "level": "B1", "example": {"swedish": "Lägenheten är billig. Dessutom ligger den centralt.", "english": "The apartment is cheap. Besides, it's centrally located."}},
+    {"id": "daremot", "swedish": "däremot", "article": null, "definite": null, "plural": null, "english": "on the other hand", "synonyms": ["å andra sidan"], "type": "adverb", "level": "B1", "example": {"swedish": "Jag gillar kaffe. Te dricker jag däremot aldrig.", "english": "I like coffee. Tea, on the other hand, I never drink."}},
+    {"id": "trots-att", "swedish": "trots att", "article": null, "definite": null, "plural": null, "english": "although", "type": "conjunction", "level": "B1", "example": {"swedish": "Hon gick till jobbet trots att hon var sjuk.", "english": "She went to work although she was sick."}},
+    {"id": "eftersom", "swedish": "eftersom", "article": null, "definite": null, "plural": null, "english": "because / since", "type": "conjunction", "level": "B1", "example": {"swedish": "Vi stannade hemma eftersom det regnade.", "english": "We stayed at home because it was raining."}},
+    {"id": "darfor", "swedish": "därför", "article": null, "definite": null, "plural": null, "english": "therefore / that's why", "type": "adverb", "level": "B1", "example": {"swedish": "Bussen var sen. Därför missade jag mötet.", "english": "The bus was late. That's why I missed the meeting."}},
+    {"id": "aven-om", "swedish": "även om", "article": null, "definite": null, "plural": null, "english": "even if / even though", "type": "conjunction", "level": "B1", "example": {"swedish": "Jag går ut även om det snöar.", "english": "I'm going out even if it snows."}},
+    {"id": "namligen", "swedish": "nämligen", "article": null, "definite": null, "plural": null, "english": "you see / namely", "type": "adverb", "level": "B1", "example": {"swedish": "Jag kan inte komma. Jag ska nämligen jobba.", "english": "I can't come. I'm working, you see."}},
+    {"id": "annars", "swedish": "annars", "article": null, "definite": null, "plural": null, "english": "otherwise", "type": "adverb", "level": "B1", "example": {"swedish": "Skynda dig, annars missar vi tåget.", "english": "Hurry up, otherwise we'll miss the train."}},
+    {"id": "anda", "swedish": "ändå", "article": null, "definite": null, "plural": null, "english": "anyway / still", "type": "adverb", "level": "B1", "example": {"swedish": "Det var dyrt, men jag köpte det ändå.", "english": "It was expensive, but I bought it anyway."}},
+    {"id": "medan", "swedish": "medan", "article": null, "definite": null, "plural": null, "english": "while", "type": "conjunction", "level": "B1", "example": {"swedish": "Han lagade mat medan hon dukade bordet.", "english": "He cooked while she set the table."}},
+    {"id": "sa-lange", "swedish": "så länge", "article": null, "definite": null, "plural": null, "english": "as long as", "type": "conjunction", "level": "B1", "example": {"swedish": "Du får stanna så länge du vill.", "english": "You may stay as long as you want."}},
+    {"id": "till-exempel", "swedish": "till exempel", "article": null, "definite": null, "plural": null, "english": "for example", "type": "phrase", "level": "B1", "example": {"swedish": "Jag gillar nordiska städer, till exempel Stockholm.", "english": "I like Nordic cities, for example Stockholm."}}
+  ]
+}

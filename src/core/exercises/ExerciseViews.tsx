@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import type { AnswerCheck } from "../answers.ts";
 import { getAllWords, type Article, type Word } from "../content/index.ts";
-import { courseInfo, getCourse, type Course } from "../course.ts";
+import { courseInfo, getCourse, languagesOf, type Direction } from "../course.ts";
 import { pickDistractors } from "../distractors.ts";
 import { getGrammarNotes, type Mistake } from "../grammar.ts";
 import { shuffle } from "../random.ts";
@@ -14,14 +14,14 @@ import { Button } from "../ui/Button.tsx";
 import { ExampleSentence } from "../ui/ExampleSentence.tsx";
 import { GrammarNote } from "../ui/GrammarNote.tsx";
 import { SpeakButton } from "../ui/SpeakButton.tsx";
-import { checkTyped, learnText, meaningText, textIn } from "../words.ts";
+import { bareText, checkTyped, learnText, meaningText, textIn } from "../words.ts";
 import { languageName, t } from "../i18n/index.ts";
 
 export type ExerciseProps = {
   word: Word;
   /** Words to take wrong options from (multiple choice). */
   pool: Word[];
-  direction: "de-en" | "en-de";
+  direction: Direction;
   isLast: boolean;
   /** Called once, when the learner has answered. */
   onAnswer: (correct: boolean, given: string) => void;
@@ -143,7 +143,7 @@ export function ArticleExercise({ word, isLast, onAnswer, onNext }: ExerciseProp
     <div className="space-y-4">
       <Prompt label={t("der, die or das?")}>
         <p className="text-3xl font-bold">
-          {chosen ? word.article : "___"} {word.german}
+          {chosen ? word.article : "___"} {bareText(word)}
         </p>
         <p className="mt-1 text-stone-500">{word.english}</p>
       </Prompt>
@@ -178,7 +178,7 @@ export function ArticleExercise({ word, isLast, onAnswer, onNext }: ExerciseProp
 export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext }: ExerciseProps) {
   const [chosen, setChosen] = useState<Word | null>(null);
   const options = useMemo(() => shuffle([word, ...pickDistractors(word, pool)]), [word, pool]);
-  const [askIn, answerIn] = direction.split("-") as [Course, Course];
+  const [askIn, answerIn] = languagesOf(direction);
   const isLearnedShown = askIn === getCourse();
   const text = (w: Word) => textIn(answerIn, w);
   const correct = chosen?.key === word.key;
@@ -233,7 +233,6 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
   );
 }
 
-const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
 const MISTAKE_FOR: Record<AnswerCheck["verdict"], Mistake | undefined> = {
   correct: undefined,
   typo: "spelling",
@@ -274,7 +273,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
     <div className="space-y-4">
       <Prompt label={t("Type in {language} · {type}", { type: t(word.type) })}>
         <p className="text-3xl font-bold">{meaningText(word)}</p>
-        {course === "de" && word.type === "noun" && <p className="mt-1 text-sm text-stone-500">{t("Add the article if you know it.")}</p>}
+        {courseInfo().articles.length > 0 && word.type === "noun" && <p className="mt-1 text-sm text-stone-500">{t("Add the article if you know it.")}</p>}
       </Prompt>
       <form onSubmit={submit} className="space-y-2">
         <input
@@ -295,8 +294,8 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
         />
         {!check && (
           <>
-            {course === "de" && <div className="flex gap-2">
-              {SPECIAL_LETTERS.map((letter) => (
+            {courseInfo().letters.length > 0 && <div className="flex gap-2">
+              {courseInfo().letters.map((letter) => (
                 <button
                   key={letter}
                   type="button"

@@ -1,23 +1,30 @@
 /**
  * App-wide settings chosen on the Settings screen (besides the daily goal in goal.ts):
- * - which levels to practise (A1, A2 or both)
+ * - which levels to practise (A1 and A2, in the Swedish course B1 and B2)
  * - light, dark or system colour theme
  */
 import type { Level } from "./content/types.ts";
+import { getCourse, type Course } from "./course.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 
-export const ALL_LEVELS: Level[] = ["A1", "A2"];
+const COURSE_LEVELS: Record<Course, Level[]> = { de: ["A1", "A2"], en: ["A1", "A2"], sv: ["B1", "B2"] };
 const LEVELS_KEY = "settings:levels";
+
+/** All levels of a course, easier one first. */
+export function getCourseLevels(course: Course = getCourse()): Level[] {
+  return COURSE_LEVELS[course];
+}
 
 /** The levels the learner wants to practise. Never empty. */
 export function getLevelFilter(): Level[] {
-  const stored = readJSON<unknown>(LEVELS_KEY, ALL_LEVELS);
-  const levels = Array.isArray(stored) ? ALL_LEVELS.filter((level) => stored.includes(level)) : [];
-  return levels.length > 0 ? levels : ALL_LEVELS;
+  const all = getCourseLevels();
+  const stored = readJSON<unknown>(LEVELS_KEY, all);
+  const levels = Array.isArray(stored) ? all.filter((level) => stored.includes(level)) : [];
+  return levels.length > 0 ? levels : all;
 }
 
 export function setLevelFilter(levels: Level[]): void {
-  writeJSON(LEVELS_KEY, levels.length > 0 ? levels : ALL_LEVELS);
+  writeJSON(LEVELS_KEY, levels.length > 0 ? levels : getCourseLevels());
 }
 
 export type Theme = "system" | "light" | "dark";

@@ -8,8 +8,9 @@ import { getDailyGoal, setDailyGoal } from "../../core/goal.ts";
 import { buildReminderIcs, getPracticePlan, setPracticePlan, WEEKDAYS, type PracticePlan, type Weekday } from "../../core/pacing.ts";
 import { updateName } from "../../core/cloud/auth.ts";
 import { useAccount } from "../../core/cloud/useAccount.ts";
+import { hasLevelTest } from "../../core/placement.ts";
 import { getName, setName } from "../../core/profile.ts";
-import { ALL_LEVELS, applyTheme, getLevelFilter, getTheme, setLevelFilter, setTheme, type Theme } from "../../core/settings.ts";
+import { getCourseLevels, applyTheme, getLevelFilter, getTheme, setLevelFilter, setTheme, type Theme } from "../../core/settings.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { LanguageSwitch } from "../../core/ui/LanguageSwitch.tsx";
@@ -22,7 +23,7 @@ const THEMES: { id: Theme; label: string }[] = [
   { id: "light", label: msg("☀️ Light") },
   { id: "dark", label: msg("🌙 Dark") },
 ];
-const LEVEL_INFO: Record<Level, string> = { A1: msg("Beginner"), A2: msg("Elementary") };
+const LEVEL_INFO: Record<Level, string> = { A1: msg("Beginner"), A2: msg("Elementary"), B1: msg("Intermediate"), B2: msg("Upper intermediate") };
 
 /** A row of toggle buttons where one (or more) can be selected. */
 function Choice({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
@@ -65,7 +66,7 @@ export default function SettingsPage() {
   function toggleLevel(level: Level) {
     const next = levels.includes(level) ? levels.filter((l) => l !== level) : [...levels, level];
     if (next.length === 0) return; // At least one level must stay on.
-    const sorted = ALL_LEVELS.filter((l) => next.includes(l));
+    const sorted = getCourseLevels().filter((l) => next.includes(l));
     setLevelFilter(sorted);
     setLevelsState(sorted);
   }
@@ -136,7 +137,7 @@ export default function SettingsPage() {
   }
 
   function resetAll() {
-    if (!window.confirm(t("Delete all progress and settings in this browser, in both courses? This can't be undone. Tip: save a backup first."))) return;
+    if (!window.confirm(t("Delete all progress and settings in this browser, in all courses? This can't be undone. Tip: save a backup first."))) return;
     deleteAllData();
     reload();
     setMessage({ kind: "ok", text: t("All progress and settings were deleted.") });
@@ -245,13 +246,13 @@ export default function SettingsPage() {
         <h2 className="font-semibold">{t("Levels")}</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Which words to practise in the {language} course. At least one level stays on.")}</p>
         <div className="mt-3 flex gap-2">
-          {ALL_LEVELS.map((level) => (
+          {getCourseLevels().map((level) => (
             <Choice key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
               {level} <span className="font-normal">· {t(LEVEL_INFO[level])}</span>
             </Choice>
           ))}
         </div>
-        <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">{t("Not sure? Take the 2-minute level test")}</Link>
+        {hasLevelTest() && <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">{t("Not sure? Take the 2-minute level test")}</Link>}
       </Card>
 
       <Card>
@@ -290,7 +291,7 @@ export default function SettingsPage() {
 
       <Card>
         <h2 className="font-semibold">{t("Start over")}</h2>
-        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Deletes all progress (both courses) and settings stored by this app in this browser.")}</p>
+        <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Deletes all progress (all courses) and settings stored by this app in this browser.")}</p>
         <button
           type="button"
           onClick={resetAll}

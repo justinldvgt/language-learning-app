@@ -1,0 +1,21 @@
+{
+  "id": "sv-feelings",
+  "title": "Feelings & opinions",
+  "icon": "💛",
+  "description": "Say how you feel and what you think.",
+  "words": [
+    {"id": "uppskatta", "swedish": "uppskatta", "article": null, "definite": null, "plural": null, "english": "to appreciate", "type": "verb", "level": "B1", "example": {"swedish": "Jag uppskattar verkligen din hjälp.", "english": "I really appreciate your help."}},
+    {"id": "besviken", "swedish": "besviken", "article": null, "definite": null, "plural": null, "english": "disappointed", "type": "adjective", "level": "B1", "example": {"swedish": "Hon blev besviken när konserten ställdes in.", "english": "She was disappointed when the concert was canceled."}},
+    {"id": "orolig", "swedish": "orolig", "article": null, "definite": null, "plural": null, "english": "worried", "type": "adjective", "level": "B1", "example": {"swedish": "Jag är orolig för provet i morgon.", "english": "I'm worried about the test tomorrow."}},
+    {"id": "stolt", "swedish": "stolt", "article": null, "definite": null, "plural": null, "english": "proud", "type": "adjective", "level": "B1", "example": {"swedish": "Föräldrarna är stolta över sin dotter.", "english": "The parents are proud of their daughter."}},
+    {"id": "halla-med", "swedish": "hålla med", "article": null, "definite": null, "plural": null, "english": "to agree", "synonyms": ["instämma"], "type": "verb", "level": "B1", "example": {"swedish": "Jag håller med dig om det.", "english": "I agree with you about that."}},
+    {"id": "asikt", "swedish": "åsikt", "article": "en", "definite": "åsikten", "plural": "åsikter", "english": "opinion", "type": "noun", "level": "B1", "example": {"swedish": "Vi har olika åsikter om filmen.", "english": "We have different opinions about the film."}},
+    {"id": "angra", "swedish": "ångra", "article": null, "definite": null, "plural": null, "english": "to regret", "type": "verb", "level": "B1", "example": {"swedish": "Jag ångrar att jag inte ringde henne.", "english": "I regret that I didn't call her."}},
+    {"id": "nojd", "swedish": "nöjd", "article": null, "definite": null, "plural": null, "english": "satisfied / pleased", "type": "adjective", "level": "B1", "example": {"swedish": "Kunden var mycket nöjd med servicen.", "english": "The customer was very pleased with the service."}},
+    {"id": "lita-pa", "swedish": "lita på", "article": null, "definite": null, "plural": null, "english": "to trust", "type": "verb", "level": "B1", "example": {"swedish": "Du kan lita på mig.", "english": "You can trust me."}},
+    {"id": "forvanad", "swedish": "förvånad", "article": null, "definite": null, "plural": null, "english": "surprised", "type": "adjective", "level": "B1", "example": {"swedish": "Jag blev förvånad över resultatet.", "english": "I was surprised by the result."}},
+    {"id": "klaga", "swedish": "klaga", "article": null, "definite": null, "plural": null, "english": "to complain", "type": "verb", "level": "B1", "example": {"swedish": "Grannarna klagade på ljudet.", "english": "The neighbors complained about the noise."}},
+    {"id": "avundsjuk", "swedish": "avundsjuk", "article": null, "definite": null, "plural": null, "english": "jealous / envious", "type": "adjective", "level": "B1", "example": {"swedish": "Han är avundsjuk på sin brors nya bil.", "english": "He is envious of his brother's new car."}},
+    {"id": "langta-efter", "swedish": "längta efter", "article": null, "definite": null, "plural": null, "english": "to long for", "type": "verb", "level": "B1", "example": {"swedish": "Jag längtar efter sommaren.", "english": "I'm longing for summer."}}
+  ]
+}

@@ -12,6 +12,7 @@ export const describeModule: LearningModule = {
   color: "#ff5a2b",
   route: "/describe",
   component: DescribePage,
+  courses: ["de", "en"],
   inEnglishCourse: {
     description: "Look at a picture and describe it in **2–3 English sentences**. Get corrections (articles, verbs, spelling) and see a possible solution.",
     keywords: "write writing image photo bild schreiben sentences sätze",

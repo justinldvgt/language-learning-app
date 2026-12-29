@@ -2,7 +2,7 @@
  * The learner's own exercise sets: lists of words with their meaning, kept per course.
  * Saved in this browser (key "lla:my-exercises:sets") and included in backups.
  */
-import type { Article, Word, WordType } from "./content/index.ts";
+import type { Article, GermanWord, WordType } from "./content/index.ts";
 import { getCourse, type Course } from "./course.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 import { t } from "./i18n/index.ts";
@@ -91,7 +91,7 @@ export function makeItem(input: ItemInput, id: string = newId(), course: Course 
 }
 
 /** Turns a set into words that the exercises understand. */
-export function setToWords(set: MySet): Word[] {
+export function setToWords(set: MySet): GermanWord[] {
   return set.items.map((item) => ({
     id: item.id,
     key: `my-${set.id}:${item.id}`,

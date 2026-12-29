@@ -5,7 +5,7 @@
  * Anything odd is thrown away; the scripted checks in feedback.ts always work on their own.
  */
 import type { Scene } from "./scenes.ts";
-import { COURSES, getCourse, otherLanguage, type Course } from "../../core/course.ts";
+import { COURSES, getLessonCourse, otherLanguage, type LessonCourse } from "../../core/course.ts";
 import { englishThing } from "./scenesEnglish.ts";
 import { tipLanguage } from "../../core/i18n/index.ts";
 
@@ -22,7 +22,7 @@ export const AI_FEEDBACK_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-export function systemPrompt(course: Course = getCourse()): string {
+export function systemPrompt(course: LessonCourse = getLessonCourse()): string {
   const language = COURSES[course].language;
   return [
     `You are a kind ${language} teacher for absolute beginners (A1–A2) whose native language is ${COURSES[otherLanguage(course)].language}.`,
@@ -32,7 +32,7 @@ export function systemPrompt(course: Course = getCourse()): string {
   ].join("\n");
 }
 
-export function feedbackPrompt(scene: Scene, text: string, course: Course = getCourse()): string {
+export function feedbackPrompt(scene: Scene, text: string, course: LessonCourse = getLessonCourse()): string {
   const language = COURSES[course].language;
   const things = scene.things.map((thing) => (course === "en" ? `${englishThing(thing)?.word} (${thing.de})` : `${thing.article} ${thing.de} (${thing.en})`));
   const said = text.replace(/\s+/g, " ").trim().slice(0, 600);

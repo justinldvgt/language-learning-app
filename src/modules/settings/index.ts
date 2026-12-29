@@ -11,5 +11,6 @@ export const settingsModule: LearningModule = {
   color: "#5b6b8c",
   route: "/settings",
   component: SettingsPage,
+  courses: ["de", "en", "sv"],
   enabled: true,
 };

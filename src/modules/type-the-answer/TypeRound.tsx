@@ -22,8 +22,6 @@ type TypeRoundProps = {
   onQuit: () => void;
 };
 
-const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
-
 /** Feedback text and color per verdict. */
 function feedback(check: AnswerCheck): { text: string; className: string } {
   switch (check.verdict) {
@@ -55,6 +53,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
 
   const word = questions[index];
   const course = getCourse();
+  const { articles, letters } = courseInfo();
   const isLast = index + 1 >= questions.length;
 
   function next() {
@@ -79,7 +78,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
     recordAnswer({ moduleId: "type-the-answer", correct: result.isCorrect, wordKey: word.key, detail: askedFor(course, word, typed.trim()) });
   }
 
-  /** Inserts ä/ö/ü/ß at the cursor position. */
+  /** Inserts a special letter (ä, å …) at the cursor position. */
   function insertLetter(letter: string) {
     const field = input.current;
     if (!field || check) return;
@@ -111,8 +110,8 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
       <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{t("Type in {language} · {type}", { type: t(word.type) })}</p>
         <p className="mt-2 text-3xl font-bold">{meaningText(word)}</p>
-        {course === "de" && word.type === "noun" && (
-          <p className="mt-1 text-sm text-stone-500">{t("Add the article if you know it (der/die/das).")}</p>
+        {articles.length > 0 && word.type === "noun" && (
+          <p className="mt-1 text-sm text-stone-500">{t("Add the article if you know it ({articles}).", { articles: articles.join("/") })}</p>
         )}
 
         <div aria-live="polite" className="mt-3 min-h-6">
@@ -154,8 +153,8 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
         />
 
         {/* Buttons for letters that English keyboards don't have */}
-        {course === "de" && <div className="flex gap-2">
-          {SPECIAL_LETTERS.map((letter) => (
+        {letters.length > 0 && <div className="flex gap-2">
+          {letters.map((letter) => (
             <button
               key={letter}
               type="button"
@@ -177,6 +176,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
       <div className="on-backdrop flex items-center justify-between text-sm text-stone-500">
         <button type="button" onClick={onQuit} className="underline-offset-2 hover:underline">{t("End round")}</button>
         {course === "de" && <span>{t("ae / oe / ue / ss work too")}</span>}
+        {course === "sv" && <span>{t("a and o for å, ä, ö count as right")}</span>}
       </div>
     </div>
   );

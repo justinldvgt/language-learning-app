@@ -1,0 +1,20 @@
+{
+  "id": "sv-work",
+  "title": "Jobs & applications",
+  "icon": "💼",
+  "description": "Applying for jobs, salaries and responsibilities.",
+  "words": [
+    {"id": "anstallning", "swedish": "anställning", "article": "en", "definite": "anställningen", "plural": "anställningar", "english": "job / employment", "type": "noun", "level": "B1", "example": {"swedish": "Hon fick en fast anställning efter sex månader.", "english": "She got a permanent job after six months."}},
+    {"id": "erfarenhet", "swedish": "erfarenhet", "article": "en", "definite": "erfarenheten", "plural": "erfarenheter", "english": "experience", "type": "noun", "level": "B1", "example": {"swedish": "Jag har lång erfarenhet av kundservice.", "english": "I have long experience in customer service."}},
+    {"id": "ansoka", "swedish": "ansöka", "article": null, "definite": null, "plural": null, "english": "to apply", "type": "verb", "level": "B1", "example": {"swedish": "Jag ska ansöka om jobbet i morgon.", "english": "I'm going to apply for the job tomorrow."}},
+    {"id": "lon", "swedish": "lön", "article": "en", "definite": "lönen", "plural": "löner", "english": "salary", "type": "noun", "level": "B1", "example": {"swedish": "Lönen betalas ut den tjugofemte varje månad.", "english": "The salary is paid on the twenty-fifth of every month."}},
+    {"id": "foresla", "swedish": "föreslå", "article": null, "definite": null, "plural": null, "english": "to suggest", "type": "verb", "level": "B1", "example": {"swedish": "Kan du föreslå en bättre lösning?", "english": "Can you suggest a better solution?"}},
+    {"id": "ansvar", "swedish": "ansvar", "article": "ett", "definite": "ansvaret", "plural": null, "english": "responsibility", "type": "noun", "level": "B1", "example": {"swedish": "Hon tar stort ansvar för projektet.", "english": "She takes great responsibility for the project."}},
+    {"id": "utveckla", "swedish": "utveckla", "article": null, "definite": null, "plural": null, "english": "to develop", "type": "verb", "level": "B1", "example": {"swedish": "Företaget vill utveckla nya produkter.", "english": "The company wants to develop new products."}},
+    {"id": "mojlighet", "swedish": "möjlighet", "article": "en", "definite": "möjligheten", "plural": "möjligheter", "english": "opportunity", "type": "noun", "level": "B1", "example": {"swedish": "Det här är en fantastisk möjlighet för dig.", "english": "This is a fantastic opportunity for you."}},
+    {"id": "saga-upp-sig", "swedish": "säga upp sig", "article": null, "definite": null, "plural": null, "english": "to resign", "type": "verb", "level": "B1", "example": {"swedish": "Han sa upp sig för att börja studera.", "english": "He resigned in order to start studying."}},
+    {"id": "arbetsgivare", "swedish": "arbetsgivare", "article": "en", "definite": "arbetsgivaren", "plural": "arbetsgivare", "english": "employer", "type": "noun", "level": "B1", "example": {"swedish": "Min arbetsgivare betalar för kursen.", "english": "My employer pays for the course."}},
+    {"id": "erbjuda", "swedish": "erbjuda", "article": null, "definite": null, "plural": null, "english": "to offer", "type": "verb", "level": "B1", "example": {"swedish": "Hotellet erbjuder gratis frukost.", "english": "The hotel offers free breakfast."}},
+    {"id": "krava", "swedish": "kräva", "article": null, "definite": null, "plural": null, "english": "to require / to demand", "type": "verb", "level": "B1", "example": {"swedish": "Jobbet kräver goda kunskaper i svenska.", "english": "The job requires good knowledge of Swedish."}}
+  ]
+}

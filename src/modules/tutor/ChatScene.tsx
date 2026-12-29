@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { getAllWords, withArticle } from "../../core/content/index.ts";
-import { getCourse, otherLanguage } from "../../core/course.ts";
+import { getAllWords, isGermanWord, withArticle } from "../../core/content/index.ts";
+import { getLessonCourse, otherLanguage } from "../../core/course.ts";
 import { meaningsOf } from "../../core/english.ts";
 import { isListeningSupported, listenOnce, stopListening } from "../../core/listening.ts";
 import { createChatSession, promptJSON, translateOnDevice, type ChatSession } from "../../core/onDeviceAI.ts";
@@ -24,8 +24,8 @@ type Message =
 type Stats = { replies: number; tips: number; unclear: number; rescues: number };
 
 /** The line in the language you learn, and its meaning in your own. */
-const learned = (phrase: Phrase) => phrase[getCourse()];
-const meaning = (phrase: Phrase) => phrase[otherLanguage(getCourse())];
+const learned = (phrase: Phrase) => phrase[getLessonCourse()];
+const meaning = (phrase: Phrase) => phrase[otherLanguage(getLessonCourse())];
 
 const CONFUSED: Phrase = { de: "Entschuldigung, wie bitte?", en: "Sorry, could you say that again?" };
 
@@ -45,12 +45,12 @@ type Props = {
 
 /** Meaning of a tapped word: the tutor glossary first, then the app's word lists. */
 function useWordLookup() {
-  const words = useMemo(() => getAllWords(), []);
+  const words = useMemo(() => getAllWords().filter(isGermanWord), []);
   return (word: string): { title: string; meaning: string; note?: string } | null => {
     const entry = lookupGlossary(word);
     if (entry) return { title: word, meaning: entry.meaning, note: entry.note && t(entry.note) };
     const same = (text: string) => text.toLowerCase() === word.toLowerCase();
-    if (getCourse() === "en") {
+    if (getLessonCourse() === "en") {
       const found = words.find((w) => meaningsOf(w.english).some(same));
       return found ? { title: word, meaning: withArticle(found) } : null;
     }
@@ -88,7 +88,7 @@ function TutorBubble({
     <div className="flex max-w-[85%] flex-col items-start gap-1">
       <div className="rounded-2xl rounded-tl-sm glass-solid px-4 py-2.5">
         <div className="flex items-start gap-2">
-          <p lang={getCourse()} className="text-lg leading-relaxed">
+          <p lang={getLessonCourse()} className="text-lg leading-relaxed">
             {parts.map((part, i) =>
               part.isWord ? (
                 <button
@@ -115,7 +115,7 @@ function TutorBubble({
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm dark:border-amber-700 dark:bg-amber-950" role="status">
           {info ? (
             <>
-              <span lang={getCourse()} className="font-semibold">
+              <span lang={getLessonCourse()} className="font-semibold">
                 {info.title}
               </span>{" "}
               = {info.meaning}
@@ -123,7 +123,7 @@ function TutorBubble({
             </>
           ) : machineText ? (
             <>
-              <span lang={getCourse()} className="font-semibold">
+              <span lang={getLessonCourse()} className="font-semibold">
                 {tappedWord}
               </span>{" "}
               = {machineText} <span className="text-stone-500">{t("(✨ on-device translation)")}</span>
@@ -152,7 +152,7 @@ function TutorBubble({
 function MyBubble({ message }: { message: Extract<Message, { from: "me" }> }) {
   return (
     <div className="flex max-w-[85%] flex-col items-end gap-1 self-end">
-      <p lang={getCourse()} className="rounded-2xl rounded-tr-sm gel px-4 py-2.5 text-lg text-stone-950">
+      <p lang={getLessonCourse()} className="rounded-2xl rounded-tr-sm gel px-4 py-2.5 text-lg text-stone-950">
         {message.text}
       </p>
       {message.tip && (
@@ -421,7 +421,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           {rescue && (
             <Card className="!border-sky-300 !bg-sky-50 space-y-2 !p-4 dark:!border-sky-800 dark:!bg-sky-950/40">
               <p className="text-sm">
-                <span className="font-semibold">{t("🛟 The tutor said:")}</span> <span lang={getCourse()}>“{lastTutor && learned(lastTutor.phrase)}”</span> = {lastTutor && meaning(lastTutor.phrase)}
+                <span className="font-semibold">{t("🛟 The tutor said:")}</span> <span lang={getLessonCourse()}>“{lastTutor && learned(lastTutor.phrase)}”</span> = {lastTutor && meaning(lastTutor.phrase)}
               </p>
               {lastTutor?.confused && (
                 <p className="text-sm"><Rich text={t("The question was: *“{line}”* = {meaning}", { line: learned(step.tutor), meaning: meaning(step.tutor) })} /></p>
@@ -429,7 +429,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm">
                   <span className="font-semibold">{t("You could say:")}</span>{" "}
-                  <span lang={getCourse()} className="font-medium">
+                  <span lang={getLessonCourse()} className="font-medium">
                     {learned(suggestion)}
                   </span>{" "}
                   <span className="text-stone-500">({meaning(suggestion)})</span>
@@ -453,7 +453,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
                     : "border-stone-300 glass-field dark:border-white/20"
                 }`}
               >
-                <span lang={getCourse()} className="font-medium">
+                <span lang={getLessonCourse()} className="font-medium">
                   {learned(reply)}
                 </span>
                 <span className="block text-xs text-stone-500">{meaning(reply)}</span>
@@ -475,7 +475,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
                   }}
                   className="rounded-full border border-amber-400 bg-amber-50 px-3 py-1 dark:bg-amber-950"
                 >
-                  <span lang={getCourse()}>{learned(fill)}</span> <span className="text-xs text-stone-500">{meaning(fill)}</span>
+                  <span lang={getLessonCourse()}>{learned(fill)}</span> <span className="text-xs text-stone-500">{meaning(fill)}</span>
                 </button>
               ))}
               <span className="text-stone-500">{t("or type your own word.")}</span>
@@ -487,7 +487,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              lang={getCourse()}
+              lang={getLessonCourse()}
               autoComplete="off"
               autoCapitalize="sentences"
               spellCheck={false}

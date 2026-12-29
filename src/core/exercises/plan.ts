@@ -4,7 +4,7 @@
  * Pure logic (no React, no storage), so it can be tested.
  */
 import type { Word } from "../content/index.ts";
-import { getCourse, type Course } from "../course.ts";
+import { getCourse, getDirections, type Course, type Direction } from "../course.ts";
 import { fitWords, type LevelFit } from "../difficulty.ts";
 import { shuffle } from "../random.ts";
 import { msg } from "../i18n/index.ts";
@@ -14,8 +14,8 @@ export type ExerciseKind = "flip" | "article" | "choice" | "type";
 export type Exercise = {
   kind: ExerciseKind;
   word: Word;
-  /** For "choice": show German and pick English ("de-en"), or the other way round. */
-  direction: "de-en" | "en-de";
+  /** For "choice": show the learned word and pick its meaning, or the other way round. */
+  direction: Direction;
 };
 
 export const EXERCISE_LABELS: Record<ExerciseKind, string> = {
@@ -45,6 +45,6 @@ export function planMixedRound(words: Word[], count = 10, random: () => number =
       const candidates = kinds.filter((k) => used[k] === fewest);
       const kind = candidates[Math.floor(random() * candidates.length)];
       used[kind] += 1;
-      return { kind, word, direction: random() < 0.5 ? "de-en" : "en-de" };
+      return { kind, word, direction: getDirections()[random() < 0.5 ? 0 : 1] };
     });
 }

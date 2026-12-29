@@ -2,15 +2,15 @@ import { Link } from "react-router";
 import { getActivity, getMistakes } from "../../core/activity.ts";
 import { useShowsRewards } from "../../core/cloud/useAccount.ts";
 import { getAllWords, getTopics, getWord } from "../../core/content/index.ts";
-import { courseInfo, getCourse } from "../../core/course.ts";
+import { courseInfo } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
 import { getPracticePlan, getWeekStats } from "../../core/pacing.ts";
-import { ALL_LEVELS } from "../../core/settings.ts";
+import { getCourseLevels } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
 import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
 import { learnText, meaningText } from "../../core/words.ts";
-import { getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../../core/xp.ts";
+import { badgeNames, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../../core/xp.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
@@ -54,8 +54,8 @@ export default function ProgressPage() {
   const topics = getTopics().map((topic) => ({ ...topic, ...count(topic.words) }));
   const allWords = getAllWords();
   const overall = count(allWords);
-  // The same, split by level (A1, A2).
-  const byLevel = ALL_LEVELS.map((level) => ({ level, ...count(allWords.filter((w) => w.level === level)) }));
+  // The same, split by level (A1 and A2, or B1 and B2).
+  const byLevel = getCourseLevels().map((level) => ({ level, ...count(allWords.filter((w) => w.level === level)) }));
 
   // Most common mistakes (words that no longer exist in the content are skipped).
   const mistakes = Object.entries(getMistakes())
@@ -137,8 +137,8 @@ export default function ProgressPage() {
           <ul className="mt-3 flex flex-wrap gap-2">
             {Array.from({ length: Math.min(level - 1, 11) }, (_, i) => getReward(i + 2)!).map((badge) => (
               <li key={badge.german} className="glass-inset rounded-2xl px-3 py-2 text-sm">
-                <span aria-hidden="true">{badge.icon}</span> <span>{getCourse() === "de" ? badge.german : badge.english}</span>
-                <span className="text-stone-500"> · {getCourse() === "de" ? badge.english : badge.german}</span>
+                <span aria-hidden="true">{badge.icon}</span> <span>{badgeNames(badge)[0]}</span>
+                <span className="text-stone-500"> · {badgeNames(badge)[1]}</span>
               </li>
             ))}
           </ul>

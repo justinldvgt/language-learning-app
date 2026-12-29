@@ -24,6 +24,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `backup.ts` | Save/restore all `lla:` data as a JSON file, delete all data | Phase 8 |
 | `irregularVerbs.ts` | The irregular English verbs with sentences; `regularPast()`, `ingForm()`, `formOptions()` | Phase 14 |
 | `grammarEnglish.ts` | Notes about the English word for the English course; `getGrammarNotes()` uses it by itself | Phase 14 |
+| `grammarSwedish.ts` | Notes about the Swedish word (definite form, en/ett); `getGrammarNotes()` uses it by itself | Phase 20 |
 | `i18n/both.ts` | `both("English", "Deutsch")`: lesson texts with both app languages side by side | Phase 14 |
 | `english.ts` | English helpers for the English course: `getEnglishPlural()`, `firstMeaning()`, `meaningsOf()`, `withoutNotes()` | Phase 11, 12 |
 | `answers.ts` | `checkTranslation()` (English → German, also accepts `synonyms`) and `checkGermanAnswer()` (exactly this word, for dictation): accepts ae/oe/ue/ss for ä/ö/ü/ß, optional article, forgives small typos | Phase 5 |
@@ -36,6 +37,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 | `suggestion.ts` | `pickForToday(items, done, …)`: one new grammar topic or chat per day; `markDone()` | Daily learning |
 | `useToday.ts` | `useToday()`: the current day, updates by itself at midnight | Daily learning |
 | `dailyPlan.ts` | `getDailyPlan(day)`: today's 4 exercises; `isPlanDone()` (checked by `activity.ts`) | Daily learning |
+| `learned.ts` | `getLearnedCheck(today)`: tells if a word is learned, from all modes and flashcards | Phase 22 |
 | `xp.ts` | XP and levels from the activity log: `dayXp()`, `totalXp()`, `getLevel()`, `getReward()` | Daily learning |
 | `wordOfDay.ts`, `holidays.ts`, `useActivity.ts` | `getWordOfDay(day, …)`: moving holiday, month word, or Christmas word in December; dates of holidays that move (`easter`, `nthWeekday`, `lastWeekday`); the activity log as a live React hook | Daily learning |
 | `ui/OnDeviceAiCard.tsx` | `useOnDeviceAI()` (availability, shared on/off switch, download) and the status card shown in modules that use the free AI | Describe the picture |

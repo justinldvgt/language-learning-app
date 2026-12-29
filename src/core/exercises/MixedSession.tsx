@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { recordAnswer } from "../activity.ts";
 import type { Word } from "../content/index.ts";
-import { getCourse, otherLanguage, type Course } from "../course.ts";
+import { getCourse, languagesOf, otherLanguage } from "../course.ts";
 import { askedFor } from "../history.ts";
 import { getLevelFit } from "../levelFit.ts";
 import { RoundSummary } from "../ui/RoundSummary.tsx";
@@ -99,7 +99,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
           const { kind, word, direction } = exercise;
           const course = getCourse();
           // The language of the answer.
-          const language = kind === "flip" ? otherLanguage(course) : kind === "choice" ? (direction.split("-")[1] as Course) : course;
+          const language = kind === "flip" ? otherLanguage(course) : kind === "choice" ? languagesOf(direction)[1] : course;
           recordAnswer({ moduleId, correct, wordKey: word.key, detail: askedFor(language, word, given) });
         }}
         onNext={() => (isLast ? setFinished(true) : setIndex(index + 1))}

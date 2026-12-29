@@ -7,9 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 18 – word of the day for each month, a word for every day of the year, Christmas page removed (done and published; see below).
+- **Phase:** 19 – groundwork for a Swedish course, still hidden (built on the local `develop` branch, not published; see section 19). Phase 18 is the latest one in the live app.
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
-- **Next step:** none planned. New work comes from the user.
+- **Next step:** phase 20, when the user says "continue".
 
 ## Environment notes
 
@@ -18,7 +18,7 @@ The full instructions are in the "Project instructions" section of [README.md](R
 - Homebrew is loaded in new terminals through `~/.zprofile`
 - Run locally: `npm run dev` → http://localhost:5173 (also defined as "dev" in `.claude/launch.json`)
 - Type-check + build: `npm run build`
-- Check content files: `npm run check-content`
+- Check content files: `npm run check-content`, and `node scripts/check-content-sv.ts` for Swedish
 - Run tests: `npm test` (Node's built-in test runner, `src/**/*.test.ts`; excluded from `tsc`)
 - Package versions at Phase 1: Vite 8, React 19, React Router 8, TypeScript 7, Tailwind CSS 4
 
@@ -355,6 +355,37 @@ Decisions by the user: delete the Christmas page but keep its 44 words in the co
 - [x] Step 4: October, November (61 words per course; movable: clock change, Buß- und Bettag, first Advent; Canadian Thanksgiving, clock change, Election Day, Thanksgiving, Black Friday). The old fallback to normal course words (`pickOfDay`) was removed.
 
 `npm test` checks the number of words, repeats within a year and every example.
+
+## 19. Swedish course (planned December 2026)
+
+Swedish becomes a third course, with the words of the user's other app Lagom (repo `swedish-sprint`). Details for the next phases: [docs/SWEDISH.md](docs/SWEDISH.md).
+
+Decisions by the user: English meanings only; only B1 and B2 words for now; the progress from Lagom is not moved over.
+
+- [x] **19. Foundation.** Swedish stays hidden: `"sv"` is not in `ALL_COURSES`.
+  - 167 words in 14 topics in `src/content/sv/` (95 B1, 72 B2), checked by `scripts/check-content-sv.ts`.
+  - Progress, daily plan and plan XP are kept apart (`sv:` keys in storage).
+  - `Word` is a German or a Swedish word (`isGermanWord()`), so TypeScript reports code that only works for German words.
+  - Every module lists its courses. Lesson modules without Swedish content use `getLessonCourse()`.
+  - Swedish answer checking is built already (`src/core/answersSwedish.ts`), because `words.ts` needs it.
+  - Written by AI: definite and plural forms, the type "conjunction" and 4 synonyms. A check by a Swedish speaker is still open.
+- [x] **20. Swedish vocabulary and en/ett trainer.** Swedish is in the course switch (on `develop`, not live yet).
+  - Flashcards, Mistakes, Multiple choice, Type the answer, Listen & speak and Progress work in Swedish: buttons for å, ä, ö, Swedish praise, badges and greeting, German texts for everything new.
+  - **en / ett** replaces der, die, das (moved here from phase 21, user request). Half of each round is *ett*, with short notes (definite form, endings such as -ning).
+  - The daily plan has 3 exercises (4 since phase 21): en / ett plus two of Multiple choice, Type the answer and Listen & speak.
+  - The word of the day is picked by date from the 167 words. The level test is hidden, because it only knows A1 and A2.
+  - Three fully practised courses would be over the 1 MB account limit. Very big progress is therefore uploaded in a tighter format (`packed-v2` in `src/core/cloud/pack.ts`), which older app versions can't read.
+- [x] **21. Grammar and Reading.** Both modules are in the Swedish course.
+  - 14 grammar topics (8 B1, 6 B2) with 12 questions each. 6 per topic come from Lagom, 6 are new, and every question has an English translation. Explanations are in English and German.
+  - Some Lagom questions and examples were changed: a second answer was also possible, or an example gave the answer away.
+  - 10 texts from A2+ to B2 with glossary and 3 questions. After answering, the sentence that proves the answer is shown.
+  - The daily plan has 4 exercises again: vocabulary, en / ett, Grammar, and Listen & speak or Reading.
+  - Written by AI: the new grammar questions. A check by a Swedish speaker is still open.
+- [x] **22. B1 → B2 path.** Page `/path` (`src/app/path/`), Swedish course only. Six steps, each with one word topic, one grammar topic and one text.
+  - A step is finished with 10 of 12 words learned, 80% in the grammar topic and 2 of 3 right answers about the text.
+  - No new progress is stored: practice outside the path counts too. All steps are open; the first unfinished one is marked.
+  - Reached from a banner on the start page (in place of the level test), the search and the guide.
+- [ ] **23. More.** Listening, Tutor chats at B1–B2, a Guidebook, more words.
 
 ## Ideas backlog
 

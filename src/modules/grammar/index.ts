@@ -12,6 +12,7 @@ export const grammarModule: LearningModule = {
   color: "#e6007a",
   route: "/grammar",
   component: GrammarPage,
+  courses: ["de", "en", "sv"],
   getSuggestion: () => {
     const topic = getTopicOfDay();
     return topic && { title: topic.title, route: `/grammar/${topic.id}` };
@@ -19,6 +20,10 @@ export const grammarModule: LearningModule = {
   inEnglishCourse: {
     description: "The **foundations of English**, topic by topic: a short rule, examples and an exercise.",
     keywords: "rules verbs tenses past perfect future questions grammatik zeiten vergangenheit",
+  },
+  inSwedishCourse: {
+    description: "**Swedish grammar from B1 to B2**, topic by topic: a short rule, examples and an exercise.",
+    keywords: "rules verbs word order passive particle prepositions grammatik ordföljd",
   },
   enabled: true,
 };

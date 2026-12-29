@@ -4,16 +4,20 @@ import { percentOf, withResult } from "../../core/bestResults.ts";
 import { isPassed, QUESTIONS_PER_ROUND } from "./progress.ts";
 import { TOPICS } from "./topics.ts";
 import { ENGLISH_TOPICS } from "./topicsEnglish.ts";
+import { SWEDISH_TOPICS } from "./topicsSwedish.ts";
 
 const COURSES = [
-  { language: "de", topics: TOPICS },
-  { language: "en", topics: ENGLISH_TOPICS },
+  { language: "de", topics: TOPICS, count: 12, levels: ["A1", "A2"] },
+  { language: "en", topics: ENGLISH_TOPICS, count: 12, levels: ["A1", "A2"] },
+  { language: "sv", topics: SWEDISH_TOPICS, count: 14, levels: ["B1", "B2"] },
 ] as const;
-const ALL = [...TOPICS, ...ENGLISH_TOPICS];
+const ALL = [...TOPICS, ...ENGLISH_TOPICS, ...SWEDISH_TOPICS];
 
 test("every topic is complete", () => {
-  for (const { topics } of COURSES) {
-    assert.equal(topics.length, 12);
+  for (const { language, topics, count, levels } of COURSES) {
+    assert.equal(topics.length, count);
+    assert.ok(topics.every((t) => (levels as readonly string[]).includes(t.level)));
+    assert.ok(topics.every((t) => t.examples.every((e) => e[language] && e.en)));
     assert.equal(new Set(topics.map((t) => t.id)).size, topics.length);
   }
   for (const t of ALL) {
@@ -37,7 +41,7 @@ test("every question has one gap, different options, a translation and a reason"
 
 test("no exercise sentence is already solved in the examples", () => {
   for (const { language, topics } of COURSES) for (const t of topics) {
-    const examples = t.examples.map((e) => e[language].replaceAll("*", ""));
+    const examples = t.examples.map((e) => e[language]!.replaceAll("*", ""));
     for (const q of t.questions) assert.ok(!examples.includes(q.text.replace("___", q.options[0])), q.text);
   }
 });

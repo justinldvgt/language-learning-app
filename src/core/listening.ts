@@ -93,14 +93,15 @@ function similarity(heard: string, target: string): number {
 
 /** The best score among everything the browser thought it heard. */
 export function pronunciationScore(heard: string[], target: string): number {
-  const withoutArticle = target.replace(/^(der|die|das|to)\s+/i, "");
+  const withoutArticle = target.replace(/^(der|die|das|to|en|ett|att)\s+/i, "");
   return Math.max(0, ...heard.flatMap((h) => [similarity(h, target), similarity(h, withoutArticle)]));
 }
 
 /** A short verdict for a score. */
 export function scoreLabel(score: number, course: Course = getCourse()): { text: string; good: boolean } {
-  if (score >= 90) return { text: course === "de" ? "Ausgezeichnet!" : "Excellent!", good: true };
-  if (score >= 70) return { text: `${course === "de" ? "Gut!" : "Good!"} ${t("Very close.")}`, good: true };
+  const [excellent, good] = { de: ["Ausgezeichnet!", "Gut!"], en: ["Excellent!", "Good!"], sv: ["Utmärkt!", "Bra!"] }[course];
+  if (score >= 90) return { text: excellent, good: true };
+  if (score >= 70) return { text: `${good} ${t("Very close.")}`, good: true };
   if (score >= 40) return { text: t("Almost. Listen again and try once more."), good: false };
   return { text: t("Not recognised yet. Listen and try again, slowly."), good: false };
 }

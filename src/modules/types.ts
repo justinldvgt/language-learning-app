@@ -28,17 +28,20 @@ export type LearningModule = {
   component: ComponentType;
   /** Optional: today's suggested item. The daily plan names it and links to it. */
   getSuggestion?: () => { title: string; route: string } | undefined;
-  /** Optional: the courses that have this module, e.g. ["de"] for der/die/das. Leave out for both. */
-  courses?: Course[];
+  /** The courses that have this module, e.g. ["de"] for der/die/das. */
+  courses: Course[];
   /** Optional: other texts for the English course. */
   inEnglishCourse?: Partial<Pick<LearningModule, "title" | "navTitle" | "description" | "keywords">>;
+  /** Optional: other texts for the Swedish course. */
+  inSwedishCourse?: LearningModule["inEnglishCourse"];
   /** Set to false to hide the module without deleting it. */
   enabled: boolean;
 };
 
 /** The module with the texts of the current course. */
 export function forCourse(module: LearningModule, course: Course = getCourse()): LearningModule {
-  return course === "en" ? { ...module, ...module.inEnglishCourse } : module;
+  const texts = { de: undefined, en: module.inEnglishCourse, sv: module.inSwedishCourse }[course];
+  return { ...module, ...texts };
 }
 
 /** The same module (or page) with its texts in the app language. The search still finds the English name. */

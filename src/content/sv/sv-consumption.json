@@ -1,0 +1,20 @@
+{
+  "id": "sv-consumption",
+  "title": "Consumption & sustainability",
+  "icon": "♻️",
+  "description": "What we buy, use and throw away.",
+  "words": [
+    {"id": "konsumtion", "swedish": "konsumtion", "article": "en", "definite": "konsumtionen", "plural": null, "english": "consumption", "type": "noun", "level": "B2", "example": {"swedish": "Vår konsumtion påverkar klimatet.", "english": "Our consumption affects the climate."}},
+    {"id": "slosa", "swedish": "slösa", "article": null, "definite": null, "plural": null, "english": "to waste", "type": "verb", "level": "B2", "example": {"swedish": "Han slösar pengar på onödiga saker.", "english": "He wastes money on unnecessary things."}},
+    {"id": "begagnad", "swedish": "begagnad", "article": null, "definite": null, "plural": null, "english": "second-hand / used", "type": "adjective", "level": "B2", "example": {"swedish": "Jag köpte en begagnad cykel.", "english": "I bought a second-hand bike."}},
+    {"id": "forpackning", "swedish": "förpackning", "article": "en", "definite": "förpackningen", "plural": "förpackningar", "english": "package / packaging", "type": "noun", "level": "B2", "example": {"swedish": "Förpackningen är gjord av återvunnen plast.", "english": "The packaging is made of recycled plastic."}},
+    {"id": "avsta", "swedish": "avstå", "article": null, "definite": null, "plural": null, "english": "to refrain / to go without", "type": "verb", "level": "B2", "example": {"swedish": "Hon avstår från att flyga.", "english": "She refrains from flying."}},
+    {"id": "resurs", "swedish": "resurs", "article": "en", "definite": "resursen", "plural": "resurser", "english": "resource", "type": "noun", "level": "B2", "example": {"swedish": "Vatten är en begränsad resurs.", "english": "Water is a limited resource."}},
+    {"id": "forbruka", "swedish": "förbruka", "article": null, "definite": null, "plural": null, "english": "to use up / to consume", "type": "verb", "level": "B2", "example": {"swedish": "Huset förbrukar väldigt lite energi.", "english": "The house uses very little energy."}},
+    {"id": "fornybar", "swedish": "förnybar", "article": null, "definite": null, "plural": null, "english": "renewable", "type": "adjective", "level": "B2", "example": {"swedish": "Sol och vind är förnybara energikällor.", "english": "Sun and wind are renewable energy sources."}},
+    {"id": "avfall", "swedish": "avfall", "article": "ett", "definite": "avfallet", "plural": null, "english": "waste", "type": "noun", "level": "B2", "example": {"swedish": "Avfallet sorteras i olika kärl.", "english": "The waste is sorted into different bins."}},
+    {"id": "bidra", "swedish": "bidra", "article": null, "definite": null, "plural": null, "english": "to contribute", "type": "verb", "level": "B2", "example": {"swedish": "Alla kan bidra till en bättre miljö.", "english": "Everyone can contribute to a better environment."}},
+    {"id": "efterfragan", "swedish": "efterfrågan", "article": "en", "definite": "efterfrågan", "plural": null, "english": "demand", "type": "noun", "level": "B2", "example": {"swedish": "Efterfrågan på elbilar har ökat.", "english": "The demand for electric cars has increased."}},
+    {"id": "ersatta", "swedish": "ersätta", "article": null, "definite": null, "plural": null, "english": "to replace", "type": "verb", "level": "B2", "example": {"swedish": "Vi har ersatt plastpåsarna med tygkassar.", "english": "We have replaced the plastic bags with cloth bags."}}
+  ]
+}

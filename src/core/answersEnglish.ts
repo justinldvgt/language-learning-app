@@ -8,10 +8,10 @@
  * - One small typo (two in long words) is accepted, and the correct spelling is shown.
  */
 import { allowedTypos, editDistance, type AnswerCheck, type AnswerVerdict } from "./answers.ts";
-import type { Word } from "./content/types.ts";
+import type { GermanWord } from "./content/types.ts";
 import { firstMeaning, meaningsOf, withoutNotes } from "./english.ts";
 
-type EnglishWord = Pick<Word, "english" | "englishSynonyms" | "type">;
+type EnglishWord = Pick<GermanWord, "english" | "englishSynonyms" | "type">;
 
 const LONG_FORMS: [RegExp, string][] = [
   [/\bcan't\b/gi, "cannot"],
@@ -39,7 +39,7 @@ export function expandShortForms(text: string): string {
   return LONG_FORMS.reduce((result, [short, full]) => result.replace(short, full), straight);
 }
 /** The spellings to compare: with short forms ("im fine") and with long forms ("i am fine"). */
-function spellings(text: string, type: Word["type"]): string[] {
+function spellings(text: string, type: GermanWord["type"]): string[] {
   const lower = text
     .toLowerCase()
     .normalize("NFD")
@@ -56,7 +56,7 @@ function spellings(text: string, type: Word["type"]): string[] {
 const compact = (text: string) => text.replace(/ /g, ""); // "ice cream" = "ice-cream" = "icecream"
 
 /** Compares the input with one right answer. */
-function compare(input: string, answer: string, type: Word["type"]): AnswerVerdict {
+function compare(input: string, answer: string, type: GermanWord["type"]): AnswerVerdict {
   const given = spellings(input, type);
   const right = spellings(answer, type);
   if (given.every((g) => g === "")) return "wrong";
@@ -76,7 +76,7 @@ const result = (verdict: AnswerVerdict, expected: string, taughtWord?: string): 
  * Checks a German → English answer.
  * `vocabulary`: all words of the app. Typing a different word from it is a mistake, not a typo.
  */
-export function checkEnglishAnswer(input: string, word: EnglishWord, vocabulary: Pick<Word, "english">[]): AnswerCheck {
+export function checkEnglishAnswer(input: string, word: EnglishWord, vocabulary: Pick<GermanWord, "english">[]): AnswerCheck {
   const taught = withoutNotes(word.english);
   const meanings = meaningsOf(word.english);
   const synonyms = word.englishSynonyms ?? [];

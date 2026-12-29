@@ -1,0 +1,20 @@
+{
+  "id": "sv-society",
+  "title": "Society",
+  "icon": "🏛️",
+  "description": "Government, laws, voting and change.",
+  "words": [
+    {"id": "samhalle", "swedish": "samhälle", "article": "ett", "definite": "samhället", "plural": "samhällen", "english": "society", "type": "noun", "level": "B1", "example": {"swedish": "Vi lever i ett samhälle som förändras snabbt.", "english": "We live in a society that is changing fast."}},
+    {"id": "myndighet", "swedish": "myndighet", "article": "en", "definite": "myndigheten", "plural": "myndigheter", "english": "government agency", "type": "noun", "level": "B1", "example": {"swedish": "Du måste kontakta myndigheten själv.", "english": "You have to contact the agency yourself."}},
+    {"id": "skatt", "swedish": "skatt", "article": "en", "definite": "skatten", "plural": "skatter", "english": "tax", "type": "noun", "level": "B1", "example": {"swedish": "Alla som arbetar betalar skatt.", "english": "Everyone who works pays tax."}},
+    {"id": "rosta", "swedish": "rösta", "article": null, "definite": null, "plural": null, "english": "to vote", "type": "verb", "level": "B1", "example": {"swedish": "Många unga röstade i valet.", "english": "Many young people voted in the election."}},
+    {"id": "val", "swedish": "val", "article": "ett", "definite": "valet", "plural": "val", "english": "election / choice", "type": "noun", "level": "B1", "example": {"swedish": "Nästa val hålls om två år.", "english": "The next election is held in two years."}},
+    {"id": "regering", "swedish": "regering", "article": "en", "definite": "regeringen", "plural": "regeringar", "english": "government", "type": "noun", "level": "B1", "example": {"swedish": "Regeringen presenterade ett nytt förslag.", "english": "The government presented a new proposal."}},
+    {"id": "lag", "swedish": "lag", "article": "en", "definite": "lagen", "plural": "lagar", "english": "law", "type": "noun", "level": "B1", "example": {"swedish": "Den nya lagen gäller från januari.", "english": "The new law applies from January."}},
+    {"id": "rattighet", "swedish": "rättighet", "article": "en", "definite": "rättigheten", "plural": "rättigheter", "english": "right", "type": "noun", "level": "B1", "example": {"swedish": "Att gå i skolan är en rättighet för alla barn.", "english": "Going to school is a right for all children."}},
+    {"id": "paverka", "swedish": "påverka", "article": null, "definite": null, "plural": null, "english": "to influence / to affect", "type": "verb", "level": "B1", "example": {"swedish": "Vädret påverkar mitt humör.", "english": "The weather affects my mood."}},
+    {"id": "forandring", "swedish": "förändring", "article": "en", "definite": "förändringen", "plural": "förändringar", "english": "change", "type": "noun", "level": "B1", "example": {"swedish": "Det har skett en stor förändring här.", "english": "A big change has taken place here."}},
+    {"id": "jamstalldhet", "swedish": "jämställdhet", "article": "en", "definite": "jämställdheten", "plural": null, "english": "gender equality", "type": "noun", "level": "B1", "example": {"swedish": "Jämställdhet är en viktig fråga i Sverige.", "english": "Gender equality is an important issue in Sweden."}},
+    {"id": "invanare", "swedish": "invånare", "article": "en", "definite": "invånaren", "plural": "invånare", "english": "inhabitant", "type": "noun", "level": "B1", "example": {"swedish": "Staden har ungefär hundra tusen invånare.", "english": "The city has about a hundred thousand inhabitants."}}
+  ]
+}

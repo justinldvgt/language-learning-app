@@ -59,8 +59,8 @@ export function locale(): string {
 }
 
 const LANGUAGE_NAMES: Record<AppLanguage, Record<Course, string>> = {
-  en: { de: "German", en: "English" },
-  de: { de: "Deutsch", en: "Englisch" },
+  en: { de: "German", en: "English", sv: "Swedish" },
+  de: { de: "Deutsch", en: "Englisch", sv: "Schwedisch" },
 };
 
 /** "German" or "Deutsch": the name of a language, in the app language. */

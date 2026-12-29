@@ -1,10 +1,11 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import { getActivity } from "../core/activity.ts";
+import { getTopic } from "../core/content/index.ts";
 import { needsCourseChoice, onCourseChange } from "../core/course.ts";
-import { getPlacementResult } from "../core/placement.ts";
+import { getPlacementResult, hasLevelTest } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
-import { getLevelFilter } from "../core/settings.ts";
+import { getCourseLevels, getLevelFilter } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
@@ -13,6 +14,8 @@ import { LOGO_URL } from "./brand.ts";
 import { CourseChoice } from "./CourseChoice.tsx";
 import { DailyPlan, Dashboard, WordOfDay } from "./HomeToday.tsx";
 import LoginReminder from "./LoginReminder.tsx";
+import { getPathProgress } from "./path/progress.ts";
+import { currentStep, PATH } from "./path/steps.ts";
 import { locale, t } from "../core/i18n/index.ts";
 import { CourseSwitch } from "../core/ui/CourseSwitch.tsx";
 
@@ -52,6 +55,26 @@ function Banner(props: { to: string; icon: string; title: string; text: string; 
   );
 }
 
+/** Swedish course: where the learner is on the B1 → B2 path. */
+function PathBanner() {
+  const progress = getPathProgress();
+  const current = currentStep(progress);
+  const topic = getTopic(PATH[current]?.topicId ?? "");
+  return (
+    <Banner
+      to="/path"
+      color="blue"
+      icon="🧗"
+      title={t("B1 → B2 path")}
+      text={
+        topic
+          ? t("Step {number} of {total}: {topic}. Words, grammar and a text that belong together.", { number: current + 1, total: PATH.length, topic: t(topic.title) })
+          : t("You finished the whole path.")
+      }
+    />
+  );
+}
+
 /** Home screen: one card per enabled module, generated from the registry. */
 export default function HomePage() {
   const [choosing, setChoosing] = useState(needsCourseChoice);
@@ -69,7 +92,7 @@ export default function HomePage() {
   const placement = getPlacementResult();
   const levels = getLevelFilter().join(" + ");
   const started = Object.keys(getActivity()).length > 0;
-  // Two link cards of the same size.
+  // Two link cards of the same size: the guide, and the level test or (Swedish) the path.
   const banners = (
     <div className="mb-4 grid gap-3 sm:grid-cols-2">
       <Banner
@@ -79,7 +102,9 @@ export default function HomePage() {
         title={t("New here? Get started")}
         text={t("A 2-minute guide to all features: modes, courses, progress, backup and more.")}
       />
-      {placement ? (
+      {!hasLevelTest() ? (
+        <PathBanner />
+      ) : placement ? (
         <Banner
           to="/level-test"
           color="blue"
@@ -104,7 +129,7 @@ export default function HomePage() {
         <img src={LOGO_URL} alt={t("Canamany logo")} className="size-20 shrink-0 max-[24rem]:size-16 drop-shadow-lg sm:size-24" />
         <PageHeader
           title={greeting(name)}
-          description={t("Pick a **learning mode** to practise your {language} (A1–A2).")}
+          description={t("Pick a **learning mode** to practise your {language} ({levels}).", { levels: getCourseLevels().join("–") })}
         />
       </div>
 

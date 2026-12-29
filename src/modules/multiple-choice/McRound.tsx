@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
 import type { Word } from "../../core/content/index.ts";
-import { courseInfo, getCourse, type Course } from "../../core/course.ts";
+import { courseInfo, getCourse, languagesOf, type Direction } from "../../core/course.ts";
 import { askedFor } from "../../core/history.ts";
 import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
@@ -13,9 +13,6 @@ import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { pickDistractors } from "../../core/distractors.ts";
 import { languageName, t } from "../../core/i18n/index.ts";
-
-/** "de-en": see German, pick English. "en-de": see English, pick German. */
-export type Direction = "de-en" | "en-de";
 
 export type McAnswer = { word: Word; chosen: Word; correct: boolean };
 
@@ -45,7 +42,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
   const isCorrect = chosen !== null && chosen.key === word.key;
 
   // What to show for a word on the question and on the buttons.
-  const [askIn, answerIn] = direction.split("-") as [Course, Course];
+  const [askIn, answerIn] = languagesOf(direction);
   const isLearnedShown = askIn === getCourse();
 
   const answer = useCallback(

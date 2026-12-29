@@ -1,5 +1,5 @@
 /**
- * The grammar topics of the German course (English course: topicsEnglish.ts): rule, examples and exercise questions.
+ * The grammar topics of the German course (other courses: topicsEnglish.ts, topicsSwedish.ts): rule, examples and exercise questions.
  *
  * How to write one:
  * - `text` contains exactly one gap: "___".
@@ -7,6 +7,7 @@
  * - `why` explains the answer in one short sentence.
  * - Marks: **bold** = important, *italic* = the language you learn. In examples, bold marks the grammar point.
  */
+import type { LessonPair } from "../../core/course.ts";
 import type { Level } from "../../core/content/types.ts";
 
 /** `translation`: the solved sentence in the language the learner already speaks. */
@@ -18,7 +19,7 @@ export type GrammarTopic = {
   title: string;
   summary: string;
   rules: string[];
-  examples: { de: string; en: string }[];
+  examples: LessonPair[];
   questions: Question[];
 };
 

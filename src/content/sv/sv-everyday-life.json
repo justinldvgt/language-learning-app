@@ -1,0 +1,20 @@
+{
+  "id": "sv-everyday-life",
+  "title": "Everyday life",
+  "icon": "🧺",
+  "description": "Home, bills, habits and errands.",
+  "words": [
+    {"id": "hyra", "swedish": "hyra", "article": "en", "definite": "hyran", "plural": "hyror", "english": "rent", "type": "noun", "level": "B1", "example": {"swedish": "Hyran har höjts med fem procent.", "english": "The rent has been raised by five percent."}},
+    {"id": "hushall", "swedish": "hushåll", "article": "ett", "definite": "hushållet", "plural": "hushåll", "english": "household", "type": "noun", "level": "B1", "example": {"swedish": "Vårt hushåll består av fyra personer.", "english": "Our household consists of four people."}},
+    {"id": "laga", "swedish": "laga", "article": null, "definite": null, "plural": null, "english": "to repair / to cook", "type": "verb", "level": "B1", "example": {"swedish": "Kan du laga min cykel?", "english": "Can you repair my bike?"}},
+    {"id": "vana", "swedish": "vana", "article": "en", "definite": "vanan", "plural": "vanor", "english": "habit", "type": "noun", "level": "B1", "example": {"swedish": "Det är en dålig vana att äta sent.", "english": "It's a bad habit to eat late."}},
+    {"id": "hinna", "swedish": "hinna", "article": null, "definite": null, "plural": null, "english": "to have time to / to make it", "type": "verb", "level": "B1", "example": {"swedish": "Jag hinner inte äta frukost i dag.", "english": "I don't have time to eat breakfast today."}},
+    {"id": "orka", "swedish": "orka", "article": null, "definite": null, "plural": null, "english": "to have the energy to", "type": "verb", "level": "B1", "example": {"swedish": "Jag orkar inte gå ut i kväll.", "english": "I don't have the energy to go out tonight."}},
+    {"id": "lana", "swedish": "låna", "article": null, "definite": null, "plural": null, "english": "to borrow / to lend", "type": "verb", "level": "B1", "example": {"swedish": "Får jag låna din laddare?", "english": "May I borrow your charger?"}},
+    {"id": "rakning", "swedish": "räkning", "article": "en", "definite": "räkningen", "plural": "räkningar", "english": "bill", "type": "noun", "level": "B1", "example": {"swedish": "Jag måste betala räkningen före fredag.", "english": "I have to pay the bill before Friday."}},
+    {"id": "slanga", "swedish": "slänga", "article": null, "definite": null, "plural": null, "english": "to throw away", "type": "verb", "level": "B1", "example": {"swedish": "Släng inte flaskan, vi kan panta den.", "english": "Don't throw the bottle away, we can return it for the deposit."}},
+    {"id": "bekvam", "swedish": "bekväm", "article": null, "definite": null, "plural": null, "english": "comfortable", "type": "adjective", "level": "B1", "example": {"swedish": "Soffan är gammal men väldigt bekväm.", "english": "The sofa is old but very comfortable."}},
+    {"id": "bestamma-sig", "swedish": "bestämma sig", "article": null, "definite": null, "plural": null, "english": "to make up one's mind", "type": "verb", "level": "B1", "example": {"swedish": "Har du bestämt dig än?", "english": "Have you made up your mind yet?"}},
+    {"id": "arende", "swedish": "ärende", "article": "ett", "definite": "ärendet", "plural": "ärenden", "english": "errand", "type": "noun", "level": "B1", "example": {"swedish": "Jag har några ärenden på stan.", "english": "I have a few errands in town."}}
+  ]
+}

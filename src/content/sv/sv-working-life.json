@@ -1,0 +1,20 @@
+{
+  "id": "sv-working-life",
+  "title": "Working life",
+  "icon": "📈",
+  "description": "Careers, contracts and how work is changing.",
+  "words": [
+    {"id": "befordran", "swedish": "befordran", "article": "en", "definite": "befordran", "plural": "befordringar", "english": "promotion", "type": "noun", "level": "B2", "example": {"swedish": "Hon fick en befordran efter bara ett år.", "english": "She got a promotion after only one year."}},
+    {"id": "anstalla", "swedish": "anställa", "article": null, "definite": null, "plural": null, "english": "to hire", "type": "verb", "level": "B2", "example": {"swedish": "Företaget ska anställa tio nya säljare.", "english": "The company is going to hire ten new salespeople."}},
+    {"id": "uppsagning", "swedish": "uppsägning", "article": "en", "definite": "uppsägningen", "plural": "uppsägningar", "english": "notice of termination", "type": "noun", "level": "B2", "example": {"swedish": "Uppsägningen kom som en chock för alla.", "english": "The termination came as a shock to everyone."}},
+    {"id": "fackforbund", "swedish": "fackförbund", "article": "ett", "definite": "fackförbundet", "plural": "fackförbund", "english": "trade union", "type": "noun", "level": "B2", "example": {"swedish": "Han gick med i ett fackförbund direkt.", "english": "He joined a trade union straight away."}},
+    {"id": "konkurrens", "swedish": "konkurrens", "article": "en", "definite": "konkurrensen", "plural": null, "english": "competition", "type": "noun", "level": "B2", "example": {"swedish": "Konkurrensen om jobben är hård.", "english": "The competition for the jobs is tough."}},
+    {"id": "forhandla", "swedish": "förhandla", "article": null, "definite": null, "plural": null, "english": "to negotiate", "type": "verb", "level": "B2", "example": {"swedish": "Vi måste förhandla om lönen.", "english": "We have to negotiate the salary."}},
+    {"id": "kompetens", "swedish": "kompetens", "article": "en", "definite": "kompetensen", "plural": "kompetenser", "english": "skill / competence", "type": "noun", "level": "B2", "example": {"swedish": "Hon har rätt kompetens för tjänsten.", "english": "She has the right skills for the position."}},
+    {"id": "genomfora", "swedish": "genomföra", "article": null, "definite": null, "plural": null, "english": "to carry out", "type": "verb", "level": "B2", "example": {"swedish": "Vi genomförde projektet på tre månader.", "english": "We carried out the project in three months."}},
+    {"id": "tjanst", "swedish": "tjänst", "article": "en", "definite": "tjänsten", "plural": "tjänster", "english": "position / favor", "type": "noun", "level": "B2", "example": {"swedish": "Jag har sökt en tjänst som projektledare.", "english": "I have applied for a position as project manager."}},
+    {"id": "flexibel", "swedish": "flexibel", "article": null, "definite": null, "plural": null, "english": "flexible", "type": "adjective", "level": "B2", "example": {"swedish": "Jag har flexibla arbetstider.", "english": "I have flexible working hours."}},
+    {"id": "prioritera", "swedish": "prioritera", "article": null, "definite": null, "plural": null, "english": "to prioritize", "type": "verb", "level": "B2", "example": {"swedish": "Du måste lära dig att prioritera.", "english": "You have to learn to prioritize."}},
+    {"id": "arbetsbelastning", "swedish": "arbetsbelastning", "article": "en", "definite": "arbetsbelastningen", "plural": "arbetsbelastningar", "english": "workload", "type": "noun", "level": "B2", "example": {"swedish": "Arbetsbelastningen har ökat under hösten.", "english": "The workload has increased during the autumn."}}
+  ]
+}

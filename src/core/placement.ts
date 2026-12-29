@@ -4,9 +4,13 @@
  * home page stops suggesting the test.
  */
 import type { Level, Word } from "./content/types.ts";
+import { getCourse, type Course } from "./course.ts";
 import { shuffle } from "./random.ts";
 import { readJSON, writeJSON } from "./storage.ts";
 import { msg } from "./i18n/index.ts";
+
+/** The Swedish course has no level test yet: it needs A1 and A2 words. */
+export const hasLevelTest = (course: Course = getCourse()): boolean => course !== "sv";
 
 export const QUESTIONS_PER_LEVEL = 6;
 const KEY = "placement:result";

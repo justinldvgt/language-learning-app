@@ -4,6 +4,8 @@ import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
 import { LEARNED_AFTER_DAYS } from "../core/wordProgress.ts";
+import { hasLevelTest } from "../core/placement.ts";
+import { getCourseLevels } from "../core/settings.ts";
 import { getCourse } from "../core/course.ts";
 import { PLAN_XP, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
 import { getDailyPlan } from "../core/dailyPlan.ts";
@@ -25,7 +27,8 @@ function Section({ icon, title, children }: { icon: string; title: string; child
 
 /** "Get started": explains how the app works. Linked from the banner on the home page. */
 export default function GuidePage() {
-  const german = getCourse() === "de";
+  const course = getCourse();
+  const [lower, higher] = getCourseLevels();
   const planSize = getDailyPlan(toDayKey()).length;
   return (
     <div className="space-y-4">
@@ -34,9 +37,13 @@ export default function GuidePage() {
       <Section icon="👋" title={t("How it works")}>
         <p><Rich text={t("Pick a learning mode, practise for a few minutes a day, and watch your progress grow. You don't need an account: your progress is saved in this browser automatically. To use it on several devices, create a free [account](/account).")} /></p>
         <p><Rich text={t("Most modes let you choose a **topic** first (greetings, food, travel …) or practise all topics at once.")} /></p>
-        <p><Rich text={t("There are **two courses**: 🇩🇪 German for English speakers and 🇺🇸 English for German speakers. Switch any time in the menu. Each course keeps its own progress; XP and streak count for both.")} /></p>
-        <p><Rich text={t("Not sure where to start? [Take the 2-minute level test](/level-test): it recommends A1, A1 + A2, or A2 (skipping the basics).")} /></p>
-        <p>{t("Every mode picks words that fit your level: words you've already learned come back only now and then for a quick review, and with A1 + A2 you start mostly with A1 and get more A2 as you learn.")}</p>
+        <p><Rich text={t("There are **three courses**: 🇩🇪 German and 🇸🇪 Swedish for English speakers, and 🇺🇸 English for German speakers. Switch any time in the menu. Each course keeps its own progress; XP and streak count for all of them.")} /></p>
+        {hasLevelTest() ? (
+          <p><Rich text={t("Not sure where to start? [Take the 2-minute level test](/level-test): it recommends A1, A1 + A2, or A2 (skipping the basics).")} /></p>
+        ) : (
+          <p><Rich text={t("The Swedish course has **B1 and B2 words**, so you should already know the basics. The [B1 → B2 path](/path) leads you through words, grammar and texts in six steps.")} /></p>
+        )}
+        <p>{t("Every mode picks words that fit your level: words you've already learned come back only now and then for a quick review, and with {lower} + {higher} you start mostly with {lower} and get more {higher} as you learn.", { lower, higher })}</p>
       </Section>
 
       <Section icon="🧭" title={t("The modes")}>
@@ -62,7 +69,7 @@ export default function GuidePage() {
           <li><Rich text={t("**🔊 Listen:** tap the speaker to hear the {language} word. Tap it again to hear it slower.")} /></li>
           <li><Rich text={t("**💡 Grammar notes:** after you answer, a short note explains the grammar, especially when you made a mistake.")} /></li>
           <li>
-            <Rich text={german ? t("**Typing:** small typos are forgiven. No ä, ö, ü or ß on your keyboard? Use the buttons, or type ae, oe, ue, ss.") : t("**Typing:** small typos are forgiven. American and British English are both right, and “to” or “the” can be left out.")} />
+            <Rich text={course === "sv" ? t("**Typing:** small typos are forgiven. No å, ä or ö on your keyboard? Use the buttons, or type a and o.") : course === "de" ? t("**Typing:** small typos are forgiven. No ä, ö, ü or ß on your keyboard? Use the buttons, or type ae, oe, ue, ss.") : t("**Typing:** small typos are forgiven. American and British English are both right, and “to” or “the” can be left out.")} />
           </li>
           <li><Rich text={t("**Next:** after each answer, take your time and press Next (or Enter) when you're ready.")} /></li>
           <li><Rich text={t("**Keyboard:** on a computer, press 1, 2, 3 … to choose an answer.")} /></li>
@@ -88,11 +95,11 @@ export default function GuidePage() {
         <p><Rich text={t("Set a **daily goal** (answers per day) and keep your **🔥 streak** going by practising every day. The Progress page shows your practice time, how you improve week by week, and your most common mistakes.")} /></p>
         <p><Rich text={t("Words you get wrong are collected in the **🔁 Mistakes deck** until you know them again. Under Progress, **🕘 Practice history** shows your last 30 sessions with every question and answer.")} /></p>
         <p><Rich text={t("A word counts as **learned** when you answer it correctly on {days} different days, in any mode, without a mistake in between. Words you've practised but not learned yet are \"in progress\".", { days: LEARNED_AFTER_DAYS })} /></p>
-        <p>{t("Practising your own words (✏️ My exercises) counts for your daily goal, streak and practice time. The “words learned” number counts the app's built-in words only.")}</p>
+        {course !== "sv" && <p>{t("Practising your own words (✏️ My exercises) counts for your daily goal, streak and practice time. The “words learned” number counts the app's built-in words only.")}</p>}
       </Section>
 
       <Section icon="⚙️" title={t("Settings and your data")}>
-        <p><Rich text={t("In [Settings](/settings) you can add your name, change your daily goal, pick your practice days (e.g. 3 days a week instead of every day) with a calendar reminder, choose levels (A1, A2) and switch to dark mode.")} /></p>
+        <p><Rich text={t("In [Settings](/settings) you can add your name, change your daily goal, pick your practice days (e.g. 3 days a week instead of every day) with a calendar reminder, choose levels ({lower}, {higher}) and switch to dark mode.", { lower, higher })} /></p>
         <p><Rich text={t("Without an account, your progress stays on this device only. Use **Save backup** to keep a copy or to move your progress to another phone or computer, and **Restore backup** to load it there.")} /></p>
       </Section>
 

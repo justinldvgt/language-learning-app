@@ -1,6 +1,8 @@
 import { HashRouter, Route, Routes } from "react-router";
 import { useAppLanguage } from "../core/i18n/useAppLanguage.ts";
 import { useCourse } from "../core/useCourse.ts";
+import { hasLevelTest } from "../core/placement.ts";
+import { t } from "../core/i18n/index.ts";
 import { getMissingModules, getModules } from "../modules/registry.ts";
 import AccountPage from "./AccountPage.tsx";
 import GuidePage from "./GuidePage.tsx";
@@ -9,6 +11,7 @@ import HomePage from "./HomePage.tsx";
 import Layout from "./Layout.tsx";
 import NotFoundPage from "./NotFoundPage.tsx";
 import { NotInCoursePage } from "./NotInCoursePage.tsx";
+import PathPage from "./path/PathPage.tsx";
 import PlacementPage from "./PlacementPage.tsx";
 
 /**
@@ -26,7 +29,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="guide" element={<GuidePage />} />
-          <Route path="level-test" element={<PlacementPage />} />
+          <Route path="level-test" element={hasLevelTest(course) ? <PlacementPage /> : <NotInCoursePage title={t("Level test")} />} />
+          <Route path="path" element={course === "sv" ? <PathPage /> : <NotInCoursePage title={t("B1 → B2 path")} />} />
           <Route path="progress/history" element={<HistoryPage />} />
           <Route path="account" element={<AccountPage />} />
 

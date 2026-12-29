@@ -5,7 +5,7 @@
  * Word lists instead of guesses: learners can add their own words, and a rule that is
  * wrong for a word ("rided") would be worse than no note.
  */
-import type { Word } from "./content/types.ts";
+import type { GermanWord } from "./content/types.ts";
 import { firstMeaning, regularPlural, withoutNotes } from "./english.ts";
 import { getAppLanguage } from "./i18n/index.ts";
 import { ingForm, IRREGULAR_VERBS, regularPast } from "./irregularVerbs.ts";
@@ -121,7 +121,7 @@ const ALWAYS_PLURAL = new Set(["French fries", "clothes", "fireworks", "glasses"
 const MONTHS = "January February March April May June July August September October November December".split(" ");
 const DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(" ");
 
-function nounNote(word: Word, noun: string): Note | null {
+function nounNote(word: GermanWord, noun: string): Note | null {
   if (MONTHS.includes(noun)) return { en: `Months take in: in ${noun}. Always with a capital letter.`, de: `Monate stehen mit in: in ${noun}. Immer großgeschrieben.` };
   if (DAYS.includes(noun)) return { en: `Days take on: on ${noun}. Always with a capital letter.`, de: `Wochentage stehen mit on: on ${noun}. Immer großgeschrieben.` };
   if (NO_PLURAL.has(noun)) return { en: `No plural and no a/an: some ${noun}.`, de: `Ohne Plural und ohne a/an: some ${noun}.` };
@@ -195,7 +195,7 @@ function numberNote(number: string): Note | null {
 
 // ---------- Public API ----------
 
-function noteFor(word: Word): Note | null {
+function noteFor(word: GermanWord): Note | null {
   const isVerb = word.type === "verb";
   const text = word.type === "phrase" ? withoutNotes(word.english).split(" / ")[0] : firstMeaning(word.english);
   const english = isVerb || word.type === "phrase" ? text.replace(/^to (?=be |[a-z])/, "") : text;
@@ -217,7 +217,7 @@ function noteFor(word: Word): Note | null {
 }
 
 /** The note for the English word, or an empty list if there is nothing worth saying. */
-export function getEnglishNotes(word: Word): string[] {
+export function getEnglishNotes(word: GermanWord): string[] {
   const note = noteFor(word);
   return note ? [note[getAppLanguage()]] : [];
 }

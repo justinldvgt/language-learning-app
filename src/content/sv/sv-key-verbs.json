@@ -1,0 +1,20 @@
+{
+  "id": "sv-key-verbs",
+  "title": "Key verbs",
+  "icon": "⚡",
+  "description": "Verbs you need in almost every conversation.",
+  "words": [
+    {"id": "forklara", "swedish": "förklara", "article": null, "definite": null, "plural": null, "english": "to explain", "type": "verb", "level": "B1", "example": {"swedish": "Kan du förklara vad ordet betyder?", "english": "Can you explain what the word means?"}},
+    {"id": "bero-pa", "swedish": "bero på", "article": null, "definite": null, "plural": null, "english": "to depend on", "type": "verb", "level": "B1", "example": {"swedish": "Det beror på vädret.", "english": "It depends on the weather."}},
+    {"id": "verka", "swedish": "verka", "article": null, "definite": null, "plural": null, "english": "to seem", "type": "verb", "level": "B1", "example": {"swedish": "Hon verkar trött i dag.", "english": "She seems tired today."}},
+    {"id": "marka", "swedish": "märka", "article": null, "definite": null, "plural": null, "english": "to notice", "type": "verb", "level": "B1", "example": {"swedish": "Jag märkte inte att du kom in.", "english": "I didn't notice that you came in."}},
+    {"id": "jamfora", "swedish": "jämföra", "article": null, "definite": null, "plural": null, "english": "to compare", "type": "verb", "level": "B1", "example": {"swedish": "Det är svårt att jämföra de två städerna.", "english": "It's hard to compare the two cities."}},
+    {"id": "lyckas", "swedish": "lyckas", "article": null, "definite": null, "plural": null, "english": "to succeed", "type": "verb", "level": "B1", "example": {"swedish": "Till slut lyckades vi hitta nyckeln.", "english": "In the end we managed to find the key."}},
+    {"id": "misslyckas", "swedish": "misslyckas", "article": null, "definite": null, "plural": null, "english": "to fail", "type": "verb", "level": "B1", "example": {"swedish": "Planen misslyckades helt.", "english": "The plan failed completely."}},
+    {"id": "upptacka", "swedish": "upptäcka", "article": null, "definite": null, "plural": null, "english": "to discover", "type": "verb", "level": "B1", "example": {"swedish": "Jag upptäckte ett mysigt kafé i närheten.", "english": "I discovered a cozy café nearby."}},
+    {"id": "fortsatta", "swedish": "fortsätta", "article": null, "definite": null, "plural": null, "english": "to continue", "type": "verb", "level": "B1", "example": {"swedish": "Vi fortsätter lektionen efter pausen.", "english": "We'll continue the lesson after the break."}},
+    {"id": "skilja-sig", "swedish": "skilja sig", "article": null, "definite": null, "plural": null, "english": "to differ / to get divorced", "type": "verb", "level": "B1", "example": {"swedish": "Svenskan skiljer sig från tyskan på många sätt.", "english": "Swedish differs from German in many ways."}},
+    {"id": "tillhora", "swedish": "tillhöra", "article": null, "definite": null, "plural": null, "english": "to belong to", "type": "verb", "level": "B1", "example": {"swedish": "Vem tillhör den här väskan?", "english": "Who does this bag belong to?"}},
+    {"id": "flytta", "swedish": "flytta", "article": null, "definite": null, "plural": null, "english": "to move (house)", "type": "verb", "level": "B1", "example": {"swedish": "Vi ska flytta till Göteborg i höst.", "english": "We're moving to Gothenburg this autumn."}}
+  ]
+}

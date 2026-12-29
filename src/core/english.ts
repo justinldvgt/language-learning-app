@@ -1,5 +1,5 @@
 /** English grammar helpers for the English course. */
-import type { WordEntry } from "./content/types.ts";
+import type { GermanEntry } from "./content/types.ts";
 
 /** The regular plural: "book" → "books", "bus" → "buses", "city" → "cities", "day" → "days". */
 export function regularPlural(noun: string): string {
@@ -24,6 +24,6 @@ export function firstMeaning(english: string): string {
 }
 
 /** The English plural of a noun, or null if it has none ("advice"). */
-export function getEnglishPlural(word: Pick<WordEntry, "english" | "englishPlural">): string | null {
+export function getEnglishPlural(word: Pick<GermanEntry, "english" | "englishPlural">): string | null {
   return word.englishPlural === undefined ? regularPlural(firstMeaning(word.english)) : word.englishPlural;
 }

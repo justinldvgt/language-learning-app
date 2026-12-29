@@ -17,8 +17,6 @@ import { t } from "../../core/i18n/index.ts";
 type Props = { words: Word[]; onBack: () => void; onRestart: () => void };
 type Result = { word: Word; given: string; correct: boolean };
 
-const SPECIAL_LETTERS = ["ä", "ö", "ü", "ß"];
-
 /** Dictation: the word is spoken, the learner types what they heard. */
 export function DictationRound({ words, onBack, onRestart }: Props) {
   const [index, setIndex] = useState(0);
@@ -106,8 +104,8 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
         />
         {!check ? (
           <>
-            {course === "de" && <div className="flex gap-2">
-              {SPECIAL_LETTERS.map((letter) => (
+            {courseInfo().letters.length > 0 && <div className="flex gap-2">
+              {courseInfo().letters.map((letter) => (
                 <button
                   key={letter}
                   type="button"

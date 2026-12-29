@@ -16,6 +16,7 @@ export const tutorModule: LearningModule = {
   color: "#ff3d8b",
   route: "/tutor",
   component: TutorPage,
+  courses: ["de", "en"],
   getSuggestion: () => {
     const scenario = getScenarioOfDay();
     return scenario && { title: scenario.title, route: `/tutor?scene=${scenario.id}` };

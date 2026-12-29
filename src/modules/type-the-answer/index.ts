@@ -12,8 +12,12 @@ export const typeTheAnswerModule: LearningModule = {
   color: "#8b3dff",
   route: "/type-the-answer",
   component: TypeAnswerPage,
+  courses: ["de", "en", "sv"],
   inEnglishCourse: {
     description: "See the German and **type the English** word. Small typos are forgiven.",
+  },
+  inSwedishCourse: {
+    description: "See the English and **type the Swedish** word. Small typos are forgiven.",
   },
   enabled: true,
 };

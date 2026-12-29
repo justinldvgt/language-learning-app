@@ -4,7 +4,7 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { CHAPTERS, type Chapter } from "./chapters.ts";
 import { ENGLISH_CHAPTERS } from "./chaptersEnglish.ts";
-import { getCourse, otherLanguage } from "../../core/course.ts";
+import { getLessonCourse, otherLanguage } from "../../core/course.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { Rich } from "../../core/ui/Rich.tsx";
 
@@ -17,7 +17,7 @@ const PARTS: { id: Part; label: string }[] = [
 
 /** One chapter, opened and closed like an accordion. */
 function ChapterCard({ chapter }: { chapter: Chapter }) {
-  const course = getCourse();
+  const course = getLessonCourse();
   return (
     <details className="group rounded-2xl glass open:border-amber-400">
       <summary className="flex cursor-pointer list-none items-center gap-3 p-4">
@@ -97,7 +97,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
 /** Guidebook: bite-sized grammar and pronunciation notes. */
 export default function GuidebookPage() {
   const [part, setPart] = useState<Part>("grammar");
-  const chapters = (getCourse() === "en" ? ENGLISH_CHAPTERS : CHAPTERS).filter((c) => c.part === part);
+  const chapters = (getLessonCourse() === "en" ? ENGLISH_CHAPTERS : CHAPTERS).filter((c) => c.part === part);
 
   return (
     <div className="space-y-4">

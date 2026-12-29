@@ -1,0 +1,20 @@
+{
+  "id": "sv-education",
+  "title": "Education & learning",
+  "icon": "🎓",
+  "description": "Studies, courses and second chances.",
+  "words": [
+    {"id": "utbildning", "swedish": "utbildning", "article": "en", "definite": "utbildningen", "plural": "utbildningar", "english": "education / degree program", "type": "noun", "level": "B2", "example": {"swedish": "Hon har en utbildning inom ekonomi.", "english": "She has a degree in economics."}},
+    {"id": "betyg", "swedish": "betyg", "article": "ett", "definite": "betyget", "plural": "betyg", "english": "grade", "type": "noun", "level": "B2", "example": {"swedish": "Han fick bra betyg i matematik.", "english": "He got good grades in math."}},
+    {"id": "anmala-sig", "swedish": "anmäla sig", "article": null, "definite": null, "plural": null, "english": "to sign up", "type": "verb", "level": "B2", "example": {"swedish": "Jag har anmält mig till en kvällskurs.", "english": "I have signed up for an evening course."}},
+    {"id": "forelasning", "swedish": "föreläsning", "article": "en", "definite": "föreläsningen", "plural": "föreläsningar", "english": "lecture", "type": "noun", "level": "B2", "example": {"swedish": "Föreläsningen börjar klockan nio.", "english": "The lecture starts at nine o'clock."}},
+    {"id": "beharska", "swedish": "behärska", "article": null, "definite": null, "plural": null, "english": "to master", "type": "verb", "level": "B2", "example": {"swedish": "Hon behärskar fyra språk.", "english": "She masters four languages."}},
+    {"id": "kunskap", "swedish": "kunskap", "article": "en", "definite": "kunskapen", "plural": "kunskaper", "english": "knowledge", "type": "noun", "level": "B2", "example": {"swedish": "Han har goda kunskaper i svenska.", "english": "He has a good knowledge of Swedish."}},
+    {"id": "uppmuntra", "swedish": "uppmuntra", "article": null, "definite": null, "plural": null, "english": "to encourage", "type": "verb", "level": "B2", "example": {"swedish": "Läraren uppmuntrar oss att ställa frågor.", "english": "The teacher encourages us to ask questions."}},
+    {"id": "stipendium", "swedish": "stipendium", "article": "ett", "definite": "stipendiet", "plural": "stipendier", "english": "scholarship", "type": "noun", "level": "B2", "example": {"swedish": "Hon fick ett stipendium för att studera utomlands.", "english": "She got a scholarship to study abroad."}},
+    {"id": "fordjupa-sig", "swedish": "fördjupa sig", "article": null, "definite": null, "plural": null, "english": "to study in depth", "type": "verb", "level": "B2", "example": {"swedish": "Jag vill fördjupa mig i svensk historia.", "english": "I want to study Swedish history in depth."}},
+    {"id": "grundlaggande", "swedish": "grundläggande", "article": null, "definite": null, "plural": null, "english": "basic / fundamental", "type": "adjective", "level": "B2", "example": {"swedish": "Kursen ger grundläggande kunskaper i programmering.", "english": "The course gives basic knowledge of programming."}},
+    {"id": "forutsattning", "swedish": "förutsättning", "article": "en", "definite": "förutsättningen", "plural": "förutsättningar", "english": "prerequisite / condition", "type": "noun", "level": "B2", "example": {"swedish": "Bra lärare är en förutsättning för en bra skola.", "english": "Good teachers are a prerequisite for a good school."}},
+    {"id": "avbryta", "swedish": "avbryta", "article": null, "definite": null, "plural": null, "english": "to interrupt / to break off", "type": "verb", "level": "B2", "example": {"swedish": "Han avbröt sina studier efter ett år.", "english": "He broke off his studies after a year."}}
+  ]
+}

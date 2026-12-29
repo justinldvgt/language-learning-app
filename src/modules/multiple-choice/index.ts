@@ -1,7 +1,7 @@
 import type { LearningModule } from "../types.ts";
 import MultipleChoicePage from "./MultipleChoicePage.tsx";
 
-/** Pick the right meaning out of four, German → English or English → German. */
+/** Pick the right meaning out of four, in both directions. */
 export const multipleChoiceModule: LearningModule = {
   id: "multiple-choice",
   title: "Multiple choice",
@@ -11,5 +11,6 @@ export const multipleChoiceModule: LearningModule = {
   color: "#00b86b",
   route: "/multiple-choice",
   component: MultipleChoicePage,
+  courses: ["de", "en", "sv"],
   enabled: true,
 };

@@ -7,6 +7,7 @@ import { LOGO_URL } from "./brand.ts";
 /** Shown to each group in its own language. */
 const TEXTS: Record<Course, { title: string; text: string }> = {
   de: { title: "I want to learn German", text: "For English speakers · A1–A2" },
+  sv: { title: "I want to learn Swedish", text: "For English speakers · B1–B2" },
   en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–A2" },
 };
 
@@ -27,7 +28,7 @@ export function CourseChoice() {
         <button
           key={course}
           type="button"
-          lang={course === "de" ? "en" : "de"}
+          lang={course === "en" ? "de" : "en"}
           onClick={() => setCourse(course)}
           className="glass flex w-full items-center gap-4 rounded-3xl p-5 text-left transition hover:-translate-y-0.5 hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) motion-reduce:hover:translate-y-0"
         >

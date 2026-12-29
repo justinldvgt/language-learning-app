@@ -6,17 +6,22 @@
  * - Too hard: with A1 + A2 switched on, a round starts mostly with A1 and brings in
  *   more A2 as the learner learns A1 words (`a2Share`).
  *
+ * The Swedish course works the same way with B1 and B2.
+ *
  * Pure logic (no storage), so it can be tested. `levelFit.ts` builds the context in the browser.
  */
-import type { Word } from "./content/types.ts";
+import type { Level, Word } from "./content/types.ts";
 import { shuffle } from "./random.ts";
 
 export type LevelFit = {
   /** True if the learner already knows this word well. */
   isLearned: (wordKey: string) => boolean;
-  /** Part of a round (0–1) that may be A2 words when both levels are on. */
+  /** Part of a round (0–1) that may be words of the higher level (A2 or B2) when both levels are on. */
   a2Share: number;
 };
+
+/** The harder level of each course. */
+const HIGHER_LEVELS: Level[] = ["A2", "B2"];
 
 /** Share of a round used to review learned words. */
 export const REVIEW_SHARE = 0.2;
@@ -35,7 +40,7 @@ export function computeA2Share(a1LearnedRatio: number, placementA1Correct: numbe
  * and returns them in random order. Within each group the module's priority is kept.
  * `review: false` leaves learned words out unless nothing else is left (e.g. new flashcards).
  */
-export function fitWords(ordered: Word[], count: number, fit: LevelFit, options: { review?: boolean } = {}): Word[] {
+export function fitWords<W extends Word>(ordered: W[], count: number, fit: LevelFit, options: { review?: boolean } = {}): W[] {
   const review = options.review ?? true;
   const fresh = ordered.filter((w) => !fit.isLearned(w.key));
   const learned = ordered.filter((w) => fit.isLearned(w.key));
@@ -45,9 +50,9 @@ export function fitWords(ordered: Word[], count: number, fit: LevelFit, options:
   const freshCount = count - reviewCount;
 
   // 2. New words: A1 and A2 by the A2 share. Words of other levels (own exercises) count as A1.
-  const a2 = fresh.filter((w) => w.level === "A2");
-  const a1 = fresh.filter((w) => w.level !== "A2");
-  let picked: Word[];
+  const a2 = fresh.filter((w) => HIGHER_LEVELS.includes(w.level));
+  const a1 = fresh.filter((w) => !HIGHER_LEVELS.includes(w.level));
+  let picked: W[];
   if (a1.length === 0 || a2.length === 0) {
     picked = fresh.slice(0, freshCount);
   } else {

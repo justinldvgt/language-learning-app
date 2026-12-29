@@ -3,10 +3,9 @@
  * `recordAnswer({ …, detail })` fills it. Saved in this browser (key "lla:history"), so it is
  * part of the backup file and, for logged-in learners, of their account.
  */
-import type { Word } from "./content/types.ts";
 import { otherLanguage, type Course } from "./course.ts";
 import { readJSON, writeJSON } from "./storage.ts";
-import { textIn } from "./words.ts";
+import { textIn, type Shown } from "./words.ts";
 
 /** Limits, so the data stays small enough to sync quickly. The oldest sessions are dropped first. */
 export const MAX_SESSIONS = 30;
@@ -77,17 +76,15 @@ export function recordHistory(moduleId: string, correct: boolean, detail: Answer
   writeJSON(KEY, addToHistory(getHistory(), moduleId, correct, detail, now, gapMs));
 }
 
-type Asked = Pick<Word, "article" | "german" | "english">;
-
 /** Detail for a question whose answer is in this language; the question shows the word in the other one. */
-export const askedFor = (language: Course, word: Asked, given: string): AnswerDetail => ({
+export const askedFor = (language: Course, word: Shown, given: string): AnswerDetail => ({
   question: textIn(otherLanguage(language), word),
   answer: textIn(language, word),
   given,
 });
 
 /** Detail for a question whose answer is the German word. */
-export const askedForGerman = (word: Asked, given: string): AnswerDetail => askedFor("de", word, given);
+export const askedForGerman = (word: Shown, given: string): AnswerDetail => askedFor("de", word, given);
 
 /** Detail for a question whose answer is the English meaning. */
-export const askedForEnglish = (word: Asked, given: string): AnswerDetail => askedFor("en", word, given);
+export const askedForEnglish = (word: Shown, given: string): AnswerDetail => askedFor("en", word, given);

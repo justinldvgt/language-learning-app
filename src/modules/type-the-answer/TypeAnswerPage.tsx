@@ -58,7 +58,9 @@ export default function TypeAnswerPage() {
           note={
             getCourse() === "de"
               ? t("Small typos are forgiven. ae, oe, ue and ss work for ä, ö, ü and ß.")
-              : t("Small typos are forgiven. American and British English are both right.")
+              : getCourse() === "sv"
+                ? t("Small typos are forgiven. Use the buttons for å, ä and ö.")
+                : t("Small typos are forgiven. American and British English are both right.")
           }
         />
       )}

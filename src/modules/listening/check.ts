@@ -2,7 +2,7 @@
 import { normalizeGerman } from "../../core/answers.ts";
 import { expandShortForms } from "../../core/answersEnglish.ts";
 import type { Level } from "../../core/content/types.ts";
-import type { Course } from "../../core/course.ts";
+import type { LessonCourse } from "../../core/course.ts";
 import type { Sentence } from "./sentences.ts";
 
 /** From this share of right words on, a sentence counts as understood. */
@@ -24,7 +24,7 @@ function toEnglishWords(text: string): string[] {
 }
 
 /** "Um 7 Uhr!" → ["um", "sieben", "uhr"]: capitals, punctuation, ae/ä and digits don't matter. */
-function toWords(text: string, course: Course): string[] {
+function toWords(text: string, course: LessonCourse): string[] {
   if (course === "en") return toEnglishWords(text);
   const withoutDigits = text.replace(/\d+/g, (digits) => NUMBERS[Number(digits)] ?? digits);
   return normalizeGerman(withoutDigits).split(" ").filter(Boolean);
@@ -37,7 +37,7 @@ export type ListeningCheck = {
   passed: boolean;
 };
 
-export function checkSentence(typed: string, sentence: string, course: Course = "de"): ListeningCheck {
+export function checkSentence(typed: string, sentence: string, course: LessonCourse = "de"): ListeningCheck {
   const shown = sentence.split(" ");
   // One shown word can be two spoken ones: "I'm" = "i", "am". `owner` = the shown word each one belongs to.
   const parts = shown.map((word) => toWords(word, course));

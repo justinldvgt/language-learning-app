@@ -7,14 +7,13 @@ import { courseInfo, getCourse } from "../core/course.ts";
 import { getDailyPlan } from "../core/dailyPlan.ts";
 import { toDayKey } from "../core/dates.ts";
 import { getDailyGoal } from "../core/goal.ts";
-import { getAllCardStates, isLearned } from "../core/srs/index.ts";
+import { getLearnedCheck } from "../core/learned.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
 import { SpeakButton } from "../core/ui/SpeakButton.tsx";
 import { useActivity } from "../core/useActivity.ts";
 import { useToday } from "../core/useToday.ts";
 import { getWordOfDay } from "../core/wordOfDay.ts";
-import { getWordProgress, isWordLearned } from "../core/wordProgress.ts";
 import { dayXp, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../core/xp.ts";
 import { getModules } from "../modules/registry.ts";
 import { locale, t } from "../core/i18n/index.ts";
@@ -57,10 +56,9 @@ export function Dashboard() {
   const answers = log[today]?.answers ?? 0;
   const { level, xpInLevel } = getLevel(totalXp(log));
 
-  const progress = getWordProgress(today);
-  const cards = getAllCardStates();
+  const isLearned = getLearnedCheck(today);
   const words = getAllWords();
-  const learned = words.filter((w) => isWordLearned(progress[w.key]) || isLearned(cards[w.key])).length;
+  const learned = words.filter((w) => isLearned(w.key)).length;
 
   return (
     <section aria-label={t("Your progress")} className={`mb-4 grid grid-cols-2 gap-3 ${showRewards ? "sm:grid-cols-3" : ""}`}>

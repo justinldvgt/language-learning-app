@@ -10,7 +10,7 @@
  * falls back to the scripted "Entschuldigung, wie bitte?".
  */
 import { BLANK, type Phrase, type Scenario, type Step } from "./scenarios.ts";
-import { COURSES, getCourse, otherLanguage, type Course } from "../../core/course.ts";
+import { COURSES, getLessonCourse, otherLanguage, type LessonCourse } from "../../core/course.ts";
 import { tipLanguage } from "../../core/i18n/index.ts";
 
 /** What the app accepts from the AI for one learner reply. */
@@ -45,7 +45,7 @@ export function usesDu(scenario: Scenario): boolean {
 }
 
 /** The tutor's fixed role for one scene. */
-export function systemPrompt(scenario: Scenario, course: Course = getCourse()): string {
+export function systemPrompt(scenario: Scenario, course: LessonCourse = getLessonCourse()): string {
   const language = COURSES[course].language;
   return [
     `You are a kind ${language} tutor for absolute beginners (level ${scenario.level}).`,
@@ -60,7 +60,7 @@ export function systemPrompt(scenario: Scenario, course: Course = getCourse()): 
 }
 
 /** Example answers for the current step, e.g. "Ich möchte einen Kaffee, bitte." */
-function examples(step: Step, course: Course): string[] {
+function examples(step: Step, course: LessonCourse): string[] {
   return step.replies.map((reply) => {
     const fill = reply.fill?.[0]?.[course] ?? "Anna";
     return reply[course].replace(BLANK, fill);
@@ -68,7 +68,7 @@ function examples(step: Step, course: Course): string[] {
 }
 
 /** The question for one learner reply. The learner's text is quoted as data. */
-export function turnPrompt(step: Step, learnerText: string, course: Course = getCourse()): string {
+export function turnPrompt(step: Step, learnerText: string, course: LessonCourse = getLessonCourse()): string {
   const own = otherLanguage(course);
   const [language, ownLanguage] = [COURSES[course].language, COURSES[own].language];
   const said = learnerText.replace(/\s+/g, " ").trim().slice(0, 200);
@@ -89,7 +89,7 @@ const clean = (value: unknown, max: number): string =>
   typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max + 1) : "";
 
 /** Checks the AI's JSON. Returns null if it can't be trusted (the app then uses the scripted fallback). */
-export function parseAiTurn(raw: unknown, course: Course = getCourse()): AiTurn | null {
+export function parseAiTurn(raw: unknown, course: LessonCourse = getLessonCourse()): AiTurn | null {
   if (!raw || typeof raw !== "object") return null;
   const data = raw as Record<string, unknown>;
   if (typeof data.understood !== "boolean") return null;

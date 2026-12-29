@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { getCourse, otherLanguage } from "../../core/course.ts";
+import { getLessonCourse, otherLanguage } from "../../core/course.ts";
 import { getEnglishPlural, meaningsOf } from "../../core/english.ts";
-import { getAllWords } from "../../core/content/index.ts";
+import { getAllWords, isGermanWord } from "../../core/content/index.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { isListeningSupported, listenOnce, stopListening } from "../../core/listening.ts";
 import { createChatSession, promptJSON } from "../../core/onDeviceAI.ts";
@@ -35,17 +35,17 @@ const VERDICT = {
 
 /** "der Baum" or "a tree": a thing in the language you learn. */
 function nameOf(thing: Thing): string {
-  const english = getCourse() === "en" ? englishThing(thing) : undefined;
+  const english = getLessonCourse() === "en" ? englishThing(thing) : undefined;
   return english ? `${english.article} ${english.word}`.trim() : `${thing.article} ${thing.de}`;
 }
 /** The same in your own language. */
-const meaningOf = (thing: Thing) => (getCourse() === "en" ? `${thing.article} ${thing.de}` : thing.en);
+const meaningOf = (thing: Thing) => (getLessonCourse() === "en" ? `${thing.article} ${thing.de}` : thing.en);
 
 /** The learner's text with corrected words highlighted. */
 function CorrectedText({ text, feedback }: { text: string; feedback: Feedback }) {
-  const { words, gaps } = splitText(text, getCourse());
+  const { words, gaps } = splitText(text, getLessonCourse());
   return (
-    <p lang={getCourse()} className="text-lg leading-relaxed">
+    <p lang={getLessonCourse()} className="text-lg leading-relaxed">
       {gaps.map((gap, i) => {
         const fix = feedback.corrections.find((c) => c.index === i);
         return (
@@ -68,7 +68,7 @@ function CorrectedText({ text, feedback }: { text: string; feedback: Feedback })
 
 /** Describe the picture: write 2–3 sentences, get corrections and a sample solution. */
 export default function DescribePage() {
-  const course = getCourse();
+  const course = getLessonCourse();
   const levels = getLevelFilter();
   // Pictures at the learner's level first.
   const levelKey = levels.join(",");
@@ -100,7 +100,7 @@ export default function DescribePage() {
 
   // The app's word lists: articles of all known nouns are checked, and known words count for spelling.
   const vocabulary = useMemo(() => {
-    const all = getAllWords();
+    const all = getAllWords().filter(isGermanWord);
     const nouns: Noun[] = all.filter((w) => w.type === "noun" && w.article).map((w) => ({ de: w.german, article: w.article!, plural: w.plural, en: w.english }));
     const words = all.filter((w) => w.type !== "noun").flatMap((w) => splitText(w.german).words);
     return { nouns, words };
@@ -108,7 +108,7 @@ export default function DescribePage() {
   const englishVocabulary = useMemo((): EnglishVocabulary => {
     const nouns = new Map<string, boolean>();
     const words: string[] = [];
-    for (const word of getAllWords()) {
+    for (const word of getAllWords().filter(isGermanWord)) {
       words.push(...splitText(`${word.english} ${word.example.english}`, "en").words.map((w) => w.toLowerCase()));
       if (word.type !== "noun") continue;
       const singular = meaningsOf(word.english)[0] ?? "";

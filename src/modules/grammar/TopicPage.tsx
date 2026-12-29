@@ -6,7 +6,7 @@ import { Rich } from "../../core/ui/Rich.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { Exercise } from "./Exercise.tsx";
 import type { GrammarTopic } from "./topics.ts";
-import { getCourse, otherLanguage } from "../../core/course.ts";
+import { getCourse, pairIn } from "../../core/course.ts";
 import { t } from "../../core/i18n/index.ts";
 
 /**
@@ -44,15 +44,15 @@ export function TopicPage({ topic, next }: { topic: GrammarTopic; next: GrammarT
 
           <h2 className="mt-6 text-xl font-extrabold">{t("Examples")}</h2>
           <ul className="mt-3 space-y-3">
-            {topic.examples.map((example) => (
-              <li key={example.de} className="flex items-center gap-3">
+            {topic.examples.map((example) => pairIn(example, course)).map(({ learned, meaning }) => (
+              <li key={learned} className="flex items-center gap-3">
                 <span className="flex-1">
                   <span lang={course} className="block text-lg font-medium">
-                    <Rich text={example[course]} />
+                    <Rich text={learned} />
                   </span>
-                  <span className="block text-sm text-stone-600 dark:text-stone-400">{example[otherLanguage(course)]}</span>
+                  <span className="block text-sm text-stone-600 dark:text-stone-400">{meaning}</span>
                 </span>
-                <SpeakButton text={example[course].replaceAll("*", "")} size="sm" />
+                <SpeakButton text={learned.replaceAll("*", "")} size="sm" />
               </li>
             ))}
           </ul>

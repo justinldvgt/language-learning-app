@@ -1,0 +1,20 @@
+{
+  "id": "sv-media",
+  "title": "Media & information",
+  "icon": "📰",
+  "description": "Follow the news and weigh up what you read.",
+  "words": [
+    {"id": "kalla", "swedish": "källa", "article": "en", "definite": "källan", "plural": "källor", "english": "source", "type": "noun", "level": "B2", "example": {"swedish": "Journalisten vill inte avslöja sin källa.", "english": "The journalist doesn't want to reveal her source."}},
+    {"id": "granska", "swedish": "granska", "article": null, "definite": null, "plural": null, "english": "to examine / to scrutinize", "type": "verb", "level": "B2", "example": {"swedish": "Medierna ska granska makten.", "english": "The media are supposed to scrutinize those in power."}},
+    {"id": "trovardig", "swedish": "trovärdig", "article": null, "definite": null, "plural": null, "english": "credible", "type": "adjective", "level": "B2", "example": {"swedish": "Det låter inte som en trovärdig förklaring.", "english": "That doesn't sound like a credible explanation."}},
+    {"id": "rubrik", "swedish": "rubrik", "article": "en", "definite": "rubriken", "plural": "rubriker", "english": "headline", "type": "noun", "level": "B2", "example": {"swedish": "Rubriken stämde inte med innehållet.", "english": "The headline didn't match the content."}},
+    {"id": "sprida", "swedish": "sprida", "article": null, "definite": null, "plural": null, "english": "to spread", "type": "verb", "level": "B2", "example": {"swedish": "Rykten sprids snabbt på nätet.", "english": "Rumors spread quickly online."}},
+    {"id": "pastaende", "swedish": "påstående", "article": "ett", "definite": "påståendet", "plural": "påståenden", "english": "claim", "type": "noun", "level": "B2", "example": {"swedish": "Det är ett påstående som saknar bevis.", "english": "It is a claim that lacks evidence."}},
+    {"id": "ifragasatta", "swedish": "ifrågasätta", "article": null, "definite": null, "plural": null, "english": "to question", "type": "verb", "level": "B2", "example": {"swedish": "Man bör ifrågasätta det man läser.", "english": "You should question what you read."}},
+    {"id": "opartisk", "swedish": "opartisk", "article": null, "definite": null, "plural": null, "english": "impartial", "type": "adjective", "level": "B2", "example": {"swedish": "En domare måste vara opartisk.", "english": "A judge must be impartial."}},
+    {"id": "nyhet", "swedish": "nyhet", "article": "en", "definite": "nyheten", "plural": "nyheter", "english": "piece of news", "type": "noun", "level": "B2", "example": {"swedish": "Har du hört den senaste nyheten?", "english": "Have you heard the latest news?"}},
+    {"id": "avsloja", "swedish": "avslöja", "article": null, "definite": null, "plural": null, "english": "to reveal", "type": "verb", "level": "B2", "example": {"swedish": "Tidningen avslöjade en stor skandal.", "english": "The newspaper revealed a big scandal."}},
+    {"id": "bevis", "swedish": "bevis", "article": "ett", "definite": "beviset", "plural": "bevis", "english": "piece of evidence", "type": "noun", "level": "B2", "example": {"swedish": "Polisen har inga bevis mot honom.", "english": "The police have no evidence against him."}},
+    {"id": "vilseleda", "swedish": "vilseleda", "article": null, "definite": null, "plural": null, "english": "to mislead", "type": "verb", "level": "B2", "example": {"swedish": "Reklamen vilseleder konsumenterna.", "english": "The ad misleads consumers."}}
+  ]
+}

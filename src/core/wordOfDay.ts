@@ -5,12 +5,14 @@
  * 1. a holiday that moves every year (src/content/months/, `holidays`)
  * 2. the word for this day of the month (src/content/months/)
  * 3. in December: a Christmas word of the course
+ * The Swedish course has no words for the months yet: there the date picks one of its course words.
  */
 import { ENGLISH_YEAR } from "../content/months/english.ts";
 import { GERMAN_YEAR } from "../content/months/german.ts";
 import type { DayWord } from "../content/months/types.ts";
 import type { Word } from "./content/types.ts";
 import { getCourse, type Course } from "./course.ts";
+import { dayNumber } from "./dailyPlan.ts";
 import type { DayKey } from "./dates.ts";
 import { markWord } from "./emphasis.ts";
 import { exampleOf, learnText, meaningText } from "./words.ts";
@@ -48,9 +50,22 @@ function fromCourseWord(word: Word, course: Course): DayWord & { isPhrase: boole
   };
 }
 
-/** `words`: all course words, for the Christmas words in December. */
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+/** A different word every day until all were shown. Big steps, so the topic changes from day to day. */
+function pickByDay(day: DayKey, words: Word[]): Word | undefined {
+  let step = 61;
+  while (gcd(step, words.length) > 1) step++;
+  return words[(dayNumber(day) * step) % words.length];
+}
+
+/** `words`: all course words, for the Christmas words in December and the Swedish course. */
 export function getWordOfDay(day: DayKey, words: Word[], course: Course = getCourse()): WordOfDay | undefined {
   const [year, month, date] = day.split("-").map(Number);
+  if (course === "sv") {
+    const word = pickByDay(day, words);
+    return word && { ...fromCourseWord(word, course), icon: MONTH_ICONS[month - 1], month };
+  }
   const { months, holidays } = course === "en" ? ENGLISH_YEAR : GERMAN_YEAR;
   const holiday = holidays.find((h) => h.date(year) === day);
   if (holiday) {

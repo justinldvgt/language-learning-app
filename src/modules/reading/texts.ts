@@ -1,19 +1,21 @@
 /**
- * The reading texts of the German course, from easy to harder (English course: textsEnglish.ts).
+ * The reading texts of the German course, from easy to harder (other courses: textsEnglish.ts, textsSwedish.ts).
  *
  * How to write one:
  * - `options[0]` is the CORRECT answer (the app shuffles them). Only one option may be right.
  * - `quote` proves the answer and must appear in the text word for word (a test checks it).
  * - The minutes are calculated from the length of the text.
  */
+import type { LessonPair } from "../../core/course.ts";
+
 export type ReadingQuestion = { question: string; options: [string, string, string]; quote: string };
 export type ReadingText = {
   /** Never change it: progress is saved by id. */
   id: string;
-  level: "A1" | "A1+" | "A2" | "A2+";
+  level: "A1" | "A1+" | "A2" | "A2+" | "B1" | "B1+" | "B2";
   title: string;
   paragraphs: string[];
-  glossary: { de: string; en: string }[];
+  glossary: LessonPair[];
   questions: [ReadingQuestion, ReadingQuestion, ReadingQuestion];
 };
 

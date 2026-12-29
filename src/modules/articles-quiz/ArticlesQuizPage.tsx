@@ -1,13 +1,15 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
-import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
+import { loadQuizStats, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { getLevelFit } from "../../core/levelFit.ts";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { QuizStart } from "../../core/ui/QuizStart.tsx";
 import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
 import { useStoredState } from "../../core/useStoredState.ts";
+import { bareText } from "../../core/words.ts";
+import { forCourse } from "../types.ts";
 import { articlesQuizModule } from "./index.ts";
-import { STATS_KEY } from "./questions.ts";
+import { pickNouns, STATS_KEY } from "./questions.ts";
 import { ARTICLE_TEXT, QuizRound, type QuizAnswer } from "./QuizRound.tsx";
 import { t } from "../../core/i18n/index.ts";
 
@@ -16,9 +18,10 @@ type Screen =
   | { name: "quiz"; questions: Word[]; round: number }
   | { name: "result"; answers: QuizAnswer[] };
 
-/** der/die/das quiz: start screen → round of 10 nouns → result. */
+/** der/die/das quiz (Swedish: en/ett): start screen → round of 10 nouns → result. */
 export default function ArticlesQuizPage() {
-  // Only topics that contain nouns (all current ones do).
+  const module = forCourse(articlesQuizModule);
+  // Only topics that contain nouns.
   const topics = getTopics().filter((topic) => topic.words.some((w) => w.type === "noun"));
   const [topicId, setTopicId] = useStoredState<string | null>("articles-quiz:topic", null);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
@@ -32,16 +35,16 @@ export default function ArticlesQuizPage() {
   const score = quizAccuracy(nouns, stats);
 
   function startRound() {
-    const questions = pickQuizWords(nouns, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit());
+    const questions = pickNouns(nouns, loadQuizStats(STATS_KEY), getLevelFit());
     setScreen({ name: "quiz", questions, round: Date.now() });
   }
 
   return (
     <div>
       <PageHeader
-        icon={articlesQuizModule.icon}
-        title={t(articlesQuizModule.title)}
-        description={t(articlesQuizModule.description)}
+        icon={module.icon}
+        title={t(module.title)}
+        description={t(module.description)}
       />
 
       {screen.name === "start" && (
@@ -80,7 +83,7 @@ export default function ArticlesQuizPage() {
               key: word.key,
               answer: (
                 <>
-                  <span className={ARTICLE_TEXT[word.article!]}>{word.article}</span> {word.german}
+                  <span className={ARTICLE_TEXT[word.article!]}>{word.article}</span> {bareText(word)}
                 </>
               ),
               given: chosen,

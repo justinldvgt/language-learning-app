@@ -8,18 +8,20 @@
  * so learners never see a "rule" that is wrong for the word in front of them.
  * Notes are hand-written for the words in src/content; new words get a general note.
  */
-import type { Word } from "./content/index.ts";
+import type { GermanWord, Word } from "./content/index.ts";
 import { getCourse } from "./course.ts";
 import { getEnglishNotes } from "./grammarEnglish.ts";
+import { getSwedishNotes } from "./grammarSwedish.ts";
 import { noteInAppLanguage } from "./grammarGerman.ts";
+import { isGermanWord } from "./words.ts";
 
 type HintRule = {
   article: "der" | "die" | "das";
-  test: (word: Word) => boolean;
+  test: (word: GermanWord) => boolean;
   text: string;
 };
 
-const endsWith = (word: Word, ...endings: string[]) =>
+const endsWith = (word: GermanWord, ...endings: string[]) =>
   endings.some((ending) => word.german.toLowerCase().endsWith(ending));
 
 const DAYS_MONTHS_SEASONS = [
@@ -29,7 +31,7 @@ const DAYS_MONTHS_SEASONS = [
 ];
 
 /** Words like "die Eltern" that only exist in the plural: no feminine noun has the same form in singular and plural. */
-const isPluralOnly = (word: Word) => word.article === "die" && word.plural === word.german;
+const isPluralOnly = (word: GermanWord) => word.article === "die" && word.plural === word.german;
 
 // Order matters: the first matching rule wins.
 const RULES: HintRule[] = [
@@ -46,7 +48,7 @@ const RULES: HintRule[] = [
 ];
 
 /** A hint for this noun, or null if no simple rule explains its article. */
-export function getArticleHint(word: Word): string | null {
+export function getArticleHint(word: GermanWord): string | null {
   const rule = RULES.find((r) => r.test(word));
   return rule && rule.article === word.article ? rule.text : null;
 }
@@ -213,7 +215,7 @@ const PHRASE_NOTES: Record<string, string> = {
   "Ich heiße …": "Ich heiße Anna = My name is Anna. Asking: Wie heißt du? / Wie heißen Sie?",
 };
 
-function phraseNote(word: Word): string | null {
+function phraseNote(word: GermanWord): string | null {
   if (PHRASE_NOTES[word.german]) return PHRASE_NOTES[word.german];
   if (word.english.includes("(formal)"))
     return "Formal: use it with strangers, at work and in shops. The formal you is Sie (always capital S).";
@@ -259,6 +261,7 @@ const GENDER_NOTE =
  * `mistake` adds a note about what went wrong (e.g. the article).
  */
 export function getGrammarNotes(word: Word, options: { mistake?: Mistake } = {}): string[] {
+  if (!isGermanWord(word)) return getSwedishNotes(word, options.mistake);
   if (getCourse() === "en") return getEnglishNotes(word);
   const notes: string[] = [];
   const { mistake } = options;

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import { getCourse } from "../core/course.ts";
+import { hasLevelTest } from "../core/placement.ts";
 import { search } from "../core/search.ts";
 import { getModules } from "../modules/registry.ts";
 import { inAppLanguage } from "../modules/types.ts";
@@ -11,8 +13,15 @@ type Item = { title: string; description: string; keywords?: string; icon: strin
 const PAGES: Item[] = [
   { title: msg("Get started"), description: msg("A short guide to all features."), keywords: "guide help how tutorial anleitung hilfe", icon: "🚀", route: "/guide" },
   { title: msg("Level test"), description: msg("12 quick questions to find your level."), keywords: "placement a1 a2 einstufungstest", icon: "🧭", route: "/level-test" },
+  { title: msg("B1 → B2 path"), description: msg("Six steps with words, grammar and a text each."), keywords: "learning path steps course lernpfad plan", icon: "🧗", route: "/path" },
   { title: msg("Practice history"), description: msg("Your last sessions with every answer."), keywords: "sessions review answers verlauf", icon: "🕘", route: "/progress/history" },
 ];
+
+/** Level test and path belong to different courses. */
+function isAvailable(page: Item): boolean {
+  if (page.route === "/level-test") return hasLevelTest();
+  return page.route !== "/path" || getCourse() === "sv";
+}
 
 function SearchIcon() {
   return (
@@ -37,7 +46,7 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
   const { pathname } = useLocation();
   // Everything that can be found in this course.
   const items = useMemo<Item[]>(
-    () => [...getModules(), ...PAGES.map(inAppLanguage)],
+    () => [...getModules(), ...PAGES.filter(isAvailable).map(inAppLanguage)],
     [],
   );
   const results = search(items, query);

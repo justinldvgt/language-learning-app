@@ -7,12 +7,13 @@
  *
  * Progress is kept per course, without the modules having to know about it:
  * in the English course, readJSON("words") reads "lla:en:words". The German course keeps the
- * plain names it always had, so progress and backups from before still work.
+ * plain names it always had, so progress and backups from before still work. Swedish uses "lla:sv:".
  * Keys in SHARED are the same in both courses.
  */
 
 const PREFIX = "lla:";
-const ENGLISH = "en:";
+/** Where a course keeps its own keys. The German course has no prefix (it was first). */
+const COURSE_PREFIXES: Record<string, string> = { en: "en:", sv: "sv:" };
 
 /** Settings and totals that belong to the learner, not to a course. */
 const SHARED = new Set([
@@ -31,7 +32,8 @@ const SHARED = new Set([
 
 /** The name a key is really stored under, for the current course. */
 function storedKey(key: string): string {
-  return !SHARED.has(key) && readStored<unknown>("course", "de") === "en" ? ENGLISH + key : key;
+  if (SHARED.has(key)) return key;
+  return (COURSE_PREFIXES[String(readStored<unknown>("course", "de"))] ?? "") + key;
 }
 
 /** Functions to call whenever something is saved or deleted (used by account sync). */
@@ -62,7 +64,10 @@ export function writeJSON(key: string, value: unknown): boolean {
 /** The keys of the current course, plus the shared ones, by the names used with readJSON. */
 export function listKeys(): string[] {
   return listStoredKeys()
-    .map((stored) => (stored.startsWith(ENGLISH) ? stored.slice(ENGLISH.length) : stored))
+    .map((stored) => {
+      const prefix = Object.values(COURSE_PREFIXES).find((p) => stored.startsWith(p)) ?? "";
+      return stored.slice(prefix.length);
+    })
     .filter((key, i, keys) => keys.indexOf(key) === i && readStored(storedKey(key), null) !== null);
 }
 

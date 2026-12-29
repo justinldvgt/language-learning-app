@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { recordAnswer } from "../../core/activity.ts";
 import { saveResult } from "../../core/bestResults.ts";
-import { courseInfo, getCourse, otherLanguage } from "../../core/course.ts";
+import { courseInfo, getCourse, otherLanguage, pairIn } from "../../core/course.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
@@ -71,13 +71,13 @@ export function TextPage({ text, next, bestKey }: Props) {
         <Card className="sm:p-6">
           <h2 className="text-xl font-extrabold">{t("Glossary")}</h2>
           <ul className="mt-2 divide-y divide-stone-300 dark:divide-white/15">
-            {text.glossary.map((entry) => (
-              <li key={entry[course]} className="flex items-center gap-3 py-2">
+            {text.glossary.map((entry) => pairIn(entry, course)).map(({ learned, meaning }) => (
+              <li key={learned} className="flex items-center gap-3 py-2">
                 <span lang={course} className="font-bold">
-                  {entry[course]}
+                  {learned}
                 </span>
-                <span lang={otherLanguage(course)} className="ml-auto text-right text-sm text-stone-700 dark:text-stone-300">{entry[otherLanguage(course)]}</span>
-                <SpeakButton text={entry[course].replace(/ \(.*\)/, "")} size="sm" />
+                <span lang={otherLanguage(course)} className="ml-auto text-right text-sm text-stone-700 dark:text-stone-300">{meaning}</span>
+                <SpeakButton text={learned.replace(/ \(.*\)/, "")} size="sm" />
               </li>
             ))}
           </ul>
@@ -127,7 +127,8 @@ type CardProps = {
 function QuestionCard({ question, chosen, onChoose }: CardProps) {
   const isCorrect = chosen === question.answer;
   const course = getCourse();
-  const quote = /^[„“]/.test(question.quote) ? question.quote : course === "en" ? `“${question.quote}”` : `„${question.quote}“`;
+  const [open, close] = { de: ["„", "“"], en: ["“", "”"], sv: ["”", "”"] }[course];
+  const quote = /^[„“”]/.test(question.quote) ? question.quote : `${open}${question.quote}${close}`;
   function optionStyle(option: string): string {
     if (chosen === undefined) return "";
     if (option === question.answer) return "!border-emerald-500 !bg-emerald-50 dark:!bg-emerald-950";

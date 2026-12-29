@@ -5,6 +5,7 @@
  */
 import type { Word } from "./content/index.ts";
 import { shuffle } from "./random.ts";
+import { bareText, isGermanWord } from "./words.ts";
 
 /** The single meanings in an English field: "friend (male) / boyfriend" → ["friend", "boyfriend"]. */
 function meanings(english: string): string[] {
@@ -17,10 +18,10 @@ function meanings(english: string): string[] {
 
 /** True if the two words could both be a correct answer. */
 function overlaps(a: Word, b: Word): boolean {
-  const all = (w: Word) => [w.german, ...(w.synonyms ?? [])].map((text) => text.toLowerCase().replace(/^(der|die|das) /, ""));
-  const germanB = all(b);
-  if (all(a).some((text) => germanB.includes(text))) return true;
-  const english = (w: Word) => meanings([w.english, ...(w.englishSynonyms ?? [])].join("/"));
+  const all = (w: Word) => [bareText(w), ...(w.synonyms ?? [])].map((text) => text.toLowerCase().replace(isGermanWord(w) ? /^(der|die|das) / : /^(en|ett) /, ""));
+  const textsB = all(b);
+  if (all(a).some((text) => textsB.includes(text))) return true;
+  const english = (w: Word) => meanings([w.english, ...((isGermanWord(w) && w.englishSynonyms) || [])].join("/"));
   const other = english(b);
   return english(a).some((meaning) => other.includes(meaning));
 }

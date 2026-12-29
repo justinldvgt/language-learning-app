@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { parseSync } from "vite";
 import { SCENES } from "../../modules/describe/scenes.ts";
+import { SWEDISH_TOPICS } from "../../modules/grammar/topicsSwedish.ts";
 import { TOPICS } from "../../modules/grammar/topics.ts";
 import { CHAPTERS } from "../../modules/guidebook/chapters.ts";
 import { GLOSSARY } from "../../modules/tutor/glossary.ts";
@@ -87,7 +88,10 @@ for (const file of files) {
 for (const file of readdirSync(SRC + "content").filter((f) => f.endsWith(".json"))) {
   used.set((JSON.parse(readFileSync(SRC + "content/" + file, "utf8")) as { title: string }).title, file);
 }
-for (const type of ["noun", "verb", "adjective", "adverb", "number", "phrase"]) used.set(type, "word types");
+for (const file of readdirSync(SRC + "content/sv")) {
+  used.set((JSON.parse(readFileSync(SRC + "content/sv/" + file, "utf8")) as { title: string }).title, file);
+}
+for (const type of ["noun", "verb", "adjective", "adverb", "number", "phrase", "conjunction"]) used.set(type, "word types");
 for (const s of SCENARIOS) [s.title, s.role, s.goal].forEach((text) => used.set(text, "scenarios.ts"));
 for (const s of SCENES) [s.title, s.alt].forEach((text) => used.set(text, "scenes.ts"));
 
@@ -117,9 +121,9 @@ test("every grammar explanation has a German version", () => {
   assert.deepEqual([...lessons].filter((text) => !(text in GERMAN_LESSONS)), []);
 });
 
-test("the lessons of the English course are written with both()", () => {
+test("the lessons of the English and Swedish courses are written with both()", () => {
   const texts = [
-    ...ENGLISH_TOPICS.flatMap((t) => [t.title, t.summary, ...t.rules, ...t.questions.map((q) => q.why)]),
+    ...[...ENGLISH_TOPICS, ...SWEDISH_TOPICS].flatMap((t) => [t.title, t.summary, ...t.rules, ...t.questions.map((q) => q.why)]),
     ...ENGLISH_CHAPTERS.flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
   ];
   assert.deepEqual(texts.filter((text) => !(text in LESSON_PAIRS)), []);

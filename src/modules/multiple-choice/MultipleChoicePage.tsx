@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { getTopics, getWords, type Word } from "../../core/content/index.ts";
-import { getCourse, type Course } from "../../core/course.ts";
+import { getDirections, languagesOf, type Direction } from "../../core/course.ts";
 import { loadQuizStats, pickQuizWords, quizAccuracy, ROUND_SIZE } from "../../core/quizStats.ts";
 import { Card } from "../../core/ui/Card.tsx";
 import { getLevelFit } from "../../core/levelFit.ts";
@@ -10,15 +10,10 @@ import { RoundSummary } from "../../core/ui/RoundSummary.tsx";
 import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { useStoredState } from "../../core/useStoredState.ts";
 import { multipleChoiceModule } from "./index.ts";
-import { McRound, type Direction, type McAnswer } from "./McRound.tsx";
-import { msg, t } from "../../core/i18n/index.ts";
+import { McRound, type McAnswer } from "./McRound.tsx";
+import { languageName, t } from "../../core/i18n/index.ts";
 
 const STATS_KEY = "multiple-choice:stats";
-
-const DIRECTIONS: { id: Direction; label: string }[] = [
-  { id: "de-en", label: msg("German → English") },
-  { id: "en-de", label: msg("English → German") },
-];
 
 type Screen =
   | { name: "start" }
@@ -29,9 +24,9 @@ type Screen =
 export default function MultipleChoicePage() {
   const topics = getTopics();
   // The easier direction first: the learned word is shown.
-  const directions = getCourse() === "de" ? DIRECTIONS : [...DIRECTIONS].reverse();
+  const directions = getDirections();
   const [topicId, setTopicId] = useStoredState<string | null>("multiple-choice:topic", null);
-  const [direction, setDirection] = useStoredState<Direction>("multiple-choice:direction", directions[0].id);
+  const [direction, setDirection] = useStoredState<Direction>("multiple-choice:direction", directions[0]);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
 
   const words = useMemo(() => getWords(topicId ? { topicIds: [topicId] } : {}), [topicId]);
@@ -42,7 +37,7 @@ export default function MultipleChoicePage() {
     setScreen({ name: "quiz", questions: pickQuizWords(words, loadQuizStats(STATS_KEY), ROUND_SIZE, getLevelFit()), round: Date.now() });
   }
 
-  const shown = (word: Word) => textIn(direction.split("-")[1] as Course, word);
+  const shown = (word: Word) => textIn(languagesOf(direction)[1], word);
 
   return (
     <div>
@@ -70,7 +65,7 @@ export default function MultipleChoicePage() {
           <Card>
             <h2 className="mb-3 font-semibold">{t("Direction")}</h2>
             <div className="grid grid-cols-2 gap-2">
-              {directions.map(({ id: value, label }) => (
+              {directions.map((value) => (
                 <button
                   key={value}
                   type="button"
@@ -82,7 +77,7 @@ export default function MultipleChoicePage() {
                       : "border-stone-300 glass-field dark:border-white/20"
                   }`}
                 >
-                   {t(label)}
+                  {languagesOf(value).map((language) => languageName(language)).join(" → ")}
                 </button>
               ))}
             </div>

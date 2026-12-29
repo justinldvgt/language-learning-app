@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { recordAnswer } from "../../core/activity.ts";
-import { courseInfo, getCourse, otherLanguage } from "../../core/course.ts";
+import { courseInfo, getLessonCourse, otherLanguage } from "../../core/course.ts";
 import { getLevelFilter } from "../../core/settings.ts";
 import { isSpeechSupported, NORMAL_RATE, speak, stopSpeaking } from "../../core/speech.ts";
 import { Button } from "../../core/ui/Button.tsx";
@@ -17,7 +17,7 @@ const SPECIAL_LETTERS = { de: ["ä", "ö", "ü", "ß"], en: [] };
 
 /** Play a sentence, type it, see which words were right, go on to the next one. */
 export default function ListeningPage() {
-  const course = getCourse();
+  const course = getLessonCourse();
   const sentences = getSentences(course);
   const [stats, setStats] = useStoredState<ListeningStats>("listening:stats", {});
   const [sentence, setSentence] = useState<Sentence>(() => pickSentence(sentences, stats, getLevelFilter()));

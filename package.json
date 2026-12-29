@@ -10,7 +10,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",
-    "check-content": "node scripts/check-content.ts",
+    "check-content": "node scripts/check-content.ts && node scripts/check-content-sv.ts",
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {

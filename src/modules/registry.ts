@@ -44,14 +44,14 @@ export const modules: LearningModule[] = [
   templateModule,
 ];
 
-const isInCourse = (module: LearningModule, course: Course) => module.enabled && (module.courses ?? [course]).includes(course);
+const isInCourse = (module: LearningModule, course: Course) => module.enabled && module.courses.includes(course);
 
 /** The modules of the current course that are switched on (enabled: true), with that course's texts in the app language. */
 export function getModules(course: Course = getCourse()): LearningModule[] {
   return modules.filter((module) => isInCourse(module, course)).map((module) => inAppLanguage(forCourse(module, course)));
 }
 
-/** Modules that only the other course has so far. */
+/** Modules that only other courses have so far. */
 export function getMissingModules(course: Course = getCourse()): LearningModule[] {
   return modules.filter((module) => module.enabled && !isInCourse(module, course)).map(inAppLanguage);
 }

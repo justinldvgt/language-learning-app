@@ -1,0 +1,20 @@
+{
+  "id": "sv-nature-climate",
+  "title": "Nature & climate",
+  "icon": "🌲",
+  "description": "The environment, the seasons and the climate.",
+  "words": [
+    {"id": "miljo", "swedish": "miljö", "article": "en", "definite": "miljön", "plural": "miljöer", "english": "environment", "type": "noun", "level": "B1", "example": {"swedish": "Vi måste ta hand om miljön.", "english": "We have to take care of the environment."}},
+    {"id": "klimat", "swedish": "klimat", "article": "ett", "definite": "klimatet", "plural": "klimat", "english": "climate", "type": "noun", "level": "B1", "example": {"swedish": "Klimatet blir varmare för varje år.", "english": "The climate gets warmer every year."}},
+    {"id": "atervinna", "swedish": "återvinna", "article": null, "definite": null, "plural": null, "english": "to recycle", "type": "verb", "level": "B1", "example": {"swedish": "I Sverige återvinner man nästan alla burkar.", "english": "In Sweden almost all cans are recycled."}},
+    {"id": "hallbar", "swedish": "hållbar", "article": null, "definite": null, "plural": null, "english": "sustainable", "type": "adjective", "level": "B1", "example": {"swedish": "Tåget är ett mer hållbart sätt att resa.", "english": "The train is a more sustainable way to travel."}},
+    {"id": "utslapp", "swedish": "utsläpp", "article": "ett", "definite": "utsläppet", "plural": "utsläpp", "english": "emission", "type": "noun", "level": "B1", "example": {"swedish": "Utsläppen från trafiken måste minska.", "english": "Emissions from traffic have to go down."}},
+    {"id": "skydda", "swedish": "skydda", "article": null, "definite": null, "plural": null, "english": "to protect", "type": "verb", "level": "B1", "example": {"swedish": "Lagen ska skydda hotade djur.", "english": "The law is meant to protect endangered animals."}},
+    {"id": "arstid", "swedish": "årstid", "article": "en", "definite": "årstiden", "plural": "årstider", "english": "season", "type": "noun", "level": "B1", "example": {"swedish": "Hösten är min favoritårstid.", "english": "Autumn is my favorite season."}},
+    {"id": "allemansratt", "swedish": "allemansrätt", "article": "en", "definite": "allemansrätten", "plural": null, "english": "right of public access", "type": "noun", "level": "B1", "example": {"swedish": "Tack vare allemansrätten får man tälta i naturen.", "english": "Thanks to the right of public access you may camp in nature."}},
+    {"id": "fororening", "swedish": "förorening", "article": "en", "definite": "föroreningen", "plural": "föroreningar", "english": "pollution / pollutant", "type": "noun", "level": "B1", "example": {"swedish": "Föroreningarna i luften är ett stort problem.", "english": "The pollutants in the air are a big problem."}},
+    {"id": "minska", "swedish": "minska", "article": null, "definite": null, "plural": null, "english": "to decrease / to reduce", "type": "verb", "level": "B1", "example": {"swedish": "Vi försöker minska vår elförbrukning.", "english": "We are trying to reduce our electricity use."}},
+    {"id": "oka", "swedish": "öka", "article": null, "definite": null, "plural": null, "english": "to increase", "type": "verb", "level": "B1", "example": {"swedish": "Priserna har ökat mycket i år.", "english": "Prices have increased a lot this year."}},
+    {"id": "skog", "swedish": "skog", "article": "en", "definite": "skogen", "plural": "skogar", "english": "forest", "type": "noun", "level": "B1", "example": {"swedish": "Vi plockade svamp i skogen i går.", "english": "We picked mushrooms in the forest yesterday."}}
+  ]
+}

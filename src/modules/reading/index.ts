@@ -11,9 +11,14 @@ export const readingModule: LearningModule = {
   color: "#b0651d",
   route: "/reading",
   component: ReadingPage,
+  courses: ["de", "en", "sv"],
   inEnglishCourse: {
     description: "**Short English texts** that get a little harder each time. Read, then answer three questions.",
     keywords: "texts stories read lesen texte geschichten",
+  },
+  inSwedishCourse: {
+    description: "**Short Swedish texts** about life in Sweden that get a little harder each time. Read, then answer three questions.",
+    keywords: "texts stories read lesen läsa",
   },
   enabled: true,
 };

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useShowsRewards } from "../core/cloud/useAccount.ts";
 import { getDayPlan } from "../core/activity.ts";
-import { courseInfo, getCourse } from "../core/course.ts";
+import { courseInfo } from "../core/course.ts";
 import { toDayKey } from "../core/dates.ts";
 import { readJSON, writeJSON } from "../core/storage.ts";
 import { useActivity } from "../core/useActivity.ts";
-import { getLevel, getReward, PLAN_XP, totalXp } from "../core/xp.ts";
+import { badgeNames, getLevel, getReward, PLAN_XP, totalXp } from "../core/xp.ts";
 import { t } from "../core/i18n/index.ts";
 
 const SEEN_KEY = "xp:level-seen";
@@ -42,7 +42,7 @@ export function RewardToast() {
       setToast({
         icon: reward.icon,
         title: t("Level {level}! {wellDone}", { level, wellDone: courseInfo().wellDone }),
-        text: (justFinished ? t("Plan done, +{bonus} XP. ", { bonus: PLAN_XP }) : "") + t("Your new badge: {badge}.", { badge: getCourse() === "de" ? `${reward.german} (${reward.english})` : `${reward.english} (${reward.german})` }),
+        text: (justFinished ? t("Plan done, +{bonus} XP. ", { bonus: PLAN_XP }) : "") + t("Your new badge: {badge}.", { badge: `${badgeNames(reward)[0]} (${badgeNames(reward)[1]})` }),
       });
     } else if (justFinished) {
       setToast({ icon: "🎉", title: t("Plan done: +{bonus} XP!", { bonus: PLAN_XP }), text: t("You finished today's plan. {seeYouTomorrow}", { seeYouTomorrow: courseInfo().seeYouTomorrow }) });

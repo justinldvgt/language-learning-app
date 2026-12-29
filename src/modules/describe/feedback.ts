@@ -13,7 +13,7 @@
  * - 2–3 sentences, each with a verb and a full stop; which things in the picture were mentioned.
  */
 import { editDistance, normalizeGerman } from "../../core/answers.ts";
-import type { Course } from "../../core/course.ts";
+import type { LessonCourse } from "../../core/course.ts";
 import type { Thing, Scene } from "./scenes.ts";
 import type { Article } from "./types.ts";
 import { msg, t } from "../../core/i18n/index.ts";
@@ -145,7 +145,7 @@ function nounIndex(nouns: Noun[]): Map<string, NounHit> {
 }
 
 /** Splits text into words and the gaps between them (gaps keep spaces and punctuation). English: "it's" is one word. */
-export function splitText(text: string, course: Course = "de"): { words: string[]; gaps: string[] } {
+export function splitText(text: string, course: LessonCourse = "de"): { words: string[]; gaps: string[] } {
   const parts = text.split(course === "en" ? /(\p{L}+(?:['’]\p{L}+)*)/u : /(\p{L}+)/u);
   const words: string[] = [];
   const gaps: string[] = [];

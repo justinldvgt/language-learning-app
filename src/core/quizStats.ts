@@ -48,7 +48,7 @@ export function recordQuizResult(
  * Picks words for a round: lowest streak first; among equal streaks,
  * words with more mistakes first; the rest is random.
  */
-export function pickQuizWords(words: Word[], stats: QuizStats, count = ROUND_SIZE, fit?: LevelFit): Word[] {
+export function pickQuizWords<W extends Word>(words: W[], stats: QuizStats, count = ROUND_SIZE, fit?: LevelFit): W[] {
   const streak = (word: Word) => stats[word.key]?.streak ?? 0;
   const wrong = (word: Word) => stats[word.key]?.wrong ?? 0;
   const ordered = shuffle(words).sort((a, b) => streak(a) - streak(b) || wrong(b) - wrong(a));

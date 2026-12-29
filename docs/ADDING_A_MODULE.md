@@ -49,7 +49,7 @@ export const wordMatchModule: LearningModule = {
   color: "#ff3d8b",                 // optional: the module's own vivid colour
   route: "/word-match",             // unique, starts with "/"
   component: WordMatchPage,
-  courses: ["de"],                  // optional: only in the German course; leave out for both
+  courses: ["de", "en"],            // the courses that have this module ("sv" = Swedish, still hidden)
   inEnglishCourse: { description: "…" }, // optional: other texts for the English course
   enabled: true,                    // false hides the module
 };
@@ -90,7 +90,7 @@ Replace the example content in your page component with your learning mode. Use 
 | Shorter name in the navigation | `navTitle: "Short"` in the module's `index.ts` |
 | Listen to the learner (speech to text) | `listenOnce()` and `pronunciationScore(heard, "der Apfel")` from `src/core/listening.ts`; check `isListeningSupported()` first |
 | Pick words at the learner's level (not too easy, not too hard) | `fitWords(candidates, count, getLevelFit())` from `src/core/difficulty.ts` / `src/core/levelFit.ts`. Every mode should use it (or `pickQuizWords(…, getLevelFit())`). |
-| Show a word in both courses | `learnText(word)`, `meaningText(word)`, `exampleOf(word)` from `src/core/words.ts` |
+| Show a word in every course | `learnText(word)`, `meaningText(word)`, `exampleOf(word)` from `src/core/words.ts` |
 | Check a typed answer | `checkTyped(input, word, getAllWords())` from `src/core/words.ts` |
 | Quiz rounds that repeat mistakes | `pickQuizWords()`, `recordQuizResult()` from `src/core/quizStats.ts` |
 | Words and topics | `getTopics()`, `getWords({ topicIds, levels, nounsOnly })` from `src/core/content/index.ts`. Use `getWords` (not `getAllWords`) for practice words, so the learner's level setting applies. Anything saved via `storage.ts` is included in backups automatically. |

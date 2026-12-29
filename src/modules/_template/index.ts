@@ -13,6 +13,7 @@ export const templateModule: LearningModule = {
   color: "#64748b",
   route: "/template",
   component: TemplatePage,
+  courses: ["de", "en", "sv"],
   // Only visible while developing locally (npm run dev), hidden in the live app.
   enabled: import.meta.env.DEV,
 };

@@ -1,0 +1,18 @@
+{
+  "id": "sv-health",
+  "title": "Health",
+  "icon": "🩺",
+  "description": "Illness, rest and seeing a doctor.",
+  "words": [
+    {"id": "halsa", "swedish": "hälsa", "article": "en", "definite": "hälsan", "plural": null, "english": "health", "type": "noun", "level": "B1", "example": {"swedish": "Sömn är viktig för hälsan.", "english": "Sleep is important for your health."}},
+    {"id": "ma", "swedish": "må", "article": null, "definite": null, "plural": null, "english": "to feel (well or unwell)", "type": "verb", "level": "B1", "example": {"swedish": "Hur mår du i dag?", "english": "How are you feeling today?"}},
+    {"id": "forkylning", "swedish": "förkylning", "article": "en", "definite": "förkylningen", "plural": "förkylningar", "english": "cold", "type": "noun", "level": "B1", "example": {"swedish": "Jag har haft en förkylning i en vecka.", "english": "I have had a cold for a week."}},
+    {"id": "recept", "swedish": "recept", "article": "ett", "definite": "receptet", "plural": "recept", "english": "prescription / recipe", "type": "noun", "level": "B1", "example": {"swedish": "Läkaren skrev ut ett recept på antibiotika.", "english": "The doctor wrote a prescription for antibiotics."}},
+    {"id": "vardcentral", "swedish": "vårdcentral", "article": "en", "definite": "vårdcentralen", "plural": "vårdcentraler", "english": "health center", "type": "noun", "level": "B1", "example": {"swedish": "Ring vårdcentralen om febern inte går ner.", "english": "Call the health center if the fever doesn't go down."}},
+    {"id": "utmattad", "swedish": "utmattad", "article": null, "definite": null, "plural": null, "english": "exhausted", "type": "adjective", "level": "B1", "example": {"swedish": "Efter loppet var jag helt utmattad.", "english": "After the race I was completely exhausted."}},
+    {"id": "smarta", "swedish": "smärta", "article": "en", "definite": "smärtan", "plural": "smärtor", "english": "pain", "type": "noun", "level": "B1", "example": {"swedish": "Smärtan försvann efter några dagar.", "english": "The pain disappeared after a few days."}},
+    {"id": "vila", "swedish": "vila", "article": null, "definite": null, "plural": null, "english": "to rest", "type": "verb", "level": "B1", "example": {"swedish": "Du behöver vila ordentligt i helgen.", "english": "You need to rest properly this weekend."}},
+    {"id": "frisk", "swedish": "frisk", "article": null, "definite": null, "plural": null, "english": "healthy / well", "type": "adjective", "level": "B1", "example": {"swedish": "Barnen är friska igen.", "english": "The children are well again."}},
+    {"id": "undvika", "swedish": "undvika", "article": null, "definite": null, "plural": null, "english": "to avoid", "type": "verb", "level": "B1", "example": {"swedish": "Försök att undvika socker på kvällen.", "english": "Try to avoid sugar in the evening."}}
+  ]
+}

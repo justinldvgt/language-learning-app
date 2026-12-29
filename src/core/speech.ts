@@ -93,7 +93,7 @@ export function speak(text: string, options: SpeakOptions = {}): SpeechSynthesis
 
 /** Splits a text into sentences; the dot in a date ("6. Dezember") or a title ("Mr. Miller") doesn't end one. */
 export function toSentences(text: string): string[] {
-  return text.split(/(?<=[^\d\s][.!?][“”"]?)(?<!\b(?:Mrs?|Ms|Dr)\.)\s+(?=[„“"A-ZÄÖÜ0-9])/).filter((sentence) => sentence.trim() !== "");
+  return text.split(/(?<=[^\d\s][.!?][“”"]?)(?<!\b(?:Mrs?|Ms|Dr)\.)\s+(?=[„“”"A-ZÅÄÖÜ0-9])/).filter((sentence) => sentence.trim() !== "");
 }
 
 /**

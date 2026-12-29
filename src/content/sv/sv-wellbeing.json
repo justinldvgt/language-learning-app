@@ -1,0 +1,20 @@
+{
+  "id": "sv-wellbeing",
+  "title": "Mind & wellbeing",
+  "icon": "🧘",
+  "description": "Stress, rest and balance.",
+  "words": [
+    {"id": "valmaende", "swedish": "välmående", "article": "ett", "definite": "välmåendet", "plural": null, "english": "wellbeing", "type": "noun", "level": "B2", "example": {"swedish": "Sömn är viktig för vårt välmående.", "english": "Sleep is important for our wellbeing."}},
+    {"id": "pafrestande", "swedish": "påfrestande", "article": null, "definite": null, "plural": null, "english": "demanding / stressful", "type": "adjective", "level": "B2", "example": {"swedish": "Det har varit en påfrestande period.", "english": "It has been a stressful period."}},
+    {"id": "balans", "swedish": "balans", "article": "en", "definite": "balansen", "plural": "balanser", "english": "balance", "type": "noun", "level": "B2", "example": {"swedish": "Det är svårt att hitta balans mellan jobb och fritid.", "english": "It is hard to find a balance between work and free time."}},
+    {"id": "aterhamta-sig", "swedish": "återhämta sig", "article": null, "definite": null, "plural": null, "english": "to recover", "type": "verb", "level": "B2", "example": {"swedish": "Kroppen behöver tid att återhämta sig.", "english": "The body needs time to recover."}},
+    {"id": "angest", "swedish": "ångest", "article": "en", "definite": "ångesten", "plural": null, "english": "anxiety", "type": "noun", "level": "B2", "example": {"swedish": "Många unga lider av ångest.", "english": "Many young people suffer from anxiety."}},
+    {"id": "hantera", "swedish": "hantera", "article": null, "definite": null, "plural": null, "english": "to handle / to cope with", "type": "verb", "level": "B2", "example": {"swedish": "Hur hanterar du stress?", "english": "How do you cope with stress?"}},
+    {"id": "somnbrist", "swedish": "sömnbrist", "article": "en", "definite": "sömnbristen", "plural": null, "english": "lack of sleep", "type": "noun", "level": "B2", "example": {"swedish": "Sömnbrist gör det svårare att koncentrera sig.", "english": "Lack of sleep makes it harder to concentrate."}},
+    {"id": "varva-ner", "swedish": "varva ner", "article": null, "definite": null, "plural": null, "english": "to wind down", "type": "verb", "level": "B2", "example": {"swedish": "Jag varvar ner med en bok på kvällen.", "english": "I wind down with a book in the evening."}},
+    {"id": "grans", "swedish": "gräns", "article": "en", "definite": "gränsen", "plural": "gränser", "english": "limit / boundary", "type": "noun", "level": "B2", "example": {"swedish": "Man måste lära sig att sätta gränser.", "english": "You have to learn to set boundaries."}},
+    {"id": "uppleva", "swedish": "uppleva", "article": null, "definite": null, "plural": null, "english": "to experience", "type": "verb", "level": "B2", "example": {"swedish": "Många upplever att tempot har ökat.", "english": "Many people feel that the pace has increased."}},
+    {"id": "avkopplande", "swedish": "avkopplande", "article": null, "definite": null, "plural": null, "english": "relaxing", "type": "adjective", "level": "B2", "example": {"swedish": "En promenad i skogen är avkopplande.", "english": "A walk in the forest is relaxing."}},
+    {"id": "bearbeta", "swedish": "bearbeta", "article": null, "definite": null, "plural": null, "english": "to process / to work through", "type": "verb", "level": "B2", "example": {"swedish": "Det tar tid att bearbeta en förlust.", "english": "It takes time to work through a loss."}}
+  ]
+}
