@@ -7,9 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 18 – word of the day for each month (see below). All 4 steps (a word for every day of the year, Christmas page removed) are built on `develop`, waiting for the user to try it. Everything up to phase 17 is published.
+- **Phase:** 18 – word of the day for each month, a word for every day of the year, Christmas page removed (done and published; see below).
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
-- **Next step:** publish phase 18 when the user says so (best before January 1). Nothing else is planned.
+- **Next step:** none planned. New work comes from the user.
 
 ## Environment notes
 
