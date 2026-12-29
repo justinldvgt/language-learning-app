@@ -1,0 +1,32 @@
+{
+  "id": "en-character",
+  "title": "Personality & character",
+  "icon": "🧑",
+  "description": "Describe people and how they behave.",
+  "words": [
+    {"id": "charakter", "german": "Charakter", "article": "der", "plural": "Charaktere", "english": "character", "type": "noun", "level": "B1", "example": {"german": "Sie hat einen starken Charakter.", "english": "She has a strong character."}},
+    {"id": "verhalten", "german": "Verhalten", "article": "das", "plural": null, "english": "behavior", "englishSynonyms": ["behaviour"], "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Sein Verhalten war unhöflich.", "english": "His behavior was rude."}},
+    {"id": "eigenschaft", "german": "Eigenschaft", "article": "die", "plural": "Eigenschaften", "english": "quality / trait", "englishSynonyms": ["characteristic"], "type": "noun", "level": "B2", "example": {"german": "Ehrlichkeit ist eine gute Eigenschaft.", "english": "Honesty is a good quality."}},
+    {"id": "eindruck", "german": "Eindruck", "article": "der", "plural": "Eindrücke", "english": "impression", "type": "noun", "level": "B1", "example": {"german": "Er hat einen guten Eindruck gemacht.", "english": "He made a good impression."}},
+    {"id": "sich-benehmen", "german": "sich benehmen", "article": null, "plural": null, "english": "to behave", "type": "verb", "level": "B1", "example": {"german": "Kinder müssen lernen, sich zu benehmen.", "english": "Children have to learn how to behave."}},
+    {"id": "bewundern", "german": "bewundern", "article": null, "plural": null, "english": "to admire", "type": "verb", "level": "B2", "example": {"german": "Ich bewundere ihren Mut.", "english": "I admire her courage."}},
+    {"id": "beschreiben", "german": "beschreiben", "article": null, "plural": null, "english": "to describe", "type": "verb", "level": "B1", "example": {"german": "Kannst du ihn beschreiben?", "english": "Can you describe him?"}},
+    {"id": "scheinen", "german": "scheinen (wirken)", "article": null, "plural": null, "english": "to seem", "englishSynonyms": ["appear"], "type": "verb", "level": "B1", "example": {"german": "Er scheint nett zu sein.", "english": "He seems nice."}},
+    {"id": "angeben", "german": "angeben (prahlen)", "article": null, "plural": null, "english": "to show off", "englishSynonyms": ["brag", "boast"], "type": "verb", "level": "B2", "example": {"german": "Er gibt immer gern an.", "english": "He always likes to show off."}},
+    {"id": "sich-verlassen-auf", "german": "sich verlassen auf", "article": null, "plural": null, "english": "to rely on", "englishSynonyms": ["count on", "depend on"], "type": "verb", "level": "B2", "example": {"german": "Du kannst dich auf mich verlassen.", "english": "You can rely on me."}},
+    {"id": "grosszuegig", "german": "großzügig", "article": null, "plural": null, "english": "generous", "type": "adjective", "level": "B1", "example": {"german": "Meine Tante ist sehr großzügig.", "english": "My aunt is very generous."}},
+    {"id": "geduldig", "german": "geduldig", "article": null, "plural": null, "english": "patient", "type": "adjective", "level": "B1", "example": {"german": "Eine gute Lehrerin ist geduldig.", "english": "A good teacher is patient."}},
+    {"id": "stur", "german": "stur", "article": null, "plural": null, "english": "stubborn", "synonyms": ["eigensinnig"], "type": "adjective", "level": "B1", "example": {"german": "Sei nicht so stur!", "english": "Don't be so stubborn!"}},
+    {"id": "selbstbewusst", "german": "selbstbewusst", "article": null, "plural": null, "english": "confident / self-confident", "type": "adjective", "level": "B1", "example": {"german": "Auf der Bühne wirkt sie selbstbewusst.", "english": "She looks confident on stage."}},
+    {"id": "neugierig", "german": "neugierig", "article": null, "plural": null, "english": "curious", "englishSynonyms": ["nosy"], "type": "adjective", "level": "B1", "example": {"german": "Katzen sind neugierige Tiere.", "english": "Cats are curious animals."}},
+    {"id": "mutig", "german": "mutig", "article": null, "plural": null, "english": "brave", "englishSynonyms": ["courageous"], "type": "adjective", "level": "B1", "example": {"german": "Das war sehr mutig von dir.", "english": "That was very brave of you."}},
+    {"id": "unhoeflich", "german": "unhöflich", "article": null, "plural": null, "english": "rude / impolite", "type": "adjective", "level": "B1", "example": {"german": "Es ist unhöflich, Leute anzustarren.", "english": "It's rude to stare."}},
+    {"id": "egoistisch", "german": "egoistisch", "article": null, "plural": null, "english": "selfish", "englishSynonyms": ["egoistic"], "type": "adjective", "level": "B1", "example": {"german": "Das war eine egoistische Entscheidung.", "english": "That was a selfish decision."}},
+    {"id": "bescheiden", "german": "bescheiden", "article": null, "plural": null, "english": "modest / humble", "type": "adjective", "level": "B2", "example": {"german": "Er ist bescheiden, was seinen Erfolg angeht.", "english": "He is modest about his success."}},
+    {"id": "aufgeschlossen", "german": "aufgeschlossen", "article": null, "plural": null, "english": "open-minded", "type": "adjective", "level": "B2", "example": {"german": "Junge Leute sind oft aufgeschlossener.", "english": "Young people are often more open-minded."}},
+    {"id": "ruecksichtsvoll", "german": "rücksichtsvoll", "article": null, "plural": null, "english": "considerate", "englishSynonyms": ["thoughtful"], "type": "adjective", "level": "B2", "example": {"german": "Es war rücksichtsvoll von dir, anzurufen.", "english": "It was considerate of you to call."}},
+    {"id": "sensibel", "german": "sensibel", "article": null, "plural": null, "english": "sensitive", "type": "adjective", "level": "B2", "example": {"german": "Er ist ein sensibles Kind.", "english": "He is a sensitive child."}},
+    {"id": "kontaktfreudig", "german": "kontaktfreudig", "article": null, "plural": null, "english": "outgoing / sociable", "type": "adjective", "level": "B2", "example": {"german": "Sie ist kontaktfreudig und liebt Partys.", "english": "She is outgoing and loves parties."}},
+    {"id": "entschlossen", "german": "entschlossen", "article": null, "plural": null, "english": "determined", "type": "adjective", "level": "B2", "example": {"german": "Ich bin entschlossen, das Rennen zu beenden.", "english": "I'm determined to finish the race."}}
+  ]
+}

@@ -3,6 +3,7 @@
  * Same rules as in texts.ts. The questions are in German, the language the learner already speaks.
  */
 import type { ReadingText } from "./texts.ts";
+import { ENGLISH_B_TEXTS } from "./textsEnglishB.ts";
 
 export const ENGLISH_TEXTS: ReadingText[] = [
   {
@@ -298,4 +299,5 @@ export const ENGLISH_TEXTS: ReadingText[] = [
       { question: "Was war für die beiden das Schönste an der Reise?", options: ["Die Zeit in Kansas", "Der Strand in Kalifornien", "Die Ankunft am Pazifik"], quote: "when people ask about the best part of our trip, we always tell them about Kansas" },
     ],
   },
+  ...ENGLISH_B_TEXTS,
 ];

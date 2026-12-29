@@ -1,7 +1,7 @@
 import type { LearningModule } from "../types.ts";
 import ListeningPage from "./ListeningPage.tsx";
 
-/** Listening: hear a whole sentence and type it, or (Swedish) answer questions about a spoken text. (Single words: "Listen & speak".) */
+/** Listening: hear a whole sentence and type it, or (English and Swedish) answer questions about a spoken text. (Single words: "Listen & speak".) */
 export const listeningModule: LearningModule = {
   id: "listening",
   title: "Listening",
@@ -13,7 +13,7 @@ export const listeningModule: LearningModule = {
   component: ListeningPage,
   courses: ["de", "en", "sv"],
   inEnglishCourse: {
-    description: "**Hear an English sentence** and type what you hear, at normal speed or slowly.",
+    description: "**Hear English:** type a sentence, or listen to a short text and answer three questions.",
     keywords: "dictation audio hearing sentences hören diktat",
   },
   inSwedishCourse: {

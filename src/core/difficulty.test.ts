@@ -1,10 +1,10 @@
 // Tests for picking words at the right level. Run with: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Word } from "./content/types.ts";
+import type { Level, Word } from "./content/types.ts";
 import { computeA2Share, fitWords, type LevelFit } from "./difficulty.ts";
 
-const word = (id: string, level: "A1" | "A2") => ({ id, key: id, level } as Word);
+const word = (id: string, level: Level) => ({ id, key: id, level } as Word);
 const a1 = Array.from({ length: 20 }, (_, i) => word(`a1-${i}`, "A1"));
 const a2 = Array.from({ length: 20 }, (_, i) => word(`a2-${i}`, "A2"));
 const nothingLearned: LevelFit = { isLearned: () => false, a2Share: 0.3 };
@@ -40,4 +40,12 @@ test("A2 share grows as A1 words are learned", () => {
   assert.equal(computeA2Share(0, 5), 0.4);
   assert.equal(computeA2Share(1, 6), 0.75);
   assert.ok(computeA2Share(0.5, null) > computeA2Share(0.1, null));
+});
+
+test("with a higher starting level, that level counts as the easy one", () => {
+  const b1 = Array.from({ length: 20 }, (_, i) => word(`b1-${i}`, "B1"));
+  const b2 = Array.from({ length: 20 }, (_, i) => word(`b2-${i}`, "B2"));
+  const round = fitWords([...b1, ...b2], 10, { ...nothingLearned, base: "B1" });
+  assert.equal(count(round, "B2"), 3);
+  assert.equal(count(fitWords([...a2, ...b1], 10, { ...nothingLearned, base: "A2" }), "B1"), 3);
 });

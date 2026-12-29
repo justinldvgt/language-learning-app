@@ -220,6 +220,108 @@ export const ENGLISH_CHAPTERS: Chapter[] = [
     ],
   },
 
+  {
+    id: "if-sentences",
+    part: "grammar",
+    icon: "🔀",
+    title: both("If sentences at a glance (B1–B2)", "if-Sätze im Überblick (B1–B2)"),
+    summary: both("Real, imagined, or too late.", "Möglich, nur vorgestellt oder zu spät."),
+    rules: [
+      both("The if part never has will or would.", "Im if-Teil steht nie „will“ oder „would“."),
+      both("The if part can come first or second. A comma is only needed when it comes first.", "Der if-Teil kann vorn oder hinten stehen. Ein Komma braucht man nur, wenn er vorn steht."),
+      both("If is for things that may happen. For things that surely happen, use when: When I get home, I'll call you.", "If steht bei Dingen, die vielleicht passieren. Passiert es sicher, nimmt man when: When I get home, I'll call you."),
+    ],
+    table: {
+      head: ["", both("If part", "if-Teil"), both("Main part", "Hauptteil")],
+      rows: [
+        [both("Always true", "Immer so"), "if you heat ice", "it melts"],
+        [both("Possible", "Möglich"), "if it rains", "I'll stay home"],
+        [both("Imagined", "Vorgestellt"), "if I had time", "I would come"],
+        [both("Too late", "Zu spät"), "if I had known", "I would have come"],
+      ],
+    },
+    examples: [
+      { en: "If you need help, just call me.", de: "Wenn du Hilfe brauchst, ruf mich einfach an." },
+      { en: "I would be happier if I worked less.", de: "Ich wäre glücklicher, wenn ich weniger arbeiten würde." },
+      { en: "If we had left earlier, we would have caught the train.", de: "Wenn wir früher losgegangen wären, hätten wir den Zug erwischt." },
+    ],
+    tip: both("Not “if I would have time”, but if I had time.", "Nicht „if I would have time“, sondern if I had time."),
+  },
+  {
+    id: "linking-ideas",
+    part: "grammar",
+    icon: "🔗",
+    title: both("Connect your ideas (B1–B2)", "Gedanken verbinden (B1–B2)"),
+    summary: both("Small words that make a text sound fluent.", "Kleine Wörter, mit denen ein Text flüssig klingt."),
+    rules: [
+      both("After although, because and while comes a whole sentence. After despite and because of comes only a noun or an -ing form.", "Nach although, because und while kommt ein ganzer Satz. Nach despite und because of kommt nur ein Nomen oder eine -ing-Form."),
+      both("However and therefore usually start a new sentence, with a comma after them.", "However und therefore beginnen meistens einen neuen Satz, danach steht ein Komma."),
+      both("The word order stays normal: subject, then verb. Nothing moves to the end as in German.", "Die Wortstellung bleibt normal: erst Subjekt, dann Verb. Nichts rückt ans Ende wie im Deutschen."),
+    ],
+    table: {
+      head: ["", both("Followed by a sentence", "Mit ganzem Satz"), both("Followed by a noun", "Mit Nomen")],
+      rows: [
+        [both("Reason", "Grund"), "because, since", "because of, due to"],
+        [both("Contrast", "Gegensatz"), "although, while", "despite, in spite of"],
+        [both("Result", "Folge"), "so, therefore", "as a result of"],
+        [both("Time", "Zeit"), "while, as soon as", "during, after"],
+      ],
+    },
+    examples: [
+      { en: "Although it was late, we kept talking.", de: "Obwohl es spät war, redeten wir weiter." },
+      { en: "Despite the traffic, we arrived on time.", de: "Trotz des Verkehrs kamen wir pünktlich an." },
+      { en: "The hotel was full. Therefore, we slept in the car.", de: "Das Hotel war voll. Deshalb schliefen wir im Auto." },
+    ],
+    tip: both("“During” goes with a noun, “while” with a sentence: during the movie, while I was watching the movie.", "„During“ steht mit einem Nomen, „while“ mit einem Satz: during the movie, while I was watching the movie."),
+  },
+  {
+    id: "phrasal-verbs",
+    part: "grammar",
+    icon: "🧲",
+    title: both("How phrasal verbs work (B1–B2)", "So funktionieren Phrasal Verbs (B1–B2)"),
+    summary: both("A verb plus a small word, with a new meaning.", "Ein Verb plus ein kleines Wort, mit neuer Bedeutung."),
+    rules: [
+      both("Learn the verb and the small word together: give up is one word for your memory.", "Lerne das Verb und das kleine Wort zusammen: give up ist für dein Gedächtnis ein einziges Wort."),
+      both("With many of them, the object can stand in the middle or at the end: turn the light off, turn off the light.", "Bei vielen kann das Objekt in der Mitte oder am Ende stehen: turn the light off, turn off the light."),
+      both("A pronoun must stand in the middle: turn it off, never turn off it.", "Ein Pronomen muss in der Mitte stehen: turn it off, nie turn off it."),
+      both("With three words, nothing goes in between: look forward to it, get along with her.", "Bei drei Wörtern kommt nichts dazwischen: look forward to it, get along with her."),
+    ],
+    examples: [
+      { en: "Could you pick me up at six?", de: "Könntest du mich um sechs abholen?" },
+      { en: "I looked the word up online.", de: "Ich habe das Wort online nachgeschlagen." },
+      { en: "I get along well with my neighbors.", de: "Ich verstehe mich gut mit meinen Nachbarn." },
+    ],
+    tip: both("In formal texts, a single verb often fits better: cancel instead of call off, discover instead of find out.", "In förmlichen Texten passt oft ein einzelnes Verb besser: cancel statt call off, discover statt find out."),
+  },
+  {
+    id: "formal-informal",
+    part: "grammar",
+    icon: "👔",
+    title: both("Formal or relaxed? (B1–B2)", "Förmlich oder locker? (B1–B2)"),
+    summary: both("The right tone for emails, work and friends.", "Der richtige Ton für E-Mails, Arbeit und Freunde."),
+    rules: [
+      both("In formal emails, write long forms: I am instead of I'm, do not instead of don't.", "In förmlichen E-Mails stehen Langformen: I am statt I'm, do not statt don't."),
+      both("Make requests softer with could, would or I was wondering if.", "Bitten klingen weicher mit could, would oder I was wondering if."),
+      both("Say no gently: I'm afraid that won't be possible.", "So sagt man höflich Nein: I'm afraid that won't be possible."),
+      both("With Dear Ms. Miller, end with Sincerely or Kind regards. With Hi Tom, end with Best or Thanks.", "Zu Dear Ms. Miller passt am Ende Sincerely oder Kind regards. Zu Hi Tom passt Best oder Thanks."),
+    ],
+    table: {
+      head: [both("Relaxed", "Locker"), both("Formal", "Förmlich")],
+      rows: [
+        ["Thanks!", "Thank you for your help."],
+        ["Can you …?", "Could you please …?"],
+        ["Sorry about that.", "I apologize for the inconvenience."],
+        ["I need …", "I would like to request …"],
+        ["Get back to me.", "I look forward to hearing from you."],
+      ],
+    },
+    examples: [
+      { en: "I'm writing to ask about the apartment.", de: "Ich schreibe Ihnen, um nach der Wohnung zu fragen." },
+      { en: "I was wondering if you could help me.", de: "Ich wollte fragen, ob Sie mir helfen könnten." },
+      { en: "I'm afraid I can't come on Monday.", de: "Leider kann ich am Montag nicht kommen." },
+    ],
+    tip: both("Ms. works for every woman. Mrs. says that she is married, so only use it if she does.", "Ms. passt bei jeder Frau. Mrs. sagt, dass sie verheiratet ist. Nimm es nur, wenn sie es selbst benutzt."),
+  },
   // ---------- Pronunciation ----------
   {
     id: "th",

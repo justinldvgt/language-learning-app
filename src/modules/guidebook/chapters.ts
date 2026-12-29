@@ -1,9 +1,11 @@
 /**
- * The guidebook's content: bite-sized grammar and pronunciation notes for A1–A2.
+ * The guidebook's content: bite-sized grammar and pronunciation notes for A1–A2 (other courses: chaptersEnglish.ts, chaptersSwedish.ts).
  * Each chapter: a few short rules, a table if useful, and examples that can be played aloud.
  */
 
-export type Example = { de: string; en: string };
+import type { LessonPair } from "../../core/course.ts";
+
+export type Example = LessonPair;
 
 export type Chapter = {
   id: string;

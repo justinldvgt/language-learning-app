@@ -7,8 +7,8 @@
 import type { TopicFile } from "./types.ts";
 
 const ARTICLES = ["der", "die", "das"];
-const LEVELS = ["A1", "A2"];
-const TYPES = ["noun", "verb", "adjective", "adverb", "number", "phrase"];
+const LEVELS = ["A1", "A2", "B1", "B2"];
+const TYPES = ["noun", "verb", "adjective", "adverb", "number", "phrase", "conjunction"];
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 const isText = (value: unknown): value is string =>

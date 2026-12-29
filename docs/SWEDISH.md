@@ -19,7 +19,6 @@ These modules are hidden in the Swedish course by their `courses` list. They ret
 
 | File | Do this |
 |---|---|
-| `GuidebookPage.tsx` | Phase 23: add Swedish content |
 | `core/placement.ts`, `app/PlacementPage.tsx` | The level test knows A1 and A2 only; `hasLevelTest()` hides it |
 | `core/ownWords.ts`, `core/onDeviceAI.ts` | German and English only (My exercises and AI) |
 
@@ -43,7 +42,7 @@ One file per topic in `src/content/sv/`. Lagom's 14 themes stay 14 topics, becau
 
 ## Topics
 
-The word counts are the original ones from Lagom. Since December 29, 2026 every topic has 24 words (432 with the four `sv-business-…` topics); the new ones were written by AI.
+The word counts are the original ones from Lagom. Since December 29, 2026 every topic has 24 words, and there are 11 more topics (housing, travel, food, relationships, particle verbs, money, technology, personality, authorities, culture, presentations & negotiation) plus the four `sv-business-…` ones: 696 words in 29 topics. The new ones were written by AI.
 
 | Lagom theme | New topic | Words | German title |
 |---|---|---|---|

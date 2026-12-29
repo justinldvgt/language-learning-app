@@ -1,0 +1,32 @@
+{
+  "id": "en-environment",
+  "title": "Environment & science",
+  "icon": "🌍",
+  "description": "Climate change, energy and research.",
+  "words": [
+    {"id": "klimawandel", "german": "Klimawandel", "article": "der", "plural": null, "english": "climate change", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Der Klimawandel betrifft uns alle.", "english": "Climate change affects all of us."}},
+    {"id": "umweltverschmutzung", "german": "Umweltverschmutzung", "article": "die", "plural": null, "english": "pollution", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Umweltverschmutzung ist hier ein ernstes Problem.", "english": "Pollution is a serious problem here."}},
+    {"id": "abfall", "german": "Abfall", "article": "der", "plural": "Abfälle", "english": "waste", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Wir produzieren zu viel Abfall.", "english": "We produce too much waste."}},
+    {"id": "treibstoff", "german": "Treibstoff", "article": "der", "plural": "Treibstoffe", "english": "fuel", "synonyms": ["der Kraftstoff"], "type": "noun", "level": "B2", "example": {"german": "Dem Flugzeug ging der Treibstoff aus.", "english": "The plane was running out of fuel."}},
+    {"id": "quelle", "german": "Quelle", "article": "die", "plural": "Quellen", "english": "source", "type": "noun", "level": "B1", "example": {"german": "Die Sonne ist eine saubere Energiequelle.", "english": "The sun is a clean source of energy."}},
+    {"id": "forschung", "german": "Forschung", "article": "die", "plural": null, "english": "research", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Es ist mehr Forschung nötig.", "english": "More research is necessary."}},
+    {"id": "wissenschaftler", "german": "Wissenschaftler", "article": "der", "plural": "Wissenschaftler", "english": "scientist", "synonyms": ["der Forscher"], "type": "noun", "level": "B1", "example": {"german": "Die Wissenschaftlerin erklärte ihre Ergebnisse.", "english": "The scientist explained her results."}},
+    {"id": "entdeckung", "german": "Entdeckung", "article": "die", "plural": "Entdeckungen", "english": "discovery", "type": "noun", "level": "B2", "example": {"german": "Es war eine wichtige Entdeckung.", "english": "It was an important discovery."}},
+    {"id": "experiment", "german": "Experiment", "article": "das", "plural": "Experimente", "english": "experiment", "synonyms": ["der Versuch"], "type": "noun", "level": "B1", "example": {"german": "Das Experiment ist gescheitert.", "english": "The experiment failed."}},
+    {"id": "duerre", "german": "Dürre", "article": "die", "plural": "Dürren", "english": "drought", "type": "noun", "level": "B2", "example": {"german": "Die Dürre dauerte zwei Jahre.", "english": "The drought lasted for two years."}},
+    {"id": "ueberschwemmung", "german": "Überschwemmung", "article": "die", "plural": "Überschwemmungen", "english": "flood", "synonyms": ["das Hochwasser"], "type": "noun", "level": "B1", "example": {"german": "Die Überschwemmung zerstörte die Brücke.", "english": "The flood destroyed the bridge."}},
+    {"id": "art", "german": "Art", "article": "die", "plural": "Arten", "english": "species / kind", "englishPlural": "species", "type": "noun", "level": "B2", "example": {"german": "Diese Art lebt nur in Australien.", "english": "This species lives only in Australia."}},
+    {"id": "verbrauch", "german": "Verbrauch", "article": "der", "plural": null, "english": "consumption", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Wir müssen unseren Energieverbrauch senken.", "english": "We have to reduce our energy consumption."}},
+    {"id": "fortschritt", "german": "Fortschritt", "article": "der", "plural": "Fortschritte", "english": "progress", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Wir haben große Fortschritte gemacht.", "english": "We have made a lot of progress."}},
+    {"id": "recyceln", "german": "recyceln", "article": null, "plural": null, "english": "to recycle", "type": "verb", "level": "B1", "example": {"german": "Wir recyceln Papier und Glas.", "english": "We recycle paper and glass."}},
+    {"id": "verschwenden", "german": "verschwenden", "article": null, "plural": null, "english": "to waste", "type": "verb", "level": "B1", "example": {"german": "Verschwende kein Wasser!", "english": "Don't waste water!"}},
+    {"id": "reduzieren", "german": "reduzieren", "article": null, "plural": null, "english": "to reduce", "synonyms": ["verringern"], "type": "verb", "level": "B1", "example": {"german": "Wir sollten unseren Abfall reduzieren.", "english": "We should reduce our waste."}},
+    {"id": "erfinden", "german": "erfinden", "article": null, "plural": null, "english": "to invent", "type": "verb", "level": "B1", "example": {"german": "Wer hat das Telefon erfunden?", "english": "Who invented the telephone?"}},
+    {"id": "entdecken", "german": "entdecken", "article": null, "plural": null, "english": "to discover", "type": "verb", "level": "B1", "example": {"german": "Sie haben einen neuen Planeten entdeckt.", "english": "They discovered a new planet."}},
+    {"id": "zerstoeren", "german": "zerstören", "article": null, "plural": null, "english": "to destroy", "type": "verb", "level": "B1", "example": {"german": "Feuer zerstören jeden Sommer den Wald.", "english": "Fires destroy the forest every summer."}},
+    {"id": "verursachen", "german": "verursachen", "article": null, "plural": null, "english": "to cause", "type": "verb", "level": "B1", "example": {"german": "Was kann einen Stromausfall verursachen?", "english": "What can cause a power failure?"}},
+    {"id": "beeinflussen", "german": "beeinflussen", "article": null, "plural": null, "english": "to affect / to influence", "type": "verb", "level": "B2", "example": {"german": "Stress kann deine Gesundheit beeinflussen.", "english": "Stress can affect your health."}},
+    {"id": "nachhaltig", "german": "nachhaltig", "article": null, "plural": null, "english": "sustainable", "type": "adjective", "level": "B2", "example": {"german": "Wir brauchen nachhaltige Lösungen.", "english": "We need sustainable solutions."}},
+    {"id": "erneuerbar", "german": "erneuerbar", "article": null, "plural": null, "english": "renewable", "type": "adjective", "level": "B2", "example": {"german": "Wind ist eine erneuerbare Energiequelle.", "english": "Wind is a renewable source of energy."}}
+  ]
+}

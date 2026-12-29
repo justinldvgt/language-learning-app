@@ -4,12 +4,14 @@
  * (Node runs this TypeScript file directly; no extra tools needed.)
  */
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import type { TopicFile } from "../src/core/content/types.ts";
 import { findDuplicates, validateTopic } from "../src/core/content/validate.ts";
 
 const contentDir = join(import.meta.dirname, "..", "src", "content");
-const fileNames = readdirSync(contentDir).filter((name) => name.endsWith(".json"));
+const list = (folder: string) => readdirSync(join(contentDir, folder)).filter((name) => name.endsWith(".json")).map((name) => join(folder, name));
+// en/ holds the B1 and B2 words that only the English course has.
+const fileNames = [...list(""), ...list("en")];
 
 let problems: string[] = [];
 let wordCount = 0;
@@ -18,7 +20,7 @@ const topics: TopicFile[] = [];
 for (const fileName of fileNames) {
   try {
     const data = JSON.parse(readFileSync(join(contentDir, fileName), "utf8"));
-    const found = validateTopic(data, fileName);
+    const found = validateTopic(data, basename(fileName));
     problems = problems.concat(found);
     if (found.length === 0) topics.push(data);
     wordCount += Array.isArray(data.words) ? data.words.length : 0;

@@ -135,12 +135,14 @@ test("listKeys gives the keys of the current course", () => {
 
 test("all courses completely practised fit into the account (1 MB), and unpacking gives the same data", () => {
   const folder = new URL("../content/", import.meta.url);
-  const words = readdirSync(folder)
+  const wordsIn = (folder: URL) => readdirSync(folder)
     .filter((file) => file.endsWith(".json"))
     .flatMap((file) => {
       const topic: TopicFile = JSON.parse(readFileSync(new URL(file, folder), "utf8"));
       return topic.words.map((w) => ({ ...w, key: `${topic.id}:${w.id}` }) as Word);
     });
+  const words = wordsIn(folder);
+  const englishKeys = [...words, ...wordsIn(new URL("en/", folder))].map((w) => w.key);
   const swedishFolder = new URL("sv/", folder);
   const swedishKeys = readdirSync(swedishFolder).flatMap((file) => {
     const topic: TopicFile<SwedishEntry> = JSON.parse(readFileSync(new URL(file, swedishFolder), "utf8"));
@@ -163,7 +165,7 @@ test("all courses completely practised fit into the account (1 MB), and unpackin
   };
   const day = { answers: 100, correct: 90, ms: 1234567, sessions: 9, planDone: true };
   const activity = Object.fromEntries(Array.from({ length: 730 }, (_, i) => [addDays("2026-12-22", i), i % 2 ? day : { ...day, en: { planDone: true }, sv: { planDone: true } }]));
-  const data = { activity, ...course(""), ...course("en:"), ...course("sv:", swedishKeys) };
+  const data = { activity, ...course(""), ...course("en:", englishKeys), ...course("sv:", swedishKeys) };
 
   const packed = pack(data);
   const bytes = new Blob([JSON.stringify(packed)]).size;

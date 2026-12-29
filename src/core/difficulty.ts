@@ -6,7 +6,7 @@
  * - Too hard: with A1 + A2 switched on, a round starts mostly with A1 and brings in
  *   more A2 as the learner learns A1 words (`a2Share`).
  *
- * The Swedish course works the same way with B1 and B2.
+ * Other levels work the same way: the easiest one that is switched on counts as "A1" here, harder ones as "A2".
  *
  * Pure logic (no storage), so it can be tested. `levelFit.ts` builds the context in the browser.
  */
@@ -16,12 +16,13 @@ import { shuffle } from "./random.ts";
 export type LevelFit = {
   /** True if the learner already knows this word well. */
   isLearned: (wordKey: string) => boolean;
-  /** Part of a round (0–1) that may be words of the higher level (A2 or B2) when both levels are on. */
+  /** Part of a round (0–1) that may be words of a higher level than `base` when more than one is on. */
   a2Share: number;
+  /** The easiest level that is switched on. Default: A1. */
+  base?: Level;
 };
 
-/** The harder level of each course. */
-const HIGHER_LEVELS: Level[] = ["A2", "B2"];
+const LEVELS: Level[] = ["A1", "A2", "B1", "B2"];
 
 /** Share of a round used to review learned words. */
 export const REVIEW_SHARE = 0.2;
@@ -50,8 +51,9 @@ export function fitWords<W extends Word>(ordered: W[], count: number, fit: Level
   const freshCount = count - reviewCount;
 
   // 2. New words: A1 and A2 by the A2 share. Words of other levels (own exercises) count as A1.
-  const a2 = fresh.filter((w) => HIGHER_LEVELS.includes(w.level));
-  const a1 = fresh.filter((w) => !HIGHER_LEVELS.includes(w.level));
+  const isHigher = (w: W) => LEVELS.indexOf(w.level) > LEVELS.indexOf(fit.base ?? "A1");
+  const a2 = fresh.filter(isHigher);
+  const a1 = fresh.filter((w) => !isHigher(w));
   let picked: W[];
   if (a1.length === 0 || a2.length === 0) {
     picked = fresh.slice(0, freshCount);

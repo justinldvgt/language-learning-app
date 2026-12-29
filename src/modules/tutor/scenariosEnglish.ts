@@ -560,4 +560,184 @@ export const ENGLISH_SCENARIOS: Scenario[] = [
       },
     ],
   },
+  // ---------- B1 and B2 ----------
+  {
+    id: "job-interview",
+    icon: "💼",
+    title: both("A job interview in English", "Ein Vorstellungsgespräch auf Englisch"),
+    level: "B1",
+    role: both("Karen Miller, who is interviewing you for a job", "Karen Miller, die mit dir ein Vorstellungsgespräch führt"),
+    goal: both("Talk about your experience, your strengths and your salary.", "Sprich über deine Erfahrung, deine Stärken und dein Gehalt."),
+    steps: [
+      {
+        id: "welcome",
+        tutor: { en: "Hello, I'm Karen Miller. Thank you for coming in. Did you find us easily?", de: "Hallo, ich bin Karen Miller. Danke, dass Sie gekommen sind. Haben Sie gut zu uns gefunden?" },
+        replies: [
+          { en: "Yes, it was easy to find.", de: "Ja, es war leicht zu finden.", reaction: { en: "Great, let's get started.", de: "Super, dann fangen wir an." } },
+          { en: "Yes, thank you for inviting me.", de: "Ja, danke für die Einladung.", reaction: { en: "We're happy to have you here.", de: "Wir freuen uns, dass Sie hier sind." } },
+        ],
+      },
+      {
+        id: "experience",
+        tutor: { en: "Could you tell me about your work experience?", de: "Könnten Sie mir von Ihrer Berufserfahrung erzählen?" },
+        replies: [
+          { en: "I've been working as ___ for five years.", de: "Ich arbeite seit fünf Jahren als ___.", fill: [{ en: "a teacher", de: "Lehrerin" }, { en: "a software developer", de: "Softwareentwickler" }, { en: "a nurse", de: "Krankenpflegerin" }], reaction: { en: "That sounds interesting.", de: "Das klingt interessant." } },
+          { en: "I used to work for ___.", de: "Früher habe ich für ___ gearbeitet.", fill: [{ en: "a bank", de: "eine Bank" }, { en: "a travel agency", de: "ein Reisebüro" }, { en: "a small company", de: "eine kleine Firma" }], reaction: { en: "What a useful experience!", de: "Was für eine nützliche Erfahrung!" } },
+        ],
+      },
+      {
+        id: "why",
+        tutor: { en: "Why did you apply for this position?", de: "Warum haben Sie sich auf diese Stelle beworben?" },
+        replies: [
+          { en: "I'm looking for a new challenge.", de: "Ich suche eine neue Herausforderung.", reaction: { en: "You will find one here!", de: "Die finden Sie hier!" } },
+          { en: "I'm interested in working with people from other countries.", de: "Ich möchte gern mit Menschen aus anderen Ländern arbeiten.", reaction: { en: "We have people from twelve countries in our team.", de: "In unserem Team sind Menschen aus zwölf Ländern." } },
+          { en: "I've heard a lot of good things about your company.", de: "Ich habe viel Gutes über Ihre Firma gehört.", reaction: { en: "Thank you, that's nice to hear.", de: "Danke, das hört man gern." } },
+        ],
+      },
+      {
+        id: "strength",
+        tutor: { en: "What would you say is your biggest strength?", de: "Was ist Ihrer Meinung nach Ihre größte Stärke?" },
+        replies: [
+          { en: "I'm good at ___.", de: "Ich bin gut darin, ___.", fill: [{ en: "solving problems", de: "Probleme zu lösen" }, { en: "explaining things", de: "Dinge zu erklären" }, { en: "organizing events", de: "Veranstaltungen zu organisieren" }], reaction: { en: "That's exactly what we need.", de: "Genau das brauchen wir." } },
+          { en: "I stay calm when things get stressful.", de: "Ich bleibe ruhig, wenn es stressig wird.", reaction: { en: "That's very important in this job.", de: "Das ist in diesem Beruf sehr wichtig." } },
+        ],
+      },
+      {
+        id: "problem",
+        tutor: { en: "Can you describe a problem you had at work and how you solved it?", de: "Können Sie ein Problem bei der Arbeit beschreiben und wie Sie es gelöst haben?" },
+        replies: [
+          { en: "We were running out of time, so I asked another team for help.", de: "Uns lief die Zeit davon, also bat ich ein anderes Team um Hilfe.", reaction: { en: "That was a smart decision.", de: "Das war eine kluge Entscheidung." } },
+          { en: "I had made a mistake, but I told my boss immediately.", de: "Ich hatte einen Fehler gemacht, sagte es aber sofort meinem Chef.", reaction: { en: "I like how honest you are.", de: "Mir gefällt, wie ehrlich Sie sind." } },
+        ],
+      },
+      {
+        id: "salary",
+        tutor: { en: "What are your salary expectations?", de: "Was sind Ihre Gehaltsvorstellungen?" },
+        replies: [
+          { en: "I was thinking of around ___.", de: "Ich dachte an etwa ___.", fill: [{ en: "fifty thousand a year", de: "fünfzigtausend im Jahr" }, { en: "four thousand a month", de: "viertausend im Monat" }], reaction: { en: "Okay, I'll write that down.", de: "Okay, das schreibe ich mir auf." } },
+          { en: "It depends on the responsibilities.", de: "Das kommt auf die Aufgaben an.", reaction: { en: "Of course, we can talk about that later.", de: "Natürlich, darüber können wir später sprechen." } },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "Thank you. We'll let you know by Friday. Do you have any questions?", de: "Danke. Wir geben Ihnen bis Freitag Bescheid. Haben Sie noch Fragen?" },
+        replies: [
+          { en: "Would it be possible to work from home sometimes?", de: "Wäre es möglich, manchmal von zu Hause aus zu arbeiten?", reaction: { en: "Yes, two days a week. Have a nice day!", de: "Ja, zwei Tage pro Woche. Einen schönen Tag noch!" }, next: "end" },
+          { en: "No, you've answered all my questions. Thank you!", de: "Nein, Sie haben alle meine Fragen beantwortet. Danke!", reaction: { en: "Thank you, and have a nice day!", de: "Danke, und einen schönen Tag noch!" }, next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "hotel-complaint",
+    icon: "🛎️",
+    title: both("A problem at the hotel", "Ein Problem im Hotel"),
+    level: "B1",
+    role: both("Jason, who works at the front desk", "Jason, der an der Rezeption arbeitet"),
+    goal: both("Complain politely, explain the problem and agree on a solution.", "Beschwere dich höflich, erkläre das Problem und finde eine Lösung."),
+    steps: [
+      {
+        id: "hello",
+        tutor: { en: "Good evening, front desk. How can I help you?", de: "Guten Abend, hier ist die Rezeption. Wie kann ich Ihnen helfen?" },
+        replies: [
+          { en: "I'm afraid there's a problem with my room.", de: "Leider gibt es ein Problem mit meinem Zimmer.", reaction: { en: "I'm sorry to hear that.", de: "Das tut mir leid." } },
+          { en: "I'd like to make a complaint.", de: "Ich möchte mich beschweren.", reaction: { en: "Oh, I'm very sorry.", de: "Oh, das tut mir sehr leid." } },
+        ],
+      },
+      {
+        id: "problem",
+        tutor: { en: "What exactly is wrong?", de: "Was genau stimmt nicht?" },
+        replies: [
+          { en: "The ___ doesn't work.", de: "___ funktioniert nicht.", fill: [{ en: "shower", de: "Die Dusche" }, { en: "heating", de: "Die Heizung" }, { en: "air conditioning", de: "Die Klimaanlage" }], reaction: { en: "I see, that's annoying.", de: "Verstehe, das ist ärgerlich." } },
+          { en: "The room hasn't been cleaned.", de: "Das Zimmer ist nicht geputzt worden.", reaction: { en: "That should never happen.", de: "Das dürfte nie passieren." } },
+          { en: "It's so noisy that I can't sleep.", de: "Es ist so laut, dass ich nicht schlafen kann.", reaction: { en: "I understand, that must be terrible.", de: "Ich verstehe, das muss schrecklich sein." } },
+        ],
+      },
+      {
+        id: "offer",
+        tutor: { en: "I could send somebody up, or you could move to another room.", de: "Ich könnte jemanden hochschicken, oder Sie könnten in ein anderes Zimmer ziehen." },
+        replies: [
+          { en: "I'd rather move to another room.", de: "Ich würde lieber in ein anderes Zimmer ziehen.", reaction: { en: "No problem, there's a quiet one on the sixth floor.", de: "Kein Problem, im fünften Stock ist ein ruhiges frei." } },
+          { en: "Could you send somebody right away?", de: "Könnten Sie sofort jemanden schicken?", reaction: { en: "Yes, somebody will be there in ten minutes.", de: "Ja, in zehn Minuten ist jemand da." } },
+        ],
+      },
+      {
+        id: "sorry",
+        tutor: { en: "Is there anything else I can do for you?", de: "Kann ich sonst noch etwas für Sie tun?" },
+        replies: [
+          { en: "I think I should get a discount.", de: "Ich finde, ich sollte einen Rabatt bekommen.", reaction: { en: "You're right. I'll take twenty percent off your bill.", de: "Sie haben recht. Ich ziehe zwanzig Prozent von Ihrer Rechnung ab." } },
+          { en: "Could I check out a little later tomorrow?", de: "Könnte ich morgen etwas später auschecken?", reaction: { en: "Of course, you can stay until one.", de: "Natürlich, Sie können bis eins bleiben." } },
+          { en: "No, that's all. Thank you for your help.", de: "Nein, das ist alles. Danke für Ihre Hilfe.", reaction: { en: "You're welcome.", de: "Gern geschehen." } },
+        ],
+      },
+      {
+        id: "bye",
+        tutor: { en: "Thank you for your patience, and good night.", de: "Danke für Ihre Geduld und gute Nacht." },
+        replies: [
+          { en: "Good night!", de: "Gute Nacht!", next: "end" },
+          { en: "Thanks for solving the problem so quickly.", de: "Danke, dass Sie das Problem so schnell gelöst haben.", next: "end" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "home-office-debate",
+    icon: "⚖️",
+    title: both("Discuss working from home", "Über Homeoffice diskutieren"),
+    level: "B2",
+    role: both("Rachel, a colleague who prefers the office", "Rachel, eine Kollegin, die lieber im Büro arbeitet"),
+    goal: both("Give your opinion, disagree politely and find a compromise.", "Sag deine Meinung, widersprich höflich und finde einen Kompromiss."),
+    steps: [
+      {
+        id: "start",
+        tutor: { en: "Have you heard? They want everybody back in the office. I think that's a good idea. What do you think?", de: "Hast du gehört? Alle sollen zurück ins Büro. Ich finde das gut. Was meinst du?" },
+        replies: [
+          { en: "To be honest, I don't agree.", de: "Ehrlich gesagt sehe ich das anders.", reaction: { en: "Really? Tell me why.", de: "Wirklich? Sag mir, warum." } },
+          { en: "I see your point, but I'm not convinced.", de: "Ich verstehe, was du meinst, aber ich bin nicht überzeugt.", reaction: { en: "Okay, then try to convince me.", de: "Okay, dann versuch, mich zu überzeugen." } },
+          { en: "It depends on the job.", de: "Das kommt auf die Arbeit an.", reaction: { en: "That's true, but let's talk about our team.", de: "Stimmt, aber reden wir über unser Team." } },
+        ],
+      },
+      {
+        id: "argument",
+        tutor: { en: "So what's the biggest advantage of working from home?", de: "Was ist denn der größte Vorteil am Homeoffice?" },
+        replies: [
+          { en: "I get more done because nobody interrupts me.", de: "Ich schaffe mehr, weil mich niemand unterbricht.", reaction: { en: "I have to admit, the office can be loud.", de: "Ich muss zugeben, dass es im Büro laut sein kann." } },
+          { en: "I save two hours a day because I don't have to commute.", de: "Ich spare zwei Stunden am Tag, weil ich nicht pendeln muss.", reaction: { en: "Wow, that's a lot of time.", de: "Wow, das ist viel Zeit." } },
+          { en: "If I had to come in every day, I would look for another job.", de: "Wenn ich jeden Tag kommen müsste, würde ich mir eine andere Stelle suchen.", reaction: { en: "I didn't know it was so important to you.", de: "Ich wusste nicht, dass es dir so wichtig ist." } },
+        ],
+      },
+      {
+        id: "counter",
+        tutor: { en: "But don't you miss your colleagues? Good ideas often come up during a coffee break.", de: "Aber fehlen dir die Kollegen nicht? Gute Ideen entstehen oft in der Kaffeepause." },
+        replies: [
+          { en: "That may be true, but we can also meet online.", de: "Das mag stimmen, aber wir können uns auch online treffen.", reaction: { en: "That's not the same, in my opinion.", de: "Das ist meiner Meinung nach nicht dasselbe." } },
+          { en: "You have a point there. I do feel lonely sometimes.", de: "Da hast du recht. Manchmal fühle ich mich wirklich einsam.", reaction: { en: "I'm glad you say that.", de: "Ich bin froh, dass du das sagst." } },
+        ],
+      },
+      {
+        id: "new-people",
+        tutor: { en: "And what about new employees? They learn much faster when somebody sits next to them.", de: "Und was ist mit neuen Mitarbeitern? Sie lernen viel schneller, wenn jemand neben ihnen sitzt." },
+        replies: [
+          { en: "I hadn't thought of that.", de: "Daran hatte ich nicht gedacht.", reaction: { en: "I wish our boss had explained it like that.", de: "Ich wünschte, unser Chef hätte es so erklärt." } },
+          { en: "On the other hand, they could have a mentor online.", de: "Andererseits könnten sie online einen Mentor haben.", reaction: { en: "Maybe, but it takes more effort.", de: "Vielleicht, aber es kostet mehr Mühe." } },
+        ],
+      },
+      {
+        id: "compromise",
+        tutor: { en: "So, can we find a compromise?", de: "Also, finden wir einen Kompromiss?" },
+        replies: [
+          { en: "What if we all came in on ___?", de: "Was wäre, wenn wir alle am ___ kämen?", fill: [{ en: "Tuesdays", de: "Dienstag" }, { en: "Wednesdays", de: "Mittwoch" }, { en: "Thursdays", de: "Donnerstag" }], reaction: { en: "That sounds reasonable. I could live with that.", de: "Das klingt vernünftig. Damit könnte ich leben." } },
+          { en: "I'd suggest two days at home and three in the office.", de: "Ich würde zwei Tage zu Hause und drei im Büro vorschlagen.", reaction: { en: "That sounds reasonable. I could live with that.", de: "Das klingt vernünftig. Damit könnte ich leben." } },
+        ],
+      },
+      {
+        id: "end",
+        tutor: { en: "Should we suggest it to our boss together?", de: "Sollen wir es unserem Chef zusammen vorschlagen?" },
+        replies: [
+          { en: "Yes, let's do it this afternoon.", de: "Ja, machen wir das heute Nachmittag.", reaction: { en: "Great, I'm looking forward to it!", de: "Super, ich freue mich darauf!" }, next: "end" },
+          { en: "I'd rather write down our arguments first.", de: "Ich würde lieber erst unsere Argumente aufschreiben.", reaction: { en: "Good idea, let's prepare it well.", de: "Gute Idee, bereiten wir es gut vor." }, next: "end" },
+        ],
+      },
+    ],
+  },
 ];

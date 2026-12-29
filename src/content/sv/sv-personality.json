@@ -1,0 +1,32 @@
+{
+  "id": "sv-personality",
+  "title": "Personality",
+  "icon": "🧑",
+  "description": "Describe what people are like.",
+  "words": [
+    {"id": "envis", "swedish": "envis", "article": null, "definite": null, "plural": null, "english": "stubborn", "type": "adjective", "level": "B1", "example": {"swedish": "Min son är envis som en åsna.", "english": "My son is as stubborn as a mule."}},
+    {"id": "blyg", "swedish": "blyg", "article": null, "definite": null, "plural": null, "english": "shy", "type": "adjective", "level": "B1", "example": {"swedish": "Hon var blyg som barn.", "english": "She was shy as a child."}},
+    {"id": "generos", "swedish": "generös", "article": null, "definite": null, "plural": null, "english": "generous", "type": "adjective", "level": "B1", "example": {"swedish": "Tack, du är för generös!", "english": "Thank you, you're too generous!"}},
+    {"id": "palitlig", "swedish": "pålitlig", "article": null, "definite": null, "plural": null, "english": "reliable", "type": "adjective", "level": "B1", "example": {"swedish": "Vi söker en pålitlig medarbetare.", "english": "We are looking for a reliable employee."}},
+    {"id": "talmodig", "swedish": "tålmodig", "article": null, "definite": null, "plural": null, "english": "patient", "type": "adjective", "level": "B1", "example": {"swedish": "En bra lärare är tålmodig.", "english": "A good teacher is patient."}},
+    {"id": "otalig", "swedish": "otålig", "article": null, "definite": null, "plural": null, "english": "impatient", "type": "adjective", "level": "B1", "example": {"swedish": "Bli inte otålig, det tar tid.", "english": "Don't get impatient, it takes time."}},
+    {"id": "lugn", "swedish": "lugn", "article": null, "definite": null, "plural": null, "english": "calm", "type": "adjective", "level": "B1", "example": {"swedish": "Han är alltid lugn i möten.", "english": "He is always calm in meetings."}},
+    {"id": "snall", "swedish": "snäll", "article": null, "definite": null, "plural": null, "english": "kind", "type": "adjective", "level": "B1", "example": {"swedish": "Det var snällt av dig att hjälpa till.", "english": "It was kind of you to help."}},
+    {"id": "elak", "swedish": "elak", "article": null, "definite": null, "plural": null, "english": "mean / nasty", "type": "adjective", "level": "B1", "example": {"swedish": "Var inte elak mot din bror!", "english": "Don't be mean to your brother!"}},
+    {"id": "arlig", "swedish": "ärlig", "article": null, "definite": null, "plural": null, "english": "honest", "type": "adjective", "level": "B1", "example": {"swedish": "Kan jag vara ärlig mot dig?", "english": "Can I be honest with you?"}},
+    {"id": "lat", "swedish": "lat", "article": null, "definite": null, "plural": null, "english": "lazy", "type": "adjective", "level": "B1", "example": {"swedish": "I dag känner jag mig lat.", "english": "Today I feel lazy."}},
+    {"id": "flitig", "swedish": "flitig", "article": null, "definite": null, "plural": null, "english": "hard-working", "synonyms": ["arbetsam"], "type": "adjective", "level": "B1", "example": {"swedish": "Hon är den mest flitiga studenten.", "english": "She is the most hard-working student."}},
+    {"id": "klok", "swedish": "klok", "article": null, "definite": null, "plural": null, "english": "wise", "type": "adjective", "level": "B1", "example": {"swedish": "Min mormor är en klok kvinna.", "english": "My grandmother is a wise woman."}},
+    {"id": "artig", "swedish": "artig", "article": null, "definite": null, "plural": null, "english": "polite", "type": "adjective", "level": "B1", "example": {"swedish": "Det är artigt att säga tack.", "english": "It is polite to say thank you."}},
+    {"id": "spontan", "swedish": "spontan", "article": null, "definite": null, "plural": null, "english": "spontaneous", "type": "adjective", "level": "B1", "example": {"swedish": "Svenskar är kanske inte så spontana.", "english": "Swedes are perhaps not so spontaneous."}},
+    {"id": "bestamd", "swedish": "bestämd", "article": null, "definite": null, "plural": null, "english": "firm / determined", "type": "adjective", "level": "B2", "example": {"swedish": "Chefen är vänlig men bestämd.", "english": "The boss is friendly but firm."}},
+    {"id": "odmjuk", "swedish": "ödmjuk", "article": null, "definite": null, "plural": null, "english": "humble", "type": "adjective", "level": "B2", "example": {"swedish": "Trots framgången är han ödmjuk.", "english": "Despite his success he is humble."}},
+    {"id": "sjalvsaker", "swedish": "självsäker", "article": null, "definite": null, "plural": null, "english": "confident", "type": "adjective", "level": "B2", "example": {"swedish": "Hon verkar självsäker på scenen.", "english": "She seems confident on stage."}},
+    {"id": "omtanksam", "swedish": "omtänksam", "article": null, "definite": null, "plural": null, "english": "considerate / caring", "type": "adjective", "level": "B2", "example": {"swedish": "Vilken omtänksam present!", "english": "What a considerate present!"}},
+    {"id": "utatriktad", "swedish": "utåtriktad", "article": null, "definite": null, "plural": null, "english": "outgoing", "type": "adjective", "level": "B2", "example": {"swedish": "Till säljteamet söker vi en utåtriktad person.", "english": "For the sales team we are looking for an outgoing person."}},
+    {"id": "tystlaten", "swedish": "tystlåten", "article": null, "definite": null, "plural": null, "english": "quiet / reserved", "type": "adjective", "level": "B2", "example": {"swedish": "Han är tystlåten i stora grupper.", "english": "He is quiet in large groups."}},
+    {"id": "fordomsfri", "swedish": "fördomsfri", "article": null, "definite": null, "plural": null, "english": "open-minded", "synonyms": ["öppensinnad"], "type": "adjective", "level": "B2", "example": {"swedish": "Försök att vara fördomsfri.", "english": "Try to be open-minded."}},
+    {"id": "egoistisk", "swedish": "egoistisk", "article": null, "definite": null, "plural": null, "english": "selfish", "synonyms": ["självisk"], "type": "adjective", "level": "B2", "example": {"swedish": "Det var ett egoistiskt beslut.", "english": "It was a selfish decision."}},
+    {"id": "personlighet", "swedish": "personlighet", "article": "en", "definite": "personligheten", "plural": "personligheter", "english": "personality", "type": "noun", "level": "B1", "example": {"swedish": "Hon har en stark personlighet.", "english": "She has a strong personality."}}
+  ]
+}

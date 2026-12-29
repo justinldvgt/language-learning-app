@@ -1,0 +1,32 @@
+{
+  "id": "en-money",
+  "title": "Money & consumption",
+  "icon": "💰",
+  "description": "Spending, saving and complaints.",
+  "words": [
+    {"id": "einkommen", "german": "Einkommen", "article": "das", "plural": "Einkommen", "english": "income", "type": "noun", "level": "B1", "example": {"german": "Die Hälfte meines Einkommens geht für die Miete weg.", "english": "Half of my income goes to rent."}},
+    {"id": "ausgabe", "german": "Ausgabe", "article": "die", "plural": "Ausgaben", "english": "expense", "type": "noun", "level": "B1", "example": {"german": "Das neue Dach war eine große Ausgabe.", "english": "The new roof was a big expense."}},
+    {"id": "schulden", "german": "Schulden", "article": "die", "plural": "Schulden", "english": "debt", "englishPlural": "debts", "type": "noun", "level": "B2", "example": {"german": "Er versucht, seine Schulden loszuwerden.", "english": "He is trying to get out of debt."}},
+    {"id": "kredit", "german": "Kredit", "article": "der", "plural": "Kredite", "english": "loan / credit", "synonyms": ["das Darlehen"], "type": "noun", "level": "B2", "example": {"german": "Sie haben einen Kredit aufgenommen, um ein Haus zu kaufen.", "english": "They took out a loan to buy a house."}},
+    {"id": "versicherung", "german": "Versicherung", "article": "die", "plural": "Versicherungen", "english": "insurance", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Hast du eine Reiseversicherung?", "english": "Do you have travel insurance?"}},
+    {"id": "rueckerstattung", "german": "Rückerstattung", "article": "die", "plural": "Rückerstattungen", "english": "refund", "type": "noun", "level": "B1", "example": {"german": "Ich hätte gern eine Rückerstattung.", "english": "I would like a refund."}},
+    {"id": "beschwerde", "german": "Beschwerde", "article": "die", "plural": "Beschwerden", "english": "complaint", "type": "noun", "level": "B1", "example": {"german": "Ich möchte eine Beschwerde vorbringen.", "english": "I would like to make a complaint."}},
+    {"id": "gebuehr", "german": "Gebühr", "article": "die", "plural": "Gebühren", "english": "fee / charge", "type": "noun", "level": "B1", "example": {"german": "Für das Parken gibt es eine kleine Gebühr.", "english": "There is a small fee for parking."}},
+    {"id": "qualitaet", "german": "Qualität", "article": "die", "plural": "Qualitäten", "english": "quality (how good something is)", "type": "noun", "level": "B1", "example": {"german": "Die Qualität ist ausgezeichnet.", "english": "The quality is excellent."}},
+    {"id": "nachfrage", "german": "Nachfrage", "article": "die", "plural": null, "english": "demand", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Die Nachfrage nach Fahrrädern ist hoch.", "english": "The demand for bikes is high."}},
+    {"id": "lieferung", "german": "Lieferung", "article": "die", "plural": "Lieferungen", "english": "delivery", "type": "noun", "level": "B1", "example": {"german": "Die Lieferung dauert drei Tage.", "english": "The delivery takes three days."}},
+    {"id": "vermoegen", "german": "Vermögen", "article": "das", "plural": "Vermögen", "english": "fortune / wealth", "type": "noun", "level": "B2", "example": {"german": "Er hat mit seiner App ein Vermögen gemacht.", "english": "He made a fortune with his app."}},
+    {"id": "verbraucher", "german": "Verbraucher", "article": "der", "plural": "Verbraucher", "english": "consumer", "synonyms": ["der Konsument"], "type": "noun", "level": "B2", "example": {"german": "Am Ende zahlt der Verbraucher den Preis.", "english": "The consumer pays the price in the end."}},
+    {"id": "sich-leisten", "german": "sich leisten", "article": null, "plural": null, "english": "to afford", "type": "verb", "level": "B1", "example": {"german": "Wir können uns kein neues Auto leisten.", "english": "We can't afford a new car."}},
+    {"id": "ausgeben", "german": "ausgeben", "article": null, "plural": null, "english": "to spend (money)", "type": "verb", "level": "B1", "example": {"german": "Ich gebe zu viel für Kleidung aus.", "english": "I spend too much on clothes."}},
+    {"id": "leihen", "german": "leihen", "article": null, "plural": null, "english": "to lend / to borrow", "type": "verb", "level": "B1", "example": {"german": "Kannst du mir zehn Dollar leihen?", "english": "Can you lend me ten dollars?"}},
+    {"id": "schulden-verb", "german": "schulden", "article": null, "plural": null, "english": "to owe", "type": "verb", "level": "B2", "example": {"german": "Du schuldest mir eine Erklärung.", "english": "You owe me an explanation."}},
+    {"id": "sich-beschweren", "german": "sich beschweren", "article": null, "plural": null, "english": "to complain", "type": "verb", "level": "B1", "example": {"german": "Ich möchte mich über den Lärm beschweren.", "english": "I'd like to complain about the noise."}},
+    {"id": "investieren", "german": "investieren", "article": null, "plural": null, "english": "to invest", "type": "verb", "level": "B2", "example": {"german": "Sie wollen in Solarenergie investieren.", "english": "They want to invest in solar energy."}},
+    {"id": "ueberweisen", "german": "überweisen", "article": null, "plural": null, "english": "to transfer (money)", "englishSynonyms": ["wire"], "type": "verb", "level": "B1", "example": {"german": "Ich überweise das Geld heute.", "english": "I'll transfer the money today."}},
+    {"id": "gebraucht", "german": "gebraucht", "article": null, "plural": null, "english": "used / second-hand", "englishSynonyms": ["pre-owned"], "type": "adjective", "level": "B1", "example": {"german": "Ich habe ein gebrauchtes Auto gekauft.", "english": "I bought a used car."}},
+    {"id": "wertvoll", "german": "wertvoll", "article": null, "plural": null, "english": "valuable", "englishSynonyms": ["precious"], "type": "adjective", "level": "B2", "example": {"german": "Dieses Gemälde ist sehr wertvoll.", "english": "This painting is very valuable."}},
+    {"id": "wertlos", "german": "wertlos", "article": null, "plural": null, "english": "worthless", "type": "adjective", "level": "B2", "example": {"german": "Die alten Münzen sind wertlos.", "english": "The old coins are worthless."}},
+    {"id": "verfuegbar", "german": "verfügbar", "article": null, "plural": null, "english": "available", "type": "adjective", "level": "B1", "example": {"german": "Das Produkt ist gerade nicht verfügbar.", "english": "The product isn't available right now."}}
+  ]
+}

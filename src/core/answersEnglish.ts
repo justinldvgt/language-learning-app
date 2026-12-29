@@ -29,6 +29,7 @@ const LONG_FORMS: [RegExp, string][] = [
 const NO_APOSTROPHE: Record<string, string> = {
   im: "I am", id: "I would", ive: "I have", youre: "you are", theyre: "they are", shes: "she is", hes: "he is", thats: "that is", whats: "what is",
   dont: "do not", doesnt: "does not", didnt: "did not", isnt: "is not", arent: "are not", wasnt: "was not", cant: "cannot", couldnt: "could not", havent: "have not", hasnt: "has not",
+  theres: "there is", whos: "who is", wheres: "where is", youve: "you have", weve: "we have", theyve: "they have", wont: "will not", wouldnt: "would not", shouldnt: "should not", werent: "were not", hadnt: "had not",
   lets: "let is", // "let's" becomes "let is" too, so both compare as equal
 };
 

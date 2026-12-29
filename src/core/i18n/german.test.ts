@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { parseSync } from "vite";
 import { SCENES } from "../../modules/describe/scenes.ts";
+import { ENGLISH_STORIES } from "../../modules/listening/storiesEnglish.ts";
 import { SWEDISH_STORIES } from "../../modules/listening/storiesSwedish.ts";
 import { SWEDISH_TOPICS } from "../../modules/grammar/topicsSwedish.ts";
 import { TOPICS } from "../../modules/grammar/topics.ts";
@@ -20,6 +21,7 @@ import { SWEDISH_GLOSSARY } from "../../modules/tutor/glossarySwedish.ts";
 import { SWEDISH_SCENARIOS } from "../../modules/tutor/scenariosSwedish.ts";
 import { ENGLISH_TOPICS } from "../../modules/grammar/topicsEnglish.ts";
 import { ENGLISH_CHAPTERS } from "../../modules/guidebook/chaptersEnglish.ts";
+import { SWEDISH_CHAPTERS } from "../../modules/guidebook/chaptersSwedish.ts";
 import { LESSON_PAIRS } from "./both.ts";
 import { GERMAN } from "./german.ts";
 import { GERMAN_LESSONS } from "./germanLessons.ts";
@@ -91,8 +93,8 @@ for (const file of files) {
 for (const file of readdirSync(SRC + "content").filter((f) => f.endsWith(".json"))) {
   used.set((JSON.parse(readFileSync(SRC + "content/" + file, "utf8")) as { title: string }).title, file);
 }
-for (const file of readdirSync(SRC + "content/sv")) {
-  used.set((JSON.parse(readFileSync(SRC + "content/sv/" + file, "utf8")) as { title: string }).title, file);
+for (const folder of ["content/en/", "content/sv/"]) {
+  for (const file of readdirSync(SRC + folder)) used.set((JSON.parse(readFileSync(SRC + folder + file, "utf8")) as { title: string }).title, file);
 }
 for (const type of ["noun", "verb", "adjective", "adverb", "number", "phrase", "conjunction"]) used.set(type, "word types");
 for (const s of SCENARIOS) [s.title, s.role, s.goal].forEach((text) => used.set(text, "scenarios.ts"));
@@ -127,10 +129,10 @@ test("every grammar explanation has a German version", () => {
 test("the lessons of the English and Swedish courses are written with both()", () => {
   const texts = [
     ...[...ENGLISH_TOPICS, ...SWEDISH_TOPICS].flatMap((t) => [t.title, t.summary, ...t.rules, ...t.questions.map((q) => q.why)]),
-    ...ENGLISH_CHAPTERS.flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
+    ...[...ENGLISH_CHAPTERS, ...SWEDISH_CHAPTERS].flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
   ];
   assert.deepEqual(texts.filter((text) => !(text in LESSON_PAIRS)), []);
-  assert.deepEqual(SWEDISH_STORIES.map((s) => s.title).filter((text) => !(text in LESSON_PAIRS)), []);
+  assert.deepEqual([...ENGLISH_STORIES, ...SWEDISH_STORIES].map((s) => s.title).filter((text) => !(text in LESSON_PAIRS)), []);
   const chats = [...[...ENGLISH_SCENARIOS, ...SWEDISH_SCENARIOS].flatMap((s) => [s.title, s.role, s.goal]), ...[ENGLISH_GLOSSARY, SWEDISH_GLOSSARY].flatMap((g) => Object.values(g)).flatMap(({ note }) => note ?? [])];
   assert.deepEqual(chats.filter((text) => !(text in LESSON_PAIRS) && !(text in GERMAN)), []);
   // The same English text must not mean something else on another screen.

@@ -1,0 +1,32 @@
+{
+  "id": "en-media",
+  "title": "Media & internet",
+  "icon": "📰",
+  "description": "News, social media and what to believe.",
+  "words": [
+    {"id": "schlagzeile", "german": "Schlagzeile", "article": "die", "plural": "Schlagzeilen", "english": "headline", "type": "noun", "level": "B1", "example": {"german": "Ich habe nur die Schlagzeile gelesen.", "english": "I only read the headline."}},
+    {"id": "artikel", "german": "Artikel", "article": "der", "plural": "Artikel", "english": "article", "type": "noun", "level": "B1", "example": {"german": "Sie hat einen Artikel über die Stadt geschrieben.", "english": "She wrote an article about the city."}},
+    {"id": "journalist", "german": "Journalist", "article": "der", "plural": "Journalisten", "english": "journalist", "englishSynonyms": ["reporter"], "type": "noun", "level": "B1", "example": {"german": "Der Journalist stellte eine schwierige Frage.", "english": "The journalist asked a tough question."}},
+    {"id": "werbung", "german": "Werbung", "article": "die", "plural": null, "english": "advertising / commercial", "englishSynonyms": ["ad", "advertisement"], "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Es gibt zu viel Werbung im Fernsehen.", "english": "There is too much advertising on TV."}},
+    {"id": "geruecht", "german": "Gerücht", "article": "das", "plural": "Gerüchte", "english": "rumor", "englishSynonyms": ["rumour"], "type": "noun", "level": "B2", "example": {"german": "Das ist nur ein Gerücht.", "english": "It's just a rumor."}},
+    {"id": "publikum", "german": "Publikum", "article": "das", "plural": null, "english": "audience", "englishPlural": "audiences", "type": "noun", "level": "B2", "example": {"german": "Das Publikum liebte die Show.", "english": "The audience loved the show."}},
+    {"id": "nutzer", "german": "Nutzer", "article": "der", "plural": "Nutzer", "english": "user", "type": "noun", "level": "B1", "example": {"german": "Die App hat eine Million Nutzer.", "english": "The app has a million users."}},
+    {"id": "privatsphaere", "german": "Privatsphäre", "article": "die", "plural": null, "english": "privacy", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Ich mache mir Sorgen um meine Privatsphäre im Netz.", "english": "I worry about my privacy online."}},
+    {"id": "suchmaschine", "german": "Suchmaschine", "article": "die", "plural": "Suchmaschinen", "english": "search engine", "type": "noun", "level": "B1", "example": {"german": "Gib das Wort in eine Suchmaschine ein.", "english": "Type the word into a search engine."}},
+    {"id": "abonnement", "german": "Abonnement", "article": "das", "plural": "Abonnements", "english": "subscription", "type": "noun", "level": "B2", "example": {"german": "Ich habe mein Abonnement gekündigt.", "english": "I canceled my subscription."}},
+    {"id": "veroeffentlichen", "german": "veröffentlichen", "article": null, "plural": null, "english": "to publish", "type": "verb", "level": "B1", "example": {"german": "Sie veröffentlichen jede Woche eine neue Ausgabe.", "english": "They publish a new issue every week."}},
+    {"id": "teilen", "german": "teilen", "article": null, "plural": null, "english": "to share", "type": "verb", "level": "B1", "example": {"german": "Teile diesen Link mit niemandem.", "english": "Don't share this link with anyone."}},
+    {"id": "hochladen", "german": "hochladen", "article": null, "plural": null, "english": "to upload", "type": "verb", "level": "B1", "example": {"german": "Hast du die Fotos hochgeladen?", "english": "Did you upload the photos?"}},
+    {"id": "verbreiten", "german": "verbreiten", "article": null, "plural": null, "english": "to spread", "type": "verb", "level": "B2", "example": {"german": "Falschmeldungen können sich schnell verbreiten.", "english": "False news can spread quickly."}},
+    {"id": "taeuschen", "german": "täuschen", "article": null, "plural": null, "english": "to deceive / to mislead", "type": "verb", "level": "B2", "example": {"german": "Das Bild kann dich täuschen.", "english": "The picture can mislead you."}},
+    {"id": "aktualisieren", "german": "aktualisieren", "article": null, "plural": null, "english": "to update", "type": "verb", "level": "B1", "example": {"german": "Du musst die App aktualisieren.", "english": "You have to update the app."}},
+    {"id": "vertrauen", "german": "vertrauen", "article": null, "plural": null, "english": "to trust", "type": "verb", "level": "B1", "example": {"german": "Du kannst dieser Webseite vertrauen.", "english": "You can trust this website."}},
+    {"id": "ignorieren", "german": "ignorieren", "article": null, "plural": null, "english": "to ignore", "type": "verb", "level": "B1", "example": {"german": "Ignorier die Kommentare einfach.", "english": "Just ignore the comments."}},
+    {"id": "behandeln", "german": "behandeln", "article": null, "plural": null, "english": "to deal with / to treat", "type": "verb", "level": "B2", "example": {"german": "Wir müssen dieses Thema behandeln.", "english": "We have to deal with this topic."}},
+    {"id": "glaubwuerdig", "german": "glaubwürdig", "article": null, "plural": null, "english": "credible", "englishSynonyms": ["believable", "trustworthy"], "type": "adjective", "level": "B2", "example": {"german": "Ist diese Quelle glaubwürdig?", "english": "Is this source credible?"}},
+    {"id": "voreingenommen", "german": "voreingenommen", "article": null, "plural": null, "english": "biased", "englishSynonyms": ["prejudiced"], "type": "adjective", "level": "B2", "example": {"german": "Der Bericht war eindeutig voreingenommen.", "english": "The report was clearly biased."}},
+    {"id": "suechtig", "german": "süchtig", "article": null, "plural": null, "english": "addicted", "type": "adjective", "level": "B2", "example": {"german": "Er ist süchtig nach seinem Handy.", "english": "He is addicted to his phone."}},
+    {"id": "aktuell", "german": "aktuell", "article": null, "plural": null, "english": "current", "englishSynonyms": ["up-to-date", "latest"], "type": "adjective", "level": "B1", "example": {"german": "Das ist ein aktuelles Foto der Stadt.", "english": "This is a current photo of the town."}},
+    {"id": "beruehmt", "german": "berühmt", "article": null, "plural": null, "english": "famous", "englishSynonyms": ["well-known"], "type": "adjective", "level": "B1", "example": {"german": "Sie ist eine berühmte Sängerin.", "english": "She is a famous singer."}}
+  ]
+}

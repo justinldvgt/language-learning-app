@@ -12,6 +12,7 @@ const topics: TopicFile[] = readdirSync(dir)
   .filter((name) => name.endsWith(".json"))
   .map((name) => JSON.parse(readFileSync(join(dir, name), "utf8")));
 const words = topics.flatMap((topic) => topic.words);
+const onlyEnglish: TopicFile[] = readdirSync(join(dir, "en")).map((name) => JSON.parse(readFileSync(join(dir, "en", name), "utf8")));
 
 const entry = (extra: Partial<WordEntry> = {}): WordEntry => ({
   id: "wohnung", german: "Wohnung", article: "die", plural: "Wohnungen", english: "apartment",
@@ -20,9 +21,16 @@ const entry = (extra: Partial<WordEntry> = {}): WordEntry => ({
 const topic = (id: string, ...list: WordEntry[]): TopicFile => ({ id, title: id, icon: "🏠", description: id, words: list });
 
 test("all topic files are valid, without words that appear twice", () => {
-  for (const file of topics) assert.deepEqual(validateTopic(file, `${file.id}.json`), []);
-  assert.deepEqual(findDuplicates(topics), []);
+  const all = [...topics, ...onlyEnglish];
+  for (const file of all) assert.deepEqual(validateTopic(file, `${file.id}.json`), []);
+  assert.deepEqual(findDuplicates(all), []);
   assert.ok(words.length >= 1000);
+});
+
+test("the German course stays at A1 and A2; the extra English words are B1 and B2", () => {
+  assert.ok(words.every((word) => word.level === "A1" || word.level === "A2"));
+  assert.ok(onlyEnglish.length === 10 && onlyEnglish.every((topic) => topic.words.length === 24));
+  assert.ok(onlyEnglish.flatMap((topic) => topic.words).every((word) => word.level === "B1" || word.level === "B2"));
 });
 
 test("every verb has its own grammar note, and no noun gets a wrong article rule", () => {

@@ -1,0 +1,32 @@
+{
+  "id": "en-society",
+  "title": "Society & politics",
+  "icon": "🏛️",
+  "description": "Government, laws and living together.",
+  "words": [
+    {"id": "gesellschaft", "german": "Gesellschaft", "article": "die", "plural": "Gesellschaften", "english": "society", "type": "noun", "level": "B1", "example": {"german": "Wir leben in einer modernen Gesellschaft.", "english": "We live in a modern society."}},
+    {"id": "regierung", "german": "Regierung", "article": "die", "plural": "Regierungen", "english": "government", "type": "noun", "level": "B1", "example": {"german": "Die Regierung hat einen neuen Plan.", "english": "The government has a new plan."}},
+    {"id": "wahl", "german": "Wahl", "article": "die", "plural": "Wahlen", "english": "election / choice", "type": "noun", "level": "B1", "example": {"german": "Die nächste Wahl ist im November.", "english": "The next election is in November."}},
+    {"id": "gesetz", "german": "Gesetz", "article": "das", "plural": "Gesetze", "english": "law", "type": "noun", "level": "B1", "example": {"german": "Das neue Gesetz schützt Kinder.", "english": "The new law protects children."}},
+    {"id": "recht", "german": "Recht", "article": "das", "plural": "Rechte", "english": "right (that you have)", "type": "noun", "level": "B1", "example": {"german": "Jeder hat das Recht auf Bildung.", "english": "Everyone has the right to an education."}},
+    {"id": "buerger", "german": "Bürger", "article": "der", "plural": "Bürger", "english": "citizen", "type": "noun", "level": "B1", "example": {"german": "Jeder Bürger kann wählen.", "english": "Every citizen can vote."}},
+    {"id": "bevoelkerung", "german": "Bevölkerung", "article": "die", "plural": "Bevölkerungen", "english": "population", "type": "noun", "level": "B1", "example": {"german": "Die Bevölkerung wächst schnell.", "english": "The population is growing fast."}},
+    {"id": "freiheit", "german": "Freiheit", "article": "die", "plural": "Freiheiten", "english": "freedom", "englishSynonyms": ["liberty"], "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Meinungsfreiheit ist wichtig.", "english": "Freedom of speech is important."}},
+    {"id": "gleichberechtigung", "german": "Gleichberechtigung", "article": "die", "plural": null, "english": "equality", "englishSynonyms": ["equal rights"], "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Sie kämpfen für Gleichberechtigung.", "english": "They are fighting for equality."}},
+    {"id": "armut", "german": "Armut", "article": "die", "plural": null, "english": "poverty", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Armut ist immer noch ein großes Problem.", "english": "Poverty is still a big problem."}},
+    {"id": "einwanderung", "german": "Einwanderung", "article": "die", "plural": null, "english": "immigration", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Die Einwanderung hat die Stadt verändert.", "english": "Immigration has changed the city."}},
+    {"id": "verbrechen", "german": "Verbrechen", "article": "das", "plural": "Verbrechen", "english": "crime", "type": "noun", "level": "B1", "example": {"german": "Die Polizei hat das Verbrechen aufgeklärt.", "english": "The police solved the crime."}},
+    {"id": "obdachlosigkeit", "german": "Obdachlosigkeit", "article": "die", "plural": null, "english": "homelessness", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Die Stadt will die Obdachlosigkeit beenden.", "english": "The city wants to end homelessness."}},
+    {"id": "wohltaetigkeitsorganisation", "german": "Wohltätigkeitsorganisation", "article": "die", "plural": "Wohltätigkeitsorganisationen", "english": "charity", "type": "noun", "level": "B2", "example": {"german": "Sie spendet jeden Monat Geld an eine Wohltätigkeitsorganisation.", "english": "She gives money to a charity every month."}},
+    {"id": "einfluss", "german": "Einfluss", "article": "der", "plural": "Einflüsse", "english": "influence", "englishSynonyms": ["impact"], "type": "noun", "level": "B2", "example": {"german": "Soziale Medien haben einen großen Einfluss auf uns.", "english": "Social media has a big influence on us."}},
+    {"id": "waehlen", "german": "wählen", "article": null, "plural": null, "english": "to vote / to choose", "englishSynonyms": ["elect"], "type": "verb", "level": "B1", "example": {"german": "Hast du bei der letzten Wahl gewählt?", "english": "Did you vote in the last election?"}},
+    {"id": "schuetzen", "german": "schützen", "article": null, "plural": null, "english": "to protect", "type": "verb", "level": "B1", "example": {"german": "Gesetze schützen die Schwachen.", "english": "Laws protect the weak."}},
+    {"id": "verbieten", "german": "verbieten", "article": null, "plural": null, "english": "to ban / to forbid", "englishSynonyms": ["prohibit"], "type": "verb", "level": "B1", "example": {"german": "Sie wollen Autos in der Innenstadt verbieten.", "english": "They want to ban cars downtown."}},
+    {"id": "unterstuetzen", "german": "unterstützen", "article": null, "plural": null, "english": "to support", "type": "verb", "level": "B1", "example": {"german": "Ich unterstütze deine Idee.", "english": "I support your idea."}},
+    {"id": "verhindern", "german": "verhindern", "article": null, "plural": null, "english": "to prevent", "type": "verb", "level": "B2", "example": {"german": "Wie können wir Unfälle verhindern?", "english": "How can we prevent accidents?"}},
+    {"id": "spenden", "german": "spenden", "article": null, "plural": null, "english": "to donate", "type": "verb", "level": "B2", "example": {"german": "Hier kann man alte Kleidung spenden.", "english": "You can donate old clothes here."}},
+    {"id": "loesen", "german": "lösen", "article": null, "plural": null, "english": "to solve", "type": "verb", "level": "B1", "example": {"german": "Wir müssen dieses Problem gemeinsam lösen.", "english": "We have to solve this problem together."}},
+    {"id": "gerecht", "german": "gerecht", "article": null, "plural": null, "english": "fair / just", "type": "adjective", "level": "B1", "example": {"german": "Das Leben ist nicht immer gerecht.", "english": "Life isn't always fair."}},
+    {"id": "oeffentlich", "german": "öffentlich", "article": null, "plural": null, "english": "public", "type": "adjective", "level": "B1", "example": {"german": "Das ist ein öffentlicher Strand.", "english": "This is a public beach."}}
+  ]
+}

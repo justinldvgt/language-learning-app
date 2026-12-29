@@ -1,0 +1,32 @@
+{
+  "id": "sv-food",
+  "title": "Food & cooking",
+  "icon": "🍲",
+  "description": "Ingredients, cooking and eating together.",
+  "words": [
+    {"id": "matratt", "swedish": "maträtt", "article": "en", "definite": "maträtten", "plural": "maträtter", "english": "dish (food)", "synonyms": ["en rätt"], "type": "noun", "level": "B1", "example": {"swedish": "Vilken maträtt tycker du bäst om?", "english": "Which dish do you like best?"}},
+    {"id": "ingrediens", "swedish": "ingrediens", "article": "en", "definite": "ingrediensen", "plural": "ingredienser", "english": "ingredient", "type": "noun", "level": "B1", "example": {"swedish": "Receptet har bara fem ingredienser.", "english": "The recipe has only five ingredients."}},
+    {"id": "krydda", "swedish": "krydda", "article": "en", "definite": "kryddan", "plural": "kryddor", "english": "spice", "type": "noun", "level": "B1", "example": {"swedish": "Kanel är en populär krydda i Sverige.", "english": "Cinnamon is a popular spice in Sweden."}},
+    {"id": "smak", "swedish": "smak", "article": "en", "definite": "smaken", "plural": "smaker", "english": "taste / flavor", "type": "noun", "level": "B1", "example": {"swedish": "Soppan har en mild smak.", "english": "The soup has a mild taste."}},
+    {"id": "ugn", "swedish": "ugn", "article": "en", "definite": "ugnen", "plural": "ugnar", "english": "oven", "type": "noun", "level": "B1", "example": {"swedish": "Brödet står i ugnen.", "english": "The bread is in the oven."}},
+    {"id": "kastrull", "swedish": "kastrull", "article": "en", "definite": "kastrullen", "plural": "kastruller", "english": "saucepan", "type": "noun", "level": "B2", "example": {"swedish": "Koka potatisen i en stor kastrull.", "english": "Boil the potatoes in a large saucepan."}},
+    {"id": "stekpanna", "swedish": "stekpanna", "article": "en", "definite": "stekpannan", "plural": "stekpannor", "english": "frying pan", "type": "noun", "level": "B2", "example": {"swedish": "Smält smöret i stekpannan.", "english": "Melt the butter in the frying pan."}},
+    {"id": "gronsak", "swedish": "grönsak", "article": "en", "definite": "grönsaken", "plural": "grönsaker", "english": "vegetable", "type": "noun", "level": "B1", "example": {"swedish": "Ät mer frukt och grönsaker!", "english": "Eat more fruit and vegetables!"}},
+    {"id": "kott", "swedish": "kött", "article": "ett", "definite": "köttet", "plural": null, "english": "meat", "type": "noun", "level": "B1", "example": {"swedish": "Hon äter inte kött.", "english": "She doesn't eat meat."}},
+    {"id": "matlada", "swedish": "matlåda", "article": "en", "definite": "matlådan", "plural": "matlådor", "english": "packed lunch / lunch box", "type": "noun", "level": "B1", "example": {"swedish": "Jag tar med en matlåda till jobbet.", "english": "I bring a packed lunch to work."}},
+    {"id": "rest", "swedish": "rest", "article": "en", "definite": "resten", "plural": "rester", "english": "leftover / rest", "type": "noun", "level": "B1", "example": {"swedish": "Vi äter upp resterna i morgon.", "english": "We'll eat up the leftovers tomorrow."}},
+    {"id": "dricks", "swedish": "dricks", "article": "en", "definite": "dricksen", "plural": null, "english": "tip (money)", "type": "noun", "level": "B1", "example": {"swedish": "Dricks är frivilligt i Sverige.", "english": "Tips are optional in Sweden."}},
+    {"id": "smaka", "swedish": "smaka", "article": null, "definite": null, "plural": null, "english": "to taste", "type": "verb", "level": "B1", "example": {"swedish": "Får jag smaka på såsen?", "english": "May I taste the sauce?"}},
+    {"id": "steka", "swedish": "steka", "article": null, "definite": null, "plural": null, "english": "to fry", "type": "verb", "level": "B1", "example": {"swedish": "Du ska steka löken först.", "english": "You should fry the onion first."}},
+    {"id": "koka", "swedish": "koka", "article": null, "definite": null, "plural": null, "english": "to boil", "type": "verb", "level": "B1", "example": {"swedish": "Låt vattnet koka i fem minuter.", "english": "Let the water boil for five minutes."}},
+    {"id": "baka", "swedish": "baka", "article": null, "definite": null, "plural": null, "english": "to bake", "type": "verb", "level": "B1", "example": {"swedish": "På lördagar brukar vi baka bullar.", "english": "On Saturdays we usually bake buns."}},
+    {"id": "skara", "swedish": "skära", "article": null, "definite": null, "plural": null, "english": "to cut", "type": "verb", "level": "B1", "example": {"swedish": "Kan du skära brödet?", "english": "Can you cut the bread?"}},
+    {"id": "blanda", "swedish": "blanda", "article": null, "definite": null, "plural": null, "english": "to mix", "type": "verb", "level": "B1", "example": {"swedish": "Blanda mjöl och socker i en skål.", "english": "Mix flour and sugar in a bowl."}},
+    {"id": "duka", "swedish": "duka", "article": null, "definite": null, "plural": null, "english": "to set (the table)", "type": "verb", "level": "B1", "example": {"swedish": "Barnen brukar duka bordet.", "english": "The children usually set the table."}},
+    {"id": "bjuda", "swedish": "bjuda", "article": null, "definite": null, "plural": null, "english": "to invite / to treat", "type": "verb", "level": "B1", "example": {"swedish": "Får jag bjuda på en kaffe?", "english": "May I treat you to a coffee?"}},
+    {"id": "matt", "swedish": "mätt", "article": null, "definite": null, "plural": null, "english": "full (after eating)", "type": "adjective", "level": "B1", "example": {"swedish": "Tack, jag är mätt.", "english": "Thank you, I'm full."}},
+    {"id": "allergisk", "swedish": "allergisk", "article": null, "definite": null, "plural": null, "english": "allergic", "type": "adjective", "level": "B1", "example": {"swedish": "Är du allergisk mot nötter?", "english": "Are you allergic to nuts?"}},
+    {"id": "farsk", "swedish": "färsk", "article": null, "definite": null, "plural": null, "english": "fresh (food)", "type": "adjective", "level": "B1", "example": {"swedish": "Fisken är färsk i dag.", "english": "The fish is fresh today."}},
+    {"id": "fryst", "swedish": "fryst", "article": null, "definite": null, "plural": null, "english": "frozen (food)", "type": "adjective", "level": "B2", "example": {"swedish": "Fryst fisk är billigare.", "english": "Frozen fish is cheaper."}}
+  ]
+}

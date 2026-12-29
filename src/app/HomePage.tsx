@@ -5,7 +5,7 @@ import { getTopic } from "../core/content/index.ts";
 import { needsCourseChoice, onCourseChange } from "../core/course.ts";
 import { getPlacementResult, hasLevelTest } from "../core/placement.ts";
 import { getName, greeting } from "../core/profile.ts";
-import { getCourseLevels, getLevelFilter } from "../core/settings.ts";
+import { getLevelFilter, getLevelRange } from "../core/settings.ts";
 import { Card } from "../core/ui/Card.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { Rich } from "../core/ui/Rich.tsx";
@@ -123,7 +123,7 @@ export default function HomePage() {
           color="blue"
           icon="🧭"
           title={t("Find your {language} level")}
-          text={t("A 2-minute level test with 12 questions, so every mode is neither too easy nor too hard.")}
+          text={t("A quick level test, so every mode is neither too easy nor too hard.")}
         />
       )}
     </div>
@@ -134,7 +134,7 @@ export default function HomePage() {
         <img src={LOGO_URL} alt={t("Canamany logo")} className="size-20 shrink-0 max-[24rem]:size-16 drop-shadow-lg sm:size-24" />
         <PageHeader
           title={greeting(name)}
-          description={t("Pick a **learning mode** to practise your {language} ({levels}).", { levels: getCourseLevels().join("–") })}
+          description={t("Pick a **learning mode** to practise your {language} ({levels}).", { levels: getLevelRange() })}
         />
       </div>
 

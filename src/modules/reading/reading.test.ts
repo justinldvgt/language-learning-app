@@ -8,7 +8,7 @@ for (const course of ALL_COURSES) {
   const TEXTS = getTexts(course);
 
   test(`${course}: texts have unique ids and get harder and longer`, () => {
-    assert.equal(TEXTS.length, course === "sv" ? 14 : 12);
+    assert.equal(TEXTS.length, { de: 12, en: 20, sv: 14 }[course]);
     assert.equal(new Set(TEXTS.map((t) => t.id)).size, TEXTS.length);
     const levels = ["A1", "A1+", "A2", "A2+", "B1", "B1+", "B2"];
     const order = TEXTS.map((t) => levels.indexOf(t.level));

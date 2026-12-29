@@ -11,10 +11,14 @@ export const guidebookModule: LearningModule = {
   color: "#00a896",
   route: "/guidebook",
   component: GuidebookPage,
-  courses: ["de", "en"],
+  courses: ["de", "en", "sv"],
   inEnglishCourse: {
     description: "Bite-sized **grammar and pronunciation** notes: tenses, prepositions, false friends, *th, w/v* and more.",
     keywords: "rules explanations verbs prepositions grammatik aussprache falsche freunde zeiten",
+  },
+  inSwedishCourse: {
+    description: "Bite-sized **grammar and pronunciation** notes: plurals, verb groups, *hem/hemma*, the *sj* sound and more.",
+    keywords: "rules explanations verbs prepositions pronunciation grammatik aussprache falsche freunde",
   },
   enabled: true,
 };

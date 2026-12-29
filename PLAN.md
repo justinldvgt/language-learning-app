@@ -385,12 +385,12 @@ Decisions by the user: English meanings only; only B1 and B2 words for now; the 
   - A step is finished with 80% of its words learned (20 of 24), 80% in the grammar topic and 2 of 3 right answers about the text.
   - No new progress is stored: practice outside the path counts too. All steps are open; the first unfinished one is marked.
   - Reached from a banner on the start page (in place of the level test), the search and the guide.
-- [ ] **23. More.** Tutor chats are done, see section 20.
-  - [x] More words: every Swedish topic now has 24 words, 432 in total (before: 215). Written by AI. A check by a Swedish speaker is still open.
+- [x] **23. More.** Tutor chats are done, see section 20.
+  - [x] More words: every Swedish topic now has 24 words, 432 in total (before: 215). Then 11 new topics, now **696 words in 29 topics**. They are new topics on purpose, so the steps of the B1 → B2 path and Business Swedish stay the same. Written by AI. A check by a Swedish speaker is still open.
   - [x] Listening: 30 sentences to type (18 B1, 12 B2) and a second mode, "Listen and answer": 8 spoken texts with 3 questions each. The text with its translation is shown after the last question.
     - Not in the daily plan, because a device without a Swedish voice could not finish it.
     - Written by AI. A check by a Swedish speaker is still open.
-  - [ ] Guidebook
+  - [x] Guidebook: 19 chapters (12 grammar, 7 pronunciation) in `modules/guidebook/chaptersSwedish.ts`. Written by AI. A check by a Swedish speaker is still open.
 
 ## 20. Business Swedish (December 2026, user request)
 
@@ -413,7 +413,17 @@ The user is preparing to work in Sweden. This part of the Swedish course teaches
   - Scripted only: the free AI built into Chrome doesn't know Swedish. Answers that are very different from the reply ideas are therefore not understood.
   - The daily plan now also suggests a chat ("Send 3 chat replies"), in turn with Listen & speak and Reading.
   - Written by AI. A check by a Swedish speaker is still open.
-- [ ] **Step 3: more topics.** Presentations, negotiating a salary, numbers and money, authorities (personnummer, Skatteverket), and words for the user's own field.
+- [ ] **Step 3: more topics.** Words for presentations, negotiating, money and authorities (personnummer, Skatteverket) are done, as normal word topics. Still open: words for the user's own field.
+
+## 21. English up to B2 (December 2026, user request)
+
+- [x] **Levels.** The English course has A1, A2, B1 and B2. Without a choice, only A1 and A2 are on, so nothing changes for existing learners. B1 and B2 are switched on in Settings or by the level test.
+  - The level test (English only) continues with 12 B1/B2 questions when the first 12 go well.
+  - The easiest level that is switched on is the starting level; harder words are added step by step.
+  - Topic lists hide topics without words at the chosen levels.
+- [x] **Words.** 240 new words in 10 topics (24 each) in `src/content/en/`. Only the English course has them; the German course is unchanged.
+- [x] **Lessons.** 10 Grammar topics (6 B1, 4 B2; `topicsEnglishB.ts`), 8 Reading texts (`textsEnglishB.ts`), 20 sentences and 6 spoken texts for Listening (`storiesEnglish.ts`), 3 Tutor chats (job interview, hotel complaint, discussion about working from home) and 4 Guidebook chapters.
+- [ ] **Check by an English native speaker.** Written by AI.
 
 ## Ideas backlog
 

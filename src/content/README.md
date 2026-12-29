@@ -2,6 +2,10 @@
 
 Learning content: one JSON file per topic. The app finds every `*.json` file in this folder automatically.
 
+- This folder: A1 and A2 words for the German **and** the English course.
+- `en/`: B1 and B2 words that only the **English** course has. Same format. The German course never shows them.
+- `sv/`: the Swedish words, in their own format (see `docs/SWEDISH.md`).
+
 **Adding a topic = adding one JSON file.** Nothing else needs to change.
 
 ## Topics

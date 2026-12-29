@@ -5,6 +5,7 @@
  */
 import { both } from "../../core/i18n/both.ts";
 import type { GrammarTopic } from "./topics.ts";
+import { ENGLISH_B_TOPICS } from "./topicsEnglishB.ts";
 
 export const ENGLISH_TOPICS: GrammarTopic[] = [
   {
@@ -381,4 +382,5 @@ export const ENGLISH_TOPICS: GrammarTopic[] = [
       { text: "Trains are more comfortable ___ buses.", translation: "Züge sind bequemer als Busse.", options: ["than", "as", "then"], why: both("After *more …* comes **than**.", "Nach *more …* steht **than**, nicht *as*.") },
     ],
   },
+  ...ENGLISH_B_TOPICS,
 ];

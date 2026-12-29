@@ -4,11 +4,14 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { CHAPTERS, type Chapter } from "./chapters.ts";
 import { ENGLISH_CHAPTERS } from "./chaptersEnglish.ts";
-import { getLessonCourse, otherLanguage } from "../../core/course.ts";
+import { SWEDISH_CHAPTERS } from "./chaptersSwedish.ts";
+import { getCourse, otherLanguage, pairIn, type Course } from "../../core/course.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { Rich } from "../../core/ui/Rich.tsx";
 
 type Part = Chapter["part"];
+
+const COURSE_CHAPTERS: Record<Course, Chapter[]> = { de: CHAPTERS, en: ENGLISH_CHAPTERS, sv: SWEDISH_CHAPTERS };
 
 const PARTS: { id: Part; label: string }[] = [
   { id: "grammar", label: msg("📐 Grammar") },
@@ -17,7 +20,7 @@ const PARTS: { id: Part; label: string }[] = [
 
 /** One chapter, opened and closed like an accordion. */
 function ChapterCard({ chapter }: { chapter: Chapter }) {
-  const course = getLessonCourse();
+  const course = getCourse();
   return (
     <details className="group rounded-2xl glass open:border-amber-400">
       <summary className="flex cursor-pointer list-none items-center gap-3 p-4">
@@ -70,15 +73,15 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
         <div>
           <h3 className="mb-1 text-sm font-semibold text-stone-500">{t("Examples")}</h3>
           <ul className="space-y-2">
-            {chapter.examples.map((example) => (
-              <li key={example[course]} className="flex items-center gap-2 rounded-xl glass-inset px-3 py-2">
+            {chapter.examples.map((example) => pairIn(example, course)).map(({ learned, meaning }) => (
+              <li key={learned} className="flex items-center gap-2 rounded-xl glass-inset px-3 py-2">
                 <span className="flex-1">
                   <span lang={course} className="block font-medium">
-                    {example[course]}
+                    {learned}
                   </span>
-                  <span className="block text-sm text-stone-500">{example[otherLanguage(course)]}</span>
+                  <span lang={otherLanguage(course)} className="block text-sm text-stone-500">{meaning}</span>
                 </span>
-                <SpeakButton text={example[course]} size="sm" />
+                <SpeakButton text={learned} size="sm" />
               </li>
             ))}
           </ul>
@@ -97,7 +100,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
 /** Guidebook: bite-sized grammar and pronunciation notes. */
 export default function GuidebookPage() {
   const [part, setPart] = useState<Part>("grammar");
-  const chapters = (getLessonCourse() === "en" ? ENGLISH_CHAPTERS : CHAPTERS).filter((c) => c.part === part);
+  const chapters = COURSE_CHAPTERS[getCourse()].filter((c) => c.part === part);
 
   return (
     <div className="space-y-4">

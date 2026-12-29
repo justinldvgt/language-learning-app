@@ -245,14 +245,14 @@ export default function SettingsPage() {
       <Card>
         <h2 className="font-semibold">{t("Levels")}</h2>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Which words to practise in the {language} course. At least one level stays on.")}</p>
-        <div className="mt-3 flex gap-2">
+        <div className={getCourseLevels().length > 2 ? "mt-3 grid grid-cols-2 gap-2" : "mt-3 flex gap-2"}>
           {getCourseLevels().map((level) => (
             <Choice key={level} active={levels.includes(level)} onClick={() => toggleLevel(level)}>
               {level} <span className="font-normal">· {t(LEVEL_INFO[level])}</span>
             </Choice>
           ))}
         </div>
-        {hasLevelTest() && <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">{t("Not sure? Take the 2-minute level test")}</Link>}
+        {hasLevelTest() && <Link to="/level-test" className="mt-2 inline-block text-sm text-amber-700 underline dark:text-amber-400">{t("Not sure? Take the quick level test")}</Link>}
       </Card>
 
       <Card>

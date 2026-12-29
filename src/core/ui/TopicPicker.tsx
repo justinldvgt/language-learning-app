@@ -33,9 +33,11 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 /** A card with one button per topic, plus "All topics". Long lists start short. Mentions the level setting if it limits words. */
-export function TopicPicker({ topics, value, onChange }: TopicPickerProps) {
+export function TopicPicker({ topics: allTopics, value, onChange }: TopicPickerProps) {
   const levels = getLevelFilter();
   const [showAll, setShowAll] = useState(false);
+  // Topics without words at the learner's level would only lead to an empty round.
+  const topics = allTopics.filter((topic) => topic.id === value || topic.words.some((word) => levels.includes(word.level)));
   // The selected topic is always visible, even in the short list.
   const visible = showAll ? topics : topics.filter((topic, index) => index < SHORT_LIST || topic.id === value);
   const canToggle = topics.length > SHORT_LIST;

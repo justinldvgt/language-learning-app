@@ -54,7 +54,7 @@ export default function ProgressPage() {
   const topics = getTopics().map((topic) => ({ ...topic, ...count(topic.words) }));
   const allWords = getAllWords();
   const overall = count(allWords);
-  // The same, split by level (A1 and A2, or B1 and B2).
+  // The same, split by level (two per course, four in English).
   const byLevel = getCourseLevels().map((level) => ({ level, ...count(allWords.filter((w) => w.level === level)) }));
 
   // Most common mistakes (words that no longer exist in the content are skipped).

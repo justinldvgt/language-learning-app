@@ -8,7 +8,7 @@ import { getAllWords } from "./content/index.ts";
 import { toDayKey } from "./dates.ts";
 import { computeA2Share, type LevelFit } from "./difficulty.ts";
 import { getPlacementResult } from "./placement.ts";
-import { getCourseLevels } from "./settings.ts";
+import { getLevelFilter } from "./settings.ts";
 import { getAllCardStates, isLearned as isCardLearned } from "./srs/index.ts";
 import { getWordProgress, isWordLearned } from "./wordProgress.ts";
 
@@ -17,9 +17,9 @@ export function getLevelFit(): LevelFit {
   const cards = getAllCardStates();
   const isLearned = (key: string) => isWordLearned(progress[key]) || isCardLearned(cards[key]);
 
-  // The easier level of the course: A1, or B1 for Swedish.
-  const [lower] = getCourseLevels();
-  const a1Words = getAllWords().filter((w) => w.level === lower);
+  const [base] = getLevelFilter();
+  const a1Words = getAllWords().filter((w) => w.level === base);
   const a1Ratio = a1Words.length ? a1Words.filter((w) => isLearned(w.key)).length / a1Words.length : 0;
-  return { isLearned, a2Share: computeA2Share(a1Ratio, getPlacementResult()?.a1 ?? null) };
+  // The level test only says something about the start with A1.
+  return { isLearned, base, a2Share: computeA2Share(a1Ratio, base === "A1" ? (getPlacementResult()?.a1 ?? null) : null) };
 }

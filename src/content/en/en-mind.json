@@ -1,0 +1,32 @@
+{
+  "id": "en-mind",
+  "title": "Mind & wellbeing",
+  "icon": "🧠",
+  "description": "Stress, habits and feeling good.",
+  "words": [
+    {"id": "gewohnheit", "german": "Gewohnheit", "article": "die", "plural": "Gewohnheiten", "english": "habit", "type": "noun", "level": "B1", "example": {"german": "Nägelkauen ist eine schlechte Gewohnheit.", "english": "Biting your nails is a bad habit."}},
+    {"id": "selbstvertrauen", "german": "Selbstvertrauen", "article": "das", "plural": null, "english": "confidence", "englishSynonyms": ["self-confidence"], "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Er braucht mehr Selbstvertrauen.", "english": "He needs more confidence."}},
+    {"id": "enttaeuschung", "german": "Enttäuschung", "article": "die", "plural": "Enttäuschungen", "english": "disappointment", "type": "noun", "level": "B2", "example": {"german": "Der Film war eine Enttäuschung.", "english": "The movie was a disappointment."}},
+    {"id": "behandlung", "german": "Behandlung", "article": "die", "plural": "Behandlungen", "english": "treatment", "type": "noun", "level": "B1", "example": {"german": "Die Behandlung dauert sechs Wochen.", "english": "The treatment takes six weeks."}},
+    {"id": "symptom", "german": "Symptom", "article": "das", "plural": "Symptome", "english": "symptom", "type": "noun", "level": "B1", "example": {"german": "Fieber ist ein häufiges Symptom.", "english": "A fever is a common symptom."}},
+    {"id": "ernaehrung", "german": "Ernährung", "article": "die", "plural": null, "english": "diet / nutrition", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Eine gesunde Ernährung ist wichtig.", "english": "A healthy diet is important."}},
+    {"id": "geduld", "german": "Geduld", "article": "die", "plural": null, "english": "patience", "englishPlural": null, "type": "noun", "level": "B1", "example": {"german": "Danke für deine Geduld.", "english": "Thank you for your patience."}},
+    {"id": "schlafmangel", "german": "Schlafmangel", "article": "der", "plural": null, "english": "lack of sleep", "englishPlural": null, "type": "noun", "level": "B2", "example": {"german": "Schlafmangel macht krank.", "english": "Lack of sleep makes you sick."}},
+    {"id": "sorge", "german": "Sorge", "article": "die", "plural": "Sorgen", "english": "worry / concern", "type": "noun", "level": "B1", "example": {"german": "Geld ist seine größte Sorge.", "english": "Money is his biggest worry."}},
+    {"id": "vermeiden", "german": "vermeiden", "article": null, "plural": null, "english": "to avoid", "type": "verb", "level": "B1", "example": {"german": "Versuch, Stress zu vermeiden.", "english": "Try to avoid stress."}},
+    {"id": "sich-entspannen", "german": "sich entspannen", "article": null, "plural": null, "english": "to relax", "type": "verb", "level": "B1", "example": {"german": "Ich brauche etwas Zeit, um mich zu entspannen.", "english": "I need some time to relax."}},
+    {"id": "sich-erholen", "german": "sich erholen", "article": null, "plural": null, "english": "to recover", "englishSynonyms": ["get better"], "type": "verb", "level": "B2", "example": {"german": "Er brauchte Monate, um sich zu erholen.", "english": "It took him months to recover."}},
+    {"id": "bewaeltigen", "german": "bewältigen", "article": null, "plural": null, "english": "to cope with", "englishSynonyms": ["manage", "handle"], "type": "verb", "level": "B2", "example": {"german": "Wie bewältigst du Stress?", "english": "How do you cope with stress?"}},
+    {"id": "bereuen", "german": "bereuen", "article": null, "plural": null, "english": "to regret", "type": "verb", "level": "B2", "example": {"german": "Du wirst es nicht bereuen.", "english": "You won't regret it."}},
+    {"id": "sich-gewoehnen-an", "german": "sich gewöhnen an", "article": null, "plural": null, "english": "to get used to", "type": "verb", "level": "B2", "example": {"german": "Du wirst dich an den Lärm gewöhnen.", "english": "You will get used to the noise."}},
+    {"id": "ermutigen", "german": "ermutigen", "article": null, "plural": null, "english": "to encourage", "type": "verb", "level": "B2", "example": {"german": "Meine Eltern ermutigen mich immer.", "english": "My parents always encourage me."}},
+    {"id": "zunehmen", "german": "zunehmen", "article": null, "plural": null, "english": "to gain weight / to increase", "englishSynonyms": ["put on weight"], "type": "verb", "level": "B1", "example": {"german": "Ich nehme jeden Winter zu.", "english": "I gain weight every winter."}},
+    {"id": "erschoepft", "german": "erschöpft", "article": null, "plural": null, "english": "exhausted", "type": "adjective", "level": "B1", "example": {"german": "Nach der Reise war ich erschöpft.", "english": "I was exhausted after the trip."}},
+    {"id": "enttaeuscht", "german": "enttäuscht", "article": null, "plural": null, "english": "disappointed", "type": "adjective", "level": "B1", "example": {"german": "Ich war vom Essen enttäuscht.", "english": "I was disappointed with the food."}},
+    {"id": "besorgt", "german": "besorgt", "article": null, "plural": null, "english": "worried", "englishSynonyms": ["concerned"], "type": "adjective", "level": "B1", "example": {"german": "Sie ist besorgt um ihren Sohn.", "english": "She is worried about her son."}},
+    {"id": "peinlich", "german": "peinlich", "article": null, "plural": null, "english": "embarrassing", "type": "adjective", "level": "B1", "example": {"german": "Das war so peinlich!", "english": "That was so embarrassing!"}},
+    {"id": "dankbar", "german": "dankbar", "article": null, "plural": null, "english": "grateful / thankful", "type": "adjective", "level": "B1", "example": {"german": "Ich bin dankbar für deine Hilfe.", "english": "I'm grateful for your help."}},
+    {"id": "neidisch", "german": "neidisch", "article": null, "plural": null, "english": "jealous / envious", "type": "adjective", "level": "B2", "example": {"german": "Ich bin neidisch auf deinen neuen Job.", "english": "I'm jealous of your new job."}},
+    {"id": "ueberfordert", "german": "überfordert", "article": null, "plural": null, "english": "overwhelmed", "type": "adjective", "level": "B2", "example": {"german": "Ich fühle mich bei der Arbeit überfordert.", "english": "I feel overwhelmed at work."}}
+  ]
+}

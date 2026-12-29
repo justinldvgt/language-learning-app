@@ -3,22 +3,24 @@ import { test } from "node:test";
 import { checkSentence, pickSentence, type ListeningStats } from "./check.ts";
 import { SENTENCES } from "./sentences.ts";
 import { ENGLISH_SENTENCES } from "./sentencesEnglish.ts";
+import { pairIn } from "../../core/course.ts";
 import { toSentences } from "../../core/speech.ts";
 import { SWEDISH_SENTENCES } from "./sentencesSwedish.ts";
 import { storyText } from "./stories.ts";
+import { ENGLISH_STORIES } from "./storiesEnglish.ts";
 import { SWEDISH_STORIES } from "./storiesSwedish.ts";
 
 const missed = (typed: string, sentence: string) =>
   checkSentence(typed, sentence).words.filter((w) => !w.right).map((w) => w.text);
 
-test("30 short sentences per course with unique ids, easier levels first", () => {
+test("at least 30 short sentences per course with unique ids, easier levels first", () => {
   for (const [course, list] of [["de", SENTENCES], ["en", ENGLISH_SENTENCES], ["sv", SWEDISH_SENTENCES]] as const) {
-    assert.equal(list.length, 30);
-    assert.equal(new Set(list.map((s) => s.id)).size, 30);
+    assert.equal(list.length, course === "en" ? 50 : 30);
+    assert.equal(new Set(list.map((s) => s.id)).size, list.length);
     assert.deepEqual(list.map((s) => s.level), list.map((s) => s.level).sort());
     for (const s of list) {
       const text = s[course]!;
-      assert.ok(s.en && text.split(" ").length <= (course === "sv" ? 9 : 8), text);
+      assert.ok(s.en && text.split(" ").length <= (s.level < "B" ? 8 : 9), text);
       const plain = text.toLowerCase().replace(/[^a-zåäöüß ]/g, "");
       for (const typed of [text, plain]) assert.equal(checkSentence(typed, text, course).percent, 100, typed);
     }
@@ -78,18 +80,20 @@ test("Swedish: å, ä, ö, digits, idag and de/dem don't matter, but wrong words
 });
 
 test("every spoken text has three questions, proven by a quote, and is read line by line", () => {
-  assert.equal(SWEDISH_STORIES.length, 8);
-  assert.equal(new Set(SWEDISH_STORIES.map((s) => s.id)).size, 8);
-  assert.deepEqual(SWEDISH_STORIES.map((s) => s.level), SWEDISH_STORIES.map((s) => s.level).sort());
-  for (const story of SWEDISH_STORIES) {
-    const lines = story.lines.map((line) => line.sv!);
-    assert.ok(story.lines.every((line) => line.sv && line.en), story.id);
-    // Chrome stops after about 15 seconds of speech, so the voice must get one sentence at a time.
-    assert.deepEqual(toSentences(storyText(lines)), lines);
-    assert.equal(story.questions.length, 3, story.id);
-    for (const q of story.questions) {
-      assert.equal(new Set(q.options).size, 3, q.question);
-      assert.ok(lines.some((line) => line.includes(q.quote)), q.quote);
+  for (const [course, stories, count] of [["en", ENGLISH_STORIES, 6], ["sv", SWEDISH_STORIES, 8]] as const) {
+    assert.equal(stories.length, count);
+    assert.equal(new Set(stories.map((s) => s.id)).size, count);
+    assert.deepEqual(stories.map((s) => s.level), stories.map((s) => s.level).sort());
+    for (const story of stories) {
+      const lines = story.lines.map((line) => pairIn(line, course).learned);
+      assert.ok(story.lines.every((line) => pairIn(line, course).learned && pairIn(line, course).meaning), story.id);
+      // Chrome stops after about 15 seconds of speech, so the voice must get one sentence at a time.
+      assert.deepEqual(toSentences(storyText(lines)), lines);
+      assert.equal(story.questions.length, 3, story.id);
+      for (const q of story.questions) {
+        assert.equal(new Set(q.options).size, 3, q.question);
+        assert.ok(lines.some((line) => line.includes(q.quote)), q.quote);
+      }
     }
   }
 });

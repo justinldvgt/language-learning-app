@@ -8,7 +8,7 @@ import { SWEDISH_TOPICS } from "./topicsSwedish.ts";
 
 const COURSES = [
   { language: "de", topics: TOPICS, count: 12, levels: ["A1", "A2"] },
-  { language: "en", topics: ENGLISH_TOPICS, count: 12, levels: ["A1", "A2"] },
+  { language: "en", topics: ENGLISH_TOPICS, count: 22, levels: ["A1", "A2", "B1", "B2"] },
   { language: "sv", topics: SWEDISH_TOPICS, count: 14, levels: ["B1", "B2"] },
 ] as const;
 const ALL = [...TOPICS, ...ENGLISH_TOPICS, ...SWEDISH_TOPICS];

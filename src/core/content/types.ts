@@ -3,7 +3,7 @@
  * Every JSON file in src/content/ must match the `TopicFile` type below.
  */
 
-/** CEFR level of a word. The German and English courses cover A1 and A2, the Swedish one B1 and B2. */
+/** CEFR level of a word. The German course covers A1 and A2, the English one A1 to B2, the Swedish one B1 and B2. */
 export type Level = "A1" | "A2" | "B1" | "B2";
 
 /** German grammatical gender, shown as the article. */
@@ -19,7 +19,7 @@ export type Example = {
   english: string;
 };
 
-/** One German–English entry, exactly as written in src/content/*.json. Used by the German and the English course. */
+/** One German–English entry, exactly as written in src/content/*.json (German and English course) and src/content/en/*.json (only the English course). */
 export type GermanEntry = {
   /** Unique within its topic, kebab-case ASCII, e.g. "apfel". Never change it: progress is saved by id. */
   id: string;
