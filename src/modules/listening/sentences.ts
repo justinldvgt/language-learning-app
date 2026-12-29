@@ -1,12 +1,12 @@
 /** The sentences for Listening in the German course, from easy to harder. Keep them short: learners type them from memory. */
 import type { Level } from "../../core/content/types.ts";
+import type { LessonPair } from "../../core/course.ts";
 
-export type Sentence = {
+/** The sentence in the language you learn, and its meaning. */
+export type Sentence = LessonPair & {
   /** Never change it: progress is saved by id. */
   id: string;
   level: Level;
-  de: string;
-  en: string;
 };
 
 export const SENTENCES: Sentence[] = [

@@ -4,7 +4,7 @@ Shared building blocks that every module can use. Modules import from here; `cor
 
 | Folder / file | What it is | Added in |
 |---|---|---|
-| `ui/` | Shared UI components (`Card`, `Button`, `PageHeader`, `Stat`, `TopicPicker`, `QuizStart`, `RoundSummary`, `SpeakButton`, `ExampleSentence`, `GrammarNote`) | Phase 1, 4, 5, 6 |
+| `ui/` | Shared UI components (`Card`, `Button`, `PageHeader`, `Stat`, `TopicPicker`, `QuestionCard`, `QuizStart`, `RoundSummary`, `SpeakButton`, `ExampleSentence`, `GrammarNote`) | Phase 1, 4, 5, 6 |
 | `content/` | Content schema (`types.ts`), loader (`getTopics`, `getWords`, …) and validator for `src/content/*.json`. `getWords()` respects the learner's level setting unless you pass `levels` | Phase 2, 8 |
 | `srs/` | Spaced repetition (Leitner, 5 boxes): `review()` engine + `rateCard()` / `getAllCardStates()` storage | Phase 3 |
 | `storage.ts` | `readJSON` / `writeJSON` for localStorage; all keys start with `lla:`. Keeps progress per course by itself: keys not listed in `SHARED` get `en:` in the English course | Phase 3, 12 |

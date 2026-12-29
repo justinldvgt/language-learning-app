@@ -11,13 +11,15 @@ Phase 22 did: the B1 → B2 path (`src/app/path/`). Business Swedish (PLAN.md, s
 
 Tutor chat has 6 conversations at work (`scenariosSwedish.ts`, `glossarySwedish.ts`). `aiTutor.ts` stays German and English, because the browser's AI doesn't know Swedish.
 
+Listening has 30 sentences (`sentencesSwedish.ts`) and 8 spoken texts with questions (`storiesSwedish.ts`).
+
 ## Places without Swedish content
 
 These modules are hidden in the Swedish course by their `courses` list. They return the German lessons if they are shown without Swedish content.
 
 | File | Do this |
 |---|---|
-| `courseSentences.ts`, `GuidebookPage.tsx` | Phase 23: add Swedish content |
+| `GuidebookPage.tsx` | Phase 23: add Swedish content |
 | `core/placement.ts`, `app/PlacementPage.tsx` | The level test knows A1 and A2 only; `hasLevelTest()` hides it |
 | `core/ownWords.ts`, `core/onDeviceAI.ts` | German and English only (My exercises and AI) |
 

@@ -1,5 +1,5 @@
 /**
- * Pronunciation (German or English) with the browser's built-in Web Speech API.
+ * Pronunciation (German, English or Swedish) with the browser's built-in Web Speech API.
  * Free, works offline on most devices, no account or API key.
  *
  *   speak("der Apfel");
@@ -100,10 +100,10 @@ export function toSentences(text: string): string[] {
  * Speaks a whole paragraph, one sentence at a time (Chrome cuts off long texts after about 15 seconds).
  * Calls `onDone` at the end, or when it was stopped or something else is spoken.
  */
-export function speakLong(text: string, onDone: () => void): void {
+export function speakLong(text: string, onDone: () => void, rate = NORMAL_RATE): void {
   const sentences = toSentences(text);
   function say(index: number) {
-    const utterance = index < sentences.length ? speak(sentences[index], { rate: NORMAL_RATE }) : null;
+    const utterance = index < sentences.length ? speak(sentences[index], { rate }) : null;
     if (!utterance) return onDone();
     const myTurn = turn;
     utterance.onend = () => (turn === myTurn ? say(index + 1) : onDone());

@@ -1,8 +1,9 @@
 /** Compares what the learner typed with the spoken sentence, and picks the next sentence. Pure and tested. */
 import { normalizeGerman } from "../../core/answers.ts";
+import { foldSwedish } from "../../core/answersSwedish.ts";
 import { expandShortForms } from "../../core/answersEnglish.ts";
 import type { Level } from "../../core/content/types.ts";
-import type { LessonCourse } from "../../core/course.ts";
+import type { Course } from "../../core/course.ts";
 import type { Sentence } from "./sentences.ts";
 
 /** From this share of right words on, a sentence counts as understood. */
@@ -23,8 +24,22 @@ function toEnglishWords(text: string): string[] {
     .filter(Boolean);
 }
 
+const SWEDISH_NUMBERS = ["noll", "ett", "två", "tre", "fyra", "fem", "sex", "sju", "åtta", "nio", "tio", "elva", "tolv"];
+/** Words that sound the same: "de" and "dem" are both spoken "dom". */
+const SWEDISH_SOUNDS: Record<string, string> = { de: "dom", dem: "dom", mej: "mig", dej: "dig", sej: "sig" };
+
+/** Spelling variants don't matter: "idag" = "i dag", a = å/ä, o = ö, 7 = sju. */
+function toSwedishWords(text: string): string[] {
+  return foldSwedish(text.replace(/\d+/g, (digits) => SWEDISH_NUMBERS[Number(digits)] ?? digits))
+    .replace(/\bi(dag|morgon|gar|kvall|natt|stallet)\b/g, "i $1")
+    .split(" ")
+    .filter(Boolean)
+    .map((word) => SWEDISH_SOUNDS[word] ?? word);
+}
+
 /** "Um 7 Uhr!" → ["um", "sieben", "uhr"]: capitals, punctuation, ae/ä and digits don't matter. */
-function toWords(text: string, course: LessonCourse): string[] {
+function toWords(text: string, course: Course): string[] {
+  if (course === "sv") return toSwedishWords(text);
   if (course === "en") return toEnglishWords(text);
   const withoutDigits = text.replace(/\d+/g, (digits) => NUMBERS[Number(digits)] ?? digits);
   return normalizeGerman(withoutDigits).split(" ").filter(Boolean);
@@ -37,7 +52,7 @@ export type ListeningCheck = {
   passed: boolean;
 };
 
-export function checkSentence(typed: string, sentence: string, course: LessonCourse = "de"): ListeningCheck {
+export function checkSentence(typed: string, sentence: string, course: Course = "de"): ListeningCheck {
   const shown = sentence.split(" ");
   // One shown word can be two spoken ones: "I'm" = "i", "am". `owner` = the shown word each one belongs to.
   const parts = shown.map((word) => toWords(word, course));

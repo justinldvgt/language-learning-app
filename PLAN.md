@@ -387,7 +387,9 @@ Decisions by the user: English meanings only; only B1 and B2 words for now; the 
   - Reached from a banner on the start page (in place of the level test), the search and the guide.
 - [ ] **23. More.** Tutor chats are done, see section 20.
   - [x] More words: every Swedish topic now has 24 words, 432 in total (before: 215). Written by AI. A check by a Swedish speaker is still open.
-  - [ ] Listening
+  - [x] Listening: 30 sentences to type (18 B1, 12 B2) and a second mode, "Listen and answer": 8 spoken texts with 3 questions each. The text with its translation is shown after the last question.
+    - Not in the daily plan, because a device without a Swedish voice could not finish it.
+    - Written by AI. A check by a Swedish speaker is still open.
   - [ ] Guidebook
 
 ## 20. Business Swedish (December 2026, user request)

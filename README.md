@@ -16,7 +16,7 @@ Choose on your first visit. To switch, use the big **"I'm learning"** buttons at
 
 - 🇩🇪 **German** for English speakers: everything in the table below.
 - 🇺🇸 **English** for German speakers: Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too.
-- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 432 words in 18 topics (24 each) with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 14 Reading texts, a **B1 → B2 path** in six steps **Business Swedish** in four steps (job interview, emails, meetings, contract) and 6 Tutor chats about work.
+- 🇸🇪 **Swedish** for English speakers (new, B1–B2): 432 words in 18 topics (24 each) with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 14 Reading texts, a **B1 → B2 path** in six steps, **Business Swedish** in four steps (job interview, emails, meetings, contract), 6 Tutor chats about work and Listening with 30 sentences and 8 spoken texts.
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
 
@@ -37,7 +37,7 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | 🖼️ **Describe the picture** | Describe one of 10 pictures in 2–3 sentences and get corrections (German: articles, dative/accusative, capitals, spelling; English: a/an, there is/are, verb forms, plurals, capitals, spelling), notes on what's still in the picture, and a possible solution behind a button. Optional ✨ AI feedback from the free on-device AI. |
 | 🔀 Irregular verbs | English course only: 54 verbs (go, went, gone) in a table with 🔊, and rounds of 10 gaps. |
 | 🧩 Grammar | 12 foundation topics per course (Swedish: 14 topics, B1–B2) with the rule, examples and an exercise side by side. Each round picks 6 of 12 questions. Score 80% to pass a topic. |
-| 👂 Listening | 30 spoken sentences per course (A1/A2) to type, at normal speed or slowly, with a word-by-word check. |
+| 👂 Listening | 30 spoken sentences per course (A1/A2, Swedish B1/B2) to type, at normal speed or slowly, with a word-by-word check. Swedish also has 8 spoken texts with 3 questions each. |
 | 📰 Reading | 12 short texts per course (A1 to A2+; Swedish: 14 texts, A2+ to B2) with read-aloud, a glossary and 3 questions in the learner's own language. |
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. The English course has its own 16 chapters (tenses, prepositions, false friends, th, w/v …). |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
@@ -220,7 +220,7 @@ New instructions and rules given during the project are added here.
 - The daily plan includes one Grammar exercise every day. Every day brings new tasks and questions; for Grammar and Tutor chat the plan suggests a new topic each day.
 - XP rules: every correct answer = +5 XP, finishing the daily plan = 50 XP, 500 XP = level up, everyone starts at level 1, every level up is a reward.
 - Mistakes deck and practice history: wrong words from every mode become flashcards; the last sessions can be reviewed under Progress. Both work without login and are saved in the account when logged in.
-- Listening module: the computer reads a sentence aloud and the learner types it. "Play slowly" is always offered. Sentences stay easy (A1/A2).
+- Listening module: the computer reads a sentence aloud and the learner types it. "Play slowly" is always offered. Sentences stay easy (A1/A2; Swedish B1/B2).
 - Reading module: short German texts, each with a level, a minute estimate, a glossary and 3 multiple-choice questions in English. After answering, a quote from the text shows why.
 - Grammar module: foundation topics on an overview page. Each topic page has the rule, examples and an exercise; only the exercise moves on, the rule and the examples stay visible. 80% passes a topic. The best score is visible on every topic card.
 - **Two courses:** the app also teaches English to German natives. The learner chooses German or English in the menu; everything works in both directions. The app language is a separate setting (English or German). XP, level and streak are shared, everything else is kept per course. The English course teaches American English and also accepts British answers. Plan: PLAN.md, "Two courses".

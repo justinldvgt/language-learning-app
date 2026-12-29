@@ -3,19 +3,24 @@ import { test } from "node:test";
 import { checkSentence, pickSentence, type ListeningStats } from "./check.ts";
 import { SENTENCES } from "./sentences.ts";
 import { ENGLISH_SENTENCES } from "./sentencesEnglish.ts";
+import { toSentences } from "../../core/speech.ts";
+import { SWEDISH_SENTENCES } from "./sentencesSwedish.ts";
+import { storyText } from "./stories.ts";
+import { SWEDISH_STORIES } from "./storiesSwedish.ts";
 
 const missed = (typed: string, sentence: string) =>
   checkSentence(typed, sentence).words.filter((w) => !w.right).map((w) => w.text);
 
-test("30 short sentences per course with unique ids, A1 before A2", () => {
-  for (const [course, list] of [["de", SENTENCES], ["en", ENGLISH_SENTENCES]] as const) {
+test("30 short sentences per course with unique ids, easier levels first", () => {
+  for (const [course, list] of [["de", SENTENCES], ["en", ENGLISH_SENTENCES], ["sv", SWEDISH_SENTENCES]] as const) {
     assert.equal(list.length, 30);
     assert.equal(new Set(list.map((s) => s.id)).size, 30);
     assert.deepEqual(list.map((s) => s.level), list.map((s) => s.level).sort());
     for (const s of list) {
-      assert.ok(s[course].split(" ").length <= 8, s[course]);
-      const plain = s[course].toLowerCase().replace(/[^a-zäöüß ]/g, "");
-      for (const typed of [s[course], plain]) assert.equal(checkSentence(typed, s[course], course).percent, 100, typed);
+      const text = s[course]!;
+      assert.ok(s.en && text.split(" ").length <= (course === "sv" ? 9 : 8), text);
+      const plain = text.toLowerCase().replace(/[^a-zåäöüß ]/g, "");
+      for (const typed of [text, plain]) assert.equal(checkSentence(typed, text, course).percent, 100, typed);
     }
   }
 });
@@ -62,4 +67,29 @@ test("all sentences come once, then the ones that weren't understood", () => {
   assert.deepEqual(ids.slice(0, SENTENCES.length), SENTENCES.map((s) => s.id));
   assert.deepEqual(ids.slice(SENTENCES.length), ["tee", "zug", "bahnhof"]);
   assert.equal(pickSentence(SENTENCES, {}, ["A2"]).level, "A2");
+});
+
+test("Swedish: å, ä, ö, digits, idag and de/dem don't matter, but wrong words do", () => {
+  const percent = (typed: string, sentence: string) => checkSentence(typed, sentence, "sv").percent;
+  assert.equal(percent("jag hinner inte ata lunch idag", "Jag hinner inte äta lunch i dag."), 100);
+  assert.equal(percent("Motet borjar om 10 minuter", "Mötet börjar om tio minuter."), 100);
+  assert.equal(percent("till slut lyckades dom komma fram till en kompromiss", "Till slut lyckades de komma fram till en kompromiss."), 100);
+  assert.equal(percent("Mötet slutar om tio minuter", "Mötet börjar om tio minuter."), 80);
+});
+
+test("every spoken text has three questions, proven by a quote, and is read line by line", () => {
+  assert.equal(SWEDISH_STORIES.length, 8);
+  assert.equal(new Set(SWEDISH_STORIES.map((s) => s.id)).size, 8);
+  assert.deepEqual(SWEDISH_STORIES.map((s) => s.level), SWEDISH_STORIES.map((s) => s.level).sort());
+  for (const story of SWEDISH_STORIES) {
+    const lines = story.lines.map((line) => line.sv!);
+    assert.ok(story.lines.every((line) => line.sv && line.en), story.id);
+    // Chrome stops after about 15 seconds of speech, so the voice must get one sentence at a time.
+    assert.deepEqual(toSentences(storyText(lines)), lines);
+    assert.equal(story.questions.length, 3, story.id);
+    for (const q of story.questions) {
+      assert.equal(new Set(q.options).size, 3, q.question);
+      assert.ok(lines.some((line) => line.includes(q.quote)), q.quote);
+    }
+  }
 });

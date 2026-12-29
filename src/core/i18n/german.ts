@@ -531,7 +531,16 @@ export const GERMAN: Record<string, string> = {
   "Listen again and follow the underlined words.": "Hör es dir noch einmal an und achte auf die unterstrichenen Wörter.",
   "Next sentence": "Nächster Satz",
   "The voice comes from your device. If you hear nothing or the accent sounds wrong, add a voice for {language} in your device's speech settings.": "Die Stimme kommt von deinem Gerät. Wenn du nichts hörst oder der Akzent falsch klingt, füge in den Spracheinstellungen deines Geräts eine {adj}e Stimme hinzu.",
+  "⌨️ Type a sentence": "⌨️ Satz schreiben",
+  "🎧 Listen and answer": "🎧 Hören & antworten",
+  "Listen to a short text **without reading it**, then answer three questions.": "Hör dir einen kurzen Text an, **ohne ihn zu lesen**, und beantworte dann drei Fragen.",
+  "🔊 Play the text": "🔊 Text abspielen",
+  "Play it as often as you like. You can read the text after the last question.": "Spiel ihn so oft ab, wie du willst. Nach der letzten Frage kannst du den Text lesen.",
+  "Read what you heard": "Lies, was du gehört hast",
+  "Next text →": "Nächster Text →",
+  "Listen again": "Noch einmal hören",
   // modules/listening/index.ts
+  "**Hear Swedish:** type a sentence, or listen to a short text and answer three questions.": "**Höre Schwedisch:** Schreib einen Satz auf oder hör dir einen kurzen Text an und beantworte drei Fragen.",
   "Listening": "Hörverstehen",
   "**Hear a German sentence** and type what you hear, at normal speed or slowly.": "**Höre einen deutschen Satz** und schreib auf, was du hörst, in normalem Tempo oder langsam.",
   // modules/mistakes/MistakesPage.tsx

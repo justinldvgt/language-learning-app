@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { parseSync } from "vite";
 import { SCENES } from "../../modules/describe/scenes.ts";
+import { SWEDISH_STORIES } from "../../modules/listening/storiesSwedish.ts";
 import { SWEDISH_TOPICS } from "../../modules/grammar/topicsSwedish.ts";
 import { TOPICS } from "../../modules/grammar/topics.ts";
 import { CHAPTERS } from "../../modules/guidebook/chapters.ts";
@@ -129,6 +130,7 @@ test("the lessons of the English and Swedish courses are written with both()", (
     ...ENGLISH_CHAPTERS.flatMap((c) => [c.title, c.summary, ...c.rules, ...(c.tip ? [c.tip] : [])]),
   ];
   assert.deepEqual(texts.filter((text) => !(text in LESSON_PAIRS)), []);
+  assert.deepEqual(SWEDISH_STORIES.map((s) => s.title).filter((text) => !(text in LESSON_PAIRS)), []);
   const chats = [...[...ENGLISH_SCENARIOS, ...SWEDISH_SCENARIOS].flatMap((s) => [s.title, s.role, s.goal]), ...[ENGLISH_GLOSSARY, SWEDISH_GLOSSARY].flatMap((g) => Object.values(g)).flatMap(({ note }) => note ?? [])];
   assert.deepEqual(chats.filter((text) => !(text in LESSON_PAIRS) && !(text in GERMAN)), []);
   // The same English text must not mean something else on another screen.
