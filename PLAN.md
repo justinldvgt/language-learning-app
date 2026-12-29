@@ -7,9 +7,9 @@ The full instructions are in the "Project instructions" section of [README.md](R
 
 ## Current status
 
-- **Phase:** 18 – word of the day for each month (see below). Steps 1 to 3 (January to September, Christmas page removed) are built on `develop`, waiting for the user to try it. Everything up to phase 17 is published.
+- **Phase:** 18 – word of the day for each month (see below). All 4 steps (a word for every day of the year, Christmas page removed) are built on `develop`, waiting for the user to try it. Everything up to phase 17 is published.
 - **Live app:** https://justinldvgt.github.io/language-learning-app/
-- **Next step:** publish steps 1 to 3 when the user says so (best before January 1), then step 4: October and November.
+- **Next step:** publish phase 18 when the user says so (best before January 1). Nothing else is planned.
 
 ## Environment notes
 
@@ -352,9 +352,9 @@ Decisions by the user: delete the Christmas page but keep its 44 words in the co
 - [x] Step 1: January, February, March (91 words and 6 movable holidays per course).
 - [x] Step 2: April, May, June (91 words per course; movable: Mother's Day, Ascension Day, Pentecost and Whit Monday; Mother's Day, Victoria Day, Memorial Day, Father's Day)
 - [x] Step 3: July, August, September (92 words per course; movable: German Language Day, opening of Oktoberfest; Labor Day, Grandparents Day)
-- [ ] Step 4: October, November (Thanksgiving in the U.S. and Canada, clock change, first Advent)
+- [x] Step 4: October, November (61 words per course; movable: clock change, Buß- und Bettag, first Advent; Canadian Thanksgiving, clock change, Election Day, Thanksgiving, Black Friday). The old fallback to normal course words (`pickOfDay`) was removed.
 
-Months without a list show a normal course word at the learner's level, as before. `npm test` checks the number of words, repeats within a year and every example.
+`npm test` checks the number of words, repeats within a year and every example.
 
 ## Ideas backlog
 

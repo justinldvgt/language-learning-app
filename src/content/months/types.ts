@@ -21,8 +21,8 @@ export type DayWord = {
 export type Holiday = DayWord & { icon: string; date: (year: number) => string };
 
 export type YearOfWords = {
-  /** By month number, 1 = January. Months without a list show normal course words. */
-  months: Partial<Record<number, DayWord[]>>;
+  /** By month number, 1 = January. December uses the Christmas words of the course (DECEMBER in core/wordOfDay.ts). */
+  months: Record<1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11, DayWord[]>;
   /** Shown instead of the month's word on that day. The first match wins. */
   holidays: Holiday[];
 };

@@ -12,13 +12,13 @@ const load = (id: string): Word[] => {
   const topic = JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), "utf8")) as TopicFile;
   return topic.words.map((w) => ({ ...w, key: `${id}:${w.id}`, topicId: id }));
 };
-const words = [...load("christmas"), ...load("food")];
+const words = load("christmas");
 const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const COURSES = [
   { course: "de", year: GERMAN_YEAR },
   { course: "en", year: ENGLISH_YEAR },
 ] as const;
-const onDay = (day: string, course: "de" | "en" = "de") => getWordOfDay(day, words, words, course)!;
+const onDay = (day: string, course: "de" | "en" = "de") => getWordOfDay(day, words, course)!;
 
 test("holidays that move are on the right day", () => {
   assert.deepEqual([2024, 2025, 2026, 2027, 2028, 2038].map((y) => easter(y)), ["2024-03-31", "2025-04-20", "2026-04-05", "2027-03-28", "2028-04-16", "2038-04-25"]);
@@ -61,7 +61,7 @@ test("every word is complete: one bold word in a short example", () => {
   }
 });
 
-test("fixed days, holidays, December and months without a list", () => {
+test("fixed days, holidays and December", () => {
   assert.equal(onDay("2027-01-01").word, "das Neujahr");
   assert.equal(onDay("2027-01-01", "en").word, "New Year's Day");
   assert.equal(onDay("2027-02-14").word, "der Valentinstag");
@@ -85,7 +85,16 @@ test("fixed days, holidays, December and months without a list", () => {
   assert.equal(onDay("2027-09-12", "en").word, "Grandparents Day");
   assert.equal(onDay("2026-09-19").word, "O'zapft is!");
   assert.equal(onDay("2027-09-18").word, "O'zapft is!");
-  assert.equal(onDay("2027-10-04").month, null);
+  assert.equal(onDay("2027-10-03").word, "der Tag der Deutschen Einheit");
+  assert.equal(onDay("2027-10-31").word, "die Winterzeit"); // last Sunday in October
+  assert.equal(onDay("2026-10-31").word, "der Reformationstag");
+  assert.equal(onDay("2027-11-11").word, "der Martinstag");
+  assert.equal(onDay("2027-11-17").word, "der Buß- und Bettag");
+  assert.deepEqual(["2026-11-29", "2027-11-28", "2028-12-03"].map((d) => onDay(d).word), Array(3).fill("der erste Advent"));
+  assert.equal(onDay("2027-10-11", "en").word, "Canadian Thanksgiving");
+  assert.equal(onDay("2027-10-31", "en").word, "Halloween");
+  assert.equal(onDay("2028-11-07", "en").word, "Election Day");
+  assert.deepEqual([onDay("2027-11-25", "en").word, onDay("2027-11-26", "en").word], ["Happy Thanksgiving!", "Black Friday"]);
 });
 
 test("every day of two years has a word, never the same two days in a row", () => {

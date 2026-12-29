@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
 import { useShowsRewards } from "../core/cloud/useAccount.ts";
 import { getDayPlan } from "../core/activity.ts";
-import { getAllWords, getWords } from "../core/content/index.ts";
+import { getAllWords } from "../core/content/index.ts";
 import { courseInfo, getCourse } from "../core/course.ts";
 import { getDailyPlan } from "../core/dailyPlan.ts";
 import { toDayKey } from "../core/dates.ts";
@@ -161,16 +161,16 @@ export function DailyPlan() {
 /** Start page: a new word every day that fits the month (see core/wordOfDay.ts). */
 export function WordOfDay() {
   const today = useToday();
-  const word = getWordOfDay(today, getAllWords(), getWords());
+  const word = getWordOfDay(today, getAllWords());
   if (!word) return null;
-  const monthName = word.month && new Date(2027, word.month - 1, 1).toLocaleDateString(locale(), { month: "long" });
+  const monthName = new Date(2027, word.month - 1, 1).toLocaleDateString(locale(), { month: "long" });
   return (
     <section aria-label={t("Word of the day")} className="word-of-day glass-solid mr-2 mb-6 rounded-3xl p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-xs font-bold tracking-widest text-stone-500 uppercase">
             <span aria-hidden="true">{word.icon}</span> {word.isPhrase ? t("Phrase of the day") : t("Word of the day")}
-            {monthName && ` · ${monthName}`}
+            {` · ${monthName}`}
           </h2>
           <p lang={getCourse()} className="mt-2 text-3xl leading-tight font-black break-words text-(--accent-text) sm:text-4xl">
             {word.word}

@@ -4,7 +4,6 @@ import { applyAnswer, type ActivityLog, type LastAnswer } from "./activity.ts";
 import { getDailyPlan, isPlanDone } from "./dailyPlan.ts";
 import { QUESTIONS_PER_ROUND } from "../modules/grammar/progress.ts";
 import { addDays, toDayKey } from "./dates.ts";
-import { pickOfDay } from "./wordOfDay.ts";
 import { dayXp, getLevel, getReward, totalXp } from "./xp.ts";
 
 const day = (correct: number, planDone?: boolean) => ({ answers: 20, correct, sessions: 1, ms: 60_000, planDone });
@@ -50,13 +49,4 @@ test("the plan has four different modules every day, always one grammar round, a
     assert.equal(plan.find((t) => t.moduleId === "grammar")?.target, QUESTIONS_PER_ROUND);
     assert.equal(isPlanDone(d, {}), false);
   }
-});
-
-test("word of the day: same all day, no repeat until every word was shown", () => {
-  for (const size of [1, 2, 36, 100, 346, 1069]) {
-    const items = Array.from({ length: size }, (_, i) => i);
-    const seen = items.map((i) => pickOfDay(items, addDays("2026-12-22", i)));
-    assert.equal(new Set(seen).size, size);
-  }
-  assert.equal(pickOfDay([], "2026-12-22"), undefined);
 });
