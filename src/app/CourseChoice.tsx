@@ -8,7 +8,7 @@ import { LOGO_URL } from "./brand.ts";
 const TEXTS: Record<Course, { title: string; text: string }> = {
   de: { title: "I want to learn German", text: "For English speakers · A1–A2" },
   sv: { title: "I want to learn Swedish", text: "For English speakers · B1–B2" },
-  en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–A2" },
+  en: { title: "Ich möchte Englisch lernen", text: "Für Deutschsprachige · A1–B2" },
 };
 
 /** First visit: which language do you want to learn? The more likely one (from the browser's language) comes first. */

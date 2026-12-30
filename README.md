@@ -2,7 +2,7 @@
 
 # Canamany – learn German, English and Swedish
 
-**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers) or English (for German speakers) at levels **A1–A2**, and Swedish (for English speakers) at levels **B1–B2**.
+**Canamany** (Canada + Germany) is a free, simple web app for learning German (for English speakers, **A1–A2**), English (for German speakers, **A1–B2**) and Swedish (for English speakers, **B1–B2**).
 
 **👉 Open the app: https://justinldvgt.github.io/language-learning-app/** (works on phones and computers)
 
