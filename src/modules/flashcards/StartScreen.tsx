@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Level, Topic } from "../../core/content/index.ts";
 import { StartButton } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
+import { Figure } from "../../core/ui/Figure.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
 import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
 import type { DeckStats } from "./session.ts";
@@ -41,7 +42,7 @@ export function StartScreen({ levels, levelPicker, topics, topicId, onTopicChang
         </StartButton>
       ) : (
         <Card className="text-center">
-          <p className="text-3xl" aria-hidden="true">🎉</p>
+          <Figure name="riffle" />
           <p className="mt-2 font-semibold">{t("All done for today!")}</p>
           <p className="text-sm text-stone-600 dark:text-stone-400">{t("Come back tomorrow, or pick another topic.")}</p>
         </Card>

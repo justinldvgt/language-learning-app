@@ -7,6 +7,7 @@ import { loadSets, setToWords } from "../../core/ownWords.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
+import { Figure } from "../../core/ui/Figure.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { useToday } from "../../core/useToday.ts";
@@ -52,9 +53,7 @@ export default function MistakesPage() {
 
       {screen.name === "start" && deck.length === 0 && (
         <Card className="text-center">
-          <p className="text-3xl" aria-hidden="true">
-            🎉
-          </p>
+          <Figure name="basket" />
           <p className="mt-2 font-semibold">{t("No mistakes to review")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400"><Rich text={t("Words you get wrong in any mode appear here automatically. [Choose an exercise](/)")} /></p>
         </Card>

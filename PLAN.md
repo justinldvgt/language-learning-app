@@ -307,6 +307,7 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - Quiz questions show a progress bar (`core/ui/QuestionProgress.tsx`), and answer buttons show ✓ or ✕ (`core/ui/AnswerMark.tsx`), so right and wrong don't depend on colour alone.
   - The flashcard rating buttons say when the word comes back ("Again soon", "Tomorrow", "In 3 days"), worked out from its box (`daysUntilNext` in `core/srs/leitner.ts`).
   - Progress page: "Coming up in flashcards" shows how many cards are due today and on each of the next 14 days (`src/modules/progress/DueChart.tsx`; both charts share `DayBars.tsx`).
+  - Empty screens have a small moving line drawing from Hairline (`core/ui/Figure.tsx`): page not found, mode not in this course, Mistakes deck, Flashcards when all is done, My exercises, Progress and Practice history. It moves for 9 seconds, then only when touched. New drawing: add its name in `core/ui/figures.ts`.
   - Existing word ids are unchanged, so saved progress is kept.
 - [x] **12. Course switch and vocabulary modules.** Done. Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas work in both directions. The English course is marked "Beta" until phase 16.
   - Switch in the menu and in Settings; new visitors choose first (`app/CourseChoice.tsx`). Existing learners stay in the German course.

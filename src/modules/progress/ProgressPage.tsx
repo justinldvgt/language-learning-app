@@ -12,6 +12,7 @@ import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/w
 import { learnText, meaningText } from "../../core/words.ts";
 import { badgeNames, getLevel, getReward, PLAN_XP, totalXp, XP_PER_CORRECT, XP_PER_LEVEL } from "../../core/xp.ts";
 import { Card } from "../../core/ui/Card.tsx";
+import { Figure } from "../../core/ui/Figure.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
@@ -78,6 +79,7 @@ export default function ProgressPage() {
 
       {totals.answers === 0 && (
         <Card className="text-center">
+          <Figure name="plot" />
           <p className="font-medium">{t("No practice yet.")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400"><Rich text={t("Answer a few questions in any mode and your progress shows up here. [Start with flashcards](/flashcards)")} /></p>
         </Card>

@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { addDays, toDayKey } from "../core/dates.ts";
 import { getHistory, type HistoryAnswer, type HistorySession } from "../core/history.ts";
 import { Card } from "../core/ui/Card.tsx";
+import { Figure } from "../core/ui/Figure.tsx";
 import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { useToday } from "../core/useToday.ts";
 import { modules } from "../modules/registry.ts";
@@ -32,6 +33,7 @@ export default function HistoryPage() {
 
       {history.length === 0 ? (
         <Card className="text-center">
+          <Figure name="loupe" />
           <p className="font-semibold">{t("Nothing here yet")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("From now on, every exercise you do is saved here.")}</p>
         </Card>

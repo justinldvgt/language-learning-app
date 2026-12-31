@@ -428,6 +428,7 @@ export const GERMAN: Record<string, string> = {
   "New": "Neu",
   "Learned": "Gelernt",
   "Total": "Gesamt",
+  "A tray of cards": "Ein Kasten mit Karten",
   "All done for today!": "Für heute alles geschafft!",
   "Come back tomorrow, or pick another topic.": "Komm morgen wieder oder wähle ein anderes Thema.",
   "Each session: words that are due, plus up to 10 new words.": "In jeder Runde: fällige Wörter und bis zu 10 neue Wörter.",

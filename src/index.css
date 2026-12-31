@@ -202,6 +202,23 @@
     background-image: linear-gradient(90deg, #ffb800, var(--accent));
   }
 
+  /* Hairline drawings (core/ui/Figure.tsx) in Canamany's colours. The plate matches the glass card behind it. */
+  .figure {
+    --hairline-plate: #f9f9ff;
+    --hairline-hi: #d97706;
+    --hairline-edge: #44403c;
+    --hairline-mid: #a8a29e;
+    --hairline-lo: #d6d3d1;
+    --hairline-stroke: 1.1;
+  }
+  .dark .figure {
+    --hairline-plate: #28284a;
+    --hairline-hi: #ffb800;
+    --hairline-edge: #d6d3e8;
+    --hairline-mid: #7f7fa8;
+    --hairline-lo: #4a4a70;
+  }
+
   /* Login reminder: the loudest card on the start page. It moves a few times, then rests. */
   .login-reminder {
     border: 2px solid rgb(255 255 255 / 0.55);

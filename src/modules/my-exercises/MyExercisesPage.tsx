@@ -5,6 +5,7 @@ import { learnText, meaningText } from "../../core/words.ts";
 import { MixedSession } from "../../core/exercises/MixedSession.tsx";
 import { Button } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
+import { Figure } from "../../core/ui/Figure.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { loadSets, makeItem, newId, saveSets, setToWords, type ItemType, type MySet } from "../../core/ownWords.ts";
@@ -82,6 +83,7 @@ export default function MyExercisesPage() {
 
       {sets.length === 0 && (
         <Card className="text-center">
+          <Figure name="drawer" />
           <p className="font-medium">{t("No exercises yet.")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Create a list, add a few {language} words with their meaning, then press Practise.")}</p>
         </Card>
