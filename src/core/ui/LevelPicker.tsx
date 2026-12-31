@@ -15,7 +15,7 @@ function LevelButton({ active, onClick, label, children }: { active: boolean; on
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={`min-h-11 flex-1 rounded-xl border px-2 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-amber-500 ${
+      className={`min-h-11 flex-1 rounded-xl border px-2 py-2 text-sm font-medium transition-colors ${
         active ? "gel border-transparent text-stone-950" : "border-stone-300 glass-field dark:border-white/20"
       }`}
     >
@@ -64,7 +64,7 @@ export function LevelPicker({ choice, onChange, available = getCourseLevels(), r
   if (!hasModuleLevels()) return null;
   const value = choice === null ? MINE : choice.length > 1 ? ALL : choice[0];
   return (
-    <Card className="mb-4 max-sm:p-4">
+    <Card className="mb-4">
       <section aria-label={t("Choose your level")}>
         <h2 className="mb-2 font-semibold">{t("Choose your level")}</h2>
         <Picker

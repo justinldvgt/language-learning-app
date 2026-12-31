@@ -1,3 +1,4 @@
+import { BarFill } from "../ui/BarFill.tsx";
 import { useState } from "react";
 import { recordAnswer } from "../activity.ts";
 import type { Word } from "../content/index.ts";
@@ -84,7 +85,7 @@ export function MixedSession({ words, pool, moduleId, count = 10, onBack }: Mixe
         aria-valuemax={round.length}
         aria-valuenow={index}
       >
-        <div className="h-full bar-fill transition-all" style={{ width: `${(index / round.length) * 100}%` }} />
+        <BarFill percent={(index / round.length) * 100} />
       </div>
 
       {/* key: a fresh exercise screen for every question */}

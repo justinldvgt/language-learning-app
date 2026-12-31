@@ -70,7 +70,7 @@ export function AudioLesson({ words, onBack }: Props) {
 
   if (done) {
     return (
-      <div className="glass space-y-4 rounded-3xl p-5 text-center">
+      <div className="glass space-y-4 rounded-3xl p-5">
         <p className="text-4xl" aria-hidden="true">
           🎉
         </p>

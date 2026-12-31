@@ -32,11 +32,11 @@ export function TopicPage({ topic, next }: { topic: GrammarTopic; next: GrammarT
       >{t("Go to the exercise ↓")}</button>
 
       <div className="grid items-start gap-4 lg:grid-cols-2">
-        <Card className="sm:p-6">
+        <Card>
           <h2 className="text-xl font-extrabold">{t("The rule")}</h2>
-          <ul className="mt-3 space-y-3">
+          <ul className="mt-1 divide-y-2 divide-gold">
             {topic.rules.map((rule) => (
-              <li key={rule} className="border-l-4 border-[#ffb800] pl-4">
+              <li key={rule} className="py-3">
                 <Rich text={t(rule)} />
               </li>
             ))}

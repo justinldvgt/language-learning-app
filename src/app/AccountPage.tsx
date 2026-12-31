@@ -11,7 +11,7 @@ import { PageHeader } from "../core/ui/PageHeader.tsx";
 import { locale, t } from "../core/i18n/index.ts";
 
 const input =
-  "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20";
+  "mt-1 block min-h-12 w-full rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 dark:border-white/20";
 
 function timeAgo(ms: number): string {
   const minutes = Math.round((Date.now() - ms) / 60000);

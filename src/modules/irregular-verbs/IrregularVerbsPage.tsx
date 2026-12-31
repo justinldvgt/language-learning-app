@@ -65,7 +65,7 @@ export default function IrregularVerbsPage() {
             </div>
           </Card>
           <Button className="w-full" onClick={startRound}>{t("Start · {n} questions", { n: ROUND_SIZE })}</Button>
-          <p className="on-backdrop text-center text-xs text-stone-500">{t("Forms you get wrong come back more often.")}</p>
+          <p className="on-backdrop w-fit text-xs text-stone-500">{t("Forms you get wrong come back more often.")}</p>
           {GROUPS.map((group) => (
             <Card key={group.title}>
               <h2 className="mb-1 font-bold">{t(group.title)}</h2>

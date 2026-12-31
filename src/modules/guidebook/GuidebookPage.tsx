@@ -22,22 +22,22 @@ const PARTS: { id: Part; label: string }[] = [
 function ChapterCard({ chapter }: { chapter: Chapter }) {
   const course = getCourse();
   return (
-    <details className="group rounded-2xl glass open:border-amber-400">
-      <summary className="flex cursor-pointer list-none items-center gap-3 p-4">
-        <span className="text-2xl" aria-hidden="true">
-          {chapter.icon}
-        </span>
+    <details className="group rounded-3xl glass open:border-amber-400">
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-3xl p-5">
         <span className="flex-1">
           <span className="block font-semibold">{t(chapter.title)}</span>
           <span className="block text-sm text-stone-600 dark:text-stone-400">{t(chapter.summary)}</span>
+        </span>
+        <span className="text-2xl" aria-hidden="true">
+          {chapter.icon}
         </span>
         <span aria-hidden="true" className="text-stone-400 transition-transform group-open:rotate-90">
           ›
         </span>
       </summary>
 
-      <div className="space-y-4 px-4 pb-4">
-        <ul className="list-disc space-y-1 pl-5 text-stone-700 dark:text-stone-300">
+      <div className="space-y-4 px-5 pb-5">
+        <ul className="list-inside list-disc space-y-1 text-stone-700 dark:text-stone-300">
           {chapter.rules.map((rule) => (
             <li key={rule}>{t(rule)}</li>
           ))}

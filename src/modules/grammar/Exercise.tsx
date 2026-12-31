@@ -1,3 +1,4 @@
+import { BarFill } from "../../core/ui/BarFill.tsx";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { recordAnswer } from "../../core/activity.ts";
@@ -76,7 +77,7 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
   if (done) {
     const passed = isPassed({ correct, total });
     return (
-      <Card className="text-center sm:p-6">
+      <Card>
         <p className="text-5xl" aria-hidden="true">
           {correct === total ? "🏆" : passed ? "🎉" : "💪"}
         </p>
@@ -106,13 +107,13 @@ export function Exercise({ topic, next }: { topic: GrammarTopic; next: GrammarTo
   }
 
   return (
-    <Card className="sm:p-6">
+    <Card>
       <div className="flex items-center justify-between text-sm font-bold tabular-nums">
         <h2>{t("Question {index} of {total}", { index: index + 1, total })}</h2>
         <span className="text-stone-500">{t("{correct} correct", { correct })}</span>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full glass-inset" aria-hidden="true">
-        <div className="h-full rounded-full bar-fill transition-all" style={{ width: `${((index + (chosen ? 1 : 0)) / total) * 100}%` }} />
+        <BarFill percent={((index + (chosen ? 1 : 0)) / total) * 100} />
       </div>
 
       <div className="mt-5 flex items-start gap-3">

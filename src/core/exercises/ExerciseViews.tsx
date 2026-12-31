@@ -291,7 +291,7 @@ export function TypeExercise({ word, isLast, onAnswer, onNext }: ExerciseProps) 
           spellCheck={false}
           aria-label={t("Your answer in {language}")}
           placeholder={t("Type the {language} word…")}
-          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
+          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
         />

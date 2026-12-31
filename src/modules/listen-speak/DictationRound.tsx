@@ -98,7 +98,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
           spellCheck={false}
           aria-label={t("What you heard, in {language}")}
           placeholder={t("Type what you hear…")}
-          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg outline-none ${
+          className={`w-full rounded-xl border-2 glass-field px-4 py-3 text-lg ${
             !check ? "border-stone-300 focus:border-amber-500 dark:border-stone-700" : check.isCorrect ? "border-emerald-500" : "border-rose-500"
           }`}
         />
@@ -123,7 +123,7 @@ export function DictationRound({ words, onBack, onRestart }: Props) {
           </>
         ) : (
           <div className="space-y-3" aria-live="polite">
-            <p className={`on-backdrop text-center font-semibold ${check.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
+            <p className={`on-backdrop w-fit font-semibold ${check.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
               {check.verdict === "correct" ? courseInfo().right : check.verdict === "typo" ? t("Almost! It's spelled {expected}", { expected: check.expected }) : t("It was: {expected}", { expected: check.expected })}
             </p>
             <ExampleSentence word={word} className="on-backdrop" />

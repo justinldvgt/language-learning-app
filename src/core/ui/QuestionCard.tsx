@@ -24,7 +24,7 @@ export function QuestionCard({ question, chosen, onChoose }: CardProps) {
     return "opacity-50";
   }
   return (
-    <Card className="sm:p-6">
+    <Card>
       <h3 lang={otherLanguage(course)} className="text-lg font-bold">{question.question}</h3>
       <div lang={otherLanguage(course)} className="mt-3 grid gap-2">
         {question.options.map((option) => (

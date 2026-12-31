@@ -368,7 +368,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
 
   return (
     <div className="space-y-4">
-      <Card className="!p-4">
+      <Card>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-stone-600 dark:text-stone-400">
             <span className="font-semibold text-stone-800 dark:text-stone-200">
@@ -403,7 +403,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
       </div>
 
       {finished ? (
-        <Card className="space-y-3 text-center">
+        <Card className="space-y-3">
           <p className="text-3xl" aria-hidden="true">
             🎉
           </p>
@@ -412,7 +412,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
           <p className="text-sm text-stone-600 dark:text-stone-400">
             {t("Replies: {replies} · Tips: {tips} · Not understood: {unclear} · Rescues: {rescues}", stats)}
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button onClick={onRestart}>{t("Play again")}</Button>
             <Button variant="secondary" onClick={onBack}>{t("Choose another scene")}</Button>
           </div>
@@ -420,7 +420,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
       ) : (
         <div className="space-y-3">
           {rescue && (
-            <Card className="!border-sky-300 !bg-sky-50 space-y-2 !p-4 dark:!border-sky-800 dark:!bg-sky-950/40">
+            <Card className="!border-sky-300 !bg-sky-50 space-y-2 dark:!border-sky-800 dark:!bg-sky-950/40">
               <p className="text-sm">
                 <span className="font-semibold">{t("🛟 The tutor said:")}</span> <span lang={getCourse()}>“{lastTutor && learned(lastTutor.phrase)}”</span> = {lastTutor && meaning(lastTutor.phrase)}
               </p>
@@ -494,7 +494,7 @@ export function ChatScene({ scenario, ai, canTranslate, readAloud, onReadAloudCh
               spellCheck={false}
               placeholder={t("Type your answer in {language}…")}
               aria-label={t("Your answer in {language}")}
-              className="min-h-12 min-w-0 flex-1 rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
+              className="min-h-12 min-w-0 flex-1 rounded-xl border border-stone-300 glass-field px-4 text-lg focus:border-amber-500 dark:border-white/20"
             />
             {isListeningSupported() && (
               <Button

@@ -17,12 +17,12 @@ export function SessionSummary({ result, onDone }: SessionSummaryProps) {
   ];
 
   return (
-    <Card className="space-y-4 text-center">
+    <Card className="space-y-4">
       <p className="text-4xl" aria-hidden="true">
         🎉
       </p>
       <h2 className="text-xl font-bold">{t("Session complete!")}</h2>
-      <ul className="mx-auto max-w-xs space-y-2 text-left">
+      <ul className="space-y-2">
         {rows.map((row) => (
           <li key={row.label} className="flex items-center gap-3">
             <span className={`size-3 rounded-full ${row.color}`} aria-hidden="true" />

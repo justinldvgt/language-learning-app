@@ -49,7 +49,7 @@ export default function ListeningPage() {
                     stopSpeaking();
                     setMode(id);
                   }}
-                  className={`min-h-12 rounded-2xl px-2 text-sm font-bold sm:text-base focus-visible:outline-2 focus-visible:outline-amber-500 ${
+                  className={`min-h-12 rounded-2xl px-2 text-sm font-bold sm:text-base ${
                     id === mode ? "gel text-stone-950" : "border border-stone-300 glass-field dark:border-white/20"
                   }`}
                 >

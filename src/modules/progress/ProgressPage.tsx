@@ -1,3 +1,4 @@
+import { BarFill } from "../../core/ui/BarFill.tsx";
 import { Link } from "react-router";
 import { getActivity, getMistakes } from "../../core/activity.ts";
 import { useShowsRewards } from "../../core/cloud/useAccount.ts";
@@ -78,7 +79,7 @@ export default function ProgressPage() {
       <PageHeader icon="📈" title={t("Progress")} description={showRewards ? t("Your **daily goal**, **streak** and how you're improving over time.") : t("Your **daily goal** and how you're improving over time.")} />
 
       {totals.answers === 0 && (
-        <Card className="text-center">
+        <Card>
           <Figure name="plot" />
           <p className="font-medium">{t("No practice yet.")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400"><Rich text={t("Answer a few questions in any mode and your progress shows up here. [Start with flashcards](/flashcards)")} /></p>
@@ -101,7 +102,7 @@ export default function ProgressPage() {
           aria-valuemax={goal}
           aria-valuenow={Math.min(todayAnswers, goal)}
         >
-          <div className="h-full rounded-full bar-fill transition-all" style={{ width: `${goalPercent}%` }} />
+          <BarFill percent={goalPercent} />
         </div>
         <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("{todayAnswers} / {goal} answers", { todayAnswers, goal })}</p>
         {showRewards && (

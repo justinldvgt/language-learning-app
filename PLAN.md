@@ -485,6 +485,18 @@ A step-by-step path for beginners, like the B1 → B2 path of the Swedish course
 - Start page: a path banner. Until the level test is done, it stands next to the level test. After that it takes the place of the "Your level" banner, so the start page doesn't get longer. English learners with only B1 or B2 on don't see the path there.
 - Also in the search and the guide.
 
+## 23. Design rules (December 2026, user request)
+
+Seven rules for the whole app, on computers and phones. `src/core/designRules.test.ts` checks the ones marked ✔.
+
+- **Few alignment lines.** Text on a page starts on one line: titles, card texts and small notes. Icons stand on the right. Every card has `p-5`, no indented lists, no centred text next to left-aligned text. Only the question or flashcard itself is centred. On phones the cards are as wide as the header.
+- **Link preview.** `index.html` has the Open Graph and Twitter tags, `public/preview.png` is the picture (1200 × 630). After changing it, raise `?v=` in `index.html`.
+- **Never under 24 frames per second** ✔. Only `transform` and `opacity` are animated. Bars use `core/ui/BarFill.tsx`. `core/frameRate.ts` measures while something moves; on devices that are too slow it switches blur and moving decoration off.
+- **The focus ring is never removed** ✔. One ring for everything, in `index.css`. On coloured backgrounds set `--focus-ring`.
+- **Heights in `svh`** ✔, so nothing jumps when a phone hides its address bar.
+- **One hue per colour.** All shades of a colour in `@theme` share one hue number. Greys (`stone-*`) have the night blue of the page. Astryx's colours are in `canamanyTheme.ts`.
+- **Eased gradients** ✔: seven stops along a smoothstep curve, mixed in oklab.
+
 ## Ideas backlog
 
 Empty: both ideas are built. Later ideas are listed in the sections above.

@@ -108,13 +108,13 @@ export default function Layout() {
   return (
     // Font, size and colour are set here again, because Astryx's <Theme> around the app brings its own.
     <div
-      className="flex min-h-dvh flex-col font-sans text-base text-stone-900 dark:text-stone-100"
+      className="flex min-h-svh flex-col font-sans text-base text-stone-900 dark:text-stone-100"
       style={current.color ? ({ "--accent": current.color } as CSSProperties) : undefined}
     >
       <Backdrop />
       <header className="sticky top-2 z-10 mx-2 mt-2">
         <div ref={menu} className="glass relative flex items-center gap-2 rounded-full px-4 py-2 max-[24rem]:gap-1 max-[24rem]:px-2 md:gap-4">
-          <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 text-lg font-black tracking-tight">
+          <Link ref={logo} to="/" className="flex shrink-0 items-center gap-2 rounded-full text-lg font-black tracking-tight">
             <img src={LOGO_URL} alt="" className="size-8" /> <span className="max-md:sr-only">{APP_NAME}</span>
           </Link>
 
@@ -220,7 +220,7 @@ export default function Layout() {
             <nav
               id="mobile-menu"
               aria-label={t("Modules")}
-              className="absolute inset-x-0 top-full mt-2 grid max-h-[80dvh] gap-1 overflow-y-auto rounded-3xl glass-solid p-2"
+              className="absolute inset-x-0 top-full mt-2 grid max-h-[80svh] gap-1 overflow-y-auto rounded-3xl glass-solid p-2"
             >
               <div className="px-2 pt-2 pb-3">
                 <p className="mb-2 text-sm font-bold">{t("I'm learning")}</p>
@@ -241,14 +241,14 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-6">
+      <main className="mx-auto w-full max-w-2xl flex-1 px-2 py-6 sm:px-4">
         <Outlet />
       </main>
 
       <RewardToast />
 
-      <footer className="mx-auto w-full max-w-2xl px-4 pb-6 text-center text-xs text-stone-500">
-        <p className="on-backdrop mx-auto w-fit">
+      <footer className="mx-auto w-full max-w-2xl px-2 pb-6 text-xs sm:px-4 text-stone-500">
+        <p className="on-backdrop w-fit">
           {APP_NAME} · {t("Free and open source")} · {session ? t("Your progress is saved in your account.") : t("Your progress stays in this browser.")}
         </p>
       </footer>

@@ -15,7 +15,7 @@ export function Button({ variant = "primary", className = "", ...props }: Button
   return (
     <button
       type="button"
-      className={`min-h-12 rounded-2xl px-5 font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500 disabled:opacity-50 ${variantClasses[variant]} ${className}`}
+      className={`min-h-12 rounded-2xl px-5 font-bold transition-colors disabled:opacity-50 ${variantClasses[variant]} ${className}`}
       {...props}
     />
   );

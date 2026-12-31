@@ -56,7 +56,7 @@ export default function PlacementPage() {
     return (
       <div className="space-y-4">
         {header}
-        <Card className="text-center">
+        <Card>
           <p className="text-sm text-stone-500">{t("Recommended")}</p>
           <h2 className="mt-1 text-2xl font-bold">{t(result.title)}</h2>
           <p className="mt-2 text-stone-700 dark:text-stone-300">{t(result.text)}</p>
@@ -65,7 +65,7 @@ export default function PlacementPage() {
           </p>
         </Card>
         {applied ? (
-          <Card className="text-center">
+          <Card>
             <p className="font-medium text-emerald-700 dark:text-emerald-400">{t("✓ Saved. All modes now use {n}.", { n: result.levels.join(" + ") })}</p>
             <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
               {result.levels.length > 1 ? t("Words you already know come back only now and then for review, and {higher} words are added step by step as you learn the {lower} words.", { lower: result.levels[0], higher: result.levels[1] }) : t("Words you already know come back only now and then for review.")}
@@ -76,7 +76,7 @@ export default function PlacementPage() {
         ) : (
           <>
             <Button className="w-full" onClick={apply}>{t("Use {n} (now: {current})", { n: result.levels.join(" + "), current })}</Button>
-            <p className="on-backdrop text-center text-sm text-stone-500">{t("You can change it any time in Settings.")}</p>
+            <p className="on-backdrop w-fit text-sm text-stone-500">{t("You can change it any time in Settings.")}</p>
           </>
         )}
         <button

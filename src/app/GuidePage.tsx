@@ -53,10 +53,8 @@ export default function GuidePage() {
       <Section icon="🧭" title={t("The modes")}>
         <ul className="space-y-2">
           {getModules().map((module) => (
-            <li key={module.id} className="flex gap-3">
-              <span aria-hidden="true" className="text-xl">
-                {module.icon}
-              </span>
+            <li key={module.id}>
+              <span aria-hidden="true">{module.icon}</span>{" "}
               <span>
                 <Link to={module.route} className="font-medium text-amber-700 underline dark:text-amber-400">
                   {module.title}
@@ -69,7 +67,7 @@ export default function GuidePage() {
       </Section>
 
       <Section icon="✨" title={t("While you practise")}>
-        <ul className="list-disc space-y-1 pl-5">
+        <ul className="list-inside list-disc space-y-1">
           <li><Rich text={t("**🔊 Listen:** tap the speaker to hear the {language} word. Tap it again to hear it slower.")} /></li>
           <li><Rich text={t("**💡 Grammar notes:** after you answer, a short note explains the grammar, especially when you made a mistake.")} /></li>
           <li>

@@ -41,7 +41,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
     const average = best.length ? Math.round(best.reduce((a, b) => a + b, 0) / best.length) : 0;
     return (
       <div className="space-y-4">
-        <Card className="text-center">
+        <Card>
           <p className="text-4xl" aria-hidden="true">
             🎙️
           </p>
@@ -107,7 +107,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
       </Button>
 
       {attempt && (
-        <Card className="space-y-2 text-center" aria-live="polite">
+        <Card className="space-y-2" aria-live="polite">
           {"error" in attempt ? (
             <p className="text-rose-700 dark:text-rose-400">{attempt.error}</p>
           ) : (
@@ -135,7 +135,7 @@ export function SpeakingRound({ words, graded, onBack, onRestart }: Props) {
       <Button variant="secondary" className="w-full" onClick={next}>
         {index + 1 >= words.length ? t("See results") : attempt ? t("Next") : t("Skip")}
       </Button>
-      <p className="on-backdrop text-center text-xs text-stone-500">{t("Scores come from your browser's speech recognition. It isn't perfect: if it keeps mishearing you, that's okay.")}</p>
+      <p className="on-backdrop w-fit text-xs text-stone-500">{t("Scores come from your browser's speech recognition. It isn't perfect: if it keeps mishearing you, that's okay.")}</p>
     </div>
   );
 }

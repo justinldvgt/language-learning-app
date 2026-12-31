@@ -163,7 +163,7 @@ function Scene({ id, width, className, children }: { id: string; width: number; 
       </defs>
       {children(`url(#${id})`)}
       {/* The Main, with a few light reflections. */}
-      <rect y={GROUND} width={width} height={HEIGHT - GROUND} fill="#0b1fb8" />
+      <rect y={GROUND} width={width} height={HEIGHT - GROUND} fill="var(--river)" />
       <path
         d={Array.from({ length: Math.ceil(width / 90) }, (_, i) => `M ${i * 90 + 10} ${GROUND + 11 + (i % 3) * 8} h ${34 + (i % 4) * 9}`).join(" ")}
         stroke="#ffd000"
@@ -179,7 +179,7 @@ export function Skyline() {
   return (
     <>
       {/* Wide screens */}
-      <Scene id="windows-wide" width={1600} className="hidden h-[74vh] lg:block">
+      <Scene id="windows-wide" width={1600} className="hidden h-[74svh] lg:block">
         {(windows) => (
           <>
             <BackRow
@@ -205,7 +205,7 @@ export function Skyline() {
       </Scene>
 
       {/* Phones and tablets */}
-      <Scene id="windows-phone" width={620} className="h-[52vh] lg:hidden">
+      <Scene id="windows-phone" width={620} className="h-[52svh] lg:hidden">
         {(windows) => (
           <>
             <BackRow color="#5a16d6" boxes={[[-60, 60, 230], [60, 60, 260], [180, 60, 300], [330, 60, 280], [470, 60, 250], [580, 90, 220]]} />

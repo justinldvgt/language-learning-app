@@ -17,12 +17,14 @@ export function CourseChoice() {
   const courses = [suggested, ...ALL_COURSES.filter((course) => course !== suggested)];
   return (
     <div className="space-y-4">
-      <div className="glass rounded-[2rem] p-6 text-center">
-        <img src={LOGO_URL} alt={t("Canamany logo")} className="mx-auto size-20 drop-shadow-lg" />
-        <h1 className="mt-3 text-3xl font-black tracking-tight">What do you want to learn?</h1>
+      <div className="glass flex items-center gap-4 rounded-3xl p-5">
+        <div className="flex-1">
+        <h1 className="text-3xl leading-tight font-black tracking-tight">What do you want to learn?</h1>
         <p lang="de" className="mt-1 text-lg text-stone-700 dark:text-stone-300">
           Was möchtest du lernen?
         </p>
+        </div>
+        <img src={LOGO_URL} alt={t("Canamany logo")} className="size-20 shrink-0 drop-shadow-lg max-sm:size-14" />
       </div>
       {courses.map((course) => (
         <button
@@ -30,27 +32,24 @@ export function CourseChoice() {
           type="button"
           lang={course === "en" ? "de" : "en"}
           onClick={() => setCourse(course)}
-          className="glass flex w-full items-center gap-4 rounded-3xl p-5 text-left transition hover:-translate-y-0.5 hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) motion-reduce:hover:translate-y-0"
+          className="glass flex w-full items-center gap-4 rounded-3xl p-5 text-left transition hover:-translate-y-0.5 hover:border-(--accent) motion-reduce:hover:translate-y-0"
         >
-          <span aria-hidden="true" className="text-5xl">
-            {COURSES[course].flag}
-          </span>
           <span className="flex-1">
             <span className="block text-xl leading-tight font-black">
-              {TEXTS[course].title}
+              {TEXTS[course].title}<span aria-hidden="true">{"\u00a0→"}</span>
             </span>
             <span className="mt-1 block text-sm text-stone-700 dark:text-stone-300">{TEXTS[course].text}</span>
           </span>
-          <span aria-hidden="true" className="text-2xl font-black">
-            →
+          <span aria-hidden="true" className="text-5xl">
+            {COURSES[course].flag}
           </span>
         </button>
       ))}
-      <div className="glass rounded-3xl p-4">
+      <div className="glass rounded-3xl p-5">
         <p className="mb-2 text-sm font-bold">{t("App language")}</p>
         <LanguageSwitch />
       </div>
-      <p className="on-backdrop text-center text-sm">
+      <p className="on-backdrop w-fit text-sm">
         {t("You can switch any time in the menu.")} ·{" "}
         <Link to="/account" className="font-medium underline underline-offset-2">
           {t("I already have an account")}

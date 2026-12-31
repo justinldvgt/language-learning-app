@@ -160,7 +160,7 @@ export default function SettingsPage() {
             maxLength={40}
             autoComplete="given-name"
             placeholder={t("e.g. Anna")}
-            className="mt-2 w-full rounded-xl border border-stone-300 glass-field px-3 py-2 outline-none focus:border-amber-500 dark:border-white/20"
+            className="mt-2 w-full rounded-xl border border-stone-300 glass-field px-3 py-2 focus:border-amber-500 dark:border-white/20"
           />
         </label>
       </Card>

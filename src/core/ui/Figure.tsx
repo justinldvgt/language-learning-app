@@ -1,3 +1,4 @@
+import { isCalm, measureFrames } from "../frameRate.ts";
 import { useEffect, useRef } from "react";
 import { t } from "../i18n/index.ts";
 
@@ -31,7 +32,8 @@ export function Figure({ name }: { name: FigureName }) {
     load(name).then(
       (draw) => {
         if (isGone || !box.current) return;
-        const figure = draw(box.current, { play: true, ...(isInteractive ? { label: t("A tray of cards") } : {}) });
+        measureFrames();
+        const figure = draw(box.current, { play: !isCalm(), ...(isInteractive ? { label: t("A tray of cards") } : {}) });
         const timer = setTimeout(() => figure.update({ play: false }), PLAY_MS);
         stop = () => {
           clearTimeout(timer);
@@ -46,5 +48,5 @@ export function Figure({ name }: { name: FigureName }) {
     };
   }, [name, isInteractive]);
 
-  return <div ref={box} className="figure mx-auto mb-2 aspect-5/4 w-44" aria-hidden={isInteractive ? undefined : true} />;
+  return <div ref={box} className="figure mb-2 aspect-5/4 w-44" aria-hidden={isInteractive ? undefined : true} />;
 }

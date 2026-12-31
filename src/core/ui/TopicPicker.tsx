@@ -22,7 +22,7 @@ export function TopicPicker({ topics: allTopics, levels = getLevelFilter(), valu
   // Topics without words at the learner's level would only lead to an empty round.
   const topics = allTopics.filter((topic) => topic.id === value || topic.words.some((word) => levels.includes(word.level)));
   return (
-    <Card className="max-sm:p-4">
+    <Card>
       <div className="mb-2 flex items-baseline justify-between gap-2">
         <h2 className="font-semibold">{t("Topic")}</h2>
         {/* Courses with a level picker show the level there. */}

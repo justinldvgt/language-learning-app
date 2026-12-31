@@ -1,3 +1,4 @@
+import { BarFill } from "../../core/ui/BarFill.tsx";
 /** "3 / 10" plus a progress bar, shared by the rounds in this module. */
 export function Progress({ index, total, label }: { index: number; total: number; label: string }) {
   return (
@@ -15,7 +16,7 @@ export function Progress({ index, total, label }: { index: number; total: number
         aria-valuemax={total}
         aria-valuenow={index}
       >
-        <div className="h-full bar-fill transition-all" style={{ width: `${(index / total) * 100}%` }} />
+        <BarFill percent={(index / total) * 100} />
       </div>
     </div>
   );

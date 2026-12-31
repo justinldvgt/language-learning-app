@@ -87,7 +87,7 @@ export function Dictation() {
           : t("{n} of {total} sentences understood", { n: understood, total: sentences.length })}
       </p>
 
-      <Card className="sm:p-6">
+      <Card>
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={() => play(NORMAL_RATE)}>{t("🔊 Play sentence")}</Button>
           <Button variant="secondary" onClick={() => play(SLOWLY)}>{t("🐢 Play slowly")}</Button>
@@ -108,7 +108,7 @@ export function Dictation() {
               autoCorrect="off"
               autoCapitalize="off"
               spellCheck={false}
-              className={`glass-field min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-lg outline-none ${
+              className={`glass-field min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-lg ${
                 !check
                   ? "border-stone-300 focus:border-amber-500 dark:border-stone-700"
                   : check.passed

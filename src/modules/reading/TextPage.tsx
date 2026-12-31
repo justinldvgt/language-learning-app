@@ -58,7 +58,7 @@ export function TextPage({ text, next, bestKey }: Props) {
       <p className="on-backdrop -mt-2 mb-4 w-fit text-sm font-bold">{t("Level {level} · about {text} min", { level: text.level, text: minutesFor(text) })}</p>
 
       <div className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
-        <Card className="space-y-6 sm:p-6">
+        <Card className="space-y-6">
           {text.paragraphs.map((paragraph) => (
             <div key={paragraph}>
               <p lang={course} className="text-lg leading-relaxed">
@@ -69,7 +69,7 @@ export function TextPage({ text, next, bestKey }: Props) {
           ))}
         </Card>
 
-        <Card className="sm:p-6">
+        <Card>
           <h2 className="text-xl font-extrabold">{t("Glossary")}</h2>
           <ul className="mt-2 divide-y divide-stone-300 dark:divide-white/15">
             {text.glossary.map((entry) => pairIn(entry, course)).map(({ learned, meaning }) => (
@@ -94,7 +94,7 @@ export function TextPage({ text, next, bestKey }: Props) {
 
       <div role="status">
         {finished && (
-          <Card className="mt-4 text-center sm:p-6">
+          <Card className="mt-4">
             <p className="text-5xl" aria-hidden="true">
               {correct === total ? "🏆" : correct > 0 ? "👍" : "💪"}
             </p>
@@ -102,7 +102,7 @@ export function TextPage({ text, next, bestKey }: Props) {
             <p className="mt-1 text-stone-700 dark:text-stone-300">
               {correct === total ? t("You understood everything. Super!") : t("Read the text again and look for the quotes.")}
             </p>
-            <div className="mx-auto mt-5 grid max-w-md gap-2">
+            <div className="mt-5 grid gap-2">
               {next && (
                 <Link to={`/reading/${next.id}`} className="gel flex min-h-12 items-center justify-center rounded-2xl px-5 py-2 font-bold text-stone-950">
                   <span><Rich text={t("Next text: *{title}* →", { title: next.title })} /></span>

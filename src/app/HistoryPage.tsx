@@ -32,7 +32,7 @@ export default function HistoryPage() {
       <PageHeader icon="🕘" title={t("Practice history")} description={t("Your **last 30 sessions** with every question and your answer. Tap one to open it.")} />
 
       {history.length === 0 ? (
-        <Card className="text-center">
+        <Card>
           <Figure name="loupe" />
           <p className="font-semibold">{t("Nothing here yet")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("From now on, every exercise you do is saved here.")}</p>
@@ -49,7 +49,7 @@ export default function HistoryPage() {
             </label>
             <Link to="/mistakes" className="on-backdrop font-medium underline underline-offset-2">{t("🔁 Practise your mistakes")}</Link>
           </div>
-          {visible.length === 0 && <Card className="text-center font-semibold">{t("🎉 No mistakes in these sessions.")}</Card>}
+          {visible.length === 0 && <Card className="font-semibold">{t("🎉 No mistakes in these sessions.")}</Card>}
           <div className="space-y-3">
             {visible.map(({ session, answers }, i) => {
               const day = toDayKey(new Date(session.start));
@@ -79,14 +79,14 @@ function SessionCard({ session, answers }: { session: HistorySession; answers: H
     <Card>
       <details className="group">
         <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-          <span className="text-2xl" aria-hidden="true">
-            {module?.icon ?? "📝"}
-          </span>
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{module ? t(module.title) : session.moduleId}</span>
             <span className="block text-sm text-stone-600 dark:text-stone-400">{time}</span>
           </span>
           <span className="shrink-0 font-semibold tabular-nums">{t("{correct} / {answers} right", { correct, answers: session.answers.length })}</span>
+          <span className="text-2xl" aria-hidden="true">
+            {module?.icon ?? "📝"}
+          </span>
           <span aria-hidden="true" className="transition-transform group-open:rotate-90">
             ›
           </span>

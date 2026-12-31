@@ -52,7 +52,7 @@ export default function MistakesPage() {
       {screen.name === "summary" && <SessionSummary result={screen.result} onDone={() => setScreen({ name: "start" })} />}
 
       {screen.name === "start" && deck.length === 0 && (
-        <Card className="text-center">
+        <Card>
           <Figure name="basket" />
           <p className="mt-2 font-semibold">{t("No mistakes to review")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400"><Rich text={t("Words you get wrong in any mode appear here automatically. [Choose an exercise](/)")} /></p>
@@ -66,7 +66,7 @@ export default function MistakesPage() {
               {session.length === 1 ? t("Start · 1 card") : t("Start · {n} cards", { n: session.length })}
             </Button>
           ) : (
-            <Card className="text-center">
+            <Card>
               <p className="font-semibold">{t("🎉 All done for today!")}</p>
               <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("These words come back tomorrow.")}</p>
             </Card>

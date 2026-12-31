@@ -1,3 +1,4 @@
+import { BarFill } from "./BarFill.tsx";
 import { useEffect, useState } from "react";
 import { createChatSession, languageModelAvailability, translatorAvailability, type AIAvailability } from "../onDeviceAI.ts";
 import { readJSON } from "../storage.ts";
@@ -53,7 +54,7 @@ export function useOnDeviceAI(): OnDeviceAI {
 export function OnDeviceAiCard({ ai, uses, fallback }: { ai: OnDeviceAI; uses: string; fallback: string }) {
   const { status, enabled, setEnabled, progress, download } = ai;
   if (status === "checking") return null;
-  const box = "mb-4 !p-4 text-sm text-stone-600 dark:text-stone-400";
+  const box = "mb-4 text-sm text-stone-600 dark:text-stone-400";
   const strong = "text-stone-800 dark:text-stone-200";
 
   if (status === "unavailable") {
@@ -85,7 +86,7 @@ export function OnDeviceAiCard({ ai, uses, fallback }: { ai: OnDeviceAI; uses: s
       {progress !== null || status === "downloading" ? (
         <div className="mt-3">
           <div className="h-2 overflow-hidden rounded-full glass-inset" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bar-fill transition-all" style={{ width: `${percent}%` }} />
+            <BarFill percent={percent} />
           </div>
           <p className="mt-1">{t("Downloading… {percent}%. You can keep practising meanwhile.", { percent })}</p>
         </div>

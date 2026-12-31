@@ -33,7 +33,7 @@ const accent = (color: string | undefined) => (color ? ({ "--accent": color } as
 
 /** A solid, vivid link card above the modules. */
 const BANNER_COLORS = {
-  gold: "bg-[#ffc400] text-stone-950",
+  gold: "bg-gold text-stone-950",
   blue: "bg-[#1f5fff] text-white",
   green: "bg-[#0a7a55] text-white",
 };
@@ -43,17 +43,16 @@ function Banner(props: { to: string; icon: string; title: string; text: string; 
   return (
     <Link
       to={to}
-      className={`gel flex h-full items-center gap-4 rounded-3xl p-5 max-sm:gap-3 max-sm:p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${BANNER_COLORS[color]}`}
+      className={`gel flex h-full items-center gap-4 rounded-3xl border border-transparent p-5 ${BANNER_COLORS[color]}`}
     >
-      <span className="text-4xl" aria-hidden="true">
-        {icon}
-      </span>
       <span className="flex-1">
-        <span className="block text-lg leading-tight font-black">{title}</span>
+        <span className="block text-lg leading-tight font-black">
+          {title}<span aria-hidden="true">{"\u00a0→"}</span>
+        </span>
         <span className="mt-1 block text-sm">{text}</span>
       </span>
-      <span aria-hidden="true" className="text-2xl font-black">
-        →
+      <span className="text-4xl" aria-hidden="true">
+        {icon}
       </span>
     </Link>
   );
@@ -145,7 +144,7 @@ export default function HomePage() {
     </div>
   );
   const levelChoice = hasModuleLevels() && (
-    <section aria-labelledby="level-heading" className="glass mb-4 rounded-3xl p-4 sm:p-5">
+    <section aria-labelledby="level-heading" className="glass mb-4 rounded-3xl p-5">
       <h2 id="level-heading" className="mb-3 font-bold">{t("Choose your level")}</h2>
       <LevelToggles
         compact
@@ -164,16 +163,16 @@ export default function HomePage() {
   );
   return (
     <div>
-      <div className="glass mb-3 flex items-center gap-3 rounded-3xl px-4 py-3 sm:mb-4 sm:gap-5 sm:rounded-[2rem] sm:p-7 [&>header]:mb-0 max-sm:[&_h1]:text-xl max-sm:[&_p]:hidden">
-        <img src={LOGO_URL} alt={t("Canamany logo")} className="size-12 shrink-0 drop-shadow-lg sm:size-24" />
+      <div className="glass mb-3 flex items-center gap-3 rounded-3xl p-5 sm:mb-4 sm:gap-5 [&>header]:mb-0 [&>header]:flex-1 [&>header]:border-0 [&>header]:px-0 max-sm:[&_h1]:text-xl max-sm:[&_p]:hidden">
         <PageHeader
           title={greeting(name)}
           description={t("Pick a **learning mode** to practise your {language} ({levels}).", { levels: getLevelRange() })}
         />
+        <img src={LOGO_URL} alt={t("Canamany logo")} className="size-12 shrink-0 drop-shadow-lg sm:size-20" />
       </div>
 
       {/* Right under the greeting, so nobody has to look for it. */}
-      <section aria-labelledby="course-heading" className="glass mb-3 rounded-3xl p-3 sm:mb-4 sm:p-5">
+      <section aria-labelledby="course-heading" className="glass mb-3 rounded-3xl p-5 sm:mb-4">
         <h2 id="course-heading" className="mb-2 font-bold max-sm:text-sm sm:mb-3">
           {t("I'm learning")}
         </h2>
@@ -202,12 +201,12 @@ export default function HomePage() {
               <Link
                 to={module.route}
                 style={accent(module.color)}
-                className="glass flex h-full gap-4 rounded-3xl p-5 max-sm:flex-col max-sm:gap-2 max-sm:rounded-2xl max-sm:p-3 transition hover:-translate-y-0.5 hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) motion-reduce:hover:translate-y-0"
+                className="glass flex h-full gap-4 rounded-3xl p-5 max-sm:flex-col max-sm:gap-2 sm:flex-row-reverse transition hover:-translate-y-0.5 hover:border-(--accent) motion-reduce:hover:translate-y-0"
               >
                 <span aria-hidden="true" className="gel icon-tile flex size-13 shrink-0 items-center justify-center rounded-2xl text-3xl max-sm:size-10 max-sm:rounded-xl max-sm:text-2xl">
                   {module.icon}
                 </span>
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1">
                   <span className="block text-lg leading-tight font-extrabold break-words hyphens-auto max-sm:text-base">{module.title}</span>
                   {/* Phones show only the names, so all modes fit on about one screen. The guide explains them. */}
                   <span className="mt-1 block text-sm max-sm:sr-only text-stone-700 dark:text-stone-300">

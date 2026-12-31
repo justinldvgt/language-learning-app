@@ -55,7 +55,7 @@ function Overview() {
             <li key={text.id}>
               <Link
                 to={`/reading/${text.id}`}
-                className="glass flex h-full flex-col rounded-3xl p-5 transition hover:-translate-y-0.5 hover:border-(--accent) focus-visible:outline-2 focus-visible:outline-(--accent) motion-reduce:hover:translate-y-0"
+                className="glass flex h-full flex-col rounded-3xl p-5 transition hover:-translate-y-0.5 hover:border-(--accent) motion-reduce:hover:translate-y-0"
               >
                 <span className="flex items-center gap-2 text-sm font-bold">
                   <span className="gel rounded-full px-2.5 py-0.5 text-stone-950">{text.level}</span>

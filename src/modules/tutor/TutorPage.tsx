@@ -66,7 +66,7 @@ export default function TutorPage() {
   return (
     <div>
       {header}
-      <Card className="mb-4 !p-4 text-sm text-stone-600 dark:text-stone-400">
+      <Card className="mb-4 text-sm text-stone-600 dark:text-stone-400">
         <p>
           <Rich text={t("**How it works:** the tutor says something in {language}. Answer by typing, by voice 🎙️, or tap a reply idea and fill the blank. Tap any {language} word to see what it means. Stuck? 🛟 **Rescue me** translates and suggests an answer. Small mistakes are fine: the chat goes on and you get a 💡 tip.")} />
         </p>
@@ -88,11 +88,8 @@ export default function TutorPage() {
               key={scenario.id}
               type="button"
               onClick={() => setPlaying({ scenario, id: Date.now() })}
-              className="flex gap-3 rounded-2xl glass p-4 text-left transition hover:border-amber-400 focus-visible:outline-2 focus-visible:outline-amber-500"
+              className="flex gap-3 rounded-3xl glass p-5 text-left transition hover:border-amber-400"
             >
-              <span className="text-3xl" aria-hidden="true">
-                {scenario.icon}
-              </span>
               <span className="flex-1">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold">{t(scenario.title)}</span>
@@ -107,6 +104,9 @@ export default function TutorPage() {
                   {count > 0 && <span className="text-xs text-green-700 dark:text-green-400">{t("✓ done {count}×", { count })}</span>}
                 </span>
                 <span className="mt-1 block text-sm text-stone-600 dark:text-stone-400">{t(scenario.goal)}</span>
+              </span>
+              <span className="text-3xl" aria-hidden="true">
+                {scenario.icon}
               </span>
             </button>
           );

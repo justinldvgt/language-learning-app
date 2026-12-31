@@ -19,14 +19,11 @@ export default function LoginReminder() {
 
   const started = Object.keys(log).length > 0;
   const link =
-    "inline-flex min-h-12 items-center rounded-2xl px-5 font-bold max-sm:min-h-11 max-sm:px-4 max-sm:text-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white";
+    "inline-flex min-h-12 items-center rounded-2xl px-5 font-bold max-sm:min-h-11 max-sm:px-4 max-sm:text-sm";
   return (
-    <section aria-label={t("Save your progress")} className="login-reminder relative mb-4 rounded-3xl p-4 text-white sm:p-6">
+    <section aria-label={t("Save your progress")} className="login-reminder relative mb-4 rounded-3xl p-5 text-white">
       <div className="flex items-center gap-3 max-sm:pr-8 sm:gap-4">
-        <span aria-hidden="true" className="reminder-icon text-4xl sm:text-6xl">
-          {started ? "🔥" : "💾"}
-        </span>
-        <div>
+        <div className="flex-1">
           <h2 className="text-lg leading-tight font-black sm:text-2xl">{started ? t("Don't lose your progress!") : t("Save your progress!")}</h2>
           <p className="mt-1 text-sm sm:hidden">{t("It is only saved in this browser.")}</p>
           <p className="mt-1 max-sm:hidden">
@@ -35,6 +32,9 @@ export default function LoginReminder() {
               : t("Create a free account to collect XP, levels and a day streak, safe on all your devices.")}
           </p>
         </div>
+        <span aria-hidden="true" className="reminder-icon text-4xl sm:text-6xl">
+          {started ? "🔥" : "💾"}
+        </span>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 sm:mt-4">
         <Link to="/account?new" className={`gel text-stone-950 ${link}`}>{t("Create free account")}</Link>

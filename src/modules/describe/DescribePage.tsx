@@ -274,7 +274,7 @@ export default function DescribePage() {
             spellCheck={false}
             autoCapitalize="sentences"
             placeholder={course === "en" ? "There is …" : "Da ist …"}
-            className="w-full rounded-xl border border-stone-300 glass-field px-4 py-3 text-lg focus:border-amber-500 focus:outline-none dark:border-white/20"
+            className="w-full rounded-xl border border-stone-300 glass-field px-4 py-3 text-lg focus:border-amber-500 dark:border-white/20"
           />
           <div className="flex flex-wrap items-center gap-2">
             {SPECIAL_LETTERS[course].map((letter) => (
@@ -332,7 +332,7 @@ export default function DescribePage() {
           )}
 
           {feedback.notes.length > 0 && (
-            <ul className="list-disc space-y-1 pl-5 text-sm">
+            <ul className="list-inside list-disc space-y-1 text-sm">
               {feedback.notes.map((note) => (
                 <li key={note}>💡 {note}</li>
               ))}
@@ -371,7 +371,7 @@ export default function DescribePage() {
                 </p>
               )}
               {aiFeedback.tips.length > 0 && (
-                <ul className="list-disc space-y-1 pl-5">
+                <ul className="list-inside list-disc space-y-1">
                   {aiFeedback.tips.map((tip) => (
                     <li key={tip}>{tip}</li>
                   ))}

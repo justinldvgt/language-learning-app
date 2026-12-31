@@ -21,7 +21,7 @@ export function RoundSummary({ score, total, mistakes, onPlayAgain, onBack, back
 
   return (
     <div className="space-y-4">
-      <Card className="text-center">
+      <Card>
         <p className="text-4xl" aria-hidden="true">
           {perfect ? "🏆" : score >= total / 2 ? "👍" : "💪"}
         </p>

@@ -22,7 +22,7 @@ const TYPES: { id: ItemType; label: string }[] = [
 const ARTICLES: Article[] = ["der", "die", "das"];
 
 const inputClass =
-  "w-full rounded-xl border border-stone-300 glass-field px-3 py-2 outline-none focus:border-amber-500 dark:border-white/20";
+  "w-full rounded-xl border border-stone-300 glass-field px-3 py-2 focus:border-amber-500 dark:border-white/20";
 
 /** Create your own word lists and practise them with a mix of all exercise types. */
 export default function MyExercisesPage() {
@@ -82,7 +82,7 @@ export default function MyExercisesPage() {
       />
 
       {sets.length === 0 && (
-        <Card className="text-center">
+        <Card>
           <Figure name="drawer" />
           <p className="font-medium">{t("No exercises yet.")}</p>
           <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">{t("Create a list, add a few {language} words with their meaning, then press Practise.")}</p>
@@ -114,7 +114,7 @@ export default function MyExercisesPage() {
       ))}
 
       <Button variant="secondary" className="w-full" onClick={createSet}>{t("＋ New exercise")}</Button>
-      <p className="on-backdrop text-center text-xs text-stone-500">{t("Saved in this browser only. Use Settings → Save backup to keep them safe.")}</p>
+      <p className="on-backdrop w-fit text-xs text-stone-500">{t("Saved in this browser only. Use Settings → Save backup to keep them safe.")}</p>
     </div>
   );
 }
@@ -295,7 +295,7 @@ function SetEditor({ set, onChange, onBack, onPractise }: SetEditorProps) {
         {set.items.length === 0 ? t("▶ Practise") : t("▶ Practise · {n} exercises", { n: Math.min(10, set.items.length) })}
       </Button>
       {set.items.length > 0 && set.items.length < 4 && (
-        <p className="on-backdrop text-center text-xs text-stone-500">{t("Tip: with 4 or more words, multiple choice uses your own words as options.")}</p>
+        <p className="on-backdrop w-fit text-xs text-stone-500">{t("Tip: with 4 or more words, multiple choice uses your own words as options.")}</p>
       )}
     </div>
   );

@@ -78,18 +78,18 @@ export default function ListenSpeakPage() {
             role="radio"
             aria-checked={mode === m.id}
             onClick={() => setMode(m.id)}
-            className={`flex gap-3 rounded-2xl border p-4 text-left transition-colors ${
+            className={`flex gap-3 rounded-3xl border p-5 text-left transition-colors ${
               mode === m.id
                 ? "border-amber-500 bg-amber-50 dark:bg-amber-950"
                 : "border-stone-300 glass-field hover:border-amber-400 dark:border-white/20"
             }`}
           >
-            <span className="text-2xl" aria-hidden="true">
-              {m.icon}
-            </span>
-            <span>
+            <span className="flex-1">
               <span className="block font-semibold">{t(m.title)}</span>
               <span className="block text-sm text-stone-600 dark:text-stone-400">{t(m.text)}</span>
+            </span>
+            <span className="text-2xl" aria-hidden="true">
+              {m.icon}
             </span>
           </button>
         ))}
@@ -116,10 +116,10 @@ export default function ListenSpeakPage() {
         <Card className="text-sm">{t("This browser can't listen to your voice. Speaking works in Chrome, Edge and Safari (not Firefox).")}</Card>
       )}
       {mode === "lesson" && (
-        <p className="on-backdrop text-center text-sm text-stone-500">{t("About {n} words. Keep the screen on: some phones stop the voice when the screen locks.", { n: wordsForMinutes(5) })}</p>
+        <p className="on-backdrop w-fit text-sm text-stone-500">{t("About {n} words. Keep the screen on: some phones stop the voice when the screen locks.", { n: wordsForMinutes(5) })}</p>
       )}
       {mode === "speaking" && canListen && (
-        <p className="on-backdrop text-center text-sm text-stone-500">{t("Your browser will ask to use the microphone. Allow it to start.")}</p>
+        <p className="on-backdrop w-fit text-sm text-stone-500">{t("Your browser will ask to use the microphone. Allow it to start.")}</p>
       )}
 
       <StartButton onClick={start} disabled={blocked || words.length === 0}>

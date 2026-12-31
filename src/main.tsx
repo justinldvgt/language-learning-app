@@ -7,9 +7,11 @@ import App from "./app/App.tsx";
 import { defaultThemeSlug, themes } from "./astryx-themes.ts";
 import { startSync } from "./core/cloud/sync.ts";
 import { initAppLanguage } from "./core/i18n/index.ts";
+import { watchFrameRate } from "./core/frameRate.ts";
 import { initTheme } from "./core/settings.ts";
 
 initTheme();
+watchFrameRate();
 initAppLanguage(navigator.language);
 startSync(); // keeps a logged-in user's progress in their account (does nothing without accounts)
 

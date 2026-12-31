@@ -140,14 +140,14 @@ export function ModuleSearch({ onOpen }: { onOpen: () => void }) {
             autoCapitalize="off"
             spellCheck={false}
             enterKeyHint="go"
-            className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-stone-500 dark:placeholder:text-stone-400"
+            className="h-full min-w-0 flex-1 rounded-full bg-transparent px-2 -outline-offset-4 text-base placeholder:text-stone-500 dark:placeholder:text-stone-400"
           />
           <button type="button" onClick={() => close(true)} aria-label={t("Close search")} className="size-10 shrink-0 rounded-full font-bold">
             ✕
           </button>
 
           {typed && (
-            <div className="glass-solid absolute inset-x-0 top-full mt-2 max-h-[70dvh] overflow-y-auto rounded-3xl p-2">
+            <div className="glass-solid absolute inset-x-0 top-full mt-2 max-h-[70svh] overflow-y-auto rounded-3xl p-2">
               {results.length === 0 && (
                 <p role="status" className="p-3 text-sm">
                   {t("Nothing found. Try “words”, “typing” or “grammar”.")}

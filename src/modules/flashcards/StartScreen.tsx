@@ -41,14 +41,14 @@ export function StartScreen({ levels, levelPicker, topics, topicId, onTopicChang
           {sessionSize === 1 ? t("Start · 1 card") : t("Start · {n} cards", { n: sessionSize })}
         </StartButton>
       ) : (
-        <Card className="text-center">
+        <Card>
           <Figure name="riffle" />
           <p className="mt-2 font-semibold">{t("All done for today!")}</p>
           <p className="text-sm text-stone-600 dark:text-stone-400">{t("Come back tomorrow, or pick another topic.")}</p>
         </Card>
       )}
 
-      <p className="on-backdrop text-center text-xs text-stone-500">{t("Each session: words that are due, plus up to 10 new words.")}</p>
+      <p className="on-backdrop w-fit text-xs text-stone-500">{t("Each session: words that are due, plus up to 10 new words.")}</p>
     </div>
   );
 }

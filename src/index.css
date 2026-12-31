@@ -16,7 +16,103 @@
 
 @theme {
   --font-sans: "Roboto Variable", Roboto, system-ui, sans-serif;
+
+  /*
+   * One hue per colour: every shade of it, from the palest to the darkest, has the same hue number.
+   * (In Tailwind's own scales the hue drifts, e.g. amber from yellow to brown.) "stone" is the app's grey,
+   * in the night blue of the page. The lightness of each step is Tailwind's, so contrast stays the same.
+   */
+  --hue-stone: 282;
+  --color-stone-50: oklch(98.5% 0.005 var(--hue-stone));
+  --color-stone-100: oklch(97.0% 0.008 var(--hue-stone));
+  --color-stone-200: oklch(92.3% 0.014 var(--hue-stone));
+  --color-stone-300: oklch(86.9% 0.022 var(--hue-stone));
+  --color-stone-400: oklch(70.9% 0.034 var(--hue-stone));
+  --color-stone-500: oklch(45.8% 0.036 var(--hue-stone));
+  --color-stone-600: oklch(44.4% 0.040 var(--hue-stone));
+  --color-stone-700: oklch(37.4% 0.042 var(--hue-stone));
+  --color-stone-800: oklch(26.8% 0.042 var(--hue-stone));
+  --color-stone-900: oklch(21.6% 0.040 var(--hue-stone));
+  --color-stone-950: oklch(14.7% 0.034 var(--hue-stone));
+  --hue-amber: 81;
+  --color-amber-50: oklch(98.7% 0.012 var(--hue-amber));
+  --color-amber-100: oklch(96.2% 0.035 var(--hue-amber));
+  --color-amber-200: oklch(92.4% 0.072 var(--hue-amber));
+  --color-amber-300: oklch(87.9% 0.118 var(--hue-amber));
+  --color-amber-400: oklch(82.8% 0.171 var(--hue-amber));
+  --color-amber-500: oklch(76.9% 0.159 var(--hue-amber));
+  --color-amber-600: oklch(66.6% 0.137 var(--hue-amber));
+  --color-amber-700: oklch(55.5% 0.115 var(--hue-amber));
+  --color-amber-800: oklch(47.3% 0.098 var(--hue-amber));
+  --color-amber-900: oklch(41.4% 0.086 var(--hue-amber));
+  --color-amber-950: oklch(27.9% 0.059 var(--hue-amber));
+  --hue-emerald: 165;
+  --color-emerald-50: oklch(97.9% 0.021 var(--hue-emerald));
+  --color-emerald-100: oklch(95.0% 0.052 var(--hue-emerald));
+  --color-emerald-200: oklch(90.5% 0.093 var(--hue-emerald));
+  --color-emerald-300: oklch(84.5% 0.143 var(--hue-emerald));
+  --color-emerald-400: oklch(76.5% 0.161 var(--hue-emerald));
+  --color-emerald-500: oklch(69.6% 0.146 var(--hue-emerald));
+  --color-emerald-600: oklch(59.6% 0.125 var(--hue-emerald));
+  --color-emerald-700: oklch(50.8% 0.107 var(--hue-emerald));
+  --color-emerald-800: oklch(43.2% 0.091 var(--hue-emerald));
+  --color-emerald-900: oklch(37.8% 0.077 var(--hue-emerald));
+  --color-emerald-950: oklch(26.2% 0.051 var(--hue-emerald));
+  --hue-green: 150;
+  --color-green-50: oklch(98.2% 0.018 var(--hue-green));
+  --color-green-100: oklch(96.2% 0.044 var(--hue-green));
+  --color-green-200: oklch(92.5% 0.084 var(--hue-green));
+  --color-green-300: oklch(87.1% 0.150 var(--hue-green));
+  --color-green-400: oklch(79.2% 0.209 var(--hue-green));
+  --color-green-500: oklch(72.3% 0.199 var(--hue-green));
+  --color-green-600: oklch(62.7% 0.173 var(--hue-green));
+  --color-green-700: oklch(52.7% 0.145 var(--hue-green));
+  --color-green-800: oklch(44.8% 0.119 var(--hue-green));
+  --color-green-900: oklch(39.3% 0.095 var(--hue-green));
+  --color-green-950: oklch(26.6% 0.065 var(--hue-green));
+  --hue-rose: 15;
+  --color-rose-50: oklch(96.9% 0.015 var(--hue-rose));
+  --color-rose-100: oklch(94.1% 0.029 var(--hue-rose));
+  --color-rose-200: oklch(89.2% 0.057 var(--hue-rose));
+  --color-rose-300: oklch(81.0% 0.108 var(--hue-rose));
+  --color-rose-400: oklch(71.2% 0.183 var(--hue-rose));
+  --color-rose-500: oklch(64.5% 0.244 var(--hue-rose));
+  --color-rose-600: oklch(58.6% 0.234 var(--hue-rose));
+  --color-rose-700: oklch(51.4% 0.206 var(--hue-rose));
+  --color-rose-800: oklch(45.5% 0.182 var(--hue-rose));
+  --color-rose-900: oklch(41.0% 0.159 var(--hue-rose));
+  --color-rose-950: oklch(27.1% 0.105 var(--hue-rose));
+  --hue-red: 25;
+  --color-red-50: oklch(97.1% 0.013 var(--hue-red));
+  --color-red-100: oklch(93.6% 0.032 var(--hue-red));
+  --color-red-200: oklch(88.5% 0.060 var(--hue-red));
+  --color-red-300: oklch(80.8% 0.108 var(--hue-red));
+  --color-red-400: oklch(70.4% 0.187 var(--hue-red));
+  --color-red-500: oklch(63.7% 0.237 var(--hue-red));
+  --color-red-600: oklch(57.7% 0.234 var(--hue-red));
+  --color-red-700: oklch(50.5% 0.205 var(--hue-red));
+  --color-red-800: oklch(44.4% 0.177 var(--hue-red));
+  --color-red-900: oklch(39.6% 0.141 var(--hue-red));
+  --color-red-950: oklch(25.8% 0.092 var(--hue-red));
+  --hue-sky: 238;
+  --color-sky-50: oklch(97.7% 0.012 var(--hue-sky));
+  --color-sky-100: oklch(95.1% 0.026 var(--hue-sky));
+  --color-sky-200: oklch(90.1% 0.054 var(--hue-sky));
+  --color-sky-300: oklch(82.8% 0.097 var(--hue-sky));
+  --color-sky-400: oklch(74.6% 0.149 var(--hue-sky));
+  --color-sky-500: oklch(68.5% 0.152 var(--hue-sky));
+  --color-sky-600: oklch(58.8% 0.130 var(--hue-sky));
+  --color-sky-700: oklch(50.0% 0.111 var(--hue-sky));
+  --color-sky-800: oklch(44.3% 0.098 var(--hue-sky));
+  --color-sky-900: oklch(39.1% 0.087 var(--hue-sky));
+  --color-sky-950: oklch(29.3% 0.066 var(--hue-sky));
+  --color-gold: #ffb800;
 }
+
+/*
+ * Gradients are eased: the colour changes slowly at both ends and faster in the middle (smoothstep), so no
+ * edge or band is visible. CSS has no keyword for it, so each gradient lists seven stops. Mixed in oklab.
+ */
 
 /*
  * Design tokens.
@@ -25,7 +121,7 @@
  */
 :root {
   --accent: #ff2d46;
-  --page: #f4f6ff;
+  --page: #f5f6ff;
   /* Sky colours, chosen to contrast with the warm and blue towers. */
   --sky: #d3f6ff;
   --sky-1: #fff0a6;
@@ -33,9 +129,10 @@
   --sky-3: #c0fae0;
   /* How strong the skyline is: 0 = invisible, 1 = full colour. */
   --skyline: 0.42;
+  --river: #0b1fb8;
   --accent-mix: black 34%;
-  --glass-fill: linear-gradient(155deg, rgb(255 255 255 / 0.84), rgb(255 255 255 / 0.66));
-  --glass-solid: linear-gradient(155deg, #ffffff, #f3f4ff);
+  --glass-fill: linear-gradient(155deg in oklab, rgb(255 255 255 / 0.84) 0%, color-mix(in oklab, rgb(255 255 255 / 0.84) 94%, rgb(255 255 255 / 0.66)) 15%, color-mix(in oklab, rgb(255 255 255 / 0.84) 78%, rgb(255 255 255 / 0.66)) 30%, color-mix(in oklab, rgb(255 255 255 / 0.84) 50%, rgb(255 255 255 / 0.66)) 50%, color-mix(in oklab, rgb(255 255 255 / 0.84) 22%, rgb(255 255 255 / 0.66)) 70%, color-mix(in oklab, rgb(255 255 255 / 0.84) 6%, rgb(255 255 255 / 0.66)) 85%, rgb(255 255 255 / 0.66) 100%);
+  --glass-solid: linear-gradient(155deg in oklab, #ffffff 0%, color-mix(in oklab, #ffffff 94%, #f3f4ff) 15%, color-mix(in oklab, #ffffff 78%, #f3f4ff) 30%, color-mix(in oklab, #ffffff 50%, #f3f4ff) 50%, color-mix(in oklab, #ffffff 22%, #f3f4ff) 70%, color-mix(in oklab, #ffffff 6%, #f3f4ff) 85%, #f3f4ff 100%);
   --glass-edge: rgb(255 255 255 / 0.9);
   --glass-shadow:
     inset 0 1.5px 1px rgb(255 255 255 / 0.95), inset 0 -1.5px 2px rgb(40 40 110 / 0.08),
@@ -43,9 +140,8 @@
   --field-fill: rgb(255 255 255 / 0.78);
   --field-hover: #ffffff;
   --inset-fill: rgb(50 50 130 / 0.07);
-
-  /* Small grey text has to stay readable on tinted glass. */
-  --color-stone-500: #55556b;
+  /* The ring around whatever the keyboard is on. */
+  --focus-ring: oklch(50% 0.103 var(--hue-amber));
 }
 
 .dark {
@@ -56,8 +152,8 @@
   --sky-3: #6b3a12;
   --skyline: 0.34;
   --accent-mix: white 38%;
-  --glass-fill: linear-gradient(155deg, rgb(58 58 104 / 0.7), rgb(20 20 50 / 0.74));
-  --glass-solid: linear-gradient(155deg, #33335a, #1a1a36);
+  --glass-fill: linear-gradient(155deg in oklab, rgb(58 58 104 / 0.7) 0%, color-mix(in oklab, rgb(58 58 104 / 0.7) 94%, rgb(20 20 50 / 0.74)) 15%, color-mix(in oklab, rgb(58 58 104 / 0.7) 78%, rgb(20 20 50 / 0.74)) 30%, color-mix(in oklab, rgb(58 58 104 / 0.7) 50%, rgb(20 20 50 / 0.74)) 50%, color-mix(in oklab, rgb(58 58 104 / 0.7) 22%, rgb(20 20 50 / 0.74)) 70%, color-mix(in oklab, rgb(58 58 104 / 0.7) 6%, rgb(20 20 50 / 0.74)) 85%, rgb(20 20 50 / 0.74) 100%);
+  --glass-solid: linear-gradient(155deg in oklab, #33335a 0%, color-mix(in oklab, #33335a 94%, #1a1a36) 15%, color-mix(in oklab, #33335a 78%, #1a1a36) 30%, color-mix(in oklab, #33335a 50%, #1a1a36) 50%, color-mix(in oklab, #33335a 22%, #1a1a36) 70%, color-mix(in oklab, #33335a 6%, #1a1a36) 85%, #1a1a36 100%);
   --glass-edge: rgb(255 255 255 / 0.16);
   --glass-shadow:
     inset 0 1.5px 1px rgb(255 255 255 / 0.24), inset 0 -1.5px 2px rgb(0 0 0 / 0.35),
@@ -66,8 +162,11 @@
   --field-hover: rgb(78 78 128 / 0.9);
   --inset-fill: rgb(255 255 255 / 0.07);
 
-  --color-stone-400: #c4c3da;
-  --color-stone-500: #aeadc8;
+  --focus-ring: var(--color-gold);
+
+  /* Small grey text has to stay readable on tinted glass. */
+  --color-stone-400: oklch(82.5% 0.032 var(--hue-stone));
+  --color-stone-500: oklch(75.7% 0.038 var(--hue-stone));
 }
 
 /* Recalculated on every element, so it follows a locally changed --accent. */
@@ -110,6 +209,16 @@
 }
 
 @layer components {
+  /*
+   * The focus ring, the same everywhere. Never remove it (no outline-none): people who use the keyboard
+   * would not see where they are. On a coloured background, set --focus-ring instead.
+   * It is in this layer so it also wins over Astryx's fields.
+   */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
   /* Liquid glass panel: see-through, with light caught on the top edge. */
   .glass {
     border: 1px solid var(--glass-edge);
@@ -140,13 +249,17 @@
     background-color: var(--inset-fill);
   }
   .glass-inset[role="progressbar"] {
-    background-color: color-mix(in srgb, var(--page) 70%, #7a7ab0);
+    background-color: color-mix(in oklab, var(--page) 70%, oklch(60% 0.082 var(--hue-stone)));
+  }
+
+  .dark .glass-inset[role="progressbar"] {
+    background-color: color-mix(in oklab, var(--page) 50%, oklch(60% 0.082 var(--hue-stone)));
   }
 
   /* Glossy, solid colour. The gloss sits on top of any bg-* colour. */
   .gel {
-    background-color: #ffb800;
-    background-image: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 45%);
+    background-color: var(--color-gold);
+    background-image: linear-gradient(rgb(255 255 255 / 0.2) 0%, color-mix(in oklab, rgb(255 255 255 / 0.2) 94%, rgb(255 255 255 / 0)) 8.25%, color-mix(in oklab, rgb(255 255 255 / 0.2) 78%, rgb(255 255 255 / 0)) 16.5%, color-mix(in oklab, rgb(255 255 255 / 0.2) 50%, rgb(255 255 255 / 0)) 27.5%, color-mix(in oklab, rgb(255 255 255 / 0.2) 22%, rgb(255 255 255 / 0)) 38.5%, color-mix(in oklab, rgb(255 255 255 / 0.2) 6%, rgb(255 255 255 / 0)) 46.75%, rgb(255 255 255 / 0) 55%);
     box-shadow:
       inset 0 1px 1px rgb(255 255 255 / 0.6), inset 0 -2px 3px rgb(0 0 0 / 0.14),
       0 8px 18px -8px rgb(0 0 0 / 0.4);
@@ -169,16 +282,20 @@
     background-color: var(--accent);
   }
 
-  /* Blurry sky behind the skyline: big soft clouds of colour, no hard edges. */
+  /* Blurry sky behind the skyline: big soft clouds of colour, no hard edges. svmax: they don't move when a phone hides its address bar. */
   .sky {
-    background:
-      radial-gradient(48vmax 38vmax at 8% 4%, var(--sky-1), transparent 72%),
-      radial-gradient(44vmax 40vmax at 96% 12%, color-mix(in srgb, var(--accent) 35%, var(--sky)), transparent 72%),
-      radial-gradient(46vmax 34vmax at 50% 48%, var(--sky-2), transparent 74%),
-      radial-gradient(40vmax 34vmax at 100% 70%, var(--sky-1), transparent 74%),
-      radial-gradient(44vmax 36vmax at 0% 74%, var(--sky-3), transparent 74%),
-      var(--sky);
+    background-color: var(--sky);
   }
+  .cloud {
+    position: absolute;
+    translate: -50% -50%;
+    background-image: radial-gradient(closest-side, var(--cloud) 0%, color-mix(in oklab, var(--cloud) 94%, transparent) 15%, color-mix(in oklab, var(--cloud) 78%, transparent) 30%, color-mix(in oklab, var(--cloud) 50%, transparent) 50%, color-mix(in oklab, var(--cloud) 22%, transparent) 70%, color-mix(in oklab, var(--cloud) 6%, transparent) 85%, transparent 100%);
+  }
+  .cloud-1 { --cloud: var(--sky-1); left: 8%; top: 4%; width: 74svmax; height: 58svmax; }
+  .cloud-2 { --cloud: color-mix(in oklab, var(--accent) 35%, var(--sky)); left: 96%; top: 12%; width: 68svmax; height: 62svmax; }
+  .cloud-3 { --cloud: var(--sky-2); left: 50%; top: 48%; width: 72svmax; height: 54svmax; }
+  .cloud-4 { --cloud: var(--sky-1); left: 100%; top: 70%; width: 64svmax; height: 54svmax; }
+  .cloud-5 { --cloud: var(--sky-3); left: 0%; top: 74%; width: 70svmax; height: 58svmax; }
 
   .skyline {
     opacity: var(--skyline);
@@ -187,43 +304,59 @@
 
   /* Veil behind the reading column: stronger at the top (headings), light over the skyline. */
   .veil {
-    background: linear-gradient(color-mix(in srgb, var(--page) 48%, transparent) 30%, color-mix(in srgb, var(--page) 34%, transparent) 62%);
-    mask-image: linear-gradient(90deg, transparent calc(50% - 27rem), #000 calc(50% - 20rem), #000 calc(50% + 20rem), transparent calc(50% + 27rem));
+    --veil-top: color-mix(in oklab, var(--page) 48%, transparent);
+    --veil-low: color-mix(in oklab, var(--page) 34%, transparent);
+    background: linear-gradient(var(--veil-top) 20%, color-mix(in oklab, var(--veil-top) 94%, var(--veil-low)) 27.8%, color-mix(in oklab, var(--veil-top) 78%, var(--veil-low)) 35.6%, color-mix(in oklab, var(--veil-top) 50%, var(--veil-low)) 46%, color-mix(in oklab, var(--veil-top) 22%, var(--veil-low)) 56.4%, color-mix(in oklab, var(--veil-top) 6%, var(--veil-low)) 64.2%, var(--veil-low) 72%);
+    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) calc(50% - 28rem), rgb(0 0 0 / 0.061) calc(50% - 26.65rem), rgb(0 0 0 / 0.22) calc(50% - 25.3rem), rgb(0 0 0 / 0.5) calc(50% - 23.5rem), rgb(0 0 0 / 0.78) calc(50% - 21.7rem), rgb(0 0 0 / 0.94) calc(50% - 20.35rem), rgb(0 0 0 / 1) calc(50% - 19rem), rgb(0 0 0 / 1) calc(50% + 19rem), rgb(0 0 0 / 0.94) calc(50% + 20.35rem), rgb(0 0 0 / 0.78) calc(50% + 21.7rem), rgb(0 0 0 / 0.5) calc(50% + 23.5rem), rgb(0 0 0 / 0.22) calc(50% + 25.3rem), rgb(0 0 0 / 0.061) calc(50% + 26.65rem), rgb(0 0 0 / 0) calc(50% + 28rem));
   }
 
   /* Soft backing for small text that stands directly on the background. */
   .on-backdrop {
-    padding: 0.375rem 0.75rem;
+    /* The text starts on the same line as the text in the cards (p-5 plus their border). */
+    padding: 0.375rem calc(1.25rem + 1px);
     border-radius: 0.875rem;
     background-color: color-mix(in srgb, var(--page) 90%, transparent);
   }
 
+  /* The filled part of a progress bar (core/ui/BarFill.tsx). It slides in, because moving is cheap to draw and changing a width is not. */
   .bar-fill {
-    background-image: linear-gradient(90deg, #ffb800, var(--accent));
+    background-image: linear-gradient(90deg, var(--color-gold) 0%, color-mix(in oklab, var(--color-gold) 94%, var(--accent)) 15%, color-mix(in oklab, var(--color-gold) 78%, var(--accent)) 30%, color-mix(in oklab, var(--color-gold) 50%, var(--accent)) 50%, color-mix(in oklab, var(--color-gold) 22%, var(--accent)) 70%, color-mix(in oklab, var(--color-gold) 6%, var(--accent)) 85%, var(--accent) 100%);
+    transition: transform 300ms ease-out;
   }
 
   /* Hairline drawings (core/ui/Figure.tsx) in Canamany's colours. The plate matches the glass card behind it. */
   .figure {
     --hairline-plate: #f9f9ff;
-    --hairline-hi: #d97706;
-    --hairline-edge: #44403c;
-    --hairline-mid: #a8a29e;
-    --hairline-lo: #d6d3d1;
+    --hairline-hi: oklch(64% 0.132 var(--hue-amber));
+    --hairline-edge: var(--color-stone-700);
+    --hairline-mid: var(--color-stone-400);
+    --hairline-lo: var(--color-stone-300);
     --hairline-stroke: 1.1;
   }
   .dark .figure {
     --hairline-plate: #28284a;
-    --hairline-hi: #ffb800;
-    --hairline-edge: #d6d3e8;
+    --hairline-hi: var(--color-gold);
+    --hairline-edge: var(--color-stone-300);
     --hairline-mid: #7f7fa8;
     --hairline-lo: #4a4a70;
   }
 
   /* Login reminder: the loudest card on the start page. It moves a few times, then rests. */
   .login-reminder {
+    --focus-ring: #ffffff;
     border: 2px solid rgb(255 255 255 / 0.55);
-    background: linear-gradient(120deg, #c40038, #d3004f 45%, #8a1fd0);
+    background: linear-gradient(120deg, #c40038 0%, color-mix(in oklab, #c40038 94%, #d3004f) 6.75%, color-mix(in oklab, #c40038 78%, #d3004f) 13.5%, color-mix(in oklab, #c40038 50%, #d3004f) 22.5%, color-mix(in oklab, #c40038 22%, #d3004f) 31.5%, color-mix(in oklab, #c40038 6%, #d3004f) 38.25%, #d3004f 45%, #d3004f 45%, color-mix(in oklab, #d3004f 94%, #8a1fd0) 53.25%, color-mix(in oklab, #d3004f 78%, #8a1fd0) 61.5%, color-mix(in oklab, #d3004f 50%, #8a1fd0) 72.5%, color-mix(in oklab, #d3004f 22%, #8a1fd0) 83.5%, color-mix(in oklab, #d3004f 6%, #8a1fd0) 91.75%, #8a1fd0 100%);
     box-shadow: 0 14px 34px -10px rgb(211 0 79 / 0.7);
+  }
+  /* The glow is a layer of its own that only fades: animating the shadow itself would redraw the card in every frame. */
+  .login-reminder::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 7px rgb(255 184 0 / 0.55), 0 14px 40px -8px rgb(211 0 79 / 0.9);
+    opacity: 0;
+    pointer-events: none;
     animation: reminder-glow 1.6s ease-in-out 4;
   }
   .reminder-icon {
@@ -232,7 +365,8 @@
 
   /* Word of the day: a card on a solid yellow block. */
   .word-of-day {
-    box-shadow: 0.5rem 0.5rem 0 #ffb800;
+    /* Only below, so the card keeps the left and right edge of the others. */
+    box-shadow: 0 0.5rem 0 var(--color-gold);
   }
 
   .reward-toast {
@@ -249,19 +383,20 @@
   }
 }
 
-/* The header search grows out of its button at the right edge. */
+/* The header search slides out from its button at the right edge. */
 .search-expand {
   animation: search-expand 220ms ease-out;
 }
 @keyframes search-expand {
   from {
-    width: 3.5rem;
+    opacity: 0;
+    transform: translateX(12%);
   }
 }
 
 @keyframes reminder-glow {
   50% {
-    box-shadow: 0 0 0 7px rgb(255 184 0 / 0.55), 0 14px 40px -8px rgb(211 0 79 / 0.9);
+    opacity: 1;
   }
 }
 @keyframes reminder-wiggle {
@@ -275,7 +410,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .login-reminder,
+  .login-reminder::before,
   .reminder-icon,
   .reward-toast,
   .search-expand {
@@ -283,7 +418,26 @@
   }
 
   button.gel,
-  a.gel {
+  a.gel,
+  .bar-fill {
     transition: none;
   }
+
+  .animate-pulse {
+    animation: none;
+  }
+}
+
+/* Slow devices (see core/frameRate.ts): no blur and no decoration that moves, so the rest stays smooth. */
+.calm .glass {
+  background: var(--glass-solid);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.calm .skyline {
+  filter: none;
+}
+.calm .login-reminder::before,
+.calm .reminder-icon {
+  animation: none;
 }

@@ -47,17 +47,17 @@ export function Stories() {
           key={story.id}
           type="button"
           onClick={() => open(story.id)}
-          className="flex items-center gap-3 rounded-2xl glass p-4 text-left focus-visible:outline-2 focus-visible:outline-amber-500"
+          className="flex items-center gap-3 rounded-3xl glass p-5 text-left"
         >
-          <span className="text-3xl" aria-hidden="true">
-            {story.icon}
-          </span>
           <span className="flex-1">
             <span className="block font-semibold">{t(story.title)}</span>
             <span className="mt-1 flex flex-wrap items-center gap-2 text-sm">
               <span className="glass-inset rounded-full px-2 py-0.5 font-bold">{story.level}</span>
               {best[story.id] && <span className="text-emerald-700 dark:text-emerald-400">{t("Best: {percent}%", { percent: percentOf(best[story.id]) })}</span>}
             </span>
+          </span>
+          <span className="text-3xl" aria-hidden="true">
+            {story.icon}
           </span>
         </button>
       ))}
@@ -118,13 +118,13 @@ function StoryPage({ story, onBack, onNext }: { story: Story; onBack: () => void
       <button type="button" onClick={onBack} className="on-backdrop inline-block min-h-11 text-sm font-medium underline-offset-2 hover:underline">
         {t("← All texts")}
       </button>
-      <Card className="sm:p-6">
+      <Card>
         <div className="flex items-start gap-3">
+          <h2 className="flex-1 text-xl font-extrabold">{t(story.title)}</h2>
+          <span className="glass-inset rounded-full px-2.5 py-0.5 text-sm font-bold">{story.level}</span>
           <span className="text-4xl" aria-hidden="true">
             {story.icon}
           </span>
-          <h2 className="flex-1 text-xl font-extrabold">{t(story.title)}</h2>
-          <span className="glass-inset rounded-full px-2.5 py-0.5 text-sm font-bold">{story.level}</span>
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           {playing ? (
@@ -145,8 +145,8 @@ function StoryPage({ story, onBack, onNext }: { story: Story; onBack: () => void
 
       <div role="status">
         {finished && (
-          <Card className="sm:p-6">
-            <p className="text-center text-xl font-extrabold">
+          <Card>
+            <p className="text-xl font-extrabold">
               <span aria-hidden="true">{correct === total ? "🏆" : correct > 0 ? "👍" : "💪"}</span> {t("{correct} of {total} correct", { correct, total })}
             </p>
             <h3 className="mt-5 font-bold">{t("Read what you heard")}</h3>

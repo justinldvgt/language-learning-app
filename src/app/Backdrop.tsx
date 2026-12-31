@@ -9,9 +9,19 @@ import { Skyline } from "./Skyline.tsx";
 export function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="sky absolute inset-0" />
+      <div className="sky absolute inset-0">
+        <div className="cloud cloud-1" />
+        <div className="cloud cloud-2" />
+        <div className="cloud cloud-3" />
+        <div className="cloud cloud-4" />
+        <div className="cloud cloud-5" />
+      </div>
+      {/* As high as the screen with the address bar. When a phone hides the bar, the river fills the new space and nothing jumps. */}
       <div className="skyline absolute inset-0">
-        <Skyline />
+        <div className="absolute inset-x-0 top-0 h-svh">
+          <Skyline />
+        </div>
+        <div className="absolute inset-x-0 top-[100svh] bottom-0 bg-(--river)" />
       </div>
       <div className="veil absolute inset-0" />
     </div>

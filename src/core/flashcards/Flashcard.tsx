@@ -32,7 +32,7 @@ export function Flashcard({ word, flipped, onFlip }: FlashcardProps) {
         type="button"
         onClick={onFlip}
         // Screen readers read the visible side; the hidden side is aria-hidden.
-        className="block h-80 w-full perspective-distant focus-visible:outline-none"
+        className="block h-80 w-full rounded-3xl perspective-distant"
       >
         <div
           className={`relative h-full w-full transition-transform duration-500 transform-3d motion-reduce:transition-none ${

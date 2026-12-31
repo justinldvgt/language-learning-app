@@ -1,3 +1,4 @@
+import { BarFill } from "./BarFill.tsx";
 import { t } from "../i18n/index.ts";
 
 /** "Question 3 of 10" with a bar that fills with every answer. For the rounds of the quiz modules. */
@@ -15,10 +16,7 @@ export function QuestionProgress({ index, total, answered }: { index: number; to
         aria-valuemax={total}
         aria-valuenow={done}
       >
-        <div
-          className="bar-fill h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none"
-          style={{ width: `${(done / total) * 100}%` }}
-        />
+        <BarFill percent={(done / total) * 100} />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { BarFill } from "../ui/BarFill.tsx";
 import { useCallback, useEffect, useState } from "react";
 import type { Word } from "../content/index.ts";
 import { getCourse, otherLanguage } from "../course.ts";
@@ -102,10 +103,7 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
           aria-valuenow={done}
           aria-label={t("Cards finished")}
         >
-          <div
-            className="h-full rounded-full bar-fill transition-all"
-            style={{ width: `${(done / cards.length) * 100}%` }}
-          />
+          <BarFill percent={(done / cards.length) * 100} />
         </div>
         <span className="on-backdrop text-sm text-stone-500 tabular-nums">
           {done}/{cards.length}

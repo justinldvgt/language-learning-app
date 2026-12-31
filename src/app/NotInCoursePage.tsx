@@ -8,7 +8,7 @@ import { t } from "../core/i18n/index.ts";
 export function NotInCoursePage({ title }: { title: string }) {
   const { flag } = courseInfo();
   return (
-    <Card className="text-center">
+    <Card>
       <Figure name="plug" />
       <h1 className="mt-2 text-xl font-bold">{t("“{title}” isn't in the {language} course yet", { title })}</h1>
       <p className="mt-1 text-stone-600 dark:text-stone-400">{t("You're in the {flag} {language} course. You can switch the course in the menu.", { flag })}</p>
