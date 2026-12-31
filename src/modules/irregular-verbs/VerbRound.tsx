@@ -3,6 +3,8 @@ import { recordAnswer } from "../../core/activity.ts";
 import { courseInfo } from "../../core/course.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { AnswerMark } from "../../core/ui/AnswerMark.tsx";
+import { QuestionProgress } from "../../core/ui/QuestionProgress.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { t } from "../../core/i18n/index.ts";
 import { STATS_KEY, type VerbQuestion } from "./questions.ts";
@@ -66,7 +68,7 @@ export function VerbRound({ questions, onFinish, onQuit }: VerbRoundProps) {
 
   return (
     <div className="space-y-4">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
+      <QuestionProgress index={index} total={questions.length} answered={chosen !== null} />
 
       <div className="glass rounded-3xl p-6 text-center">
         <p className="text-stone-600 dark:text-stone-400">
@@ -103,8 +105,8 @@ export function VerbRound({ questions, onFinish, onQuit }: VerbRoundProps) {
           >
             <span className="text-sm text-stone-400 tabular-nums">{i + 1}</span>
             <span lang="en" className="flex-1">{option}</span>
-            {chosen !== null && option === question.answer && <span aria-label={t("correct")}>✓</span>}
-            {chosen === option && !isCorrect && <span aria-label={t("wrong")}>✕</span>}
+            {chosen !== null && option === question.answer && <AnswerMark correct />}
+            {chosen === option && !isCorrect && <AnswerMark correct={false} />}
           </Button>
         ))}
       </div>

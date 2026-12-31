@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ChartDay } from "./stats.ts";
-import { locale, msg, t } from "../../core/i18n/index.ts";
+import { DayBars, longDate } from "./DayBars.tsx";
+import { msg, t } from "../../core/i18n/index.ts";
 
 type Metric = "answers" | "accuracy" | "minutes";
 
@@ -15,11 +16,6 @@ type DayChartProps = {
   /** Daily goal, drawn as a dashed line on the "Answers" view. */
   goal: number;
 };
-
-const weekday = (day: string) =>
-  new Date(`${day}T12:00:00`).toLocaleDateString(locale(), { weekday: "short" }).slice(0, 2);
-const longDate = (day: string) =>
-  new Date(`${day}T12:00:00`).toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "short" });
 
 /**
  * A bar chart of the last days: one bar per day, one metric at a time.
@@ -62,7 +58,7 @@ export function DayChart({ days, goal }: DayChartProps) {
       </div>
 
       {/* Readout of the hovered bar (or a hint). */}
-      <p className="mb-2 h-5 text-sm text-stone-600 dark:text-stone-400" aria-live="polite">
+      <p className="mb-4 min-h-10 text-sm sm:mb-2 sm:min-h-5 text-stone-600 dark:text-stone-400" aria-live="polite">
         {shown ? (
           <>
             <span className="font-medium text-stone-900 dark:text-stone-100">{longDate(shown.day)}:</span>{" "}
@@ -73,7 +69,13 @@ export function DayChart({ days, goal }: DayChartProps) {
         )}
       </p>
 
-      <div className="relative h-40" onMouseLeave={() => setActive(null)}>
+      <DayBars
+        bars={days.map((d) => ({ day: d.day, value: value(d) ?? 0 }))}
+        max={max}
+        today={days.length - 1}
+        active={active}
+        onActive={setActive}
+      >
         {/* Goal line (answers only). */}
         {metric === "answers" && (
           <div
@@ -83,40 +85,7 @@ export function DayChart({ days, goal }: DayChartProps) {
             <span className="absolute -top-4 right-0 text-[10px] text-stone-500">{t("goal {goal}", { goal })}</span>
           </div>
         )}
-        {/* Baseline */}
-        <div className="absolute inset-x-0 bottom-0 border-t border-stone-200 dark:border-stone-700" />
-
-        <div className="absolute inset-0 flex items-end gap-0.5" aria-hidden="true">
-          {days.map((d, i) => {
-            const v = value(d) ?? 0;
-            return (
-              // The hit area is the full column, bigger than the bar itself.
-              <div
-                key={d.day}
-                className="flex h-full flex-1 cursor-default items-end justify-center"
-                onMouseEnter={() => setActive(i)}
-                onClick={() => setActive(i)}
-              >
-                <div
-                  className={`w-full max-w-6 rounded-t transition-colors ${
-                    active === i ? "bg-amber-600 dark:bg-amber-300" : "bg-amber-500 dark:bg-amber-400"
-                  }`}
-                  style={{ height: v > 0 ? `max(${(v / max) * 100}%, 3px)` : 0 }}
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Day labels */}
-      <div className="mt-1 flex gap-0.5 text-center text-[10px] text-stone-500" aria-hidden="true">
-        {days.map((d, i) => (
-          <span key={d.day} className={`flex-1 ${i === days.length - 1 ? "font-bold text-stone-700 dark:text-stone-300" : ""}`}>
-            {i === days.length - 1 ? t("today") : weekday(d.day)}
-          </span>
-        ))}
-      </div>
+      </DayBars>
 
       {/* The same numbers as a table, for screen readers and anyone who prefers numbers. */}
       <details className="mt-3 text-sm">

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { addDays, daysBetween } from "../dates.ts";
-import { isDue, isLearned, MAX_BOX, review } from "./leitner.ts";
+import { daysUntilNext, isDue, isLearned, MAX_BOX, review } from "./leitner.ts";
 
 const TODAY = "2026-12-19";
 
@@ -35,6 +35,16 @@ test("'hard' keeps the box, 'again' resets to box 1 and counts a lapse", () => {
   assert.equal(reset.box, 1);
   assert.equal(reset.due, TODAY);
   assert.equal(reset.lapses, 1);
+});
+
+test("daysUntilNext says when a word comes back, for the hints on the rating buttons", () => {
+  assert.equal(daysUntilNext(undefined, "again"), 0);
+  assert.equal(daysUntilNext(undefined, "hard"), 0);
+  assert.equal(daysUntilNext(undefined, "good"), 1);
+  const box3 = { box: 3, due: TODAY, lastReviewed: TODAY, reviews: 5, lapses: 0 };
+  assert.equal(daysUntilNext(box3, "again"), 0);
+  assert.equal(daysUntilNext(box3, "hard"), 3);
+  assert.equal(daysUntilNext(box3, "good"), 7);
 });
 
 test("isDue and isLearned", () => {

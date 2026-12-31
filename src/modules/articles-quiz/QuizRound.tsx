@@ -7,6 +7,7 @@ import { bareText, pluralText, withArticle } from "../../core/words.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { getGrammarNotes } from "../../core/grammar.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { QuestionProgress } from "../../core/ui/QuestionProgress.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { STATS_KEY } from "./questions.ts";
@@ -97,7 +98,7 @@ export function QuizRound({ questions, onFinish, onQuit }: QuizRoundProps) {
 
   return (
     <div className="space-y-5">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
+      <QuestionProgress index={index} total={questions.length} answered={chosen !== null} />
 
       {/* The noun */}
       <div

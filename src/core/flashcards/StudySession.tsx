@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Word } from "../content/index.ts";
 import { getCourse, otherLanguage } from "../course.ts";
 import { askedFor } from "../history.ts";
-import { rateCard, type Rating } from "../srs/index.ts";
+import { daysUntilNext, getCardState, rateCard, type Rating } from "../srs/index.ts";
 import { Button } from "../ui/Button.tsx";
 import { getGrammarNotes } from "../grammar.ts";
 import { GrammarNote } from "../ui/GrammarNote.tsx";
@@ -28,6 +28,14 @@ const RATING_BUTTONS: { rating: Rating; label: string; shortcut: string; classNa
   { rating: "hard", label: msg("Hard"), shortcut: "2", className: "bg-amber-400 text-stone-950" },
   { rating: "good", label: msg("Knew it"), shortcut: "3", className: "bg-emerald-700 text-white" },
 ];
+
+/** When the word comes back after this rating, e.g. "Tomorrow". Shown on the button. */
+function comesBack(wordKey: string, rating: Rating): string {
+  if (rating === "again") return t("Again soon"); // later in this session, see REPEAT_AFTER
+  const days = daysUntilNext(getCardState(wordKey), rating);
+  if (days === 0) return t("Later today");
+  return days === 1 ? t("Tomorrow") : t("In {n} days", { n: days });
+}
 
 /**
  * Shows one card at a time. The learner flips it, then rates it.
@@ -115,10 +123,11 @@ export function StudySession({ cards, moduleId = "flashcards", onFinish, onQuit 
             <Button
               key={rating}
               onClick={() => rate(rating)}
-              className={`px-2 leading-tight ${className}`}
+              className={`px-1.5 py-2 leading-tight ${className}`}
               aria-keyshortcuts={shortcut}
             >
-              {t(label)}
+              <span className="block">{t(label)}</span>
+              <span className="mt-0.5 block text-xs font-medium">{comesBack(current.key, rating)}</span>
             </Button>
           ))}
         </div>

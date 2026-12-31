@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Level, Topic } from "../../core/content/index.ts";
-import { Button } from "../../core/ui/Button.tsx";
+import { StartButton } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
 import { TopicPicker } from "../../core/ui/TopicPicker.tsx";
@@ -36,9 +36,9 @@ export function StartScreen({ levels, levelPicker, topics, topicId, onTopicChang
       </Card>
 
       {sessionSize > 0 ? (
-        <Button className="w-full" onClick={onStart}>
+        <StartButton onClick={onStart}>
           {sessionSize === 1 ? t("Start · 1 card") : t("Start · {n} cards", { n: sessionSize })}
-        </Button>
+        </StartButton>
       ) : (
         <Card className="text-center">
           <p className="text-3xl" aria-hidden="true">🎉</p>

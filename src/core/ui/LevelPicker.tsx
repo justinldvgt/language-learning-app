@@ -3,6 +3,7 @@ import type { Level } from "../content/index.ts";
 import { msg, t } from "../i18n/index.ts";
 import { getCourseLevels, getLevelFilter, hasModuleLevels } from "../settings.ts";
 import { Card } from "./Card.tsx";
+import { Picker } from "./Picker.tsx";
 
 const LEVEL_INFO: Record<Level, string> = { A1: msg("Beginner"), A2: msg("Elementary"), B1: msg("Intermediate"), B2: msg("Upper intermediate") };
 
@@ -54,27 +55,28 @@ type LevelPickerProps = {
   refreshes?: boolean;
 };
 
+/** Values in the list that aren't a level. */
+const MINE = "mine";
+const ALL = "all";
+
 /** "Choose your level" at the top of a module. The choice only counts for this module. Hidden in courses with two levels. */
 export function LevelPicker({ choice, onChange, available = getCourseLevels(), refreshes = false }: LevelPickerProps) {
   if (!hasModuleLevels()) return null;
-  const isAll = choice !== null && choice.length > 1;
+  const value = choice === null ? MINE : choice.length > 1 ? ALL : choice[0];
   return (
-    <Card className="mb-4">
+    <Card className="mb-4 max-sm:p-4">
       <section aria-label={t("Choose your level")}>
-        <h2 className="font-semibold">{t("Choose your level")}</h2>
-        <div className="mt-3 flex gap-2">
-          <LevelButton active={choice === null} onClick={() => onChange(null)}>
-            {t("My level")} <span className="font-normal">({getLevelFilter().join(" + ")})</span>
-          </LevelButton>
-          <LevelButton active={isAll} onClick={() => onChange(available)}>{t("All levels")}</LevelButton>
-        </div>
-        <div className="mt-2 flex gap-2">
-          {available.map((level) => (
-            <LevelButton key={level} active={!isAll && choice?.[0] === level} onClick={() => onChange([level])} label={describeLevel(level)}>
-              {level}
-            </LevelButton>
-          ))}
-        </div>
+        <h2 className="mb-2 font-semibold">{t("Choose your level")}</h2>
+        <Picker
+          label={t("Choose your level")}
+          value={value}
+          onChange={(next) => onChange(next === MINE ? null : next === ALL ? available : available.filter((level) => level === next))}
+          options={[
+            { value: MINE, label: `${t("My level")} (${getLevelFilter().join(" + ")})` },
+            { value: ALL, label: t("All levels") },
+            ...available.map((level) => ({ value: level, label: describeLevel(level) })),
+          ]}
+        />
         <p className="mt-2 text-sm text-stone-600 dark:text-stone-400">
           {t("Only for this mode. The other modes keep their own level.")}
           {refreshes && <> {t("Now and then an A2 word comes up to refresh it.")}</>}

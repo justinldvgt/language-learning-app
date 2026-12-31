@@ -1,6 +1,7 @@
 import { courseInfo, getCourse, otherLanguage } from "../course.ts";
 import { t } from "../i18n/index.ts";
 import { Button } from "./Button.tsx";
+import { AnswerMark } from "./AnswerMark.tsx";
 import { Card } from "./Card.tsx";
 
 type CardProps = {
@@ -34,8 +35,8 @@ export function QuestionCard({ question, chosen, onChoose }: CardProps) {
             className={`flex items-center gap-3 py-2.5 text-left ${optionStyle(option)}`}
           >
             <span className="flex-1">{option}</span>
-            {chosen !== undefined && option === question.answer && <span aria-label={t("correct")}>✓</span>}
-            {chosen === option && !isCorrect && <span aria-label={t("wrong")}>✕</span>}
+            {chosen !== undefined && option === question.answer && <AnswerMark correct />}
+            {chosen === option && !isCorrect && <AnswerMark correct={false} />}
           </Button>
         ))}
       </div>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Level, Topic } from "../content/index.ts";
-import { Button } from "./Button.tsx";
+import { StartButton } from "./Button.tsx";
 import { Card } from "./Card.tsx";
 import { Stat } from "./Stat.tsx";
 import { TopicPicker } from "./TopicPicker.tsx";
@@ -49,9 +49,9 @@ export function QuizStart({
           ))}
         </div>
       </Card>
-      <Button className="w-full" onClick={onStart} disabled={startDisabled}>
+      <StartButton onClick={onStart} disabled={startDisabled}>
         {startLabel}
-      </Button>
+      </StartButton>
       {note && <p className="on-backdrop text-center text-xs text-stone-500">{note}</p>}
     </div>
   );

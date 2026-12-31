@@ -5,7 +5,7 @@ import { getLevelFit } from "../../core/levelFit.ts";
 import { isListeningSupported } from "../../core/listening.ts";
 import { shuffle } from "../../core/random.ts";
 import { isSpeechSupported } from "../../core/speech.ts";
-import { Button } from "../../core/ui/Button.tsx";
+import { StartButton } from "../../core/ui/Button.tsx";
 import { Card } from "../../core/ui/Card.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { LevelPicker } from "../../core/ui/LevelPicker.tsx";
@@ -122,9 +122,9 @@ export default function ListenSpeakPage() {
         <p className="on-backdrop text-center text-sm text-stone-500">{t("Your browser will ask to use the microphone. Allow it to start.")}</p>
       )}
 
-      <Button className="w-full" onClick={start} disabled={blocked || words.length === 0}>
+      <StartButton onClick={start} disabled={blocked || words.length === 0}>
         {mode === "lesson" ? t("▶ Play lesson") : t("Start · {n} words", { n: Math.min(ROUND_SIZE, words.length) })}
-      </Button>
+      </StartButton>
     </div>
   );
 }

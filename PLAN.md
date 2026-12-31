@@ -226,6 +226,7 @@ Done:
 - [x] Eye-catching login reminder (red-violet card, moves a few times, shows the XP and streak that could be lost).
 - [x] Word of the day on the start page (`src/core/wordOfDay.ts`): new every day, at the learner's level, no repeats until all words were shown; Christmas words in the Christmas season.
 - [x] Dashboard on the start page: today's goal, XP level, share of words learned (`src/app/HomeToday.tsx`).
+- [x] Start page reworked (user request, December 2026): today's plan comes right after the course buttons, then the login reminder, dashboard, level choice and word of the day (beginners still see level, guide and level test first). Phones: compact greeting and login reminder ("Not now" is a ✕), and the learning modes as two columns with names only.
 - [x] Daily plan with four exercises (`src/core/dailyPlan.ts`): vocabulary, articles, one Grammar round (6 questions) and listening/speaking, describing or chatting. Flashcards are not in it because they can run out of due cards.
 - [x] XP (`src/core/xp.ts`), calculated from the activity log: **every correct answer = 5 XP, finishing the daily plan = 50 XP, 500 XP = next level** (was 200 at first), start at level 1. (First idea was 5 XP per minute; changed by the user.) Older practice counts too.
 - [x] Reward for every level up: a badge that is also a German word (die Brezel, der Käse …), with a message (`src/app/RewardToast.tsx`) and a collection on the Progress page.
@@ -302,7 +303,10 @@ Goal: German natives can learn English in the same app. The learner picks the co
   - New optional fields for the English course: `englishSynonyms` (also British words) and `englishPlural` (only irregular or missing plurals; regular ones come from `src/core/english.ts`). Not used in the app yet, except to keep quiz options apart. English meanings and examples are now American first.
   - Every verb has a note about its forms in `src/core/grammar.ts`. Fixed the wrong tense in the note for "gestern".
   - `npm run check-content` also reports words that are in two topics; tests check all real topic files.
-  - Topic picker shows 8 topics first, then "More topics", so Start stays on the first screen on phones.
+  - Topic and level are one-line fields (`core/ui/Picker.tsx`, Astryx's Selector): a sheet from the bottom on phones, a menu on computers. On phones the Start button sticks to the bottom of the screen. Astryx's colours and font: `src/themes/canamany/canamanyTheme.ts`, then `npm run build-theme` (also after updating Astryx).
+  - Quiz questions show a progress bar (`core/ui/QuestionProgress.tsx`), and answer buttons show ✓ or ✕ (`core/ui/AnswerMark.tsx`), so right and wrong don't depend on colour alone.
+  - The flashcard rating buttons say when the word comes back ("Again soon", "Tomorrow", "In 3 days"), worked out from its box (`daysUntilNext` in `core/srs/leitner.ts`).
+  - Progress page: "Coming up in flashcards" shows how many cards are due today and on each of the next 14 days (`src/modules/progress/DueChart.tsx`; both charts share `DayBars.tsx`).
   - Existing word ids are unchanged, so saved progress is kept.
 - [x] **12. Course switch and vocabulary modules.** Done. Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak, My exercises and Christmas work in both directions. The English course is marked "Beta" until phase 16.
   - Switch in the menu and in Settings; new visitors choose first (`app/CourseChoice.tsx`). Existing learners stay in the German course.
@@ -426,6 +430,58 @@ The user is preparing to work in Sweden. This part of the Swedish course teaches
 - [x] **Words.** 240 new words in 10 topics (24 each) in `src/content/en/`. Only the English course has them; the German course is unchanged.
 - [x] **Lessons.** 10 Grammar topics (6 B1, 4 B2; `topicsEnglishB.ts`), 8 Reading texts (`textsEnglishB.ts`), 20 sentences and 6 spoken texts for Listening (`storiesEnglish.ts`), 3 Tutor chats (job interview, hotel complaint, discussion about working from home) and 4 Guidebook chapters.
 - [ ] **Check by an English native speaker.** Written by AI.
+
+## 22. A1 → A2 path for German and English (December 2026, user request)
+
+A step-by-step path for beginners, like the B1 → B2 path of the Swedish course. **Twelve steps per course.** Everything in it already exists: each course has exactly 12 grammar topics and 12 texts at A1 and A2.
+
+- [x] **Step 1: German path.** `GERMAN_PATH` in `src/app/path/steps.ts`.
+
+  | Step | Words | Grammar | Text | Chat |
+  |---|---|---|---|---|
+  | 1 | Greetings | Verb endings (A1) | Hallo, ich bin Lena! (A1) | Say your name and where you're from |
+  | 2 | Family | sein and haben (A1) | Im Café (A1) | Order a coffee |
+  | 3 | Shopping | der, die, das and ein, eine (A1) | Tim kauft ein (A1) | Find something in the supermarket |
+  | 4 | At home | The verb comes second (A1) | Die neue Wohnung (A1+) | – |
+  | 5 | Time | Asking questions (A1) | Sonntag in Deutschland (A1+) | Ask for the bathroom |
+  | 6 | Everyday words | nicht or kein? (A1) | Das Paket (A1+) | – |
+  | 7 | In the city | Accusative: der becomes den (A1) | Pfand – Geld für leere Flaschen (A2) | Buy bread at the bakery |
+  | 8 | Hobbies & sports | can, must, want: modal verbs (A1) | Ein Garten in der Stadt (A2) | – |
+  | 9 | Food & drink | Verbs that split in two (A1) | Abendbrot – kalt, aber gemütlich (A2) | Eat at a restaurant |
+  | 10 | Travel | Dative after mit, bei, zu … (A2) | Der Zug hat Verspätung (A2) | Buy a train ticket |
+  | 11 | Nature & animals | Talking about the past (A2) | Ein Jahr in Kanada (A2+) | – |
+  | 12 | Work | weil and dass: verb at the end (A2) | Der erste Arbeitstag (A2+) | – |
+
+- [x] **Step 2: English path.** `ENGLISH_PATH` in the same file.
+
+  | Step | Words | Grammar | Text | Chat |
+  |---|---|---|---|---|
+  | 1 | Greetings | am, is, are (A1) | Hi, I'm Jake! (A1) | Say your name and where you're from |
+  | 2 | Food & drink | Present simple: he, she, it (A1) | At the Diner (A1) | Eat at a diner |
+  | 3 | Shopping | Plurals, much and many (A1) | At the Farmers' Market (A1) | Order a coffee |
+  | 4 | At home | a, an, the – or nothing (A1) | The New Neighbor (A1+) | – |
+  | 5 | Everyday words | Questions and “not” with do (A1) | How Are You? (A1+) | – |
+  | 6 | Nature & animals | I'm working or I work? (A1) | The Lost Dog (A1+) | – |
+  | 7 | Family | Word order (A1) | Thanksgiving (A2) | – |
+  | 8 | In the city | can, must, should, want (A2) | Tipping in America (A2) | Ask for directions |
+  | 9 | Clothes & colors | Past simple (A2) | The Yard Sale (A2) | Buy clothes |
+  | 10 | Time | Talking about the future (A2) | Halloween on Maple Street (A2) | Make plans with a friend |
+  | 11 | Feelings & people | Comparing: bigger, more expensive (A2) | A Year in Leipzig (A2+) | – |
+  | 12 | Travel | Present perfect (A2) | The Long Way West (A2+) | Check in at a hotel |
+
+- [ ] **Step 3: B1 → B2 path for English.** Later. There are 10 word topics and 10 grammar topics, but only 8 texts and 3 chats, so either 8 steps now or 10 steps with 2 new texts.
+
+**Rules**
+
+- A step is finished with 20 learned words of its topic, 80% in the grammar topic, 2 of 3 right answers about the text and, if it has one, the chat. The Swedish path asks for 80% of the words (20 of 24). Here topics have up to 89 words, so 80% would be far too much. Learners who practise only one level need 80% of the words at that level if that is fewer than 20 (e.g. 13 of the 16 A2 food words), so nobody gets stuck.
+- All steps are open, the first unfinished one is suggested, and practice outside the path counts, as in Swedish. Learners who only practise A2 are pointed to step 7 first.
+- The texts were not written for this path, so some use a little grammar from a later step, e.g. *weil* in "Das Paket". The glossary helps. Weakest pairs: "Talking about the future" with Halloween, and the city words with Tipping in America.
+
+**Where it goes**
+
+- Page `/path`, which shows the path of the current course. With twelve steps, only the next one is open; the others open with a tap.
+- Start page: a path banner. Until the level test is done, it stands next to the level test. After that it takes the place of the "Your level" banner, so the start page doesn't get longer. English learners with only B1 or B2 on don't see the path there.
+- Also in the search and the guide.
 
 ## Ideas backlog
 

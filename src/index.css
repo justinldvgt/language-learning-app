@@ -1,5 +1,12 @@
 /* Global styles: Tailwind utilities plus the app's own look (Roboto, vivid colours, liquid glass). */
+/*
+ * Order of the style layers, weakest first. Must stay above every @import: Astryx (Meta's design
+ * system) sits between Tailwind's base styles and Tailwind's utilities, so classes like `p-4` always win.
+ */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 /* Roboto ships with the app, so no request goes to Google and it works offline. */
 @import "@fontsource-variable/roboto/wght.css";
 @import "@fontsource-variable/roboto/wght-italic.css";
@@ -69,6 +76,12 @@
 }
 
 @layer base {
+  /* Astryx's theme also styles plain headings and text. Ours keep the app's look; Astryx components are not affected. */
+  :where(h1, h2, h3, h4, h5, h6, p) {
+    font: inherit;
+    color: inherit;
+  }
+
   html {
     -webkit-tap-highlight-color: transparent;
   }

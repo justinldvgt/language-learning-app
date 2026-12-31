@@ -7,6 +7,8 @@ import { learnText, meaningText, textIn } from "../../core/words.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { shuffle } from "../../core/random.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { AnswerMark } from "../../core/ui/AnswerMark.tsx";
+import { QuestionProgress } from "../../core/ui/QuestionProgress.tsx";
 import { getGrammarNotes } from "../../core/grammar.ts";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
@@ -88,7 +90,7 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
 
   return (
     <div className="space-y-5">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
+      <QuestionProgress index={index} total={questions.length} answered={chosen !== null} />
 
       <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">
@@ -123,7 +125,9 @@ export function McRound({ questions, pool, direction, statsKey, onFinish, onQuit
             className={`flex items-center gap-3 text-left ${optionStyle(option)}`}
           >
             <span className="text-sm text-stone-400 tabular-nums">{i + 1}</span>
-            <span>{textIn(answerIn, option)}</span>
+            <span className="min-w-0 flex-1">{textIn(answerIn, option)}</span>
+            {chosen !== null && option.key === word.key && <AnswerMark correct />}
+            {!isCorrect && chosen?.key === option.key && <AnswerMark correct={false} />}
           </Button>
         ))}
       </div>

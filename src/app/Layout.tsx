@@ -106,8 +106,9 @@ export default function Layout() {
   }, [open]);
 
   return (
+    // Font, size and colour are set here again, because Astryx's <Theme> around the app brings its own.
     <div
-      className="flex min-h-dvh flex-col"
+      className="flex min-h-dvh flex-col font-sans text-base text-stone-900 dark:text-stone-100"
       style={current.color ? ({ "--accent": current.color } as CSSProperties) : undefined}
     >
       <Backdrop />

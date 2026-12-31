@@ -12,7 +12,7 @@ import Layout from "./Layout.tsx";
 import NotFoundPage from "./NotFoundPage.tsx";
 import { NotInCoursePage } from "./NotInCoursePage.tsx";
 import PathPage from "./path/PathPage.tsx";
-import { PATHS } from "./path/steps.ts";
+import { getPaths, PATHS } from "./path/steps.ts";
 import PlacementPage from "./PlacementPage.tsx";
 
 /**
@@ -31,8 +31,11 @@ export default function App() {
           <Route index element={<HomePage />} />
           <Route path="guide" element={<GuidePage />} />
           <Route path="level-test" element={hasLevelTest(course) ? <PlacementPage /> : <NotInCoursePage title={t("Level test")} />} />
-          {PATHS.map((path) => (
-            <Route key={path.route} path={path.route} element={course === "sv" ? <PathPage path={path} /> : <NotInCoursePage title={t(path.title)} />} />
+          {getPaths(course).map((path) => (
+            <Route key={path.route} path={path.route} element={<PathPage path={path} />} />
+          ))}
+          {PATHS.filter(({ route }) => !getPaths(course).some((path) => path.route === route)).map((path) => (
+            <Route key={path.route} path={path.route} element={<NotInCoursePage title={t(path.title)} />} />
           ))}
           <Route path="progress/history" element={<HistoryPage />} />
           <Route path="account" element={<AccountPage />} />

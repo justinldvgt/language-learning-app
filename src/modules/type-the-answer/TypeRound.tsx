@@ -6,6 +6,7 @@ import type { AnswerCheck } from "../../core/answers.ts";
 import { getAllWords, type Word } from "../../core/content/index.ts";
 import { loadQuizStats, recordQuizResult } from "../../core/quizStats.ts";
 import { Button } from "../../core/ui/Button.tsx";
+import { QuestionProgress } from "../../core/ui/QuestionProgress.tsx";
 import { getGrammarNotes, type Mistake } from "../../core/grammar.ts";
 import { ExampleSentence } from "../../core/ui/ExampleSentence.tsx";
 import { GrammarNote } from "../../core/ui/GrammarNote.tsx";
@@ -105,7 +106,7 @@ export function TypeRound({ questions, statsKey, onFinish, onQuit }: TypeRoundPr
 
   return (
     <div className="space-y-5">
-      <p className="on-backdrop w-fit text-sm text-stone-500 tabular-nums">{t("Question {index} of {questions}", { index: index + 1, questions: questions.length })}</p>
+      <QuestionProgress index={index} total={questions.length} answered={check !== null} />
 
       <div className="rounded-3xl glass p-8 text-center">
         <p className="text-xs font-medium tracking-wide text-stone-500 uppercase">{t("Type in {language} · {type}", { type: t(word.type) })}</p>

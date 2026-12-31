@@ -4,6 +4,7 @@
  */
 import type { ActivityLog, DayActivity } from "../../core/activity.ts";
 import { addDays, daysBetween, type DayKey } from "../../core/dates.ts";
+import type { SrsData } from "../../core/srs/index.ts";
 
 /** A day counts towards the streak if the learner answered at least one question. */
 const practiced = (day: DayActivity | undefined) => (day?.answers ?? 0) > 0;
@@ -96,4 +97,19 @@ export function formatDuration(ms: number): string {
   if (minutes < 1) return ms > 0 ? "< 1 min" : "0 min";
   const hours = Math.floor(minutes / 60);
   return hours > 0 ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
+}
+
+/** How many flashcards come back on one day. */
+export type DueDay = { day: DayKey; cards: number };
+
+/** Cards due today (including overdue ones) and on each of the `next` days after it. */
+export function getDueDays(wordKeys: string[], srs: SrsData, today: DayKey, next: number): DueDay[] {
+  const days = Array.from({ length: next + 1 }, (_, i) => ({ day: addDays(today, i), cards: 0 }));
+  for (const key of wordKeys) {
+    const card = srs[key];
+    if (!card) continue;
+    const day = days[Math.max(0, daysBetween(today, card.due))];
+    if (day) day.cards += 1;
+  }
+  return days;
 }

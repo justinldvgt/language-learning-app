@@ -57,6 +57,11 @@ export function review(state: CardState | undefined, rating: Rating, today: DayK
   };
 }
 
+/** In how many days a word comes back after this rating (0 = still today). */
+export function daysUntilNext(state: CardState | undefined, rating: Rating): number {
+  return BOX_INTERVAL_DAYS[review(state, rating, "2000-01-01").box];
+}
+
 /** True if the word has been seen and is due on or before `today`. */
 export function isDue(state: CardState | undefined, today: DayKey): boolean {
   return state !== undefined && state.due <= today;

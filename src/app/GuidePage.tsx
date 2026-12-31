@@ -39,7 +39,10 @@ export default function GuidePage() {
         <p><Rich text={t("Most modes let you choose a **topic** first (greetings, food, travel …) or practise all topics at once.")} /></p>
         <p><Rich text={t("There are **three courses**: 🇩🇪 German and 🇸🇪 Swedish for English speakers, and 🇺🇸 English for German speakers. Switch any time in the menu. Each course keeps its own progress; XP and streak count for all of them.")} /></p>
         {hasLevelTest() ? (
-          <p><Rich text={t("Not sure where to start? [Take the quick level test](/level-test): it recommends the levels that fit you.")} /></p>
+          <>
+            <p><Rich text={t("Not sure where to start? [Take the quick level test](/level-test): it recommends the levels that fit you.")} /></p>
+            <p><Rich text={t("Want a clear order? The [A1 → A2 path](/path) leads you through words, grammar and texts in twelve steps.")} /></p>
+          </>
         ) : (
           <p><Rich text={t("The Swedish course has **B1 and B2 words**, so you should already know the basics. The [B1 → B2 path](/path) leads you through words, grammar and texts in six steps. Getting ready for a job in Sweden? Try [Business Swedish](/business).")} /></p>
         )}

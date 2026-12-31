@@ -1,12 +1,12 @@
 import { Link } from "react-router";
 import { getActivity, getMistakes } from "../../core/activity.ts";
 import { useShowsRewards } from "../../core/cloud/useAccount.ts";
-import { getAllWords, getTopics, getWord } from "../../core/content/index.ts";
+import { getAllWords, getTopics, getWord, getWords } from "../../core/content/index.ts";
 import { courseInfo } from "../../core/course.ts";
 import { toDayKey } from "../../core/dates.ts";
 import { getDailyGoal } from "../../core/goal.ts";
 import { getPracticePlan, getWeekStats } from "../../core/pacing.ts";
-import { getCourseLevels } from "../../core/settings.ts";
+import { getCourseLevels, getLevelFilter, getModuleLevels } from "../../core/settings.ts";
 import { getAllCardStates, isLearned } from "../../core/srs/index.ts";
 import { getWordProgress, isWordLearned, LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
 import { learnText, meaningText } from "../../core/words.ts";
@@ -16,11 +16,14 @@ import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { SpeakButton } from "../../core/ui/SpeakButton.tsx";
 import { Stat } from "../../core/ui/Stat.tsx";
 import { DayChart } from "./DayChart.tsx";
-import { accuracy, formatDuration, getImprovement, getLastDays, getStreaks, getTotals } from "./stats.ts";
+import { DueChart } from "./DueChart.tsx";
+import { accuracy, formatDuration, getDueDays, getImprovement, getLastDays, getStreaks, getTotals } from "./stats.ts";
 import { t } from "../../core/i18n/index.ts";
 import { Rich } from "../../core/ui/Rich.tsx";
 
 const CHART_DAYS = 14;
+/** The longest wait of a card is 14 days, so every planned card is in the chart. */
+const DUE_DAYS = 14;
 const TOP_MISTAKES = 8;
 
 /** The progress dashboard. Reads everything fresh from storage on each visit. */
@@ -43,6 +46,9 @@ export default function ProgressPage() {
 
   // Words learned, from answers in all modes (and older flashcard progress).
   const cards = getAllCardStates();
+  // The same words as in Flashcards with "All topics", so both pages show the same number for today.
+  const cardWords = getWords({ levels: getModuleLevels("flashcards") ?? getLevelFilter() });
+  const dueDays = getDueDays(cardWords.map((w) => w.key), cards, today, DUE_DAYS);
   const progress = getWordProgress(today);
   const learned = (key: string) => isWordLearned(progress[key]) || isLearned(cards[key]);
   const practised = (key: string) => progress[key] !== undefined || cards[key] !== undefined;
@@ -120,6 +126,14 @@ export default function ProgressPage() {
           </p>
         )}
       </Card>
+
+      {/* Flashcards that come back in the next days */}
+      {totals.answers > 0 && (
+        <Card>
+          <h2 className="mb-1 font-semibold">{t("Coming up in flashcards")}</h2>
+          <DueChart days={dueDays} />
+        </Card>
+      )}
 
       {/* Level and badges */}
       {!showRewards && (

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { ActivityLog } from "../../core/activity.ts";
-import { formatDuration, getImprovement, getLastDays, getStreaks, getTotals } from "./stats.ts";
+import { formatDuration, getDueDays, getImprovement, getLastDays, getStreaks, getTotals } from "./stats.ts";
 
 const day = (answers: number, correct = answers, ms = 60_000, sessions = 1) => ({ answers, correct, ms, sessions });
 const TODAY = "2026-12-19";
@@ -52,4 +52,15 @@ test("durations are easy to read", () => {
   assert.equal(formatDuration(20_000), "< 1 min");
   assert.equal(formatDuration(12 * 60_000), "12 min");
   assert.equal(formatDuration(312 * 60_000), "5 h 12 min");
+});
+
+test("due days: overdue cards count for today, and a card due in 14 days is still shown", () => {
+  const card = (due: string) => ({ box: 2, due, lastReviewed: "2026-12-01", reviews: 1, lapses: 0 });
+  const srs = { a: card("2026-12-10"), b: card(TODAY), c: card("2026-12-20"), d: card("2027-01-02"), e: card("2027-01-03"), other: card(TODAY) };
+  const days = getDueDays(["a", "b", "c", "d", "e", "new"], srs, TODAY, 14);
+  assert.equal(days.length, 15);
+  assert.deepEqual(days[0], { day: TODAY, cards: 2 });
+  assert.equal(days[1].cards, 1);
+  assert.deepEqual(days[14], { day: "2027-01-02", cards: 1 });
+  assert.equal(days.reduce((sum, d) => sum + d.cards, 0), 4);
 });

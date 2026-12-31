@@ -20,3 +20,8 @@ export function Button({ variant = "primary", className = "", ...props }: Button
     />
   );
 }
+
+/** The Start button of a mode. On phones it stays at the bottom of the screen while the page above it is longer. */
+export function StartButton({ className = "", ...props }: ButtonProps) {
+  return <Button className={`w-full max-sm:enabled:sticky max-sm:bottom-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:z-5 ${className}`} {...props} />;
+}

@@ -11,6 +11,7 @@ import { pickDistractors } from "../distractors.ts";
 import { getGrammarNotes, type Mistake } from "../grammar.ts";
 import { shuffle } from "../random.ts";
 import { Button } from "../ui/Button.tsx";
+import { AnswerMark } from "../ui/AnswerMark.tsx";
 import { ExampleSentence } from "../ui/ExampleSentence.tsx";
 import { GrammarNote } from "../ui/GrammarNote.tsx";
 import { SpeakButton } from "../ui/SpeakButton.tsx";
@@ -204,7 +205,7 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
             key={option.key}
             variant="secondary"
             onClick={() => choose(option)}
-            className={`text-left ${
+            className={`flex items-center text-left ${
               !chosen
                 ? ""
                 : option.key === word.key
@@ -215,7 +216,9 @@ export function ChoiceExercise({ word, pool, direction, isLast, onAnswer, onNext
             }`}
           >
             <span className="mr-2 hidden text-xs text-stone-400 sm:inline">{options.indexOf(option) + 1}</span>
-            {text(option)}
+            <span className="min-w-0 flex-1">{text(option)}</span>
+            {chosen && option.key === word.key && <AnswerMark correct />}
+            {!correct && chosen?.key === option.key && <AnswerMark correct={false} />}
           </Button>
         ))}
       </div>

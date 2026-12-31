@@ -14,8 +14,8 @@
 
 Choose on your first visit. To switch, use the big **"I'm learning"** buttons at the top of the start page, the flag button in the header, or the menu:
 
-- 🇩🇪 **German** for English speakers: everything in the table below.
-- 🇺🇸 **English** for German speakers (A1–B2): 1,309 words in 30 topics with Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too. A1 and A2 are on at the start: use **"Choose your level"** on the start page or take the level test. Every mode can have its own level (B1 texts, A2 flashcards), and B1/B2 learners get an A2 word now and then as a refresher.
+- 🇩🇪 **German** for English speakers: everything in the table below, plus an **A1 → A2 path** in twelve steps.
+- 🇺🇸 **English** for German speakers (A1–B2): 1,309 words in 30 topics with Flashcards, Mistakes deck, Multiple choice, Type the answer, Listen & speak and My exercises, the other way round, plus an **A1 → A2 path** in twelve steps and its own Grammar, Guidebook, Irregular verbs, level test, Reading, Listening, Tutor chat and Describe the picture. It teaches American English; British words and spellings are right too. A1 and A2 are on at the start: use **"Choose your level"** on the start page or take the level test. Every mode can have its own level (B1 texts, A2 flashcards), and B1/B2 learners get an A2 word now and then as a refresher.
 - 🇸🇪 **Swedish** for English speakers (new, B1–B2): 696 words in 29 topics (24 each) with Flashcards, Mistakes deck, en / ett, Multiple choice, Type the answer and Listen & speak, plus 14 Grammar topics, 14 Reading texts, a **B1 → B2 path** in six steps, **Business Swedish** in four steps (job interview, emails, meetings, contract), 6 Tutor chats about work, Listening with 30 sentences and 8 spoken texts, and a Guidebook with 19 chapters.
 
 Each course keeps its own words learned, levels, mistakes, history, best scores and daily plan. XP, level, streak and daily goal are shared.
@@ -42,7 +42,7 @@ Each course keeps its own words learned, levels, mistakes, history, best scores 
 | 📖 **Guidebook** | Bite-sized grammar (word order, verb endings, sein/haben, accusative, nicht/kein, du/Sie) and pronunciation (ä/ö/ü, ei/ie, ch, final b/d/g, r) with 🔊 examples. The English course has its own 20 chapters (tenses, prepositions, false friends, th, w/v, if sentences …), the Swedish one 19. |
 | 🧭 **Level test** | 12 quick questions recommend A1, A1 + A2 or A2 only, and set it with one tap. In the English course, 12 harder questions (B1/B2) follow if the first ones go well. Every mode then picks words that fit: learned words only now and then for review, A2 added step by step. |
 | ✏️ **My exercises** | Make your own word lists (German, English, word type, article, optional example) and practise them with a random mix of all exercise types. |
-| 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, words learned (total, per level, per topic) and your most common mistakes. **Practice history** shows the last 30 sessions with every question and answer. |
+| 📈 **Progress** | Daily goal, streak, practice time, improvement week by week, a 14-day chart, flashcards coming up in the next 14 days, words learned (total, per level, per topic) and your most common mistakes. **Practice history** shows the last 30 sessions with every question and answer. |
 | ⚙️ **Settings** | Your name, daily goal, practice days (e.g. 3 a week, with a weekly streak) and a calendar reminder, levels (German A1/A2, English A1 to B2, Swedish B1/B2), light/dark mode, backup and restore, start over. |
 
 Everywhere:
