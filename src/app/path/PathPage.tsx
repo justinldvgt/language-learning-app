@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { getTopic } from "../../core/content/index.ts";
-import { courseInfo, getCourse } from "../../core/course.ts";
+import { courseInfo, getCourse, type Course } from "../../core/course.ts";
 import { msg, t } from "../../core/i18n/index.ts";
 import { getCourseLevels, getLevelFilter } from "../../core/settings.ts";
 import { writeJSON } from "../../core/storage.ts";
 import { Card } from "../../core/ui/Card.tsx";
+import { Figure, type FigureName } from "../../core/ui/Figure.tsx";
 import { PageHeader } from "../../core/ui/PageHeader.tsx";
 import { Rich } from "../../core/ui/Rich.tsx";
 import { LEARNED_AFTER_DAYS } from "../../core/wordProgress.ts";
@@ -24,6 +25,9 @@ const WORD_MODES = [
 
 const LINK =
   "inline-flex min-h-11 items-center gap-2 rounded-xl border border-stone-300 glass-field px-3 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-(--accent) dark:border-white/20";
+
+/** The drawing for a finished path. */
+const FINISHED_FIGURE: Record<Course, FigureName> = { de: "pretzel", en: "mapleLeaf", sv: "moose" };
 
 /** Longer paths show only the title of the other steps, so the page stays short. Tap one to open it. */
 const ALL_OPEN_UP_TO = 6;
@@ -50,7 +54,8 @@ export default function PathPage({ path }: { path: Path }) {
       />
 
       <Card>
-        <p className="font-bold">
+        {current === -1 && <Figure name={FINISHED_FIGURE[getCourse()]} />}
+        <p className={`font-bold ${current === -1 ? "text-center" : ""}`}>
           {current === -1 ? `🏆 ${t("You finished the whole path.")} ${courseInfo().wellDone}` : t("{finished} of {total} steps finished", { finished, total: path.steps.length })}
         </p>
         <div
